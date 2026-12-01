@@ -55,3 +55,6 @@ These are a **recommended artifact contract**, not files that currently exist. F
 - Don't merge a visually appealing design based solely on generated screenshots; confirm implementation and usability.
 - Third-party screenshots and galleries are reference links, not assets to import without permission.
 - Continue to respect [source provenance](../../capability-registry/SOURCE-POLICY.md) and [agent execution routing](../../capability-registry/EXECUTION-FAST-PATH.json).
+
+## Feature growth / complexity audit
+When new capabilities proliferate, read [simple front, smart backstage](../../lessons-learned/product-experience/simple-front-smart-backstage.md) before adding navigation. Inventory destinations vs local states, unify canonical entities, move repetitive work behind tested services, justify each new route, and validate real task effort without removing safety or privacy gates.

@@ -52,3 +52,5 @@ These guides are curated pointers, not vendored copies. Recheck official links a
 
 ## Learning from actual projects
 - [OR case study](../../lessons-learned/product-experience/or-ui-ux-2026-12-01.md): measured design defects, corrections, reuse-first workflow and prevention before new design work.
+
+- [Simple front, smart backstage](../../lessons-learned/product-experience/simple-front-smart-backstage.md): use for feature expansion, navigation consolidation and reducing operator workload; preserve required domain capability and safeguards.
