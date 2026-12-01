@@ -49,3 +49,6 @@ These guides are curated pointers, not vendored copies. Recheck official links a
 ## Shared measurement and design handoff
 - [Product Intelligence](../../templates/analytics-platform/product-intelligence/README.md): privacy-separated first-party analytics, aggregate research, revenue and marketing attribution.
 - [Figma-to-code and quantitative UX](figma-to-code-and-ux-measurement.md): design handoff and task measurement.
+
+## Learning from actual projects
+- [OR case study](../../lessons-learned/product-experience/or-ui-ux-2026-12-01.md): measured design defects, corrections, reuse-first workflow and prevention before new design work.

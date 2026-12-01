@@ -109,3 +109,6 @@ This is an **index and decision aid**, not a runtime router. No hooks, automated
 
 ## Product Intelligence and design handoff
 For cross-project product measurement, acquisition/paid conversion and privacy-preserving research: `templates/analytics-platform/product-intelligence/README.md`. For Figma conversion and quantitative UX: `docs/product-experience/figma-to-code-and-ux-measurement.md`. Both are planning/reference contracts, not live qualification.
+
+## Reuse measured product experience lessons
+For new product UI/UX, settings/report discovery, Figma handoff and objective task measurement, consult `lessons-learned/product-experience/or-ui-ux-2026-12-01.md` via `lessons-learned/product-experience/README.md`; evidence is scoped to prototype, not human or production proof.
