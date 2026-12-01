@@ -106,3 +106,6 @@ This is an **index and decision aid**, not a runtime router. No hooks, automated
 5. Use community catalogs as discovery sources, not as final authority.
 6. Do not load an entire corpus when one branch answers the task.
 7. If two tools overlap, choose based on the target job and constraints; do not install both merely because both exist.
+
+## Product Intelligence and design handoff
+For cross-project product measurement, acquisition/paid conversion and privacy-preserving research: `templates/analytics-platform/product-intelligence/README.md`. For Figma conversion and quantitative UX: `docs/product-experience/figma-to-code-and-ux-measurement.md`. Both are planning/reference contracts, not live qualification.
