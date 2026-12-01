@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOS Aggregate Research Report v1 (candidate, not proof of anonymity)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "installation_code",
+    "window_start",
+    "window_end",
+    "release_group",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "installation_code": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,48}$"
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "release_group": {
+      "type": "string",
+      "pattern": "^[a-z0-9.-]{1,32}$"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric_id",
+          "eligible_distinct",
+          "numerator",
+          "denominator"
+        ],
+        "properties": {
+          "metric_id": {
+            "enum": [
+              "eligible_visits",
+              "eligible_signups",
+              "eligible_first_value",
+              "eligible_paid_conversions",
+              "signup_conversion",
+              "activation_conversion",
+              "paid_conversion",
+              "task_success",
+              "task_abandonment",
+              "task_error",
+              "first_click_success",
+              "task_duration_bucket_rate",
+              "interaction_bucket_rate",
+              "return_7d",
+              "return_30d",
+              "feature_adoption",
+              "support_resolution_bucket_rate",
+              "web_vital_good_rate",
+              "generic_error_rate",
+              "campaign_conversion",
+              "renewal_rate",
+              "churn_rate",
+              "refund_rate",
+              "feedback_positive_rate"
+            ]
+          },
+          "eligible_distinct": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 1000000000
+          },
+          "numerator": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 1000000000
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 1000000000
+          }
+        }
+      }
+    }
+  }
+}

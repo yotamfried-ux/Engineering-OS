@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "default": "deny",
+  "note": "Candidate event names only. Properties are closed registry codes, never arbitrary strings; each project must supply enums, purpose, retention, access, disclosure and tests. No event automatically exportable. Financial amounts stay in authoritative local ledger.",
+  "events": [
+    {
+      "event": "page_view",
+      "domain": "acquisition",
+      "source": "client",
+      "properties": [
+        "page_group",
+        "device_class"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "visit_started",
+      "domain": "acquisition",
+      "source": "server_or_client",
+      "properties": [
+        "source_group",
+        "campaign_code",
+        "device_class"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "cta_clicked",
+      "domain": "acquisition",
+      "source": "client",
+      "properties": [
+        "cta_code",
+        "screen_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "lead_submitted",
+      "domain": "acquisition",
+      "source": "server",
+      "properties": [
+        "source_group",
+        "offer_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "signup_started",
+      "domain": "activation",
+      "source": "client",
+      "properties": [
+        "entry_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "signup_confirmed",
+      "domain": "activation",
+      "source": "server",
+      "properties": [
+        "entry_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "login_succeeded",
+      "domain": "activation",
+      "source": "server",
+      "properties": [
+        "role_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "login_failed",
+      "domain": "security",
+      "source": "server",
+      "properties": [
+        "reason_category"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "onboarding_started",
+      "domain": "activation",
+      "source": "client",
+      "properties": [
+        "flow_version"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "onboarding_completed",
+      "domain": "activation",
+      "source": "server",
+      "properties": [
+        "flow_version"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "first_value_confirmed",
+      "domain": "activation",
+      "source": "server",
+      "properties": [
+        "task_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "screen_open",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "screen_group",
+        "device_class"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "task_started",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "task_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "action_clicked",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "action_code",
+        "task_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "task_completed",
+      "domain": "ux",
+      "source": "server_or_client",
+      "properties": [
+        "task_group",
+        "outcome_code",
+        "duration_bucket",
+        "interaction_bucket"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "task_abandoned",
+      "domain": "ux",
+      "source": "derived",
+      "properties": [
+        "task_group",
+        "window_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "navigation_back",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "screen_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "validation_error",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "field_group",
+        "error_category"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "action_retry",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "task_group",
+        "error_category"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "search_performed",
+      "domain": "ux",
+      "source": "client",
+      "properties": [
+        "search_group",
+        "result_count_bucket"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "feature_used",
+      "domain": "engagement",
+      "source": "server_or_client",
+      "properties": [
+        "feature_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "session_ended",
+      "domain": "engagement",
+      "source": "derived",
+      "properties": [
+        "duration_bucket"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "return_active",
+      "domain": "retention",
+      "source": "derived",
+      "properties": [
+        "cohort_window"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "feedback_rating",
+      "domain": "feedback",
+      "source": "client",
+      "properties": [
+        "question_code",
+        "rating_ordinal"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "support_request_created",
+      "domain": "support",
+      "source": "server",
+      "properties": [
+        "category_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "support_resolved",
+      "domain": "support",
+      "source": "server",
+      "properties": [
+        "duration_bucket"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "web_vital",
+      "domain": "performance",
+      "source": "client",
+      "properties": [
+        "vital_name",
+        "value_bucket",
+        "device_class"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "api_request_outcome",
+      "domain": "operations",
+      "source": "server",
+      "properties": [
+        "route_group",
+        "status_class",
+        "duration_bucket"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "client_error",
+      "domain": "operations",
+      "source": "client",
+      "properties": [
+        "error_code",
+        "release_version"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "sync_outcome",
+      "domain": "operations",
+      "source": "server_or_client",
+      "properties": [
+        "outcome_code",
+        "attempt_bucket"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "notification_outcome",
+      "domain": "operations",
+      "source": "server",
+      "properties": [
+        "channel_group",
+        "outcome_code"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "job_outcome",
+      "domain": "operations",
+      "source": "server",
+      "properties": [
+        "job_group",
+        "outcome_code",
+        "duration_bucket"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "checkout_started",
+      "domain": "revenue",
+      "source": "client",
+      "properties": [
+        "offer_code",
+        "source_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "payment_confirmed",
+      "domain": "revenue",
+      "source": "server",
+      "properties": [
+        "currency_code",
+        "offer_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "paid_customer_first_confirmed",
+      "domain": "revenue",
+      "source": "server",
+      "properties": [
+        "offer_code",
+        "source_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "subscription_renewed",
+      "domain": "revenue",
+      "source": "server",
+      "properties": [
+        "offer_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "subscription_cancelled",
+      "domain": "revenue",
+      "source": "server",
+      "properties": [
+        "generic_reason_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "refund_confirmed",
+      "domain": "revenue",
+      "source": "server",
+      "properties": [
+        "currency_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "experiment_exposed",
+      "domain": "experiment",
+      "source": "server_or_client",
+      "properties": [
+        "experiment_code",
+        "variant_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "marketing_consent_changed",
+      "domain": "consent",
+      "source": "server",
+      "properties": [
+        "purpose_code",
+        "channel_group",
+        "decision",
+        "notice_version"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "research_consent_changed",
+      "domain": "consent",
+      "source": "server",
+      "properties": [
+        "purpose_code",
+        "decision",
+        "notice_version"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "marketing_delivery_outcome",
+      "domain": "marketing",
+      "source": "server",
+      "properties": [
+        "campaign_code",
+        "channel_group",
+        "outcome_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "marketing_unsubscribed",
+      "domain": "marketing",
+      "source": "server",
+      "properties": [
+        "channel_group"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "campaign_cost_imported",
+      "domain": "marketing",
+      "source": "server",
+      "properties": [
+        "campaign_code",
+        "currency_code"
+      ],
+      "scope": "local",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    },
+    {
+      "event": "export_outcome",
+      "domain": "operations",
+      "source": "server",
+      "properties": [
+        "schema_version",
+        "outcome_code"
+      ],
+      "scope": "operations_only",
+      "activation": "requires purpose and policy approval; operational security handled separately"
+    }
+  ],
+  "exportMetricCandidates": [
+    "eligible_visits",
+    "eligible_signups",
+    "eligible_first_value",
+    "eligible_paid_conversions",
+    "signup_conversion",
+    "activation_conversion",
+    "paid_conversion",
+    "task_success",
+    "task_abandonment",
+    "task_error",
+    "first_click_success",
+    "task_duration_bucket_rate",
+    "interaction_bucket_rate",
+    "return_7d",
+    "return_30d",
+    "feature_adoption",
+    "support_resolution_bucket_rate",
+    "web_vital_good_rate",
+    "generic_error_rate",
+    "campaign_conversion",
+    "renewal_rate",
+    "churn_rate",
+    "refund_rate",
+    "feedback_positive_rate"
+  ]
+}

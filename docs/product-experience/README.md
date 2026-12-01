@@ -45,3 +45,7 @@ Consult `docs/official-docs/`, `docs/frameworks/`, `docs/reference-repositories/
 ## Catalog maintenance
 
 These guides are curated pointers, not vendored copies. Recheck official links and package maintenance before each project adoption. Keep this directory task-oriented, not a dumping ground for unreviewed resources.
+
+## Shared measurement and design handoff
+- [Product Intelligence](../../templates/analytics-platform/product-intelligence/README.md): privacy-separated first-party analytics, aggregate research, revenue and marketing attribution.
+- [Figma-to-code and quantitative UX](figma-to-code-and-ux-measurement.md): design handoff and task measurement.

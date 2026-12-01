@@ -87,3 +87,6 @@ Use this template for data analytics platforms where business users, analysts, a
 - [Apache Superset Docs](https://superset.apache.org/docs/intro) — BI platform documentation
 - [ClickHouse Docs](https://clickhouse.com/docs) — Columnar analytics database
 - [Grafana Docs](https://grafana.com/docs/) — Visualization and alerting
+
+## Product Intelligence specialization
+For client-owned installations and portfolio-wide anonymous research/marketing measurement, use [Product Intelligence](product-intelligence/README.md). Its data boundaries override generic raw warehouse ingestion and unrestricted drilldown for this use case.
