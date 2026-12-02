@@ -1,0 +1,205 @@
+{
+  "description": "Fixed public research fixture metadata only; inactive manual pilot, no authorization.",
+  "nodes": [
+    {
+      "name": "Manual read-only test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch pinned CI run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Fetch pinned CI jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834/attempts/1/jobs",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Fetch pinned CI artifacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834/artifacts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate live CI metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function verify(input){\nconst fail=reason=>({state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false});\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nif(!obj(input)||!obj(input.run)||!obj(input.jobs)||!obj(input.artifacts))return fail('SCHEMA');\nconst {run:r,jobs:j,artifacts:a}=input;\nconst sha='56694766e1b9c9f184d2fd5c1140d737e25f7a62',repo='yotamfried-ux/Engineering-OS',branch='research/engineering-verification-engine',repoId=1268851602,runId=46973405834;\nif(r.id!==runId||r.workflow_id!==438838199||r.path!=='.github/workflows/verification-fixture-ci.yml'||r.event!=='push'||r.head_sha!==sha||r.head_branch!==branch||r.run_attempt!==1||r.repository?.id!==repoId||r.repository?.full_name!==repo||r.head_repository?.id!==repoId||r.head_repository?.full_name!==repo)return fail('RUN_IDENTITY');\nif(r.status!=='completed'||r.conclusion!=='success')return fail('RUN_STATE');\nif(j.total_count!==1||!Array.isArray(j.jobs)||j.jobs.length!==1||!obj(j.jobs[0]))return fail('JOB_SET');\nconst job=j.jobs[0];\nif(job.id!==143794184492||job.run_id!==runId||job.head_sha!==sha||job.name!=='fixture-qualification'||!Array.isArray(job.labels)||job.labels.length!==1||job.labels[0]!=='ubuntu-24.04')return fail('JOB_IDENTITY');\nif(job.status!=='completed'||job.conclusion!=='success')return fail('JOB_STATE');\nconst required=['Set up job','Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Run local fixture contracts','Verify pinned scanner archive','Run real scanner on generated fixture bytes only','Preserve sanitized fixture summary','Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Complete job'];\nif(!Array.isArray(job.steps)||job.steps.length!==required.length||job.steps.some((s,i)=>!obj(s)||s.name!==required[i]))return fail('STEP_SET');\nif(job.steps.some(s=>s.status!=='completed'||s.conclusion!=='success'))return fail('STEP_STATE');\nif(a.total_count!==1||!Array.isArray(a.artifacts)||a.artifacts.length!==1||!obj(a.artifacts[0]))return fail('ARTIFACT_SET');\nconst ar=a.artifacts[0],digest='sha256:9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f';\nif(ar.id!==15657365673||ar.name!=='eos-fixture-summary'||ar.digest!==digest||ar.size_in_bytes!==934||ar.workflow_run?.id!==runId||ar.workflow_run?.repository_id!==repoId||ar.workflow_run?.head_repository_id!==repoId||ar.workflow_run?.head_branch!==branch||ar.workflow_run?.head_sha!==sha)return fail('ARTIFACT_IDENTITY');\nif(ar.expired!==false)return fail('ARTIFACT_STATE');\nreturn {state:'METADATA_MATCH',reason:'METADATA_MATCH',decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false,repository:repo,revision:sha,run_id:runId,artifact_id:ar.id,provider_digest:ar.digest,scope:'fixed research fixture only',limitations:['provider metadata only','no independent artifact byte verification in n8n','no general dispatch or release authority']};\n}\nconst responses=[$('Fetch pinned CI run').first().json,$('Fetch pinned CI jobs').first().json,$input.first().json];\nif(responses.some(x=>x.statusCode!==200||!x.body))throw Error('GitHub provider HTTP failure');\nconst result=verify({run:responses[0].body,jobs:responses[1].body,artifacts:responses[2].body});\nif(result.state!=='METADATA_MATCH'||result.decision!=='NO_GO'||result.release_authorized!==false||result.artifact_bytes_verified!==false)throw Error('Live CI identity rejected: '+result.reason);\nreturn [{json:result}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual read-only test": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI run": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI jobs": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI artifacts": {
+      "main": [
+        [
+          {
+            "node": "Validate live CI metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60
+  }
+}
