@@ -32,7 +32,9 @@ def normalize(exit_code, raw, expected_package):
         row=packages[0]
         if type(row) is not dict or type(row.get("package")) is not dict or any(row["package"].get(k)!=v for k,v in expected_package.items()):
             return error("PACKAGE_COVERAGE")
-        vulns=row.get("vulnerabilities") or []
+        vulns=row.get("vulnerabilities")
+        if vulns is None:
+            vulns=[]
         if type(vulns) is not list or any(type(v) is not dict or type(v.get("id")) is not str or re.fullmatch(r"[A-Za-z0-9_-]{1,128}",v["id"]) is None for v in vulns):
             return error("INVALID_REPORT")
         ids=sorted({v["id"] for v in vulns})
