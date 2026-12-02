@@ -1,0 +1,50 @@
+{
+  "n_screenshots": 33,
+  "group_summary": {
+    "pred_inns_ae": {
+      "01-Desktop": -1.453067844167473,
+      "02-Mobile": -0.7224134480984408,
+      "04-Before-After": -1.45091816206632,
+      "05-Top-Selections": -1.1455583116199284,
+      "06-Start-End-Pairs": -1.3820897671369636
+    },
+    "inns_percentile": {
+      "01-Desktop": 2.6742993848257006,
+      "02-Mobile": 12.87593984962406,
+      "04-Before-After": 2.302631578947368,
+      "05-Top-Selections": 6.56015037593985,
+      "06-Start-End-Pairs": 3.1719924812030076
+    },
+    "ood_mean_abs_z": {
+      "01-Desktop": 6.857703565831716,
+      "02-Mobile": 2.7473118466734574,
+      "04-Before-After": 6.945485093419968,
+      "05-Top-Selections": 5.924684985987151,
+      "06-Start-End-Pairs": 6.868129373462568
+    },
+    "ood_max_abs_z": {
+      "01-Desktop": 181.6505304367691,
+      "02-Mobile": 28.0297980188941,
+      "04-Before-After": 181.6505304367691,
+      "05-Top-Selections": 150.9263839531941,
+      "06-Start-End-Pairs": 181.6505304367691
+    }
+  },
+  "before_after_pairs": [
+    {
+      "before": "availability-before.png",
+      "after": "availability-after.png",
+      "inns_ae_before": -1.4806989798195593,
+      "inns_ae_after": -1.5371263620210096,
+      "uiclip_rel_prob_after_better": 0.41044354084856416
+    },
+    {
+      "before": "desktop-working-hours-before.png",
+      "after": "desktop-working-hours-after.png",
+      "inns_ae_before": -1.3982864056921487,
+      "inns_ae_after": -1.3875609007325622,
+      "uiclip_rel_prob_after_better": 0.4742071260658914
+    }
+  ],
+  "ood_note": "OR-system is a Hebrew/RTL authenticated scheduling web app; Innsbruck was trained on English/German eCommerce homepages, so OOD z-scores are reported explicitly."
+}

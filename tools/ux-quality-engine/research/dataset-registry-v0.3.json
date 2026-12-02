@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-12-02",
+  "datasets": [
+    {
+      "id": "innsbruck_9fksqi",
+      "name": "Web Design Prototypicality: eCommerce",
+      "institution": "University of Innsbruck",
+      "doi": "10.7910/DVN/9FKSQI",
+      "license": "CC0-1.0",
+      "commercial_use": true,
+      "evidence_level": "Level C",
+      "status": "ADMITTED",
+      "observations": 1064,
+      "images_downloaded": 1065,
+      "targets": ["AE", "TRU", "US", "TYP", "EXMPL", "AVG"],
+      "notes": "Full 1,064 eCommerce homepages (553 fashion, 511 homeware) with 6 human-rated dimensions."
+    },
+    {
+      "id": "innsbruck_xoi0hi_z7klih",
+      "name": "Web Design Prototypicality: Universities & Commercial Banks",
+      "institution": "University of Innsbruck",
+      "doi": "10.7910/DVN/XOI0HI, 10.7910/DVN/Z7KLIH",
+      "license": "CC0-1.0",
+      "commercial_use": true,
+      "evidence_level": "Level C",
+      "status": "PARTIAL_TABULAR_ONLY",
+      "observations": 2093,
+      "notes": "Ratings and demographics downloaded (1,059 Unis + 1,034 Banks); image downloads deferred to avoid Dataverse rate-limit."
+    },
+    {
+      "id": "calista",
+      "name": "Calista Website Aesthetics (Rating & Comparison)",
+      "institution": "Aristotle University of Thessaloniki",
+      "doi": "10.1016/j.ijhcs.2023.103019",
+      "source_url": "https://github.com/calista-ai/website-aesthetics-datasets",
+      "license": "MIT",
+      "commercial_use": true,
+      "evidence_level": "Level C",
+      "status": "ADMITTED",
+      "rating_observations": 398,
+      "comparison_sites": 100,
+      "comparison_pairs_total": 4950,
+      "comparison_pairs_decided": 4893
+    },
+    {
+      "id": "uiclip_paired",
+      "name": "UIClip Human Paired Data",
+      "institution": "Carnegie Mellon University & Apple",
+      "source_url": "https://huggingface.co/datasets/biglab/uiclip_human_data-paired_hf",
+      "license": "Academic / Research (verify upstream before commercial use)",
+      "commercial_use": false,
+      "evidence_level": "Level C/D",
+      "status": "ADMITTED_RESEARCH_ONLY",
+      "pairs_total": 892,
+      "unique_images": 860,
+      "uicrit_rico_overlap": 4
+    },
+    {
+      "id": "contra_fdb",
+      "name": "Frontier Design Benchmark (FDB)",
+      "institution": "Contra Labs",
+      "source_url": "https://huggingface.co/datasets/contra-labs/Frontier-Design-Benchmark",
+      "license": "CC-BY-4.0",
+      "commercial_use": true,
+      "evidence_level": "Level C (votes) + Level D (AI rubric/outputs)",
+      "status": "ADMITTED_METADATA_AND_VOTES",
+      "votes": 360,
+      "rubric_rows": 191,
+      "briefs": 29,
+      "raters": 27
+    },
+    {
+      "id": "vibe_design_arena",
+      "name": "Vibe Design Arena",
+      "source_url": "https://huggingface.co/datasets/datapointai/vibe-design-arena",
+      "license": "CC-BY-4.0",
+      "commercial_use": true,
+      "evidence_level": "Level C",
+      "status": "BLOCKED_GATED_401",
+      "notes": "Parquet files returned HTTP 401 Unauthorized (requires HF token/gate acceptance)."
+    },
+    {
+      "id": "vsgui10k",
+      "name": "VSGUI10K",
+      "institution": "Aalto University",
+      "license": "CC-BY-4.0 / MIT",
+      "commercial_use": true,
+      "evidence_level": "Level B",
+      "status": "ADMITTED_V02",
+      "observations": 10282
+    },
+    {
+      "id": "manchester_nc",
+      "name": "Manchester Interactive Dashboards",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use": false,
+      "evidence_level": "Level A/B",
+      "status": "ADMITTED_NON_COMMERCIAL_ONLY_V02",
+      "observations": 1008
+    }
+  ]
+}
