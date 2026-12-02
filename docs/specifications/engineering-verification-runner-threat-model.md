@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.6 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.7 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -56,3 +56,6 @@ G5 partial: exact GitHub run/attempt/repository/commit/job/step/artifact metadat
 
 ## V0.10 qualification record
 G5 partial: native n8n archive and member SHA-256 checks against fixed known public fixture digest, prior to decompression and report acceptance. One actual live metadata plus mirrored-byte success, five modified-response controls blocked before decompression; 144/144 existing contracts. Direct unauthenticated archive endpoint HTTP 401; preserved only sanitized research bytes through fixed mirror, not general artifact retrieval. No authorization changes, independent signer, arbitrary ZIP handling, integrated replay or full runner qualification. G1/G3/G6 fixture-only; G2 synthetic; G4/G7/G8 open. See [evidence](../../tools/engineering-verification/evidence/v0.10-archive-verification.json).
+
+## V0.11 qualification record
+G6 partial: actual pinned OSV-Scanner v2.7.1 on hosted Ubuntu fixture CI, 17/17 result contracts and two offline single-advisory controls. No package installation or execution; historical derived advisory pinned and scope explicit. Incorrect cache path and changed upstream bytes blocked; malformed falsy finding data regression repaired. 144/144 existing n8n contract regressions. No general target isolation, independent artifact signing, authenticated dispatcher or new credentials. Direct download remains unresolved. G1/G3/G6 fixture-only; G2 synthetic; G4/G5/G7/G8 unqualified for arbitrary projects. See [evidence](../../tools/engineering-verification/evidence/v0.11-osv-pinned-fixture-ci.json).
