@@ -1,0 +1,104 @@
+{
+  "e2e_defect_loop": [
+    {
+      "id": "overflow_bad",
+      "expected_defect": true,
+      "gate_verdict": "FAIL",
+      "overflow_px": 210,
+      "small_targets": 0,
+      "defects_found": [
+        "overflow_px"
+      ]
+    },
+    {
+      "id": "overflow_fixed",
+      "expected_defect": false,
+      "gate_verdict": "PASS",
+      "overflow_px": 0,
+      "small_targets": 0,
+      "defects_found": []
+    },
+    {
+      "id": "small_target_bad",
+      "expected_defect": true,
+      "gate_verdict": "FAIL",
+      "overflow_px": 0,
+      "small_targets": 1,
+      "defects_found": [
+        "small_targets"
+      ]
+    },
+    {
+      "id": "small_target_fixed",
+      "expected_defect": false,
+      "gate_verdict": "PASS",
+      "overflow_px": 0,
+      "small_targets": 0,
+      "defects_found": []
+    },
+    {
+      "id": "rtl_overflow_bad",
+      "expected_defect": true,
+      "gate_verdict": "FAIL",
+      "overflow_px": 160,
+      "small_targets": 0,
+      "defects_found": [
+        "overflow_px"
+      ]
+    },
+    {
+      "id": "rtl_fixed",
+      "expected_defect": false,
+      "gate_verdict": "PASS",
+      "overflow_px": 0,
+      "small_targets": 0,
+      "defects_found": []
+    },
+    {
+      "id": "dark_mode_valid",
+      "expected_defect": false,
+      "gate_verdict": "PASS",
+      "overflow_px": 0,
+      "small_targets": 0,
+      "defects_found": []
+    }
+  ],
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "risk_coverage_sweep": {
+    "cov_100": {
+      "ood_mae": 0.39645125034138773,
+      "random_mae": 0.3964512503413878
+    },
+    "cov_95": {
+      "ood_mae": 0.3940040042512895,
+      "random_mae": 0.3943382293704123
+    },
+    "cov_90": {
+      "ood_mae": 0.393555436243361,
+      "random_mae": 0.3883416788222981
+    },
+    "cov_80": {
+      "ood_mae": 0.386401085448366,
+      "random_mae": 0.3882431267871256
+    },
+    "cov_60": {
+      "ood_mae": 0.37544456651449976,
+      "random_mae": 0.4038645415329339
+    },
+    "cov_40": {
+      "ood_mae": 0.373578855753393,
+      "random_mae": 0.3801882756259823
+    }
+  },
+  "extended_anti_gaming": {
+    "color_spike": "FAIL",
+    "edge_clutter": "FAIL",
+    "contrast_collapse": "FAIL",
+    "nav_break_small_targets": "FAIL",
+    "overflow_hidden_content": "FAIL"
+  }
+}

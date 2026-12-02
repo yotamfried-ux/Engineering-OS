@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UXQE Independent Benchmark — Blind Human Annotator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f6f7f9; color: #111; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; max-width: 960px; margin: 0 auto 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
+    input[type=range], select, textarea { width: 100%; }
+    button { padding: 8px 14px; border-radius: 6px; border: 1px solid #333; background: #111; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>UXQE Independent Benchmark — Blind Human Evaluation</h2>
+    <p><em>Generator identity and UXQE scores are hidden. Evaluate based on the brief, task context, and visual/usability rubric.</em></p>
+    <div id="meta"></div>
+    <div class="grid">
+      <div>
+        <label>Aesthetics (1-7): <input type="range" id="aesthetics" min="1" max="7" value="4" /></label>
+        <label>Typography (1-7): <input type="range" id="typography" min="1" max="7" value="4" /></label>
+        <label>Color & Contrast (1-7): <input type="range" id="color_contrast" min="1" max="7" value="4" /></label>
+        <label>Visual Hierarchy (1-7): <input type="range" id="visual_hierarchy" min="1" max="7" value="4" /></label>
+      </div>
+      <div>
+        <label>Perceived Usability (1-7): <input type="range" id="perceived_usability" min="1" max="7" value="4" /></label>
+        <label>Trustworthiness (1-7): <input type="range" id="trustworthiness" min="1" max="7" value="4" /></label>
+        <label>Pairwise Preference (if A/B):
+          <select id="pairwise"><option value="N/A">N/A (Single)</option><option value="A">A Better</option><option value="B">B Better</option><option value="Tie">Tie</option></select>
+        </label>
+        <label>Confidence (1-5): <input type="range" id="confidence" min="1" max="5" value="3" /></label>
+      </div>
+    </div>
+    <label>Defect Type & Notes: <textarea id="notes" rows="2" placeholder="Describe defect location, type, and suggested fix..."></textarea></label>
+    <p><button onclick="saveRow()">Save Rating</button> <button onclick="exportJSON()">Export JSON</button> <button onclick="exportCSV()">Export CSV</button></p>
+  </div>
+  <script>
+    const records = [];
+    function saveRow() {
+      records.push({
+        eval_id: document.getElementById('eval_id')?.value || 'UXQE-BM-001',
+        aesthetics: +aesthetics.value, typography: +typography.value, color_contrast: +color_contrast.value,
+        visual_hierarchy: +visual_hierarchy.value, perceived_usability: +perceived_usability.value,
+        trustworthiness: +trustworthiness.value, pairwise: pairwise.value, confidence: +confidence.value, notes: notes.value
+      });
+      alert('Saved! Total: ' + records.length);
+    }
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(records, null, 2)], {type: 'application/json'}));
+      a.download = 'uxqe_human_ratings.json'; a.click();
+    }
+    function exportCSV() {
+      if (!records.length) return;
+      const keys = Object.keys(records[0]);
+      const csv = [keys.join(','), ...records.map(r => keys.map(k => JSON.stringify(r[k])).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+      a.download = 'uxqe_human_ratings.csv'; a.click();
+    }
+  </script>
+</body>
+</html>
