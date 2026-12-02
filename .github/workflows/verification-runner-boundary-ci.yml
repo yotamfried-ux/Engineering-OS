@@ -58,6 +58,8 @@ jobs:
           set -euo pipefail
           python3 -B tools/engineering-verification/isolated_fixture.py |
             tee "$RUNNER_TEMP/eos-boundary/signed-compile-fixtures.json"
+      - name: Observe active resource controllers under bounded fixture load
+        run: bash tools/engineering-verification/runner-boundary/run_resource_probe.sh "$RUNNER_TEMP/eos-boundary"
       - name: Preserve observed fixture evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -21,6 +21,8 @@ on:
       - 'tools/engineering-verification/test_isolated_fixture.py'
       - 'tools/engineering-verification/test_scope_approval.py'
       - 'tools/engineering-verification/n8n-planning/**'
+      - 'tools/engineering-verification/runner-boundary/resource_probe.py'
+      - 'tools/engineering-verification/runner-boundary/test_resource_probe.py'
       - 'tools/engineering-verification/static-scanner/**'
 permissions:
   contents: read
@@ -48,6 +50,7 @@ jobs:
           (cd tools/engineering-verification/policy && python3 -m unittest -v test_plan)
           (cd tools/engineering-verification && python3 -m unittest -v test_planning test_scope_approval test_plan_store test_research_api test_research_server test_evidence_attestation test_isolated_fixture)
           node --test tools/engineering-verification/n8n-planning/test_contract.cjs
+          (cd tools/engineering-verification/runner-boundary && python3 -m unittest -v test_resource_probe)
           (cd tools/engineering-verification/static-scanner && python3 -m unittest -v test_gitleaks_adapter)
       - name: Verify pinned scanner archive
         shell: bash
