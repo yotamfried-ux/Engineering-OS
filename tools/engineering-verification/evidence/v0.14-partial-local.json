@@ -1,0 +1,56 @@
+{
+  "increment": "V0.14-partial",
+  "base_commit": "ffe5c59b64698954137aa3e4b581ea48864abe4a",
+  "date": "2026-12-03",
+  "status": "NO_GO",
+  "release_authorized": false,
+  "n8n": {
+    "active_workflows": 0,
+    "research_workflows": 9,
+    "new_executions": 0
+  },
+  "vitest": {
+    "original_run": 46979301264,
+    "artifact_id": 15659550607,
+    "archive_size_bytes": 9482,
+    "archive_sha256": "1b295360e77ecd38e492d68ee1a02e24ebe704a05a8adbc28de5254d5f3b3274",
+    "lock_sha256": "46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181",
+    "lock_size_bytes": 38017,
+    "package_entries_including_root": 67,
+    "all_non_root_entries_have_npm_registry_url_and_integrity": true,
+    "install_script_entries": [
+      "node_modules/fsevents"
+    ],
+    "full_lock_committed": false,
+    "installation_reproduced": false,
+    "dependency_security_audit": false
+  },
+  "browser": {
+    "contract_red": {
+      "tests": 11,
+      "failures": 10,
+      "exit_code": 1
+    },
+    "contract_green": {
+      "tests": 11,
+      "failures": 0,
+      "exit_code": 0
+    },
+    "native_probe": {
+      "playwright": "1.57.0",
+      "chromium": "144.0.7559.96",
+      "completed_scenarios": 0,
+      "planned_scenarios": 5,
+      "exit_code": 1,
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at loopback fixture",
+      "scope": "self-authored test-only local probe; root with browser sandbox disabled; not qualified",
+      "candidate_change": "Committed candidate requires chromium_sandbox=True and returns ERROR on exceptions; candidate not rerun."
+    }
+  },
+  "limitations": [
+    "No new CI run",
+    "No representative corpus measurements",
+    "No n8n integration change",
+    "No independently qualified execution boundary or release authorization"
+  ]
+}
