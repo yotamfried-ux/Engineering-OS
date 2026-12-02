@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 10
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `1b779cd4a8ff72634439f4111fb3f66606b6001d`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-10.json)
+
+- Fixed self-authored CPython controls ran in a digest-pinned nonroot Docker profile with no network and a single read-only fixture mount. Clean and malformed input returned observed exits 0 and 1 respectively in both Cloud rootless Docker and GitHub CI. The observer signed only after matching the independently observed container exit and confirming cleanup. Both detached signatures and raw fixture artifacts were independently reverified per backend. [CI proof bytes](../../tools/engineering-verification/evidence/v1.0-isolated-compile-ci-proof.json) · [Runner CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46995185135)
+- An initial Cloud setup timeout left a fixture container in Created state. The exact container was removed and its absence confirmed. A separate setup budget preserved the 12-second attachment deadline. Passed 208 local checks, 129 exact-revision CI contracts and four native Gitleaks fixture controls. [Fixture CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46995185293)
+- These observations do not qualify arbitrary source execution, actual resource limits under load, descendant termination, the browser sandbox or production signing custody. Live authenticated self-hosted n8n transport and end-to-end acceptance remain open.
+
 ## V1.0 continuation checkpoint 09
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `b6b4951f7792b326ca1805bee330c858e8705e8b`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-09.json)

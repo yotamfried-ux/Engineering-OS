@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "1b779cd4a8ff72634439f4111fb3f66606b6001d",
+  "scope": "Self-authored isolated compile-only fixture. No evaluated project code, n8n dispatch, browser, deployment or production authorization.",
+  "bootstrap": {
+    "initial_result": "Docker container creation exceeded the 10-second setup timeout and eventually left a Created fixture container.",
+    "recovery": "Removed the exact observer-owned container, confirmed absence, and separated the 60-second create budget from the 12-second attached execution deadline.",
+    "remaining": "Asynchronous Docker creation uncertainty following a timeout still requires cleanup monitoring by exact fixture identity. Fixed hostile-workload and descendant-termination guarantees are outside this run."
+  },
+  "local": {
+    "driver": "Cloud rootless Docker 29.9.2 vfs",
+    "profile_checks_verified_per_case": [
+      14,
+      14
+    ],
+    "results": [
+      {
+        "case": "clean",
+        "elapsed_ms": 153,
+        "exit": 0,
+        "status": "FIXTURE_PASS"
+      },
+      {
+        "case": "syntax-error",
+        "elapsed_ms": 257,
+        "exit": 1,
+        "status": "FIXTURE_FAIL"
+      }
+    ],
+    "sha256": "705100d0377b64ad91f33912b1c2a4ee2687b0415015848afb353b5805df85fa",
+    "verified_signatures": 2,
+    "python_checks": 195,
+    "javascript_checks": 13,
+    "total_checks": 208,
+    "typed_capture_cases": 3,
+    "tested_sha256": {
+      "isolated_fixture.py": "4b8851afd8988c8ec2268d34cb52a0ac242d68a2abcada2bb35fbcca38a14262",
+      "test_isolated_fixture.py": "a2695d10e33c0cf5052edacb23ece57097fa16e28fb156bf639564a4ed02386b",
+      "runner-boundary/compile_fixture_worker.py": "53ac9ec33384c0ba89a26645ce2526d02229703c9c06deb7c415f176f754fe39"
+    }
+  },
+  "boundary_ci": {
+    "run_id": 46995185135,
+    "job_id": 143872554978,
+    "conclusion": "success",
+    "artifact_id": 15665843901,
+    "profile_checks_verified_per_case": [
+      14,
+      14
+    ],
+    "results": [
+      {
+        "case": "clean",
+        "elapsed_ms": 150,
+        "exit": 0,
+        "status": "FIXTURE_PASS"
+      },
+      {
+        "case": "syntax-error",
+        "elapsed_ms": 142,
+        "exit": 1,
+        "status": "FIXTURE_FAIL"
+      }
+    ],
+    "sha256": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517",
+    "verified_signatures": 2,
+    "proof_path": "evidence/v1.0-isolated-compile-ci-proof.json",
+    "independent_verification": "Downloaded and checked the exact Actions ZIP. Separately decoded signed receipts and raw artifacts, recomputed source, plan, environment, and artifact hashes, and verified both detached signatures using native OpenSSL with the fixture's public key."
+  },
+  "fixture_ci": {
+    "run_id": 46995185293,
+    "job_id": 143872555271,
+    "conclusion": "success",
+    "artifact_id": 15666258493,
+    "python_contracts": 116,
+    "javascript_contracts": 13,
+    "total_contracts": 129,
+    "native_gitleaks_fixture_controls": 4
+  },
+  "artifact_observations": {
+    "boundary_bytes": 5029,
+    "boundary_sha256": "e6c74785fdaf782c3a7d0193e326517dd6f073489705cbae95d6597262725fc8",
+    "proof_bytes": 8685,
+    "proof_sha256": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517",
+    "scanner_bytes": 931,
+    "scanner_member_bytes": 2349,
+    "scanner_member_sha256": "9050a60cab213edcd1b7fb6aa71e9cf3dc7558e5b472d080f73880189a6b67a4",
+    "scanner_sha256": "8f5626c124b7bcb27027ddb5e6d4544ccf6d783f4905cd4b80cb651d03635e77"
+  },
+  "limitations": "The environment and tool observations are trusted fixture-worker reports combined with independent Docker configuration and exit observations. No production signing authority, adversarial workload isolation, descendant termination, resource enforcement under load, browser compatibility, or comparative product result was established.",
+  "release_authorized": false
+}

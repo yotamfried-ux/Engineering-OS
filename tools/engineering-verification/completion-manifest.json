@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "b6b4951f7792b326ca1805bee330c858e8705e8b",
+  "latest_verified_implementation_revision": "1b779cd4a8ff72634439f4111fb3f66606b6001d",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -38,7 +38,8 @@
     "M09-RESEARCH-API-01": "evidence/v1.0-continuation-06.json",
     "M11-RESEARCH-LAUNCH-01": "evidence/v1.0-continuation-07.json",
     "M09-N8N-PLANNING-01": "evidence/v1.0-continuation-08.json",
-    "M04-DETACHED-CPYTHON-EVIDENCE-01": "evidence/v1.0-continuation-09.json"
+    "M04-DETACHED-CPYTHON-EVIDENCE-01": "evidence/v1.0-continuation-09.json",
+    "M03-M04-ISOLATED-COMPILE-01": "evidence/v1.0-continuation-10.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -49,7 +50,9 @@
     "evidence/v1.0-continuation-06.json": "fd87a0485aa620b3b11fb3f73f8851cd971eaa8bbd84c4e2ab382a21761f21c9",
     "evidence/v1.0-continuation-07.json": "7753b2e9ac66d8e84d98ae466e546a2c0775b7d1f7060974760111f9525d67b9",
     "evidence/v1.0-continuation-08.json": "43357207775900c5b8b92068681fa73bd093e620c5a7688cfadd260c823d029a",
-    "evidence/v1.0-continuation-09.json": "a3e8b87d4d1efad41e36b490ff0192a6dd2d1662e580ec6e5825bb755b4dc1e1"
+    "evidence/v1.0-continuation-09.json": "a3e8b87d4d1efad41e36b490ff0192a6dd2d1662e580ec6e5825bb755b4dc1e1",
+    "evidence/v1.0-continuation-10.json": "5275128db9cc92ae5ee40582880637b14e527033bcbc7acf5fdb49c93d768ef4",
+    "evidence/v1.0-isolated-compile-ci-proof.json": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -74,7 +77,8 @@
     "M09-RESEARCH-API-01": "Verify trusted-tenant signed research plan submission/read through real local HTTP and confirm DB identity, idempotency, authorization and rejection.",
     "M11-RESEARCH-LAUNCH-01": "Run protected loopback startup, dry-run, permission checks and signed HTTP submission across service restart from an exact clean source export.",
     "M09-N8N-PLANNING-01": "Run the generated manual n8n planning contract with native SHA-256 replay of a real local planning response and reject digest-valid target, authorization and check mutations.",
-    "M04-DETACHED-CPYTHON-EVIDENCE-01": "Verify Ed25519 compile fixture observations, artifact and exit consistency, freshness and atomic replay denial from a real CPython child."
+    "M04-DETACHED-CPYTHON-EVIDENCE-01": "Verify Ed25519 compile fixture observations, artifact and exit consistency, freshness and atomic replay denial from a real CPython child.",
+    "M03-M04-ISOLATED-COMPILE-01": "Execute two self-authored compile-only controls in a digest-pinned nonroot Docker profile, measure exit/output/cleanup externally, and replay both detached evidence signatures from archived bytes."
   },
   "milestones": [
     {
@@ -94,7 +98,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -187,14 +191,17 @@
       "test_ids": [
         "BASELINE-N8N",
         "BROWSER-CLOUD-01",
-        "M03-BOUNDARY-CLOUD-01"
+        "M03-BOUNDARY-CLOUD-01",
+        "M03-M04-ISOLATED-COMPILE-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
-        "evidence/v1.0-continuation-02.json"
+        "evidence/v1.0-continuation-02.json",
+        "evidence/v1.0-continuation-10.json",
+        "evidence/v1.0-isolated-compile-ci-proof.json"
       ],
-      "remaining": "Existing Cloud rootless Docker profile fails Chromium launch with sandbox enabled. Need an already-approved compatible disposable runner and independent profile qualification. Non-browser controls can progress separately.",
+      "remaining": "Qualify actual resource enforcement, descendant termination, default-deny egress and lifecycle controls across authorized runner profiles. A compatible approved Chromium sandbox is still required.",
       "blocker_owner": "Runner owner and independent reviewer"
     },
     {
@@ -216,14 +223,17 @@
         "BASELINE-LOCAL",
         "BASELINE-N8N",
         "BASELINE-CI",
-        "M04-DETACHED-CPYTHON-EVIDENCE-01"
+        "M04-DETACHED-CPYTHON-EVIDENCE-01",
+        "M03-M04-ISOLATED-COMPILE-01"
       ],
-      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt.",
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
-        "evidence/v1.0-continuation-09.json"
+        "evidence/v1.0-continuation-09.json",
+        "evidence/v1.0-continuation-10.json",
+        "evidence/v1.0-isolated-compile-ci-proof.json"
       ],
-      "remaining": "Connect an independently controlled runner key and trusted execution context to bounded authenticated evidence intake. Qualify protected storage/custody and revocation, raw tool adapters, recovery and reproducibility for actual runner profiles.",
+      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use.",
       "blocker_owner": "Engineering and evidence custodian"
     },
     {
@@ -864,6 +874,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Exercise an external observer inside a qualified disposable compile fixture profile with a protected ledger. Continue self-hosted n8n API integration when an approved private endpoint and scoped credential exist.",
+  "next_action": "Extend measured runner boundaries with harmless quota and descendant-cleanup controls and connect the native evidence verifier to an independent service. Continue n8n transport and browser work only with approved configurations.",
   "source_catalog": "source-catalog.json"
 }
