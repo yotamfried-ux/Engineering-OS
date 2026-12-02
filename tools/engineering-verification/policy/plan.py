@@ -109,7 +109,7 @@ def _safe_component(path: object) -> bool:
     return path == "." or all(_matches(_PART, part) for part in path.split("/"))
 
 
-def _scope(value: object, capabilities: dict) -> dict:
+def _scope(value: object, capabilities: dict | None = None) -> dict:
     error = "INVALID_SCOPE"
     if type(value) is not dict or not 1 <= len(value) <= 64:
         raise PlanBlocked(error)
@@ -118,7 +118,7 @@ def _scope(value: object, capabilities: dict) -> dict:
         if not _safe_component(path):
             raise PlanBlocked(error)
         names = _tokens(entries, error)
-        if set(names).difference(capabilities):
+        if capabilities is not None and set(names).difference(capabilities):
             raise PlanBlocked(error)
         components[path] = names
     return components
@@ -139,6 +139,7 @@ def validate_approval_shape(approval: object) -> dict:
             or not _matches(_SHA1, approval["commit"])
             or not _matches(_SHA1, approval["tree"])):
         raise PlanBlocked("INVALID_APPROVAL")
+    _scope(approval["scope"])
     return {key: approval[key] for key in _TARGET_FIELDS}
 
 

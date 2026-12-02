@@ -119,6 +119,11 @@ class ScopeApprovalTest(unittest.TestCase):
         with self.assertRaisesRegex(ApprovalBlocked, "INVALID_APPROVAL_ENVELOPE"):
             self.verify()
         del self.approval["url"]
+        scope = self.approval["scope"]
+        self.approval["scope"] = {"../outside": ["node"]}
+        with self.assertRaisesRegex(ApprovalBlocked, "INVALID_APPROVAL_ENVELOPE"):
+            self.verify()
+        self.approval["scope"] = scope
         self.approval["policy_sha256"] = "0" * 64
         with self.assertRaisesRegex(PlanBlocked, "POLICY_MISMATCH"):
             self.build()
