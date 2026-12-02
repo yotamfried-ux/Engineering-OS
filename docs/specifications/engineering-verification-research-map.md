@@ -143,3 +143,6 @@ Status: RESEARCH / NO_GO. [Multi-adapter receipt contract results](../../tools/e
 
 ### R04/R07 increment state
 Semantic receipt tests now include 13 exact binding fields and digest-valid contradictions. These are calibration controls, not external corpus quality metrics. R07 remains blocked by browser startup; R03 observations do not prove browser sandbox support. Continue R12 labelled corpus and holdout work separately.
+
+### Runner boundary fixture outcome (V0.14 increment 3)
+[Evidence](../../tools/engineering-verification/evidence/v0.14-runner-boundary-results.json): run 46984413350 succeeded; 9/9 host config observations, 11/11 actual in-container benign probes, 3/3 cleanup observations. Artifact 15661083214 downloaded and independently SHA-256 verified (952 bytes); all four members read and hashed. No new permissions, browser or target code execution. Resource enforcement under load, comprehensive egress/credential probes, independent descendant cleanup, repeatability, authenticated provenance and browser sandbox remain open. G4/G7 partial fixture evidence only; general runner NO_GO.
