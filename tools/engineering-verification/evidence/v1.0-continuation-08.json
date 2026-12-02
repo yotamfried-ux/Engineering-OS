@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "419522f0753abc10ad149d6dd1998d9e465d4a8a",
+  "workflow": {
+    "name": "[DRAFT] EOS research API integration contract",
+    "project_type": "personal",
+    "id": "YB6sEAA09gGdapwW",
+    "version": "c4ba3a77-ef36-449e-b36c-612ee53d55ff",
+    "active": false,
+    "published": false,
+    "has_credentials": false,
+    "node_types": [
+      "n8n-nodes-base.manualTrigger",
+      "n8n-nodes-base.code",
+      "n8n-nodes-base.crypto",
+      "n8n-nodes-base.crypto",
+      "n8n-nodes-base.code"
+    ],
+    "execution_id": "65331",
+    "execution_status": "success",
+    "result": {
+      "scope": "offline signed planning contract",
+      "passed": 13,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "Local API response",
+          "expected": "RESEARCH_PLAN",
+          "actual": "RESEARCH_PLAN",
+          "status": "DRAFT_VERIFIED",
+          "matched": true
+        },
+        {
+          "name": "Unknown request field",
+          "expected": "INVALID_REQUEST",
+          "actual": "INVALID_REQUEST",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Truncated signature",
+          "expected": "INVALID_REQUEST",
+          "actual": "INVALID_REQUEST",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Different approval bytes",
+          "expected": "APPROVAL_DIGEST_MISMATCH",
+          "actual": "APPROVAL_DIGEST_MISMATCH",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Upstream authentication refusal",
+          "expected": "UPSTREAM_REJECTED",
+          "actual": "UPSTREAM_REJECTED",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Response without plan",
+          "expected": "INVALID_RESPONSE",
+          "actual": "INVALID_RESPONSE",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Changed plan bytes",
+          "expected": "PLAN_DIGEST_MISMATCH",
+          "actual": "PLAN_DIGEST_MISMATCH",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Wrong target with matching digest",
+          "expected": "SCOPE_BINDING_MISMATCH",
+          "actual": "SCOPE_BINDING_MISMATCH",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Wrong policy with matching digest",
+          "expected": "SCOPE_BINDING_MISMATCH",
+          "actual": "SCOPE_BINDING_MISMATCH",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Unsafe authority with matching digest",
+          "expected": "UNSAFE_PLAN",
+          "actual": "UNSAFE_PLAN",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Unexpected check with matching digest",
+          "expected": "CHECK_SET_MISMATCH",
+          "actual": "CHECK_SET_MISMATCH",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Duplicate check with matching digest",
+          "expected": "INVALID_CHECKS",
+          "actual": "INVALID_CHECKS",
+          "status": "BLOCKED",
+          "matched": true
+        },
+        {
+          "name": "Passing check with matching digest",
+          "expected": "INVALID_CHECKS",
+          "actual": "INVALID_CHECKS",
+          "status": "BLOCKED",
+          "matched": true
+        }
+      ],
+      "release_authorized": false,
+      "execution_authorized": false
+    },
+    "scope": "Offline response verification on the existing self-hosted n8n server. Positive case captured earlier from a real localhost planning API using a temporary Git repository and fixture issuer. No credential, HTTP node, runner dispatch or live remote request between n8n and the planning API.",
+    "limitations": "Expected context is fixture data. Availability, TLS and authorization of a remote planning API and independent expected-context production are still open."
+  },
+  "local": {
+    "node": "24.22.3",
+    "python_cases": 185,
+    "javascript_cases": 13,
+    "total": 198,
+    "red": "Nine of 13 Node cases failed before exact approval and plan digest preparation was connected.",
+    "generated_workflow_sha256": "aa892e5474c7c95b5ef993e347b48ec0a09415ef9d782b043c6400a64ca99a1a",
+    "tested_sha256": {
+      "n8n-planning/build-workflow.cjs": "918a54ae0111989913b6e0a8d3604548c65812410195714ecd0e06af307a3c34",
+      "n8n-planning/contract.cjs": "bdedc11f1d5e2dca164a74281520af07265f02b0a4caaf25dcc91754956e3811",
+      "n8n-planning/fixture.json": "5512db36e8cc1d58c7d6dcd647e20cb56c6cb1a2f75f3d0fd05adf7c6ec5cd9a",
+      "n8n-planning/test_contract.cjs": "f189053582928d60e33b08242d32caafa03a327241da3b8f824b4fee42b141a8",
+      "n8n-planning/vectors.cjs": "7b23d06f5f40fd386c181ad195d5e1f5e4ccb0c84636ed9457b31b72c3337d3a"
+    }
+  },
+  "github_actions": {
+    "run_id": 46993520348,
+    "job_id": 143866615580,
+    "conclusion": "success",
+    "node": "22.23.5",
+    "python_contracts": 106,
+    "javascript_contracts": 13,
+    "total_contracts": 119,
+    "maintenance": "GitHub reported that the pinned checkout and artifact actions declared Node 20 and were forced onto Node 24. The job succeeded.",
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15665781458,
+      "zip_sha256": "3155b89b75ea5b73c771324e6a721e883e820f0c7475851d662f3d6ac0890299",
+      "zip_size": 931,
+      "member_sha256": "50f7c4685982576b743db434af9c3708910c0fc1444e7453b1963913d231cc84",
+      "member_bytes": 2349
+    }
+  },
+  "release_authorized": false
+}

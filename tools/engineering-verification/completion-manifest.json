@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "a21d92f0f04616d8b7a8fce66888c7ba9e8ff882",
+  "latest_verified_implementation_revision": "419522f0753abc10ad149d6dd1998d9e465d4a8a",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -36,7 +36,8 @@
     "M02-SCOPE-APPROVAL-01": "evidence/v1.0-continuation-04.json",
     "M02-PLAN-STORE-01": "evidence/v1.0-continuation-05.json",
     "M09-RESEARCH-API-01": "evidence/v1.0-continuation-06.json",
-    "M11-RESEARCH-LAUNCH-01": "evidence/v1.0-continuation-07.json"
+    "M11-RESEARCH-LAUNCH-01": "evidence/v1.0-continuation-07.json",
+    "M09-N8N-PLANNING-01": "evidence/v1.0-continuation-08.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -45,7 +46,8 @@
     "evidence/v1.0-continuation-04.json": "e777b61734e17c07b44670f6f9876547a9b3ea2d32446869f4c65f8e8be74f99",
     "evidence/v1.0-continuation-05.json": "5f1753738f0167a2f43bd70122399527860d12b7cf6798358b5c860279f93f2e",
     "evidence/v1.0-continuation-06.json": "fd87a0485aa620b3b11fb3f73f8851cd971eaa8bbd84c4e2ab382a21761f21c9",
-    "evidence/v1.0-continuation-07.json": "7753b2e9ac66d8e84d98ae466e546a2c0775b7d1f7060974760111f9525d67b9"
+    "evidence/v1.0-continuation-07.json": "7753b2e9ac66d8e84d98ae466e546a2c0775b7d1f7060974760111f9525d67b9",
+    "evidence/v1.0-continuation-08.json": "43357207775900c5b8b92068681fa73bd093e620c5a7688cfadd260c823d029a"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -68,7 +70,8 @@
     "M02-SCOPE-APPROVAL-01": "Verify real domain-separated Ed25519 signatures and reject mutated, expired, revoked, mismatched or outside-scope approvals before choosing a trusted Git mirror.",
     "M02-PLAN-STORE-01": "Persist a signed-scope NO_GO draft and verify restart, tenant-scoped retries, conflicts under concurrency, revocation and corrupted bytes.",
     "M09-RESEARCH-API-01": "Verify trusted-tenant signed research plan submission/read through real local HTTP and confirm DB identity, idempotency, authorization and rejection.",
-    "M11-RESEARCH-LAUNCH-01": "Run protected loopback startup, dry-run, permission checks and signed HTTP submission across service restart from an exact clean source export."
+    "M11-RESEARCH-LAUNCH-01": "Run protected loopback startup, dry-run, permission checks and signed HTTP submission across service restart from an exact clean source export.",
+    "M09-N8N-PLANNING-01": "Run the generated manual n8n planning contract with native SHA-256 replay of a real local planning response and reject digest-valid target, authorization and check mutations."
   },
   "milestones": [
     {
@@ -88,7 +91,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -348,14 +351,16 @@
       "test_ids": [
         "M09-ACCEPTANCE",
         "M09-RESEARCH-API-01",
-        "M11-RESEARCH-LAUNCH-01"
+        "M11-RESEARCH-LAUNCH-01",
+        "M09-N8N-PLANNING-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
-        "evidence/v1.0-continuation-07.json"
+        "evidence/v1.0-continuation-07.json",
+        "evidence/v1.0-continuation-08.json"
       ],
-      "remaining": "An approved private HTTPS route and authenticated self-hosted n8n trial are required. Full runner/evidence integration, runtime-AI audit and actual qualification remain open.",
+      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Live dispatch, credible evidence trust, runtime-AI audit and qualification remain open.",
       "blocker_owner": "Engineering"
     },
     {
@@ -854,6 +859,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Build the offline/manual n8n planning contract against the documented API and validate the real connection when an approved private endpoint is available. Continue evidence/runner controls in parallel.",
+  "next_action": "Connect the research workflow to the planning API once an approved private endpoint and scoped credential exist. Build independent runner evidence verification and further isolated fixture controls while the network route and browser runner are open.",
   "source_catalog": "source-catalog.json"
 }

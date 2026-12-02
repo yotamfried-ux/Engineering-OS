@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 08
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `419522f0753abc10ad149d6dd1998d9e465d4a8a`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-08.json)
+
+- Self-hosted n8n now has an unpublished manual research draft, ID `YB6sEAA09gGdapwW`. Manual run `65331` passed all 13 cases using native SHA-256. A captured local signed planning response validated as a draft. Altered approval bytes, wrong target/policy, an unsafe verdict and incorrect checks were rejected. The workflow has no outbound node or credential. Its trust context and negative cases are fixtures. [Contract](engineering-verification-engine.md#offline-n8n-planning-contract)
+- Passed 198 local tests, 119 exact-revision CI contracts and four native Gitleaks fixture cases. The scanner archive and member were independently verified. GitHub logged an existing Node 20 compatibility notice for two pinned CI actions. [Run 46993520348](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46993520348)
+- A protected HTTPS route and scoped test credential are needed for real n8n planning API connectivity. Independent runner evidence, a qualified browser sandbox, an actual full-system run and measured comparative value remain open.
+
 ## V1.0 continuation checkpoint 07
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `a21d92f0f04616d8b7a8fce66888c7ba9e8ff882`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-07.json)

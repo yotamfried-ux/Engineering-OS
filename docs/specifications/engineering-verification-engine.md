@@ -87,6 +87,12 @@ python3 tools/engineering-verification/research_server.py --config /protected/se
 
 A dry run validates the catalog and startup inputs without creating the database or listening. The service prints the bound loopback address and port. Port `0` selects an ephemeral test port. The launcher is for localhost research. Connecting self-hosted n8n requires an approved private route with operator-managed TLS and request limits before sending credentials. [Research launcher](../../tools/engineering-verification/research_server.py)
 
+## Offline n8n planning contract
+
+The inactive manual workflow uses versioned request/response fixtures and native n8n Crypto SHA-256 nodes. It checks exact approval bytes, canonical plan bytes, the expected target, policy and scope, the independently declared check ID set, and the prohibition on execution or release. A matching digest does not override a wrong target, wrong policy, duplicate or unexpected check, or a check claiming completion. The positive fixture comes from a signed response captured on the local research service. Other cases are controlled modifications. The verifier in n8n uses trusted expected context supplied by the fixtures. Signature validation belongs to the planning service.
+
+Generate the SDK source using the repository's `node tools/engineering-verification/n8n-planning/build-workflow.cjs` command. The local harness uses `node --test tools/engineering-verification/n8n-planning/test_contract.cjs`. The draft has no outbound request node or credential and remains unpublished. The real server connection requires an approved private route plus independent generation of the expected context. [Contract source](../../tools/engineering-verification/n8n-planning/contract.cjs)
+
 ## Proposed interfaces (not finalized)
 Discovery input: {repository, revision, complete, paths[], packages[]}; pilot treats repository/metadata as claims, not authenticated facts. Output: {state: PLAN_DRAFT|REVIEW_REQUIRED|BLOCKED, identity, surfaces[], checks[{id,tools[],reasons[],status}], execution_authorized:false, limitations[]}. A real inventory must also include verified tree identity and component-level manifest provenance.
 Policy plan: {schema_version, policy_version, policy_hash, target_identity, capabilities[], checks[{id,capability_id,layer,adapter_id,criticality,applicability,evidence_requirements}], approval_ref}. IDs unique; no raw caller shell commands. 
