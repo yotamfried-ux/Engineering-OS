@@ -14,7 +14,7 @@ def main():
     binary, advisory_path, out = (Path(x).resolve() for x in sys.argv[1:])
     advisory = advisory_path.read_bytes()
     obj = json.loads(advisory)
-    if hashlib.sha256(advisory).hexdigest() != "1cee82c254d58a08d607beb6930b1d2713d7d2206f2e355dd432f0db74f8b915":
+    if hashlib.sha1(b"blob "+str(len(advisory)).encode()+b"\x00"+advisory).hexdigest() != "530767e9991182e8796b4683ccd27d60e90c65be":
         raise SystemExit("advisory snapshot changed; review and re-pin before qualification")
     if len(advisory)>1048576 or obj.get("id")!=ID or not any(
         a.get("package",{}).get("name")=="lodash" and a.get("package",{}).get("ecosystem")=="npm"
@@ -50,7 +50,7 @@ def main():
             matched=result.get("status")==expected and (expected!="FAIL" or ID in result.get("advisory_ids",[]))
             cases.append({"package":"lodash","version":version,"expected":expected,"matched":matched,
                           "input_sha256":hashlib.sha256(data).hexdigest(),"result":result})
-    payload={"scope":"one advisory only; NOT complete vulnerability coverage","advisory":ID,
+    payload={"scope":"one derived historical advisory fixture only; NOT complete vulnerability coverage","advisory":ID,
              "advisory_sha256":hashlib.sha256(advisory).hexdigest(),"advisory_modified":obj.get("modified"),
              "tool":"osv-scanner","version":"2.7.1","binary_sha256":hashlib.sha256(binary.read_bytes()).hexdigest(),
              "revision":os.environ.get("GITHUB_SHA","local"),"run_id":os.environ.get("GITHUB_RUN_ID","local"),
