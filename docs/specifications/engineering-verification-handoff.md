@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 09
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `b6b4951f7792b326ca1805bee330c858e8705e8b`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-09.json)
+
+- A distinct Ed25519 evidence domain now binds exact compile-only fixture receipts to an independently supplied attempt, target, plan, tool and environment identity. A real CPython child exercised clean and invalid syntax. Signed exit/result contradictions, modified bytes, skipped assertions, expired or revoked receipts and wrong plan bindings were rejected. A local SQLite ledger accepted one of four concurrent deliveries and rejected replay across reopening and changed receipt ID. [Runner evidence protocol](engineering-verification-runner-threat-model.md#compile-only-runner-evidence-fixture)
+- Passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. The native scanner artifact was independently verified. [Run 46994228767](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46994228767)
+- The observer holds a test key, and the plan and environment identities are fixture bindings. Production custody, separate runner deployment, actual qualification and the comparative study remain open. No live n8n API connection or browser isolation evidence was added.
+
 ## V1.0 continuation checkpoint 08
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `419522f0753abc10ad149d6dd1998d9e465d4a8a`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-08.json)

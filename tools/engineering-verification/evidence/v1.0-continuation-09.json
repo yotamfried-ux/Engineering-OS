@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "b6b4951f7792b326ca1805bee330c858e8705e8b",
+  "evidence_fixture": {
+    "adapter": "python-syntax",
+    "scope": "Self-authored compile-only source in a real CPython child with harness-observed stdout, exit, wall and monotonic timing and a temporary Ed25519 observer key.",
+    "controls": [
+      "Compile-only source returned FIXTURE_PASS",
+      "Malformed syntax returned FIXTURE_FAIL",
+      "Artifact tampering and a signed false-green exit rejected without consuming receipt",
+      "Duplicate JSON and skipped assertion with recomputed artifact digest rejected",
+      "Wrong domain, out-of-window, revoked receipt and mismatched plan bindings rejected",
+      "Replay rejected after reopening SQLite and with a replacement receipt ID",
+      "One of four concurrent deliveries accepted"
+    ],
+    "independent_observation": "A separate acceptance script queried SQLite directly and compared the saved receipt digest and returned artifact digest against the exact bytes. It observed clean and bad-syntax controls.",
+    "limitations": "Policy, plan, environment and attempt bindings are fixture data. The temporary key and baseline worker do not qualify independent production custody, a runner sandbox, trusted deployment metadata or end-to-end execution."
+  },
+  "local": {
+    "python_cases": 192,
+    "javascript_cases": 13,
+    "total": 205,
+    "red": "Initial 7 fixture cases failed to import the verifier before implementation.",
+    "tested_sha256": {
+      "evidence_attestation.py": "701e369d68c0abec13b7b67b0f471b84212e10b259a03f91bd3e574dcb5919c7",
+      "test_evidence_attestation.py": "4bf60341384b690039d857ad683b3de69bbb0f99fef0155f2bda0d1dd060afbc",
+      "policy/scope_approval.py": "cb5d1c53f324623c05d61d4cbb3b2323df5ae33a1c764fc67f182cfc3a17cf29",
+      "policy/ed25519.py": "b4b120f813f4a519ed97e70ee8e0c248b5ec4e6f0d1a4f13e98097449c6a1542"
+    }
+  },
+  "github_actions": {
+    "run_id": 46994228767,
+    "job_id": 143869130124,
+    "conclusion": "success",
+    "python_contracts": 113,
+    "javascript_contracts": 13,
+    "total_contracts": 126,
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15664853705,
+      "zip_sha256": "64a146c632038daeab5da8b190b4ef9ad53351cca203d2cff72035772bb2a902",
+      "zip_size": 932,
+      "member_sha256": "c8af34460b8ec3bbbb5176337724cf3bfdc1a1ee2f0f7b99b21834e39fafd6b8",
+      "member_bytes": 2349
+    }
+  },
+  "release_authorized": false
+}
