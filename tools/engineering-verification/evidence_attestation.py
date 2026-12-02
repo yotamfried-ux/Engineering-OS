@@ -1,0 +1,164 @@
+"""Verify separately witnessed, compile-only research evidence."""
+
+from collections.abc import Collection, Mapping
+from contextlib import closing
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+from policy.ed25519 import SignatureBlocked, verify_signature
+
+
+_PREFIX = b"engineering-verification/runner-evidence/v1\x00"
+_ID = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
+_SCOPED_ID = re.compile(r"[A-Za-z0-9_.:/-]{1,512}")
+_REPOSITORY = re.compile(r"[A-Za-z0-9_.-]{1,128}/[A-Za-z0-9_.-]{1,128}")
+_SHA1 = re.compile(r"[a-f0-9]{40}")
+_SHA256 = re.compile(r"[a-f0-9]{64}")
+_SHA256_FIELDS = {"policy_sha256", "plan_sha256", "environment_sha256", "tool_sha256",
+                  "adapter_sha256", "source_sha256"}
+_BINDING_FIELDS = _SHA256_FIELDS | {
+    "tenant", "run_id", "job_id", "check_id", "attempt_id", "repository", "issuer",
+    "commit_sha", "tree_sha", "adapter_id", "tool_version",
+}
+_FIELDS = {"schema_version", "receipt_id", "binding", "started_at", "finished_at",
+           "elapsed_ms", "exit_code", "artifact_sha256"}
+_ARTIFACT_FIELDS = {"adapter_id", "tool_version", "release_authorized", "executed",
+                    "failed", "skipped", "line", "source_sha256", "status", "reason"}
+_MAX_BYTES = 16 * 1024
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS consumed_runner_evidence (
+    issuer TEXT NOT NULL, receipt_id TEXT NOT NULL, tenant TEXT NOT NULL,
+    run_id TEXT NOT NULL, check_id TEXT NOT NULL, attempt_id TEXT NOT NULL,
+    receipt_sha256 TEXT NOT NULL,
+    PRIMARY KEY (issuer, receipt_id),
+    UNIQUE (tenant, run_id, check_id, attempt_id)
+)
+"""
+
+
+class EvidenceBlocked(ValueError):
+    """A stable, publishable reason for blocking evidence."""
+
+
+class EvidenceLedger:
+    """Local distinct-attempt ledger in storage owned by the evidence service."""
+
+    def __init__(self, path: Path):
+        self._path = path
+        try:
+            with closing(self._connect()) as conn, conn:
+                conn.execute(_SCHEMA)
+        except sqlite3.Error as exc:
+            raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
+
+    def _connect(self) -> sqlite3.Connection:
+        return sqlite3.connect(self._path, timeout=5)
+
+    def consume(self, issuer: str, receipt_id: str, tenant: str, run_id: str,
+                check_id: str, attempt_id: str, receipt_sha256: str) -> None:
+        try:
+            with closing(self._connect()) as conn, conn:
+                conn.execute("INSERT INTO consumed_runner_evidence VALUES (?,?,?,?,?,?,?)",
+                             (issuer, receipt_id, tenant, run_id, check_id, attempt_id, receipt_sha256))
+        except sqlite3.IntegrityError as exc:
+            raise EvidenceBlocked("EVIDENCE_REPLAY") from exc
+        except sqlite3.Error as exc:
+            raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
+
+
+def _matches(pattern: re.Pattern, value: object) -> bool:
+    return type(value) is str and pattern.fullmatch(value) is not None
+
+
+def _unique_pairs(pairs: list[tuple]) -> dict:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate field")
+    return result
+
+
+def _decode(raw: bytes, fields: set, code: str) -> dict:
+    try:
+        document = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_pairs)
+    except (ValueError, RecursionError) as exc:
+        raise EvidenceBlocked(code) from exc
+    if type(document) is not dict or document.keys() != fields:
+        raise EvidenceBlocked(code)
+    return document
+
+
+def _valid_binding(binding: object) -> bool:
+    return (type(binding) is dict and binding.keys() == _BINDING_FIELDS
+            and binding["adapter_id"] == "python-syntax"
+            and _matches(_REPOSITORY, binding["repository"])
+            and _matches(_SCOPED_ID, binding["check_id"])
+            and all(_matches(_ID, binding[key]) for key in
+                    ("tenant", "run_id", "job_id", "attempt_id", "issuer", "tool_version"))
+            and all(_matches(_SHA1, binding[key]) for key in ("commit_sha", "tree_sha"))
+            and all(_matches(_SHA256, binding[key]) for key in _SHA256_FIELDS))
+
+
+def _syntax_status(artifact: bytes, binding: dict, exit_code: int) -> str:
+    code = "ARTIFACT_CONTRACT"
+    result = _decode(artifact, _ARTIFACT_FIELDS, code)
+    if (any(result[key] != binding[key] for key in ("adapter_id", "tool_version", "source_sha256"))
+            or result["release_authorized"] is not False
+            or any(type(result[key]) is not int for key in ("executed", "failed", "skipped"))
+            or result["executed"] != 1 or result["skipped"] != 0):
+        raise EvidenceBlocked(code)
+    if (exit_code == 0 and result["status"] == "PASS" and result["failed"] == 0
+            and result["line"] is None and result["reason"] == "COMPILED_NOT_EXECUTED"):
+        return "FIXTURE_PASS"
+    line = result["line"]
+    if (exit_code == 1 and result["status"] == "FAIL" and result["failed"] == 1
+            and result["reason"] in ("SYNTAX_ERROR", "INVALID_SOURCE")
+            and (line is None or type(line) is int and line >= 1)):
+        return "FIXTURE_FAIL"
+    raise EvidenceBlocked(code)
+
+
+def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
+                           expected: dict, public_keys: Mapping[str, bytes],
+                           revoked: Collection[tuple[str, str]], ledger: EvidenceLedger, *,
+                           now: int) -> dict:
+    """Verify one bounded CPython syntax fixture result and consume its receipt."""
+    if type(payload) is not bytes or not 1 <= len(payload) <= _MAX_BYTES:
+        raise EvidenceBlocked("EVIDENCE_SIZE")
+    if type(artifact) is not bytes or not 1 <= len(artifact) <= _MAX_BYTES:
+        raise EvidenceBlocked("ARTIFACT_SIZE")
+    receipt = _decode(payload, _FIELDS, "INVALID_EVIDENCE")
+    binding = receipt["binding"]
+    if (type(receipt["schema_version"]) is not int or receipt["schema_version"] != 1
+            or not _matches(_ID, receipt["receipt_id"])
+            or not _matches(_SHA256, receipt["artifact_sha256"])
+            or not _valid_binding(binding) or not _valid_binding(expected)
+            or any(type(receipt[key]) is not int for key in
+                   ("started_at", "finished_at", "elapsed_ms", "exit_code"))):
+        raise EvidenceBlocked("INVALID_EVIDENCE")
+    if binding != expected:
+        raise EvidenceBlocked("EVIDENCE_BINDING_MISMATCH")
+    issuer = binding["issuer"]
+    if issuer not in public_keys:
+        raise EvidenceBlocked("UNTRUSTED_EVIDENCE_ISSUER")
+    try:
+        verify_signature(_PREFIX, payload, signature, public_keys[issuer])
+    except SignatureBlocked as exc:
+        raise EvidenceBlocked(str(exc)) from exc
+    if (issuer, receipt["receipt_id"]) in revoked:
+        raise EvidenceBlocked("REVOKED_RECEIPT")
+    start, end, elapsed = (receipt[key] for key in ("started_at", "finished_at", "elapsed_ms"))
+    if (type(now) is not int or not 0 <= start <= end <= now or now - end > 300
+            or not 0 <= elapsed <= 60_000 or abs((end - start) * 1000 - elapsed) >= 1000):
+        raise EvidenceBlocked("EVIDENCE_OUTSIDE_WINDOW")
+    artifact_sha256 = hashlib.sha256(artifact).hexdigest()
+    if artifact_sha256 != receipt["artifact_sha256"]:
+        raise EvidenceBlocked("ARTIFACT_DIGEST_MISMATCH")
+    status = _syntax_status(artifact, binding, receipt["exit_code"])
+    receipt_sha256 = hashlib.sha256(payload).hexdigest()
+    ledger.consume(issuer, receipt["receipt_id"], binding["tenant"], binding["run_id"],
+                   binding["check_id"], binding["attempt_id"], receipt_sha256)
+    return {"status": status, "receipt_sha256": receipt_sha256, "artifact_sha256": artifact_sha256,
+            "execution_authorized": False, "release_authorized": False}
