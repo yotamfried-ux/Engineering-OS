@@ -1,5 +1,5 @@
 # Engineering Verification Engine — current state and continuation
-Updated: 2026-12-02 | Implementation baseline V0.13 | Documentation reconciliation V0.13.1
+Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
 ## Objective
@@ -12,7 +12,7 @@ Build a deterministic, reusable software qualification pipeline orchestrated by 
 - Use the connected self-hosted n8n instance, not n8n cloud. Verify live state and read current tools' schemas before edits. Do not touch other projects.
 
 ## Verified n8n inventory
-All nine workflows were confirmed inactive during documentation reconciliation. Manual, limited research scope only; no production activation.
+Eleven research workflows exist; all are intended to remain inactive (latest live inventory recorded below). Manual, limited research scope only; no production activation.
 | Workflow | ID | Evidence / limit |
 |---|---|---|
 | Readiness policy pilot | ALyIEQJ8wJynKa5X | 19/19 synthetic |
@@ -24,7 +24,9 @@ All nine workflows were confirmed inactive during documentation reconciliation. 
 | CI metadata contract | 4ym34Q0PdamDGVIe | 26/26 synthetic |
 | Live CI metadata ingestion | 2Kve7F7xnz7vIplE | V0.9 fixed public run metadata, no artifact bytes verified inside this workflow |
 | Archive byte verification | xETkHc0hKJHijyl0 | V0.10 fixed historical mirrored ZIP and member digest verified in n8n; five altered-response controls blocked before decompression; direct unauthenticated artifact endpoint returned 401 |
-Latest V0.13 regression 144/144 across six contract suites (executions 65221–65226). Not a rerun of every historical suite. No new execution during documentation-only reconciliation.
+| Vitest verified summary intake | Ko4tyLAFLLFkrbLG | 6/6, one real historical summary + 5 modified digest controls |
+| Multi-adapter receipt semantics | LpqM47QdK1pvgz7n | 35/35 synthetic, including digest-valid semantic negatives |
+Latest full six-suite synthetic regression recorded at V0.14 partial increment 1: 144/144 (65238, 65239, 65241, 65242, 65243, 65244). New focused 35/35 suite at increment 3; no repeated full regression claimed yet.
 
 ## Tool qualification evidence
 | Tool | Scope | Native controls | Contract tests | Verified record |
@@ -78,3 +80,15 @@ Status: NO_GO. [Evidence record](../../tools/engineering-verification/evidence/v
 2. Identify an existing, authorized disposable nonroot environment with supported Chromium sandbox and default-deny external egress. Do not disable sandbox or grant broader host permissions. Verify boundary/cleanup probes, execute all five real browser fixtures, then axe-core.
 3. Generalize fixed historical intake into independently admitted, plan-bound evidence receipt with exact job/attempt/tool/target IDs, authenticated read-only artifact retrieval, protected replay ledger and independent issuer. Preserve fixture scope and NO_GO until actual target evidence.
 4. Continue R12 corpus/holdout research; no representative external corpus tested in this increment.
+
+## V0.14 partial increment 3 (2026-12-03)
+Status: RESEARCH / NO_GO. [Multi-adapter receipt contract results](../../tools/engineering-verification/evidence/v0.14-multi-adapter-receipt-results.json) and [workflow snapshot](../../tools/engineering-verification/evidence/v0.14-multi-adapter-receipt-snapshot.json).
+- New inactive seven-node n8n draft LpqM47QdK1pvgz7n (version dcbf9a45-5368-4cc9-b8dd-b9d998d1f00f, no credentials, callerPolicy none) qualifies a common normalized receipt format for Vitest and Playwright fixture adapters, with two synthetic run identities. Independently computed SHA-256 of expected and observed bytes, exact 13-field target/job/attempt/check/plan/policy/tool/environment binding, strict compact JSON, expected assertion set and authoritative backend assertion designation, explicit exit-code consistency and no release authority. RED 65267 failed all 35 expectations with unimplemented evaluator, GREEN 65268 passed 35/35 (3 fixture-pass, 2 fixture-fail, 30 blocked). Earlier setup failures 65265/65266 preserved; native hash drops binary, restored from original fixture node by case ID; corrected Code-node language spelling. Digest-valid semantic negatives test the validator beyond mere digest mismatch.
+- All inputs are synthetic, including expected digests and policy/plan identity; expected and observed inputs originate within one fixture node. No actual independent trust authority, signature, freshness, durable replay, general native report adapter, authenticated dispatcher, automatic retrieval or target gate PASS. Do not promote this to a target or production verdict.
+- Browser sandbox remains blocked: official [Playwright Docker documentation](https://playwright.dev/docs/docker) describes extra user namespace permissions for containerized browser sandbox; [Chromium AppArmor documentation](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md) describes additional OS restrictions. These are plausible mechanisms, not a confirmed diagnosis of the exact previous failure. No seccomp/AppArmor relaxation, added capabilities, sandbox disabling or host permission change authorized or performed. Seek an already-supported disposable environment; otherwise explicitly approve a reviewed bounded policy before changing permissions.
+- A separate self-authored benign runner boundary probe and restrictive Docker CI workflow were added at debe132e577cf30a23483976c3222b9a4c4b7287: [probe](../../tools/engineering-verification/runner-boundary/fixture_probe.py), [CI](../../.github/workflows/verification-runner-boundary-ci.yml). Run 46984413350 initiated; final observations recorded separately. This cannot qualify Chromium or arbitrary code execution by itself.
+
+### Updated continuation priorities
+1. Confirm boundary CI outcomes and preserve actual logs/artifact IDs; independently qualify external enforcement, timeout cleanup and repeatability. The browser sandbox remains blocked and E2E cases unexecuted. Do not weaken isolation for a green result.
+2. Connect normalized receipts to an independently admitted immutable plan and authenticated collector; integrate protected replay ledger and freshness from the existing Python fixture experiment, then aggregate only real target-scoped verified evidence into plan-bound report. Never treat synthetic fixture receipts as target evidence.
+3. Run actual browser/axe-core only on an already qualified supported environment or following explicitly approved bounded policy change. Expand labelled corpus with pinned, licensed and representative source samples; no external benchmark result yet.
