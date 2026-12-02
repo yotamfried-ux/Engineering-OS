@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.8 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.9 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -62,3 +62,6 @@ G6 partial: actual pinned OSV-Scanner v2.7.1 on hosted Ubuntu fixture CI, 17/17 
 
 ## V0.12 qualification record
 G6 partial: digest-pinned Semgrep CE 1.187.0, 17/17 result contracts and 6/6 actual local-rule controls. Scans completed under Docker network none, read-only root and mount, nonroot UID, dropped capabilities, no-new-privileges, memory/CPU/PID/tmpfs limits and timeout. G4/G7/G8 not independently qualified: no boundary probes, hard streaming output cap or demonstrated timeout cleanup. G5 not independently signed or integrated. G1/G3/G6 fixture-only, G2 synthetic. No general target execution, new credentials or production changes. See [evidence](../../tools/engineering-verification/evidence/v0.12-semgrep-pinned-fixture-ci.json).
+
+## V0.13 qualification record
+G6 fixture only: Vitest 5.0.4 and Vite 8.0.10 on GitHub-hosted Ubuntu; 21/21 contracts and 5/5 native fixture controls, including two intended assertion failures and two incomplete-test blocks. No independently qualified Vitest network/resource isolation or target code authorization; generated lock digest recorded, full transitive pin not committed. G4/G5/G7/G8 remain open for general execution. [Evidence](../../tools/engineering-verification/evidence/v0.13-vitest-fixture-ci.json).
