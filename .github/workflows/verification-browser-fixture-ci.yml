@@ -1,0 +1,61 @@
+name: Verification Playwright fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-browser-fixture-ci.yml'
+      - 'tools/engineering-verification/browser-runner/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-browser-fixture-ci
+  cancel-in-progress: false
+jobs:
+  browser-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Browser contract regression
+        working-directory: tools/engineering-verification/browser-runner
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_browser_contract
+      - name: Acquire versioned fixture toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eos-browser/wheels"
+          docker pull mcr.microsoft.com/playwright/python:v1.57.0-noble
+          docker image inspect --format '{{index .RepoDigests 0}}' mcr.microsoft.com/playwright/python:v1.57.0-noble | tee "$RUNNER_TEMP/eos-browser/image.txt"
+          python3 -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/eos-browser/wheels" playwright==1.57.0 pyee==13.0.0 greenlet==3.2.4 typing-extensions==4.15.0
+          (cd "$RUNNER_TEMP/eos-browser/wheels" && sha256sum *.whl) | tee "$RUNNER_TEMP/eos-browser/wheels.sha256"
+      - name: Run self-authored fixture in disposable offline container
+        run: |
+          set -euo pipefail
+          name="eos-browser-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          image=$(cat "$RUNNER_TEMP/eos-browser/image.txt")
+          set +e
+          (ulimit -f 2048; timeout --kill-after=10s 120s docker run --name "$name" --rm --init --network none --user pwuser --cap-drop ALL --security-opt no-new-privileges --read-only --memory 2g --cpus 2 --pids-limit 256 --shm-size 256m --tmpfs /tmp:rw,nosuid,nodev,size=512m --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1 --env PLAYWRIGHT_BROWSERS_PATH=/ms-playwright --mount "type=bind,source=$GITHUB_WORKSPACE/tools/engineering-verification/browser-runner,target=/fixture,readonly" --mount "type=bind,source=$RUNNER_TEMP/eos-browser/wheels,target=/wheels,readonly" "$image" bash -euc 'python -m pip install --no-index --no-deps --target /tmp/deps /wheels/*.whl >&2; PYTHONPATH=/tmp/deps python /fixture/qualify_browser.py') >"$RUNNER_TEMP/eos-browser/result.json" 2>"$RUNNER_TEMP/eos-browser/diagnostics.txt"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/eos-browser/result.json"
+          tail -c 4000 "$RUNNER_TEMP/eos-browser/diagnostics.txt"
+          if docker container inspect "$name" >/dev/null 2>&1; then
+            docker rm -f "$name"
+            echo "Unexpected surviving container" >&2
+            exit 1
+          fi
+          test "$rc" = 0
+      - name: Preserve fixture evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-browser-fixture
+          path: |
+            ${{ runner.temp }}/eos-browser/result.json
+            ${{ runner.temp }}/eos-browser/diagnostics.txt
+            ${{ runner.temp }}/eos-browser/image.txt
+            ${{ runner.temp }}/eos-browser/wheels.sha256
+          if-no-files-found: warn
+          retention-days: 1
