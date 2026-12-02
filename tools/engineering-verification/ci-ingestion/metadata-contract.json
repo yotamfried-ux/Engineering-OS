@@ -1,0 +1,96 @@
+{
+  "description": "Fixed public research fixture metadata only; inactive manual pilot, no authorization.",
+  "nodes": [
+    {
+      "name": "Manual contract test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "CI metadata fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const cases=[];const base={run:{id:46973405834,workflow_id:438838199,path:'.github/workflows/verification-fixture-ci.yml',event:'push',head_sha:'56694766e1b9c9f184d2fd5c1140d737e25f7a62',head_branch:'research/engineering-verification-engine',run_attempt:1,status:'completed',conclusion:'success',repository:{id:1268851602,full_name:'yotamfried-ux/Engineering-OS'},head_repository:{id:1268851602,full_name:'yotamfried-ux/Engineering-OS'}},jobs:{total_count:1,jobs:[{id:143794184492,run_id:46973405834,head_sha:'56694766e1b9c9f184d2fd5c1140d737e25f7a62',name:'fixture-qualification',status:'completed',conclusion:'success',labels:['ubuntu-24.04'],steps:['Set up job','Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Run local fixture contracts','Verify pinned scanner archive','Run real scanner on generated fixture bytes only','Preserve sanitized fixture summary','Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Complete job'].map(name=>({name,status:'completed',conclusion:'success'}))}]},artifacts:{total_count:1,artifacts:[{id:15657365673,name:'eos-fixture-summary',expired:false,digest:'sha256:9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f',size_in_bytes:934,workflow_run:{id:46973405834,repository_id:1268851602,head_repository_id:1268851602,head_branch:'research/engineering-verification-engine',head_sha:'56694766e1b9c9f184d2fd5c1140d737e25f7a62'}}]}};\nfunction add(name,expected,fn=()=>{}){const input=JSON.parse(JSON.stringify(base));fn(input);cases.push({json:{name,expected,input}})}\nadd('valid metadata','METADATA_MATCH');\nadd('wrong run','RUN_IDENTITY',x=>x.run.id=1);\nadd('wrong workflow','RUN_IDENTITY',x=>x.run.workflow_id=1);\nadd('wrong branch','RUN_IDENTITY',x=>x.run.head_branch='main');\nadd('wrong commit','RUN_IDENTITY',x=>x.run.head_sha='f'.repeat(40));\nadd('fork','RUN_IDENTITY',x=>x.run.head_repository.id=1);\nadd('rerun attempt','RUN_IDENTITY',x=>x.run.run_attempt=2);\nadd('wrong event','RUN_IDENTITY',x=>x.run.event='pull_request');\nadd('in progress','RUN_STATE',x=>x.run.status='in_progress');\nadd('failed run','RUN_STATE',x=>x.run.conclusion='failure');\nadd('missing job','JOB_SET',x=>{x.jobs.jobs=[];x.jobs.total_count=0});\nadd('extra job','JOB_SET',x=>{x.jobs.jobs.push(x.jobs.jobs[0]);x.jobs.total_count=2});\nadd('job wrong revision','JOB_IDENTITY',x=>x.jobs.jobs[0].head_sha='f'.repeat(40));\nadd('wrong runner label','JOB_IDENTITY',x=>x.jobs.jobs[0].labels=['self-hosted']);\nadd('job cancelled','JOB_STATE',x=>x.jobs.jobs[0].conclusion='cancelled');\nadd('missing scanner step','STEP_SET',x=>x.jobs.jobs[0].steps.splice(4,1));\nadd('step failed','STEP_STATE',x=>x.jobs.jobs[0].steps[4].conclusion='failure');\nadd('duplicate step','STEP_SET',x=>x.jobs.jobs[0].steps.push(x.jobs.jobs[0].steps[4]));\nadd('missing artifact','ARTIFACT_SET',x=>{x.artifacts.artifacts=[];x.artifacts.total_count=0});\nadd('duplicate artifact','ARTIFACT_SET',x=>{x.artifacts.artifacts.push(x.artifacts.artifacts[0]);x.artifacts.total_count=2});\nadd('expired artifact','ARTIFACT_STATE',x=>x.artifacts.artifacts[0].expired=true);\nadd('wrong digest','ARTIFACT_IDENTITY',x=>x.artifacts.artifacts[0].digest='sha256:'+'f'.repeat(64));\nadd('wrong artifact size','ARTIFACT_IDENTITY',x=>x.artifacts.artifacts[0].size_in_bytes=935);\nadd('artifact from other run','ARTIFACT_IDENTITY',x=>x.artifacts.artifacts[0].workflow_run.id=1);\nadd('wrong artifact revision','ARTIFACT_IDENTITY',x=>x.artifacts.artifacts[0].workflow_run.head_sha='f'.repeat(40));\nadd('invalid envelope','SCHEMA',x=>delete x.jobs);\nreturn cases;"
+      }
+    },
+    {
+      "name": "Validate CI identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function verify(input){\nconst fail=reason=>({state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false});\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nif(!obj(input)||!obj(input.run)||!obj(input.jobs)||!obj(input.artifacts))return fail('SCHEMA');\nconst {run:r,jobs:j,artifacts:a}=input;\nconst sha='56694766e1b9c9f184d2fd5c1140d737e25f7a62',repo='yotamfried-ux/Engineering-OS',branch='research/engineering-verification-engine',repoId=1268851602,runId=46973405834;\nif(r.id!==runId||r.workflow_id!==438838199||r.path!=='.github/workflows/verification-fixture-ci.yml'||r.event!=='push'||r.head_sha!==sha||r.head_branch!==branch||r.run_attempt!==1||r.repository?.id!==repoId||r.repository?.full_name!==repo||r.head_repository?.id!==repoId||r.head_repository?.full_name!==repo)return fail('RUN_IDENTITY');\nif(r.status!=='completed'||r.conclusion!=='success')return fail('RUN_STATE');\nif(j.total_count!==1||!Array.isArray(j.jobs)||j.jobs.length!==1||!obj(j.jobs[0]))return fail('JOB_SET');\nconst job=j.jobs[0];\nif(job.id!==143794184492||job.run_id!==runId||job.head_sha!==sha||job.name!=='fixture-qualification'||!Array.isArray(job.labels)||job.labels.length!==1||job.labels[0]!=='ubuntu-24.04')return fail('JOB_IDENTITY');\nif(job.status!=='completed'||job.conclusion!=='success')return fail('JOB_STATE');\nconst required=['Set up job','Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Run local fixture contracts','Verify pinned scanner archive','Run real scanner on generated fixture bytes only','Preserve sanitized fixture summary','Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Complete job'];\nif(!Array.isArray(job.steps)||job.steps.length!==required.length||job.steps.some((s,i)=>!obj(s)||s.name!==required[i]))return fail('STEP_SET');\nif(job.steps.some(s=>s.status!=='completed'||s.conclusion!=='success'))return fail('STEP_STATE');\nif(a.total_count!==1||!Array.isArray(a.artifacts)||a.artifacts.length!==1||!obj(a.artifacts[0]))return fail('ARTIFACT_SET');\nconst ar=a.artifacts[0],digest='sha256:9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f';\nif(ar.id!==15657365673||ar.name!=='eos-fixture-summary'||ar.digest!==digest||ar.size_in_bytes!==934||ar.workflow_run?.id!==runId||ar.workflow_run?.repository_id!==repoId||ar.workflow_run?.head_repository_id!==repoId||ar.workflow_run?.head_branch!==branch||ar.workflow_run?.head_sha!==sha)return fail('ARTIFACT_IDENTITY');\nif(ar.expired!==false)return fail('ARTIFACT_STATE');\nreturn {state:'METADATA_MATCH',reason:'METADATA_MATCH',decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false,repository:repo,revision:sha,run_id:runId,artifact_id:ar.id,provider_digest:ar.digest,scope:'fixed research fixture only',limitations:['provider metadata only','no independent artifact byte verification in n8n','no general dispatch or release authority']};\n}\nreturn $input.all().map(i=>({json:{name:i.json.name,expected:i.json.expected,result:verify(i.json.input)}}));"
+      }
+    },
+    {
+      "name": "Assert CI ingestion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json);if(rows.length!==26)throw Error('fixture count mismatch');const failures=rows.filter(r=>r.result.reason!==r.expected||r.result.state!==(r.expected==='METADATA_MATCH'?'METADATA_MATCH':'BLOCKED')||r.result.decision!=='NO_GO'||r.result.release_authorized!==false||r.result.artifact_bytes_verified!==false);if(failures.length)throw Error('Metadata contract mismatch: '+JSON.stringify(failures.map(r=>({name:r.name,expected:r.expected,actual:r.result.reason}))));return [{json:{suite:'ci-ingest-v0.1',passed:rows.length,failed:0,decision:'NO_GO',release_authorized:false,cases:rows.map(r=>({name:r.name,reason:r.result.reason}))}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual contract test": {
+      "main": [
+        [
+          {
+            "node": "CI metadata fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CI metadata fixtures": {
+      "main": [
+        [
+          {
+            "node": "Validate CI identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate CI identity": {
+      "main": [
+        [
+          {
+            "node": "Assert CI ingestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60
+  }
+}
