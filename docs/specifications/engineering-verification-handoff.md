@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 05
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `4f7f0dea1c1016c1d4e07d0eb2e4b10327c19871`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-05.json)
+
+- SQLite persists signed-scope drafts under a tenant and request ID. Identical submissions reuse the original draft. A conflicting submission cannot replace it. Current approval is checked even on retry. The tests cover concurrent writes, tenant separation, database reopen, corrupted bytes and revoked submissions. Direct SQLite access from a separate process reproduced the stored draft digest after the writer connection closed. [Plan store](../../tools/engineering-verification/plan_store.py)
+- Passed 176 local tests, 97 exact-revision CI contracts and four native Gitleaks fixture controls. The sanitized Gitleaks archive and member were independently verified. [Run 46991504504](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46991504504)
+- Tenant-scoped storage assumes caller authentication and tenant-specific configuration. The next integration boundary must authenticate callers and load trust configuration outside evaluated targets. Self-hosted n8n access, production storage safeguards, native browser isolation and comparative evaluation remain open.
+
 ## V1.0 continuation checkpoint 04
 
 **Status: RESEARCH / NO_GO.** Latest tested revision `9f015d9733360751c53d62792b6985bc1b866614`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-04.json)

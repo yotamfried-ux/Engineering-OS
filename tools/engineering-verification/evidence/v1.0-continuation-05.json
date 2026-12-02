@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "4f7f0dea1c1016c1d4e07d0eb2e4b10327c19871",
+  "storage": {
+    "engine": "SQLite 3.53.1 local",
+    "red": "Plan-store tests failed to import before implementation.",
+    "scope": "Signed-scope research drafts in a single protected local service instance. Tenant identity and per-tenant trust configuration come from the caller.",
+    "controls": [
+      "Reopen database and reproduce original draft",
+      "Identical retry returns existing draft",
+      "Concurrent different drafts yield one winner and four rejected conflicting submissions",
+      "Same request ID remains separate across tenants",
+      "Corrupted stored bytes and invalid unsafe plans are rejected",
+      "Unavailable database is reported",
+      "Revoked signed retry is denied while historical read remains available"
+    ],
+    "independent_read": "After the writer's connection closed, a separate Python process queried SQLite directly, checked one persisted row and independently recomputed the exact draft digest and NO_GO authority flags.",
+    "remaining": "Authenticated tenant boundary, deployment custody, durable revocation/replay controls for runner evidence, migrations/backup/retention, and actual self-hosted n8n service integration."
+  },
+  "local": {
+    "passed": 176,
+    "tested_sha256": {
+      "plan_store.py": "b496577668529f4833e300e70080a317861e2039b21eeb253e6237bd66cacad9",
+      "test_plan_store.py": "b493d4a45779e668adf96082d07ba3766b8541088dbdd70e04927221be3b6155",
+      "test_scope_approval.py": "be2535485538c243c404325d43f8a4dcd834a9718d9c74522b8ea9e5658dedd4"
+    },
+    "suites": {
+      "acquisition": 10,
+      "browser-runner": 11,
+      "ci-ingestion": 13,
+      "dependency-scanner": 17,
+      "fixture-syntax": 36,
+      "policy": 10,
+      "sast-scanner": 17,
+      "static-scanner": 14,
+      "unit-runner": 21,
+      "planning": 11,
+      "scope-approval": 8,
+      "plan-store": 8
+    }
+  },
+  "github_actions": {
+    "run_id": 46991504504,
+    "job_id": 143859428769,
+    "conclusion": "success",
+    "contract_counts": {
+      "acquisition": 10,
+      "compiler-receipt": 36,
+      "policy": 10,
+      "planning": 11,
+      "scope-approval": 8,
+      "plan-store": 8,
+      "gitleaks-normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15663764030,
+      "zip_sha256": "c61f8af706aa813dd07f30e411c85b4d0bb42873c22a97659cb7f29e8ac8ab8e",
+      "zip_size": 933,
+      "member_sha256": "30452b49c4bb434b868c8c6de88518dfb35442392e7ee2320f5fa15067805250",
+      "member_bytes": 2349
+    }
+  },
+  "release_authorized": false
+}
