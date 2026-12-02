@@ -4,7 +4,9 @@ on:
     branches: [research/engineering-verification-engine]
     paths:
       - '.github/workflows/verification-fixture-ci.yml'
+      - 'tools/engineering-verification/acquisition/**'
       - 'tools/engineering-verification/fixture-syntax/**'
+      - 'tools/engineering-verification/policy/**'
       - 'tools/engineering-verification/static-scanner/**'
 permissions:
   contents: read
@@ -24,7 +26,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 --version
+          git --version
+          (cd tools/engineering-verification/acquisition && python3 -m unittest -v test_inventory)
           (cd tools/engineering-verification/fixture-syntax && python3 -m unittest -v test_receipt test_syntax_adapter)
+          (cd tools/engineering-verification/policy && python3 -m unittest -v test_plan)
           (cd tools/engineering-verification/static-scanner && python3 -m unittest -v test_gitleaks_adapter)
       - name: Verify pinned scanner archive
         shell: bash
