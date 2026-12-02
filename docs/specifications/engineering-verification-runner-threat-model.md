@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.9 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.9 | Documentation revision 0.9.1 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -65,3 +65,6 @@ G6 partial: digest-pinned Semgrep CE 1.187.0, 17/17 result contracts and 6/6 act
 
 ## V0.13 qualification record
 G6 fixture only: Vitest 5.0.4 and Vite 8.0.10 on GitHub-hosted Ubuntu; 21/21 contracts and 5/5 native fixture controls, including two intended assertion failures and two incomplete-test blocks. No independently qualified Vitest network/resource isolation or target code authorization; generated lock digest recorded, full transitive pin not committed. G4/G5/G7/G8 remain open for general execution. [Evidence](../../tools/engineering-verification/evidence/v0.13-vitest-fixture-ci.json).
+
+## Current state reconciliation (documentation only)
+See [continuation handoff](engineering-verification-handoff.md) for verified workflow inventory, latest evidence and open gates. No changes to trust policy, authorization or runtime; no new isolation test. All nine research workflows confirmed inactive. Vitest fixture reproducibility (reviewed transitive lock), independent runner isolation and protected collector/ledger remain unqualified. Playwright development only on self-authored disposable fixture; no arbitrary target execution until applicable G1–G8 gates pass.
