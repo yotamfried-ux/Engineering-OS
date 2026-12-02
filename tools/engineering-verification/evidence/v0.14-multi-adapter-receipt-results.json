@@ -1,0 +1,323 @@
+{
+  "increment": "V0.14-partial-3",
+  "date": "2026-12-03",
+  "workflow_id": "LpqM47QdK1pvgz7n",
+  "version_id": "dcbf9a45-5368-4cc9-b8dd-b9d998d1f00f",
+  "red": {
+    "execution_id": "65267",
+    "status": "error",
+    "reason": "35 expected contract mismatches with unimplemented evaluator"
+  },
+  "setup_failures": [
+    {
+      "execution_id": "65265",
+      "reason": "native hash node removed downstream binary"
+    },
+    {
+      "execution_id": "65266",
+      "reason": "unsupported JavaScript language spelling after adding Code node"
+    }
+  ],
+  "green": {
+    "execution_id": "65268",
+    "status": "success",
+    "summary": {
+      "suite": "multi-adapter-receipt-semantics-v0.14",
+      "passed": 35,
+      "failed": 0,
+      "synthetic_only": true,
+      "decision": "NO_GO",
+      "release_authorized": false,
+      "results": [
+        {
+          "case_id": "unit_valid",
+          "state": "FIXTURE_PASS",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "artifact_sha256": "df09d7d9d6443ef66ba47a36ec34a3f8b45d6cc558509bc03f5480f48eb11be6",
+          "adapter_id": "vitest",
+          "run_id": "run-1",
+          "job_id": "job-unit",
+          "check_id": "unit",
+          "target_gate": "NOT_TESTED",
+          "synthetic_only": true
+        },
+        {
+          "case_id": "browser_valid",
+          "state": "FIXTURE_PASS",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "artifact_sha256": "1c39cc595db3ec66c463421985ff7a7bcb9296ea89d88a6065fa3df9a4b89ac9",
+          "adapter_id": "playwright",
+          "run_id": "run-1",
+          "job_id": "job-browser",
+          "check_id": "e2e",
+          "target_gate": "NOT_TESTED",
+          "synthetic_only": true
+        },
+        {
+          "case_id": "different_run",
+          "state": "FIXTURE_PASS",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "artifact_sha256": "0a4b8c207712a1d8ade7ecaa4d592ac905a585b1bb6932b8a57fda609100ded3",
+          "adapter_id": "vitest",
+          "run_id": "run-2",
+          "job_id": "job-2",
+          "check_id": "unit",
+          "target_gate": "NOT_TESTED",
+          "synthetic_only": true
+        },
+        {
+          "case_id": "unit_failure",
+          "state": "FIXTURE_FAIL",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "artifact_sha256": "b7121c506cf651ae1293af2991a88037a369c293c3c6a14888e318d20958f7ce",
+          "adapter_id": "vitest",
+          "run_id": "run-1",
+          "job_id": "job-unit",
+          "check_id": "unit",
+          "target_gate": "NOT_TESTED",
+          "synthetic_only": true
+        },
+        {
+          "case_id": "browser_backend_fail",
+          "state": "FIXTURE_FAIL",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "artifact_sha256": "9c2908c4ec741f2f4d191c77f4adf9e01b3fcd8f24aea8e2f58b705f6c7366f5",
+          "adapter_id": "playwright",
+          "run_id": "run-1",
+          "job_id": "job-browser",
+          "check_id": "e2e",
+          "target_gate": "NOT_TESTED",
+          "synthetic_only": true
+        },
+        {
+          "case_id": "tampered_bytes",
+          "state": "BLOCKED",
+          "reason": "DIGEST",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_repository",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_commit_sha",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_tree_sha",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_policy_hash",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_plan_hash",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_run_id",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_job_id",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_attempt",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_check_id",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_adapter_id",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_tool_version",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_adapter_digest",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "binding_environment",
+          "state": "BLOCKED",
+          "reason": "BINDING",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "missing",
+          "state": "BLOCKED",
+          "reason": "COVERAGE",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "duplicate",
+          "state": "BLOCKED",
+          "reason": "COVERAGE",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "extra",
+          "state": "BLOCKED",
+          "reason": "COVERAGE",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "skipped",
+          "state": "BLOCKED",
+          "reason": "INCOMPLETE",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "tool_error",
+          "state": "BLOCKED",
+          "reason": "TOOL_ERROR",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "false_green",
+          "state": "BLOCKED",
+          "reason": "EXIT_CONTRADICTION",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "false_red",
+          "state": "BLOCKED",
+          "reason": "EXIT_CONTRADICTION",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "missing_backend_oracle",
+          "state": "BLOCKED",
+          "reason": "AUTHORITATIVE_ASSERTION",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "forged_release",
+          "state": "BLOCKED",
+          "reason": "SCHEMA",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "extra_field",
+          "state": "BLOCKED",
+          "reason": "SCHEMA",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "malformed_json",
+          "state": "BLOCKED",
+          "reason": "JSON",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "duplicate_json_key",
+          "state": "BLOCKED",
+          "reason": "JSON",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "invalid_status",
+          "state": "BLOCKED",
+          "reason": "SCHEMA",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "unknown_adapter",
+          "state": "BLOCKED",
+          "reason": "ADMISSION",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "empty",
+          "state": "BLOCKED",
+          "reason": "COVERAGE",
+          "decision": "NO_GO",
+          "release_authorized": false
+        },
+        {
+          "case_id": "invalid_oracle_type",
+          "state": "BLOCKED",
+          "reason": "SCHEMA",
+          "decision": "NO_GO",
+          "release_authorized": false
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic test manifest and expected digest generated by same fixture node; not a protected or independently authenticated admission service",
+    "No native Playwright execution, no actual Vitest evidence fed into this contract",
+    "No issuer signature, freshness or durable replay ledger",
+    "Canonical compact JSON only; no arbitrary native report parsing",
+    "Adapter allowlist restricted to two fixture tool/version combinations",
+    "No dispatch or release authority"
+  ]
+}
