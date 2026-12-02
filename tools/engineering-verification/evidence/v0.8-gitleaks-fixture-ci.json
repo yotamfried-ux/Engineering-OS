@@ -1,0 +1,101 @@
+{
+  "source": "GitHub Actions job log and artifact metadata read via GitHub API; not independent artifact attestation",
+  "workflow_run_id": 46973405834,
+  "job_id": 143794184492,
+  "conclusion": "success",
+  "revision": "56694766e1b9c9f184d2fd5c1140d737e25f7a62",
+  "initial_failed_run_id": 46973112300,
+  "initial_failed_control": "alphabet stopword in default Gitleaks allowlist; retained as documented-allowlist negative control",
+  "archive_sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+  "artifact": {
+    "id": 15657365673,
+    "zip_sha256": "9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f",
+    "bytes": 934,
+    "retention_days": 1,
+    "downloaded_and_independently_verified": false
+  },
+  "tests": {
+    "python_receipt_and_syntax": 35,
+    "normalizer": 14,
+    "actual_gitleaks": 4,
+    "n8n_synthetic": 118
+  },
+  "summary": {
+    "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "cases": [
+      {
+        "case": "clean",
+        "expected": "PASS",
+        "expected_rule": null,
+        "matched": true,
+        "result": {
+          "artifact_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "findings": 0,
+          "reason": "NO_FINDINGS",
+          "release_authorized": false,
+          "rule_ids": [],
+          "source_sha256": "a948904f2f0f479b8f8197694b30184b0d2ed1c1cd2a1ec0fb85d299a192a447",
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "custom-canary",
+        "expected": "FAIL",
+        "expected_rule": "eos-fixture-canary",
+        "matched": true,
+        "result": {
+          "artifact_sha256": "76d4c096b0e907012b4884c240df799a54ecb1cf4643b91fa2e88bf7655d9391",
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "rule_ids": [
+            "eos-fixture-canary"
+          ],
+          "source_sha256": "cd41d468cbad8263a0938de4df2adefbd2bda33d9342159fb1447c96204419a5",
+          "status": "FAIL"
+        }
+      },
+      {
+        "case": "documented-allowlist",
+        "expected": "PASS",
+        "expected_rule": null,
+        "matched": true,
+        "result": {
+          "artifact_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "findings": 0,
+          "reason": "NO_FINDINGS",
+          "release_authorized": false,
+          "rule_ids": [],
+          "source_sha256": "d26ddead2fdde7d4705a5d4f88c22915f5510c69e35c9af30cff8887b6f6b7ad",
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "default-github-pattern",
+        "expected": "FAIL",
+        "expected_rule": "github-pat",
+        "matched": true,
+        "result": {
+          "artifact_sha256": "163217a7cec6fd7b0f41025373953dfa52a29ab2ccd45f322614a71a2986a9b4",
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "rule_ids": [
+            "github-pat"
+          ],
+          "source_sha256": "5c0c41e64a0bd95a5ea8b5ab1a9a41f56850de8b7da8504dcb254492351e3e00",
+          "status": "FAIL"
+        }
+      }
+    ],
+    "passed": 4,
+    "release_authorized": false,
+    "revision": "56694766e1b9c9f184d2fd5c1140d737e25f7a62",
+    "run_id": "46973405834",
+    "scope": "self-authored fixtures only",
+    "tool": "gitleaks",
+    "total": 4,
+    "version": "8.30.1"
+  },
+  "release_authorized": false
+}
