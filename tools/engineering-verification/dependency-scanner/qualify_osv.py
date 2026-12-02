@@ -41,6 +41,8 @@ def main():
                     cwd=folder,env=env,capture_output=True,timeout=30,check=False)
                 result=normalize(cp.returncode,cp.stdout,{"name":"lodash","version":version,"ecosystem":"npm"})
                 result["exit_code"]=cp.returncode
+                if cp.returncode not in (0,1):
+                    print("fixture scanner diagnostic:", cp.stderr.decode("utf-8",errors="replace")[:2000])
             except (OSError,subprocess.TimeoutExpired):
                 result={"status":"ERROR","reason":"TOOL_EXECUTION","release_authorized":False}
             matched=result.get("status")==expected and (expected!="FAIL" or ID in result.get("advisory_ids",[]))
