@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -11,6 +12,10 @@ import time
 _SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 _REPOSITORY = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
 _TREE_ENTRY = re.compile(rb"(40000|100644|100755) ([^\x00]+)\x00(.{20})", re.DOTALL)
+_NPM_NAME = re.compile(
+    r"(?:@[A-Z0-9][A-Z0-9._~-]*/)?[A-Z0-9][A-Z0-9._~-]*", re.IGNORECASE | re.ASCII,
+)
+_NPM_GROUPS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 _MANIFESTS = frozenset({"package.json", "pyproject.toml", "Pipfile", "setup.cfg"})
 _LOCKS = frozenset({"package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml",
                     "yarn.lock", "uv.lock", "poetry.lock", "Pipfile.lock"})
@@ -33,11 +38,47 @@ class Approval:
     tree: str
 
 
+def _npm_dependencies(data: bytes) -> dict[str, list[str]]:
+    error = "INVALID_NPM_MANIFEST"
+
+    def unique_object(pairs: list[tuple]) -> dict:
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError(error)
+        return obj
+
+    def reject_constant(_value: str) -> None:
+        raise ValueError(error)
+
+    try:
+        manifest = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                              parse_constant=reject_constant)
+    except (ValueError, RecursionError) as exc:
+        raise InventoryError(error) from exc
+    if type(manifest) is not dict:
+        raise InventoryError(error)
+    groups = {}
+    for field in _NPM_GROUPS:
+        if field not in manifest:
+            continue
+        group = manifest[field]
+        if type(group) is not dict or any(
+            not 1 <= len(name) <= 214 or not _NPM_NAME.fullmatch(name)
+            or not isinstance(specifier, str) or not specifier.strip()
+            for name, specifier in group.items()
+        ):
+            raise InventoryError(error)
+        groups[field] = sorted(group)
+    return groups
+
+
 def inventory(git_dir: Path, approval: Approval) -> dict:
     """Verify the commit, every tree, and recognized manifest/lock bytes.
 
     The operator binds the local Git store to the approved repository. The
     inventory has no acquisition credentials or authorization/dispatch role.
+    Npm dependency names come from committed bytes. Their specifiers and
+    scripts are never returned or evaluated.
     """
     if (not _REPOSITORY.fullmatch(approval.repository)
             or not _SHA1.fullmatch(approval.commit)
@@ -118,6 +159,8 @@ def inventory(git_dir: Path, approval: Approval) -> dict:
                 blob = read_object("blob", oid)
                 manifests[path] = {"blob": oid, "size": len(blob),
                                    "sha256": hashlib.sha256(blob).hexdigest()}
+                if name == "package.json":
+                    manifests[path]["npm_dependencies"] = _npm_dependencies(blob)
                 if name in _MANIFESTS or name == "requirements.txt":
                     components.add(prefix or ".")
 

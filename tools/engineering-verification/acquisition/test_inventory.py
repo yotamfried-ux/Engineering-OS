@@ -14,7 +14,7 @@ class InventoryTests(unittest.TestCase):
         self.addCleanup(workspace.cleanup)
         self.repo = Path(workspace.name)
         self.git("init", "--quiet", "--object-format=sha1")
-        self.package = b'{"name":"web"}\n'
+        self.package = b'{"name":"web","dependencies":{"next":"15.0.0","@example/core":"workspace:*"},"devDependencies":{"vitest":"5.0.4"}}\n'
         self.write("apps/web/package.json", self.package)
         self.write("apps/web/package-lock.json", b'{"lockfileVersion":3}\n')
         self.write("services/api/pyproject.toml", b'[project]\nname="api"\n')
@@ -53,6 +53,9 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(package["sha256"], hashlib.sha256(self.package).hexdigest())
         self.assertEqual(package["blob"], self.git("rev-parse", "HEAD:apps/web/package.json"))
         self.assertIn("apps/web/package-lock.json", result["manifests"])
+        self.assertEqual(package["npm_dependencies"], {
+            "dependencies": ["@example/core", "next"], "devDependencies": ["vitest"],
+        })
         self.assertEqual(result, self.scan())
 
     def test_wrong_tree_blocks(self):
@@ -84,6 +87,29 @@ class InventoryTests(unittest.TestCase):
         commit = self.save()
         with self.assertRaisesRegex(InventoryError, "OBJECT_LIMIT"):
             self.scan(commit, self.git("rev-parse", "HEAD^{tree}"))
+
+    def test_invalid_npm_manifest_blocks_instead_of_silently_ignoring_dependencies(self):
+        invalid = (
+            b'{"dependencies":{},"dependencies":{"next":"15.0.0"}}',
+            b'{"dependencies":["next"]}',
+            b'{"dependencies":{"next":null}}',
+            b'{"dependencies":{"../../package":"latest"}}',
+        )
+        for document in invalid:
+            with self.subTest(document=document):
+                self.write("apps/web/package.json", document)
+                commit = self.save()
+                with self.assertRaisesRegex(InventoryError, "INVALID_NPM_MANIFEST"):
+                    self.scan(commit, self.git("rev-parse", "HEAD^{tree}"))
+
+    def test_inventory_omits_npm_specifiers_and_does_not_execute_scripts(self):
+        self.write("apps/web/package.json", b'{"dependencies":{"local-lib":"file:../../local"},"scripts":{"test":"echo marker"}}')
+        commit = self.save()
+        result = self.scan(commit, self.git("rev-parse", "HEAD^{tree}"))
+        package = result["manifests"]["apps/web/package.json"]
+        self.assertEqual(package["npm_dependencies"], {"dependencies": ["local-lib"]})
+        self.assertNotIn("file:../../local", str(result))
+        self.assertNotIn("echo marker", str(result))
 
     def test_replacement_refs_do_not_change_approved_commit(self):
         self.write("unapproved.txt", b"extra")
