@@ -1,0 +1,517 @@
+{
+  "description": "Fixed public fixture archive verification only; inactive manual pilot; original bytes mirrored manually. Never authorizes release.",
+  "nodes": [
+    {
+      "name": "Manual archive test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch pinned CI run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Fetch pinned CI jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834/attempts/1/jobs",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Fetch pinned CI artifacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46973405834/artifacts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate live CI metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function verify(input){\nconst fail=reason=>({state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false});\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nif(!obj(input)||!obj(input.run)||!obj(input.jobs)||!obj(input.artifacts))return fail('SCHEMA');\nconst {run:r,jobs:j,artifacts:a}=input;\nconst sha='56694766e1b9c9f184d2fd5c1140d737e25f7a62',repo='yotamfried-ux/Engineering-OS',branch='research/engineering-verification-engine',repoId=1268851602,runId=46973405834;\nif(r.id!==runId||r.workflow_id!==438838199||r.path!=='.github/workflows/verification-fixture-ci.yml'||r.event!=='push'||r.head_sha!==sha||r.head_branch!==branch||r.run_attempt!==1||r.repository?.id!==repoId||r.repository?.full_name!==repo||r.head_repository?.id!==repoId||r.head_repository?.full_name!==repo)return fail('RUN_IDENTITY');\nif(r.status!=='completed'||r.conclusion!=='success')return fail('RUN_STATE');\nif(j.total_count!==1||!Array.isArray(j.jobs)||j.jobs.length!==1||!obj(j.jobs[0]))return fail('JOB_SET');\nconst job=j.jobs[0];\nif(job.id!==143794184492||job.run_id!==runId||job.head_sha!==sha||job.name!=='fixture-qualification'||!Array.isArray(job.labels)||job.labels.length!==1||job.labels[0]!=='ubuntu-24.04')return fail('JOB_IDENTITY');\nif(job.status!=='completed'||job.conclusion!=='success')return fail('JOB_STATE');\nconst required=['Set up job','Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Run local fixture contracts','Verify pinned scanner archive','Run real scanner on generated fixture bytes only','Preserve sanitized fixture summary','Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683','Complete job'];\nif(!Array.isArray(job.steps)||job.steps.length!==required.length||job.steps.some((s,i)=>!obj(s)||s.name!==required[i]))return fail('STEP_SET');\nif(job.steps.some(s=>s.status!=='completed'||s.conclusion!=='success'))return fail('STEP_STATE');\nif(a.total_count!==1||!Array.isArray(a.artifacts)||a.artifacts.length!==1||!obj(a.artifacts[0]))return fail('ARTIFACT_SET');\nconst ar=a.artifacts[0],digest='sha256:9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f';\nif(ar.id!==15657365673||ar.name!=='eos-fixture-summary'||ar.digest!==digest||ar.size_in_bytes!==934||ar.workflow_run?.id!==runId||ar.workflow_run?.repository_id!==repoId||ar.workflow_run?.head_repository_id!==repoId||ar.workflow_run?.head_branch!==branch||ar.workflow_run?.head_sha!==sha)return fail('ARTIFACT_IDENTITY');\nif(ar.expired!==false)return fail('ARTIFACT_STATE');\nreturn {state:'METADATA_MATCH',reason:'METADATA_MATCH',decision:'NO_GO',release_authorized:false,artifact_bytes_verified:false,repository:repo,revision:sha,run_id:runId,artifact_id:ar.id,provider_digest:ar.digest,scope:'fixed research fixture only',limitations:['provider metadata only','no independent artifact byte verification in n8n','no general dispatch or release authority']};\n}\nconst responses=[$('Fetch pinned CI run').first().json,$('Fetch pinned CI jobs').first().json,$input.first().json];\nif(responses.some(x=>x.statusCode!==200||!x.body))throw Error('GitHub provider HTTP failure');\nconst result=verify({run:responses[0].body,jobs:responses[1].body,artifacts:responses[2].body});\nif(result.state!=='METADATA_MATCH'||result.decision!=='NO_GO'||result.release_authorized!==false||result.artifact_bytes_verified!==false)throw Error('Live CI identity rejected: '+result.reason);\nreturn [{json:result}];"
+      }
+    },
+    {
+      "name": "Probe original archive endpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/artifacts/15657365673/zip",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Record direct download boundary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first().json;if(![401,403,404,302].includes(r.statusCode))throw Error('Unexpected archive endpoint response: '+r.statusCode);return [{json:{direct_archive_http_status:r.statusCode,redirect_followed:false,credentials_used:false}}];"
+      }
+    },
+    {
+      "name": "Fetch pinned archive envelope",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/contents/tools/engineering-verification/evidence/v0.10-fixture-archive-envelope.json?ref=6601e375da750f9130eafe4b061121fa41090710",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Decode exact fixture bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first().json;const expected=$('Validate live CI metadata').first().json;if(expected.state!=='METADATA_MATCH'||expected.release_authorized!==false||r.statusCode!==200)throw Error('Admission metadata missing');const b=r.body;if(b.sha!=='3b00cdc346b0bba86ab5eb35e644e91704445bea'||b.encoding!=='base64'||typeof b.content!=='string'||b.content.length>5000)throw Error('Envelope blob mismatch');const v=JSON.parse(Buffer.from(b.content.replace(/\\s/g,''),'base64').toString('utf8'));if(v.schema!=='eos-public-fixture-archive-v1'||v.run_id!==expected.run_id||v.artifact_id!==expected.artifact_id||v.revision!==expected.revision||v.archive_bytes!==934||'sha256:'+v.archive_sha256!==expected.provider_digest||typeof v.zip_base64!=='string'||v.zip_base64.length!==1248)throw Error('Archive envelope mismatch');const raw=Buffer.from(v.zip_base64,'base64');if(raw.length!==934||raw.toString('base64')!==v.zip_base64)throw Error('Archive encoding mismatch');return [{json:{run_id:v.run_id,artifact_id:v.artifact_id,revision:v.revision,expected_digest:v.archive_sha256,archive_bytes:raw.length},binary:{data:{data:raw.toString('base64'),mimeType:'application/zip',fileName:'eos-fixture-summary.zip',fileExtension:'zip'}}}];"
+      }
+    },
+    {
+      "name": "Hash archive bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "archive_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Reject unapproved archive",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first();if(r.json.archive_sha256!=='9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f'||r.json.archive_sha256!==r.json.expected_digest)throw Error('Archive digest mismatch; decompression prohibited');const original=$('Decode exact fixture bytes').first();if(!original.binary?.data)throw Error('Verified original binary missing');return [{json:r.json,binary:original.binary}];"
+      }
+    },
+    {
+      "name": "Decompress approved ZIP only",
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "decompress",
+        "binaryPropertyName": "data",
+        "outputPrefix": "file_"
+      }
+    },
+    {
+      "name": "Validate sole summary member",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first();const entries=Object.entries(r.binary||{}).filter(([k])=>k!=='data');if(entries.length!==1||entries[0][1].fileName!=='eos-fixture-summary.json')throw Error('Unexpected ZIP member');const bytes=await this.helpers.getBinaryDataBuffer(0,entries[0][0]);if(bytes.length!==2349)throw Error('Unexpected member size');return [{json:{...r.json,member_bytes:bytes.length,member_text:bytes.toString('utf8')},binary:{member:{data:bytes.toString('base64'),fileName:'eos-fixture-summary.json',mimeType:'application/json'}}}];"
+      }
+    },
+    {
+      "name": "Hash summary bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "member",
+        "dataPropertyName": "member_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Evaluate verified fixture summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first();if(r.json.member_sha256!=='6e000800a61559daf0fccdb53fdc758002c3fd3eae68f3dbfe36eb8f99ffbf78')throw Error('Member digest mismatch');const s=JSON.parse(r.json.member_text);if(s.run_id!==String(r.json.run_id)||s.revision!==r.json.revision||s.release_authorized!==false||s.tool!=='gitleaks'||s.version!=='8.30.1'||s.passed!==4||s.total!==4||!Array.isArray(s.cases)||s.cases.length!==4||s.cases.some(c=>c.matched!==true||c.result?.release_authorized!==false))throw Error('Summary contract mismatch');return [{json:{state:'FIXTURE_ARCHIVE_MATCH',decision:'NO_GO',release_authorized:false,artifact_bytes_verified:true,archive_source:'pinned public research mirror of previously downloaded original ZIP',direct_archive_http_status:$('Record direct download boundary').first().json.direct_archive_http_status,run_id:r.json.run_id,artifact_id:r.json.artifact_id,revision:r.json.revision,archive_sha256:r.json.archive_sha256,member_sha256:r.json.member_sha256,archive_bytes:r.json.archive_bytes,member_bytes:r.json.member_bytes,fixture_cases:4,limitations:['original ZIP manually mirrored; no automatic source artifact retrieval','fixed historical run and digests','not independent scanner attestation']}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual archive test": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI run": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI jobs": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned CI artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned CI artifacts": {
+      "main": [
+        [
+          {
+            "node": "Validate live CI metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate live CI metadata": {
+      "main": [
+        [
+          {
+            "node": "Probe original archive endpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe original archive endpoint": {
+      "main": [
+        [
+          {
+            "node": "Record direct download boundary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record direct download boundary": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned archive envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned archive envelope": {
+      "main": [
+        [
+          {
+            "node": "Decode exact fixture bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decode exact fixture bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash archive bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash archive bytes": {
+      "main": [
+        [
+          {
+            "node": "Reject unapproved archive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject unapproved archive": {
+      "main": [
+        [
+          {
+            "node": "Decompress approved ZIP only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decompress approved ZIP only": {
+      "main": [
+        [
+          {
+            "node": "Validate sole summary member",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate sole summary member": {
+      "main": [
+        [
+          {
+            "node": "Hash summary bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash summary bytes": {
+      "main": [
+        [
+          {
+            "node": "Evaluate verified fixture summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 90
+  }
+}
