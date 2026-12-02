@@ -1,0 +1,44 @@
+{
+  "scope": "one fixed public research fixture run; not a production qualification",
+  "run_id": 46973405834,
+  "revision": "56694766e1b9c9f184d2fd5c1140d737e25f7a62",
+  "artifact_id": 15657365673,
+  "archive_verification": {
+    "state": "FIXTURE_ARCHIVE_MATCH",
+    "reason": "MATCH",
+    "archive_bytes_verified": true,
+    "archive_bytes": 934,
+    "archive_sha256": "9a2d81a2e326bd5eda9d03b7c91033c09e24f6d490cfd56f71cf7d38bd3b9e7f",
+    "member_bytes": 2349,
+    "member_sha256": "6e000800a61559daf0fccdb53fdc758002c3fd3eae68f3dbfe36eb8f99ffbf78",
+    "expected_summary": "V0.8 recorded job-log summary, manually transferred to isolated local verifier; exact canonical JSON equality",
+    "member_name": "eos-fixture-summary.json",
+    "extracted_to_disk": false
+  },
+  "live_n8n": {
+    "state": "METADATA_MATCH",
+    "artifact_bytes_verified": false,
+    "method": "three unauthenticated fixed public GitHub API GET requests; run, attempt jobs, artifacts"
+  },
+  "test_results": {
+    "n8n_regression": 118,
+    "n8n_metadata_contract": 26,
+    "local_archive_contract": 13,
+    "live_metadata_success": true,
+    "actual_archive_verified": true,
+    "prior_python_and_scanner_suites_not_rerun": true
+  },
+  "source_blobs": {
+    "archive_verifier": "3630af41e109248fdc9bc6c5b3b2694048553df1",
+    "test_archive": "0ca2af277ee1f0007499af1b0cef7a4b0966adef"
+  },
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "limitations": [
+    "no automated archive download/byte verification in n8n",
+    "no independent attestation of scanner execution",
+    "fixed run and digest allowlist, not general admission",
+    "no durable integrated replay prevention",
+    "artifact ZIP provider retention one day"
+  ]
+}
