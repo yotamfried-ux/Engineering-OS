@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "a21d92f0f04616d8b7a8fce66888c7ba9e8ff882",
+  "launcher": {
+    "scope": "Loopback-only local research service. The process loads protected service-side JSON, exact policy bytes, approved mirror mappings, tenant token fingerprints, public issuer keys and revocations. No public deployment or self-hosted n8n remote connection used.",
+    "red": "The launcher process did not exist for the initial dry-run, startup and permission tests.",
+    "fixture_cases": 4,
+    "observations": [
+      "Dry-run validated startup configuration without creating a database or listening",
+      "Duplicate credentials, duplicate repository/issuer mapping, invalid policy path and writable configuration directory rejected",
+      "Signed submission persisted and was retrieved/replayed after process restart",
+      "New SQLite database was private to the service user"
+    ],
+    "clean_source_export": {
+      "method": "Exported the exact tested Git revision into a new temporary directory, ran API and launcher fixture suites with sanitized environment and no extra Python package installation.",
+      "passed": 9,
+      "python": "3.13.5",
+      "git": "2.47.3",
+      "openssl": "3.5.7"
+    },
+    "remaining": "Independent acceptance reviewer and product installation, private service route, operator-managed TLS and quotas, SQLite production backup/restore and retention, and self-hosted n8n connectivity."
+  },
+  "local": {
+    "passed": 185,
+    "retested_suites_cases": 181,
+    "new_launcher_cases": 4,
+    "tested_sha256": {
+      "research_server.py": "83123b7feb1ef866a5ce012bdf9268a3488906eb50775600815b525aefb5a97a",
+      "test_research_server.py": "7074c24f118365c0d8249b26a723ca5a28a094ba7afd165ef86603339cbc91fd",
+      "policy/plan.py": "218443cb6c7e924d3ca8c65c9516116bb306114917afef911cd8805be60300a5"
+    }
+  },
+  "github_actions": {
+    "run_id": 46992694831,
+    "job_id": 143863692690,
+    "conclusion": "success",
+    "contract_counts": {
+      "acquisition": 10,
+      "compiler-receipt": 36,
+      "policy": 10,
+      "planning": 11,
+      "scope-approval": 8,
+      "plan-store": 8,
+      "research-api": 5,
+      "research-server": 4,
+      "gitleaks-normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15664679289,
+      "zip_sha256": "73759f6e51dbae51e3b5472e8c4d42b5d2827f7aa9a8c96f7e25c5f50ed41a27",
+      "zip_size": 931,
+      "member_sha256": "49bef10dc021dac45ae5515209408d235746e1a98e243c77eb4b4f746725ef7e",
+      "member_bytes": 2349
+    }
+  },
+  "release_authorized": false
+}

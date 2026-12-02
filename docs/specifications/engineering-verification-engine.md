@@ -49,6 +49,44 @@ The tested loopback WSGI app exposes `POST /v1/plans/{request_id}` and `GET /v1/
 
 Host-deployed TLS, protected startup configuration, token provisioning, access control for the SQLite file, timeouts and quotas are service prerequisites. This implementation has loopback evidence and has yet to be reached from the existing self-hosted n8n instance. The interface issues research drafts with `NO_GO` and exposes no dispatch path. [Research API](../../tools/engineering-verification/research_api.py)
 
+## Local research service setup
+
+The launcher uses the Python standard library, Git with `--no-lazy-fetch`, and OpenSSL 3. Provide a protected operator-owned directory outside evaluated repositories. Place `service.json` and its named policy files there. Use a protected database directory and a private database file if one already exists. The launcher rejects group/world-writable configuration files and their immediate directory, symlinked configuration files, and exposed or symlinked database files. The fixture verifies a restart using an existing SQLite database.
+
+```json
+{
+  "schema_version": 1,
+  "tenants": {
+    "research-team": {
+      "token_sha256": ["<hex SHA-256 of an independently issued bearer token>"],
+      "policy": "policy.json",
+      "issuer_keys": {
+        "research-owner": "<raw Ed25519 public key as 64 lowercase hex characters>"
+      },
+      "mirrors": [
+        {
+          "repository": "owner/repository",
+          "issuer": "research-owner",
+          "git_dir": "/absolute/path/to/authorized-mirror.git"
+        }
+      ],
+      "revoked": []
+    }
+  }
+}
+```
+
+Each bearer token must be a high-entropy base64url-compatible value provisioned to the authenticated client. Store its lowercase hex SHA-256 in the configuration. The signer retains the private key outside the service. Revocations are `[issuer, approval_ref]` pairs. `policy.json` uses the compiler's versioned catalog format and the signature must bind its exact bytes.
+
+From the repository root, use the same arguments with and without `--check`.
+
+```sh
+python3 tools/engineering-verification/research_server.py --config /protected/service.json --database /protected/plans.sqlite3 --check
+python3 tools/engineering-verification/research_server.py --config /protected/service.json --database /protected/plans.sqlite3 --port 3000
+```
+
+A dry run validates the catalog and startup inputs without creating the database or listening. The service prints the bound loopback address and port. Port `0` selects an ephemeral test port. The launcher is for localhost research. Connecting self-hosted n8n requires an approved private route with operator-managed TLS and request limits before sending credentials. [Research launcher](../../tools/engineering-verification/research_server.py)
+
 ## Proposed interfaces (not finalized)
 Discovery input: {repository, revision, complete, paths[], packages[]}; pilot treats repository/metadata as claims, not authenticated facts. Output: {state: PLAN_DRAFT|REVIEW_REQUIRED|BLOCKED, identity, surfaces[], checks[{id,tools[],reasons[],status}], execution_authorized:false, limitations[]}. A real inventory must also include verified tree identity and component-level manifest provenance.
 Policy plan: {schema_version, policy_version, policy_hash, target_identity, capabilities[], checks[{id,capability_id,layer,adapter_id,criticality,applicability,evidence_requirements}], approval_ref}. IDs unique; no raw caller shell commands. 

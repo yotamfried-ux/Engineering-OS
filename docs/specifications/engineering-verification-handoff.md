@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 07
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `a21d92f0f04616d8b7a8fce66888c7ba9e8ff882`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-07.json)
+
+- Local research service now loads bounded operator-owned configuration, independently supplied policies and tenant token fingerprints. Its dry run leaves database and network state untouched. Actual loopback HTTP persisted and retrieved a signed draft across two separate service processes. Nine focused checks also passed from an exact clean source export using system Python. [Setup](engineering-verification-engine.md#local-research-service-setup)
+- Passed 185 local tests, 106 exact-revision CI contracts and four native Gitleaks fixture controls. The native scanner artifact was independently verified. [Run 46992694831](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46992694831)
+- A protected HTTPS route from self-hosted n8n to the research service has not been established. Runtime dispatch, runner qualification, independent acceptance of the product and the comparative study remain open.
+
 ## V1.0 continuation checkpoint 06
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `ea5fcdc2286418f92a3de48f1936c300ab1baaef`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-06.json)
