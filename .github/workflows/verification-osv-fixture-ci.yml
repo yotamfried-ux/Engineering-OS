@@ -30,15 +30,15 @@ jobs:
           printf '%s  %s\n' fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8 osv-scanner | sha256sum --check --strict
           chmod 0555 osv-scanner
           ./osv-scanner --version
-      - name: Acquire single public advisory and run bounded fixture controls
+      - name: Run bounded offline historical advisory fixture controls
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 -o "$RUNNER_TEMP/eos-osv/advisory.json" https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm
-          python3 tools/engineering-verification/dependency-scanner/qualify_osv.py "$RUNNER_TEMP/eos-osv/osv-scanner" "$RUNNER_TEMP/eos-osv/advisory.json" "$RUNNER_TEMP/eos-osv-summary.json"
+          python3 tools/engineering-verification/dependency-scanner/qualify_osv.py "$RUNNER_TEMP/eos-osv/osv-scanner" tools/engineering-verification/dependency-scanner/fixture-advisory.json "$RUNNER_TEMP/eos-osv-summary.json"
       - name: Preserve sanitized result
+        if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: eos-osv-summary
           path: ${{ runner.temp }}/eos-osv-summary.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 1
