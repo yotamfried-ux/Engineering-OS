@@ -1,0 +1,97 @@
+{
+  "schema": "eos-fixture-ci-evidence-v1",
+  "qualification": "research_only",
+  "workflow_run_id": 46976993750,
+  "job_id": 143807195261,
+  "revision": "c3b54269754b48cb4c80f78215afa5387e3d57cb",
+  "conclusion": "success",
+  "contract_tests": {
+    "passed": 17,
+    "total": 17,
+    "red_run": 46976626076,
+    "red_subtest_failures": 4
+  },
+  "scanner": {
+    "advisory": "GHSA-35jh-r3h4-6jhm",
+    "advisory_modified": "2025-08-12T21:44:24Z",
+    "advisory_sha256": "3f4cba6f04111b88bca9725d02f66b7d4c0f5607192a4f5097e90cf74dacd535",
+    "binary_sha256": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8",
+    "cases": [
+      {
+        "expected": "FAIL",
+        "input_sha256": "3673d81cfa6370c3532c5aa2f8f0464867fc7107ba306c5772a51f83b75ac033",
+        "matched": true,
+        "package": "lodash",
+        "result": {
+          "advisory_ids": [
+            "GHSA-35jh-r3h4-6jhm"
+          ],
+          "exit_code": 1,
+          "packages": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "182df67396ac9f90a3996385696a5b31bbe3ca186b4195a672e69eaf1dbd2ffb",
+          "status": "FAIL"
+        },
+        "version": "4.17.20"
+      },
+      {
+        "expected": "PASS",
+        "input_sha256": "d9ac63a1824b52aa67de319dd11c2effb8ea97507c281991b6ed79f41a490c9d",
+        "matched": true,
+        "package": "lodash",
+        "result": {
+          "advisory_ids": [],
+          "exit_code": 0,
+          "packages": 1,
+          "reason": "NO_FINDINGS_IN_CORPUS",
+          "release_authorized": false,
+          "report_sha256": "5aeac1155e12ea752f5ca8366d92dd670a613b4e3140bfebb1549448278331b8",
+          "status": "PASS"
+        },
+        "version": "4.17.21"
+      }
+    ],
+    "passed": 2,
+    "release_authorized": false,
+    "revision": "c3b54269754b48cb4c80f78215afa5387e3d57cb",
+    "run_id": "46976993750",
+    "scope": "one derived historical advisory fixture only; NOT complete vulnerability coverage",
+    "tool": "osv-scanner",
+    "total": 2,
+    "version": "2.7.1"
+  },
+  "artifact": {
+    "id": 15657093479,
+    "size_in_bytes": 876,
+    "digest": "sha256:7bc941600ddc411dddb9ae7224868c1f8af723bed2de62b6a11f2c59bc3254df",
+    "verification": "GitHub metadata and matching upload log only; archive not independently downloaded"
+  },
+  "source_advisory": {
+    "url": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json",
+    "source_blob": "762af2bfbd26d356e06974ad73c6b62c3905db6e",
+    "derived_fixture_blob": "530767e9991182e8796b4683ccd27d60e90c65be",
+    "scope": "historical factual subset; not an up-to-date vulnerability database"
+  },
+  "regression": {
+    "n8n_contracts_passed": 144,
+    "total": 144,
+    "executions": [
+      "65194",
+      "65195",
+      "65196",
+      "65197",
+      "65198",
+      "65199"
+    ],
+    "prior_other_suites_not_rerun": true
+  },
+  "limitations": [
+    "No package install or execution",
+    "Single package and single advisory fixture",
+    "No comprehensive vulnerability coverage",
+    "No general runner approval",
+    "No automatic n8n dispatch or artifact collection",
+    "No release authorization"
+  ]
+}
