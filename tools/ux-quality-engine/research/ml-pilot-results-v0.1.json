@@ -1,0 +1,451 @@
+{
+  "protocol": "ml-protocol-v0.1",
+  "label": "mean human aesthetics rating",
+  "source_rows": 2981,
+  "rejected_rows": 1,
+  "labeled_screens": 1000,
+  "coverage": {
+    "train": {
+      "source_records": 33945,
+      "matched": 506,
+      "missing_or_invalid_boxes": 143,
+      "usable": 363
+    },
+    "val": {
+      "source_records": 4212,
+      "matched": 67,
+      "missing_or_invalid_boxes": 19,
+      "usable": 48
+    },
+    "test": {
+      "source_records": 4277,
+      "matched": 67,
+      "missing_or_invalid_boxes": 21,
+      "usable": 46
+    }
+  },
+  "feature_names": [
+    "box_count",
+    "area_mean",
+    "area_sd",
+    "width_mean",
+    "height_mean",
+    "center_x_sd",
+    "center_y_sd",
+    "envelope_area",
+    "union_area"
+  ],
+  "split_statistics": {
+    "train": {
+      "n": 363,
+      "mean": 5.74472,
+      "sd": 0.637498,
+      "min": 3.6666666666666665,
+      "max": 7.333333333333333,
+      "class_counts": [
+        13,
+        350,
+        0
+      ],
+      "mean_within_screen_rater_sd": 0.749387,
+      "raters_min": 2,
+      "raters_max": 4
+    },
+    "val": {
+      "n": 48,
+      "mean": 5.71875,
+      "sd": 0.725013,
+      "min": 4.333333333333333,
+      "max": 7.666666666666667,
+      "class_counts": [
+        2,
+        45,
+        1
+      ],
+      "mean_within_screen_rater_sd": 0.718486,
+      "raters_min": 2,
+      "raters_max": 3
+    },
+    "test": {
+      "n": 46,
+      "mean": 5.710145,
+      "sd": 0.67247,
+      "min": 4,
+      "max": 7,
+      "class_counts": [
+        3,
+        43,
+        0
+      ],
+      "mean_within_screen_rater_sd": 0.850019,
+      "raters_min": 2,
+      "raters_max": 3
+    }
+  },
+  "screen_split_disjoint": true,
+  "app_split_disjoint": "NOT VERIFIED",
+  "validation": [
+    {
+      "name": "ridge_0.1",
+      "mae": 0.571562,
+      "rmse": 0.721254,
+      "r2": 0.010344,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "ridge_1",
+      "mae": 0.571566,
+      "rmse": 0.72126,
+      "r2": 0.010326,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "ridge_10",
+      "mae": 0.571708,
+      "rmse": 0.721562,
+      "r2": 0.009496,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "ridge_100",
+      "mae": 0.573632,
+      "rmse": 0.724476,
+      "r2": 0.001482,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "knn_30",
+      "mae": 0.580208,
+      "rmse": 0.730065,
+      "r2": -0.013985,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "mean",
+      "mae": 0.582673,
+      "rmse": 0.725478,
+      "r2": -0.001283,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "knn_15",
+      "mae": 0.598495,
+      "rmse": 0.739501,
+      "r2": -0.040365,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    },
+    {
+      "name": "knn_5",
+      "mae": 0.612153,
+      "rmse": 0.804764,
+      "r2": -0.232098,
+      "macro_f1": 0.322581,
+      "class_f1": [
+        0,
+        0.967742,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "accuracy": 0.9375,
+      "severe_errors": 0
+    }
+  ],
+  "selected": "ridge_0.1",
+  "test": {
+    "baseline": {
+      "mae": 0.528526,
+      "rmse": 0.673358,
+      "r2": -0.002643,
+      "macro_f1": 0.322097,
+      "class_f1": [
+        0,
+        0.966292,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          43,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "accuracy": 0.934783,
+      "severe_errors": 0
+    },
+    "selected": {
+      "mae": 0.525773,
+      "rmse": 0.670188,
+      "r2": 0.006776,
+      "macro_f1": 0.322097,
+      "class_f1": [
+        0,
+        0.966292,
+        0
+      ],
+      "confusion": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          43,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "accuracy": 0.934783,
+      "severe_errors": 0
+    },
+    "mae_lift_percent": 0.520883
+  },
+  "model": {
+    "name": "ridge_0.1",
+    "intercept_or_mean": null,
+    "coefficients": [
+      5.744719926538107,
+      -0.05173253422614525,
+      0.008754158546918592,
+      0.024800163071738306,
+      0.003295987544984863,
+      -0.04683475929211961,
+      -0.02289905884170896,
+      -0.0791811812648225,
+      0.04640630681060855,
+      0.07789927711742224
+    ],
+    "train_feature_mean": [
+      2.2644628099173554,
+      0.0018023993491823442,
+      0.00041219981280025633,
+      0.05157134344880782,
+      0.031060671297536122,
+      0.1457514923390314,
+      0.09898879684694953,
+      0.16036661709160754,
+      0.004108806503528707
+    ],
+    "train_feature_sd": [
+      1.9102533043116112,
+      0.0016885499296910875,
+      0.0010460057997613023,
+      0.02165909509559622,
+      0.009612127255857318,
+      0.17684310545896148,
+      0.14414014227095553,
+      0.2708681952600462,
+      0.006293812220722422
+    ]
+  },
+  "promotion": "REJECTED: no automatic extractor equivalence, app-independent holdout or calibrated quality; icon geometry is not a full UI/UX measure",
+  "runtime_ai_calls": 0,
+  "source_git_blob_sha": {
+    "uicrit": "a7abf4ff0cb9f3879c01d89b90d2473caba44117",
+    "train": "0f3ac3aa1c7b7142a6772d31610028a542b72276",
+    "val": "1de49e77fc81509412f1fce74bf9494b25494b0a",
+    "test": "e95e7132b3030a1f359ec3b44c141f428b2363d2"
+  },
+  "licenses": {
+    "uicrit": "CC BY 4.0",
+    "rico_semantics": "CC BY-SA 4.0"
+  }
+}
