@@ -97,3 +97,6 @@ Status: RESEARCH / NO_GO. [Multi-adapter receipt contract results](../../tools/e
 
 ### Admission and trust boundary
 The synthetic plan/expected bytes originate in one test fixture. A matching digest establishes equality, not an authentic independent issuer. Canonical serialization rejection is deliberately restricted to this normalized fixture format; native raw artifacts require separate strict parsing. Runtime signer keys, externally observed native exit code, durable atomic replay consumption and independently admitted expected context remain required. No target execution authorized.
+
+### Runner boundary fixture outcome (V0.14 increment 3)
+[Evidence](../../tools/engineering-verification/evidence/v0.14-runner-boundary-results.json): run 46984413350 succeeded; 9/9 host config observations, 11/11 actual in-container benign probes, 3/3 cleanup observations. Artifact 15661083214 downloaded and independently SHA-256 verified (952 bytes); all four members read and hashed. No new permissions, browser or target code execution. Resource enforcement under load, comprehensive egress/credential probes, independent descendant cleanup, repeatability, authenticated provenance and browser sandbox remain open. G4/G7 partial fixture evidence only; general runner NO_GO.
