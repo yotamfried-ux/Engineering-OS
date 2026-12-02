@@ -1,0 +1,53 @@
+name: Verification fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-fixture-ci.yml'
+      - 'tools/engineering-verification/fixture-syntax/**'
+      - 'tools/engineering-verification/static-scanner/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-fixture-ci
+  cancel-in-progress: false
+jobs:
+  fixture-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run local fixture contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          (cd tools/engineering-verification/fixture-syntax && python3 -m unittest -v test_receipt test_syntax_adapter)
+          (cd tools/engineering-verification/static-scanner && python3 -m unittest -v test_gitleaks_adapter)
+      - name: Verify pinned scanner archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eos-fixture-tool"
+          cd "$RUNNER_TEMP/eos-fixture-tool"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --retry 1 -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb gitleaks.tar.gz | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz gitleaks
+          chmod 0555 gitleaks
+          ./gitleaks version
+          sha256sum gitleaks
+      - name: Run real scanner on generated fixture bytes only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/engineering-verification/static-scanner/qualify_gitleaks.py "$RUNNER_TEMP/eos-fixture-tool/gitleaks" "$RUNNER_TEMP/eos-fixture-summary.json"
+      - name: Preserve sanitized fixture summary
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-fixture-summary
+          path: ${{ runner.temp }}/eos-fixture-summary.json
+          if-no-files-found: error
+          retention-days: 1
