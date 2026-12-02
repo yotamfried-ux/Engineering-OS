@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
+  "implemented_revision": "e1a83e2d43a68b8f3fdf70f701c72c776546c058",
+  "local_environment": {
+    "python": "3.12.14",
+    "git_used_by_inventory": "2.47.3",
+    "git_used_by_independent_listing": "2.56.1"
+  },
+  "local_suites": {
+    "acquisition": 8,
+    "browser-runner": 11,
+    "ci-ingestion": 13,
+    "dependency-scanner": 17,
+    "fixture-syntax": 36,
+    "sast-scanner": 17,
+    "static-scanner": 14,
+    "unit-runner": 21
+  },
+  "total_local_passed": 137,
+  "local_scope": "Python contracts and self-authored Git and compile-only fixtures. The browser and scanner contract tests do not execute those native tools.",
+  "regressions": {
+    "acquisition_red": "Import failed before implementation; eight real Git fixture tests passed on first implemented run.",
+    "fixture_receipt_red": "One test, five encoding subtests incorrectly verified; after change, all five blocked and valid UTF-8 could claim the same replay key."
+  },
+  "inventory_control": {
+    "repository": "yotamfried-ux/Engineering-OS",
+    "commit": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
+    "tree": "c97ed538f7090c650e4b657e32a90d5750754504",
+    "files": 654,
+    "manifest_count": 1,
+    "candidate_component_count": 0,
+    "inventory_sha256": "067b60e7329c2df64e513122b2127da9c2d9095e1b4f073980f2a75df1975922",
+    "oracle": "Exact sorted path set from git ls-tree -r --name-only -z compared to raw tree walker. No repository source executed."
+  },
+  "tested_sha256": {
+    "acquisition/inventory.py": "058b98c9e311551170ac50f9964a91304edb1cd89ab978c5c2bd1fce28ff6481",
+    "acquisition/test_inventory.py": "cc88d6d56c6dcf8e29342689df5a425861a6499452481c82abafd31e7b35da49",
+    "fixture-syntax/receipt.py": "479fcabe4bfc9d559b6b3c93122a5ddf1d0c34bb28a63c7c5a0a4c99ede10db2",
+    "fixture-syntax/test_receipt.py": "06ca50cc1c2bddea0db0b11fe76e02d25e1edd060b5e57f0a7f1b5d5533a9339"
+  },
+  "n8n": {
+    "self_hosted": true,
+    "scope": "Read-only graph inspection and manual synthetic contract runs. Credential and node inventory and model API marker inspection are structural checks only; no runtime network or provider usage measurement.",
+    "workflows": [
+      {
+        "id": "LpqM47QdK1pvgz7n",
+        "name": "[DRAFT] EOS Engineering Verification — multi-adapter receipt semantics",
+        "active": false,
+        "version": "dcbf9a45-5368-4cc9-b8dd-b9d998d1f00f",
+        "node_count": 7,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "Ko4tyLAFLLFkrbLG",
+        "name": "[DRAFT] EOS Engineering Verification — Vitest verified summary intake",
+        "active": false,
+        "version": "194fe5e0-a42b-4166-8401-e4126eb5526f",
+        "node_count": 8,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "xETkHc0hKJHijyl0",
+        "name": "[DRAFT] EOS Engineering Verification — archive byte verification",
+        "active": false,
+        "version": "fe1b52bc-91c1-4f19-bfca-4e2d0e876b38",
+        "node_count": 15,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.compression",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "2Kve7F7xnz7vIplE",
+        "name": "[DRAFT] EOS Engineering Verification — live CI metadata ingestion",
+        "active": false,
+        "version": "da910974-5f8e-42aa-b720-6f1bbbf0655b",
+        "node_count": 5,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "4ym34Q0PdamDGVIe",
+        "name": "[DRAFT] EOS Engineering Verification — CI metadata contract",
+        "active": false,
+        "version": "c8c7aaf4-f3c3-44b5-afec-ae9c87590630",
+        "node_count": 4,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "6sbMOwoMv63RKQI7",
+        "name": "[DRAFT] EOS Engineering Verification — runner admission broker",
+        "active": false,
+        "version": "bea4581a-fbcc-47ea-aa78-80dc7c282aee",
+        "node_count": 4,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "Q8O18Y6E5KfuNg6S",
+        "name": "[DRAFT] EOS Engineering Verification — read-only repository acquisition",
+        "active": false,
+        "version": "404275ea-33d4-4867-b394-d29a4c5f9edd",
+        "node_count": 10,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "dR3xsphX7EGqnKVJ",
+        "name": "[DRAFT] EOS Engineering Verification — plan-bound readiness",
+        "active": false,
+        "version": "a5452f66-4eac-4d24-a15f-0d6dd87089ae",
+        "node_count": 9,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "5VrdR3f53EQffIF3",
+        "name": "[DRAFT] EOS Engineering Verification — mandatory policy compiler",
+        "active": false,
+        "version": "2e1d87d9-8a36-441b-82f0-dfc525ac1e65",
+        "node_count": 5,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "4J2Facm84SMzCcUN",
+        "name": "[DRAFT] EOS Engineering Verification — project discovery pilot",
+        "active": false,
+        "version": "638410cf-1db4-4de9-a0ed-aef11a2bdb1b",
+        "node_count": 4,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      },
+      {
+        "id": "ALyIEQJ8wJynKa5X",
+        "name": "[DRAFT] EOS Engineering Verification — readiness policy pilot",
+        "active": false,
+        "version": "88317e93-80e9-48db-9cd6-0358c68252f1",
+        "node_count": 4,
+        "node_types": [
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.manualTrigger"
+        ],
+        "credential_nodes": 0,
+        "model_api_markers_present": false
+      }
+    ],
+    "executions": [
+      {
+        "execution_id": "65284",
+        "workflow_id": "4J2Facm84SMzCcUN",
+        "workflow_version": "638410cf-1db4-4de9-a0ed-aef11a2bdb1b",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:01.188Z",
+        "passed": 21,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65285",
+        "workflow_id": "dR3xsphX7EGqnKVJ",
+        "workflow_version": "a5452f66-4eac-4d24-a15f-0d6dd87089ae",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:05.288Z",
+        "passed": 30,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65286",
+        "workflow_id": "5VrdR3f53EQffIF3",
+        "workflow_version": "2e1d87d9-8a36-441b-82f0-dfc525ac1e65",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:07.325Z",
+        "passed": 20,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65287",
+        "workflow_id": "LpqM47QdK1pvgz7n",
+        "workflow_version": "dcbf9a45-5368-4cc9-b8dd-b9d998d1f00f",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:09.792Z",
+        "passed": 35,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65288",
+        "workflow_id": "ALyIEQJ8wJynKa5X",
+        "workflow_version": "88317e93-80e9-48db-9cd6-0358c68252f1",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:13.522Z",
+        "passed": 19,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65289",
+        "workflow_id": "4ym34Q0PdamDGVIe",
+        "workflow_version": "c8c7aaf4-f3c3-44b5-afec-ae9c87590630",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:16.272Z",
+        "passed": 26,
+        "failed": 0,
+        "scope": "synthetic contract"
+      },
+      {
+        "execution_id": "65290",
+        "workflow_id": "6sbMOwoMv63RKQI7",
+        "workflow_version": "bea4581a-fbcc-47ea-aa78-80dc7c282aee",
+        "status": "success",
+        "completed_at": "2026-12-02T22:39:49.066Z",
+        "passed": 28,
+        "failed": 0,
+        "scope": "synthetic contract"
+      }
+    ],
+    "total_passed": 179
+  },
+  "release_authorized": false,
+  "github_actions": {
+    "run_id": 46987384977,
+    "job_id": 143844728948,
+    "conclusion": "success",
+    "contract_counts": {
+      "compiler_receipt": 36,
+      "gitleaks_normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "artifact": {
+      "id": 15663731095,
+      "size_bytes": 932,
+      "provider_sha256": "ecc677422509ce86159712f0d95a2d6a77affce08ac86e412785bb067804f6ac",
+      "independently_downloaded": true,
+      "member_bytes": 2349,
+      "member_sha256": "6bb233a797522f3006106ae3c649fb6ee07ec75ceb4e0dc966ca402928ac4adf"
+    }
+  },
+  "browser": {
+    "environment": "Cloud task runner, managed Docker rootless 29.9.2",
+    "source_revision": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
+    "image_digest": "sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1",
+    "pinned_wheels_verified": 4,
+    "controls_planned": 5,
+    "controls_executed": 0,
+    "status": "BLOCKED",
+    "attempts": [
+      {
+        "container_exit": 2,
+        "stage": "fixture mount",
+        "observed": "Direct mount of the private checkout was unreadable to the fixture user.",
+        "diagnostics_sha256": "63915ef466dcfa7c19b8422415867929111e5191d2c3559921317277fb358894"
+      },
+      {
+        "container_exit": 1,
+        "stage": "dependency mount",
+        "observed": "Read-only staging of public fixture source worked; private staging permissions still prevented import of Playwright.",
+        "diagnostics_sha256": "41af0c287b1a453d21db5117b9f96cdd0852a6bbf8fef358cefa94d294d0597d"
+      },
+      {
+        "container_exit": 2,
+        "stage": "Chromium launch",
+        "observed": "TargetClosedError; Chromium sandboxing failed after fixing readable staging of pinned public dependencies.",
+        "result_sha256": "93050cd4812735858e8a0f505c47803f516238f086ec63f88e9c1f96451da884"
+      }
+    ],
+    "settings": [
+      "network none",
+      "nonroot pwuser",
+      "cap-drop ALL",
+      "no-new-privileges",
+      "read-only root and source/dependency mounts",
+      "CPU, memory, PID, tmpfs and elapsed-time configurations",
+      "Chromium sandbox requested"
+    ],
+    "container_absence_observed_after_each_attempt": true
+  }
+}

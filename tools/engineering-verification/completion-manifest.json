@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "release": "V1.0",
+  "state": "RESEARCH",
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "date": "2026-12-03",
+  "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
+  "latest_verified_implementation_revision": "e1a83e2d43a68b8f3fdf70f701c72c776546c058",
+  "normative_sources": [
+    "../../docs/specifications/engineering-verification-product-roadmap.md",
+    "../../docs/specifications/engineering-verification-engine.md",
+    "../../docs/specifications/engineering-verification-research-map.md",
+    "../../docs/specifications/engineering-verification-runner-threat-model.md",
+    "../../docs/specifications/engineering-verification-handoff.md"
+  ],
+  "scope": {
+    "acceptance_profile": "JS/TS web and API, Python API/service, PostgreSQL/Supabase, applicable auth/RLS, payments/webhooks, containers, accessibility and multi-component repositories",
+    "qualified_release_profiles": [],
+    "scope_authority": "Normative roadmap §1",
+    "thresholds": "Normative roadmap §§5–6; detailed operational decision rules awaiting independent pre-registration. No held-out data exposed."
+  },
+  "evidence_register": {
+    "BASELINE-LOCAL": "evidence/v1.0-continuation-01.json",
+    "BASELINE-N8N": "evidence/v1.0-continuation-01.json",
+    "BASELINE-CI": "evidence/v1.0-continuation-01.json",
+    "M01-GIT-01": "evidence/v1.0-continuation-01.json",
+    "BROWSER-CLOUD-01": "evidence/v1.0-continuation-01.json",
+    "HISTORICAL": "evidence/",
+    "STUDY-DRAFT": "../../docs/specifications/engineering-verification-study-protocol.md"
+  },
+  "evidence_sha256": {
+    "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172"
+  },
+  "test_definitions": {
+    "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
+    "BASELINE-N8N": "Manually run seven inactive draft contracts and inspect exact execution summaries from self-hosted n8n.",
+    "BASELINE-CI": "GitHub Actions fixture CI and independent artifact byte/summary verification.",
+    "M01-GIT-01": "Read immutable tree inventory using real Git objects and compare exact path set with native ls-tree.",
+    "BROWSER-CLOUD-01": "Reproduce existing pinned browser fixture in offline rootless container with Chromium sandbox enabled.",
+    "M06-ACCEPTANCE": "Real disposable service positive/negative API and DB integration, independent backend and cleanup observations.",
+    "M07-ACCEPTANCE": "Five native browser fixtures, critical user journeys, accessibility/device matrix, visual comparisons and backend oracle.",
+    "M08-ACCEPTANCE": "Authorized disposable operational, defensive and recovery controls within independent limits.",
+    "M09-ACCEPTANCE": "Manual n8n submission to final report and cleanup for three end-to-end outcomes.",
+    "M10-BENCHMARK": "Preregister and run independent three-repeat held-out benchmark.",
+    "M10-VALUE": "Preregister and run paired baseline/Engine value study.",
+    "M11-ACCEPTANCE": "Independent clean installation and end-to-end acceptance report."
+  },
+  "milestones": [
+    {
+      "id": "M00",
+      "status": "IN_PROGRESS",
+      "dependencies": [],
+      "requirement_ids": [
+        "R12",
+        "R18"
+      ],
+      "deliverable": "Reconcile baseline, source and workflow inventory, and freeze release scope and evidence gates.",
+      "acceptance": "Reproduce or classify historical evidence; trace R1–R18, G1–G8 and all research workstreams without orphans; review and freeze policy and source catalog.",
+      "test_ids": [
+        "BASELINE-LOCAL",
+        "BASELINE-N8N",
+        "BASELINE-CI"
+      ],
+      "actual_result": "137 local tests, 179 n8n synthetic assertions, 4 Gitleaks native controls and an independent SHA-256 archive match. Initial traceability recorded.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Complete and independently review source provenance and freeze acceptance decisions.",
+      "blocker_owner": "Engineering and independent reviewer"
+    },
+    {
+      "id": "M01",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "M00"
+      ],
+      "requirement_ids": [
+        "R3",
+        "R11",
+        "G3"
+      ],
+      "deliverable": "Onboard and acquire approved exact source, inventory components and dependencies.",
+      "acceptance": "Authenticate read-only scope; verify full immutable inventory, manifests and dependencies across components; unsupported or incomplete scope blocks; labelled benchmark.",
+      "test_ids": [
+        "M01-GIT-01",
+        "BASELINE-N8N"
+      ],
+      "actual_result": "8 local Git controls. On exact EOS baseline, 654 paths agree with a native Git listing and one manifest/lock blob was verified. Historical one-pinned-project discovery and live discovery contract remain scoped.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Authenticate repository-to-mirror binding; parse dependency manifests and lockfiles; connect discovery and type/unsupported handling; run independently labelled benchmark.",
+      "blocker_owner": "Engineering and scope authority"
+    },
+    {
+      "id": "M02",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "M01"
+      ],
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R4",
+        "R9",
+        "R11",
+        "G2"
+      ],
+      "deliverable": "Compile a versioned immutable policy plan from independently approved scope.",
+      "acceptance": "Required checks, risk tiers, artifact assertions, N/A approvals, manual gates, stable digests and invalidation; no customer policy overrides.",
+      "test_ids": [
+        "BASELINE-N8N"
+      ],
+      "actual_result": "20 compiler and 30 plan-bound synthetic controls passed in the current manual runs.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Protected approved scope and authoritative policy/catalog; component-level matching, real N/A authorization and signed plan storage.",
+      "blocker_owner": "Engineering and policy owner"
+    },
+    {
+      "id": "M03",
+      "status": "BLOCKED",
+      "dependencies": [
+        "M00",
+        "M01",
+        "M02"
+      ],
+      "requirement_ids": [
+        "R2",
+        "R7",
+        "R14",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G7",
+        "G8"
+      ],
+      "deliverable": "Qualify isolated execution profiles and bind job admission to dispatch.",
+      "acceptance": "Verify G1–G8 per profile; bounded benign probes, default-deny egress, independently witnessed teardown, supported browser sandbox.",
+      "test_ids": [
+        "BASELINE-N8N",
+        "BROWSER-CLOUD-01"
+      ],
+      "actual_result": "28 synthetic broker controls passed. Historical Docker boundary observations, 9 host/11 guest/3 cleanup. Cloud Chromium blocked before all five browser controls.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Existing Cloud rootless Docker profile fails Chromium launch with sandbox enabled. Need an already-approved compatible disposable runner and independent profile qualification. Non-browser controls can progress separately.",
+      "blocker_owner": "Runner owner and independent reviewer"
+    },
+    {
+      "id": "M04",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "M02",
+        "M03"
+      ],
+      "requirement_ids": [
+        "R2",
+        "R4",
+        "R14",
+        "G5"
+      ],
+      "deliverable": "Verify raw evidence independently and maintain protected durable replay state.",
+      "acceptance": "Independently observe execution and bound raw bytes; protect identity, issuer, expiry, revocation, replay across concurrency/restart and redact outputs.",
+      "test_ids": [
+        "BASELINE-LOCAL",
+        "BASELINE-N8N",
+        "BASELINE-CI"
+      ],
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "External authenticated admission and issuer custody, independent native process observations, scoped artifact retrieval and protected replay ledger remain open.",
+      "blocker_owner": "Engineering and evidence custodian"
+    },
+    {
+      "id": "M05",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "requirement_ids": [
+        "R5",
+        "R6",
+        "G3",
+        "G6"
+      ],
+      "deliverable": "Qualify native build, unit and defensive static/supply-chain tools.",
+      "acceptance": "Pin and run real tools; clean/fault/error/skip controls and exact source, runtime, rules, normalized and bounded artifacts; scope every claim.",
+      "test_ids": [
+        "BASELINE-LOCAL",
+        "BASELINE-CI"
+      ],
+      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Project build/type/lint/unit/coverage, history, full advisory/rules, SBOM/license/container and current end-to-end checks.",
+      "blocker_owner": "Engineering"
+    },
+    {
+      "id": "M06",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "requirement_ids": [
+        "R5",
+        "R6",
+        "R11"
+      ],
+      "deliverable": "Run integration, API, database and business semantics checks.",
+      "acceptance": "Disposable live PostgreSQL/Supabase and services; contracts, auth/RLS, migrations, concurrency, persistence and applicable test-only payment/webhook checks.",
+      "test_ids": [
+        "M06-ACCEPTANCE"
+      ],
+      "actual_result": "No qualifying experiment recorded.",
+      "evidence": [],
+      "remaining": "Qualified runner and approved business invariants, disposable dependencies and independent backend oracle.",
+      "blocker_owner": "Engineering and project owner"
+    },
+    {
+      "id": "M07",
+      "status": "BLOCKED",
+      "dependencies": [
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "requirement_ids": [
+        "R5",
+        "R8",
+        "R11"
+      ],
+      "deliverable": "Qualify browser E2E, accessibility, visual and responsive checks.",
+      "acceptance": "Complete five existing booking controls, critical journeys and persisted state, browser/device coverage, axe results and visual baselines.",
+      "test_ids": [
+        "BASELINE-LOCAL",
+        "BROWSER-CLOUD-01",
+        "M07-ACCEPTANCE"
+      ],
+      "actual_result": "11 local parser contract tests passed; current Cloud run stopped at Chromium sandbox startup, 0/5 controls executed.",
+      "evidence": [
+        "evidence/v1.0-continuation-01.json"
+      ],
+      "remaining": "Compatible approved sandbox and disposable application backend; real browser, accessibility and visual evidence.",
+      "blocker_owner": "Runner owner and engineering"
+    },
+    {
+      "id": "M08",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "requirement_ids": [
+        "R6",
+        "R7"
+      ],
+      "deliverable": "Qualify defensive operational checks and resilience for disposable targets.",
+      "acceptance": "Role and API access controls, approved workloads and SLOs, recovery, alerts, limits and cleanup with independent observations.",
+      "test_ids": [
+        "M08-ACCEPTANCE"
+      ],
+      "actual_result": "No qualifying experiment recorded.",
+      "evidence": [],
+      "remaining": "Qualified local target, applicable operating budgets and SLOs, reproducible resilience and restore workloads.",
+      "blocker_owner": "Engineering and service owner"
+    },
+    {
+      "id": "M09",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "requirement_ids": [
+        "R1",
+        "R4",
+        "R7",
+        "R9",
+        "R11",
+        "R15",
+        "G7"
+      ],
+      "deliverable": "Connect self-hosted n8n orchestration, state, findings, report and teardown.",
+      "acceptance": "Observe clean, defective and blocked full runs with real adapters, crash/recovery, cancellation, idempotent retries and zero runtime AI.",
+      "test_ids": [
+        "M09-ACCEPTANCE"
+      ],
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run.",
+      "evidence": [],
+      "remaining": "Authoritative plan, runner and collector interfaces, deterministic state, structured reports and observed lifecycle.",
+      "blocker_owner": "Engineering"
+    },
+    {
+      "id": "M10",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "requirement_ids": [
+        "R3",
+        "R10",
+        "R12",
+        "R16",
+        "R17",
+        "G8"
+      ],
+      "deliverable": "Independently measure held-out product quality and developer value.",
+      "acceptance": "Frozen licensed corpus, at least 3 authorized projects, >=2 held-out projects, >=100 labelled cases, three cold repeats and >=20 paired tasks across >=3 supported projects.",
+      "test_ids": [
+        "M10-BENCHMARK",
+        "M10-VALUE"
+      ],
+      "actual_result": "Study preregistration draft only. No study run, measurements or acceptance verdict.",
+      "evidence": [
+        "../../docs/specifications/engineering-verification-study-protocol.md"
+      ],
+      "remaining": "Approved project snapshots, protected labels, independent reviewer/custodian, calibrated telemetry and frozen runnable candidate.",
+      "blocker_owner": "Study owner and independent reviewer"
+    },
+    {
+      "id": "M11",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "M09",
+        "M10"
+      ],
+      "requirement_ids": [
+        "R2",
+        "R6",
+        "R9",
+        "R12",
+        "R13",
+        "R14",
+        "R18"
+      ],
+      "deliverable": "Ship a reusable installable product with stable interfaces and independently verified handoff.",
+      "acceptance": "Clean install/upgrade/backup/restore/uninstall, stable CLI/API/MCP, tenant safety, quotas, cost/license checks and final independent acceptance.",
+      "test_ids": [
+        "M11-ACCEPTANCE"
+      ],
+      "actual_result": "No qualifying experiment recorded.",
+      "evidence": [],
+      "remaining": "Product services, tenant controls, documentation, license review and external reproduction.",
+      "blocker_owner": "Engineering and independent acceptance reviewer"
+    }
+  ],
+  "traceability": {
+    "R1": {
+      "milestones": [
+        "M02",
+        "M09"
+      ],
+      "acceptance": "Audit complete runtime graph, dependencies, egress and usage for zero inference calls or tokens.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R2": {
+      "milestones": [
+        "M02",
+        "M03",
+        "M04",
+        "M11"
+      ],
+      "acceptance": "Independently govern policy, approval, runner and evidence; verify attempted unauthorized overrides and false evidence block.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R3": {
+      "milestones": [
+        "M01",
+        "M10"
+      ],
+      "acceptance": "Deterministic discovery classifies components and blocks critical unknowns; measure against an independently labelled inventory.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R4": {
+      "milestones": [
+        "M02",
+        "M04",
+        "M09"
+      ],
+      "acceptance": "Trace capability through check to exact verified evidence; reject missing, skipped, wrong identity, stale, replayed or conflicting results.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R5": {
+      "milestones": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "acceptance": "Exercise builds and functional requirements including real dependency integration, contract, backend E2E and relevant mutation/property tests.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R6": {
+      "milestones": [
+        "M05",
+        "M06",
+        "M08",
+        "M11"
+      ],
+      "acceptance": "Scope defensive security checks, access controls, supply chain and applicable protections; unresolved critical findings block.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R7": {
+      "milestones": [
+        "M03",
+        "M08",
+        "M09"
+      ],
+      "acceptance": "Measure approved workloads, recovery and observability against SLO/RTO/RPO with external limits and teardown.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R8": {
+      "milestones": [
+        "M07"
+      ],
+      "acceptance": "Use native accessibility rules, real browser/device evidence and visual tests; declare manual limits.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R9": {
+      "milestones": [
+        "M02",
+        "M09",
+        "M11"
+      ],
+      "acceptance": "Track specialist/external gates and keep target readiness separate from owner deployment authority.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R10": {
+      "milestones": [
+        "M10"
+      ],
+      "acceptance": "Benchmark on known labelled controls and real held-out projects with error rates, cost, scope and repeatability.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R11": {
+      "milestones": [
+        "M01",
+        "M02",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "acceptance": "Map independent owner-approved expected outcomes and requirements to oracle-backed checks.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R12": {
+      "milestones": [
+        "M00",
+        "M10",
+        "M11"
+      ],
+      "acceptance": "Keep versioned research, evidence, docs, checkpoints and status across sessions.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R13": {
+      "milestones": [
+        "M11"
+      ],
+      "acceptance": "Verify reproducible onboarding, install/update/backup/restore and stable CLI/API/MCP.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R14": {
+      "milestones": [
+        "M03",
+        "M04",
+        "M11"
+      ],
+      "acceptance": "Verify authenticated tenant/job scope, quotas, audit, redaction and retention.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R15": {
+      "milestones": [
+        "M09"
+      ],
+      "acceptance": "Verify retries, idempotency, recovery, cancellation and persisted state.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R16": {
+      "milestones": [
+        "M10"
+      ],
+      "acceptance": "Run independent held-out benchmarks with false qualification safety controls.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R17": {
+      "milestones": [
+        "M10"
+      ],
+      "acceptance": "Run a pre-registered paired developer/agent study with measured quality, effort, latency, tokens and cost.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "R18": {
+      "milestones": [
+        "M00",
+        "M11"
+      ],
+      "acceptance": "Independently reproduce product acceptance from clean installation and verify complete traceability.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G1": {
+      "milestones": [
+        "M03"
+      ],
+      "acceptance": "Approve and qualify an isolation backend per execution profile.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G2": {
+      "milestones": [
+        "M02",
+        "M03"
+      ],
+      "acceptance": "Verify the admission schema and allowlist reject invalid input before dispatch.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G3": {
+      "milestones": [
+        "M01",
+        "M03",
+        "M05"
+      ],
+      "acceptance": "Independently verify exact source and executable provenance.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G4": {
+      "milestones": [
+        "M03"
+      ],
+      "acceptance": "Verify resource limits and absence of unauthorized network/credentials externally.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G5": {
+      "milestones": [
+        "M04"
+      ],
+      "acceptance": "Verify raw artifacts, independent issuer, redaction and durable replay rejection.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G6": {
+      "milestones": [
+        "M05"
+      ],
+      "acceptance": "Exercise actual pinned defensive static tool with clean/fault/error controls.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G7": {
+      "milestones": [
+        "M03",
+        "M09"
+      ],
+      "acceptance": "Independently observe normal, timeout and cancellation teardown and prevent reuse after failure.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    },
+    "G8": {
+      "milestones": [
+        "M03",
+        "M10"
+      ],
+      "acceptance": "Repeat admissible cold jobs and measure classification, runtime and costs.",
+      "scope": "Declared V1.0 profile where applicable",
+      "status": "OPEN",
+      "evidence_rule": "Inherit actual scoped results and blockers from linked milestone records. A linked record does not close this requirement."
+    }
+  },
+  "research_traceability": {
+    "normative_workstreams": {
+      "R01": [
+        "M01",
+        "M10"
+      ],
+      "R02": [
+        "M02"
+      ],
+      "R03": [
+        "M03"
+      ],
+      "R04": [
+        "M04"
+      ],
+      "R05": [
+        "M05"
+      ],
+      "R06": [
+        "M05",
+        "M06",
+        "M08",
+        "M10"
+      ],
+      "R07": [
+        "M07"
+      ],
+      "R08": [
+        "M06",
+        "M08"
+      ],
+      "R09": [
+        "M08"
+      ],
+      "R10": [
+        "M09",
+        "M11"
+      ],
+      "R11": [
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "R12": [
+        "M10"
+      ],
+      "R13": [
+        "M10"
+      ]
+    },
+    "historical_numbering_note": "Research workstream IDs are independent of system requirement IDs. The historical research-map table uses different labels from the normative workstreams.",
+    "historical_workstreams": {
+      "R01": [
+        "M01",
+        "M10"
+      ],
+      "R02": [
+        "M02"
+      ],
+      "R03": [
+        "M03"
+      ],
+      "R04": [
+        "M04"
+      ],
+      "R05": [
+        "M05"
+      ],
+      "R06": [
+        "M06"
+      ],
+      "R07": [
+        "M07"
+      ],
+      "R08": [
+        "M05",
+        "M08"
+      ],
+      "R09": [
+        "M08"
+      ],
+      "R10": [
+        "M05",
+        "M10"
+      ],
+      "R11": [
+        "M09",
+        "M11"
+      ],
+      "R12": [
+        "M10"
+      ],
+      "R13": [
+        "M10"
+      ],
+      "R14": [
+        "M02",
+        "M06",
+        "M07",
+        "M11"
+      ]
+    }
+  },
+  "blocker_register": [
+    {
+      "id": "B01",
+      "milestones": [
+        "M03",
+        "M07"
+      ],
+      "state": "OPEN",
+      "owner": "Runner owner",
+      "condition": "Approved disposable runner with supported Chromium sandbox and applicable G1–G8 qualification. Cloud shell and GH fixture runs failed Chromium launch. No environment change requested at this checkpoint."
+    },
+    {
+      "id": "B02",
+      "milestones": [
+        "M04",
+        "M09"
+      ],
+      "state": "OPEN",
+      "owner": "Evidence custodian and engineering",
+      "condition": "Independently controlled signer/collector and protected service storage; fixture archive retrieval succeeds via the existing GitHub connector, and reusable intake from n8n still requires an approved read-only identity."
+    },
+    {
+      "id": "B03",
+      "milestones": [
+        "M10",
+        "M11"
+      ],
+      "state": "OPEN",
+      "owner": "Study owner and independent reviewer",
+      "condition": "Approved representative project revisions, independent oracle/custody, registered evaluators and paired task availability after a runnable candidate."
+    }
+  ],
+  "execution_trace": [
+    {
+      "task": "Immutable source inventory",
+      "entry_point": "capability-registry/EXECUTION-FAST-PATH.json",
+      "route_key": "deterministic_repo_work",
+      "trigger": "Compare actual baseline with roadmap",
+      "candidates": [
+        "native Git",
+        "local unittest"
+      ],
+      "selected": "native Git and local unittest",
+      "cost_class": "none",
+      "parallelizable": true,
+      "delegated": false,
+      "reason": "Native Git and deterministic tests answer these source questions directly.",
+      "verification": "Exact tree oracle and eight fixture unit tests."
+    },
+    {
+      "task": "M04 receipt semantics and M10 paired study design",
+      "entry_point": "capability-registry/EXECUTION-FAST-PATH.json",
+      "route_key": "hosted_delegation_roi_gate",
+      "trigger": "At least three independent bounded workstreams and user requested parallel agent work",
+      "candidates": [
+        "deterministic local tools",
+        "bounded Codex reviewers"
+      ],
+      "selected": "Two bounded Codex subtasks with coordinator verification",
+      "cost_class": "included",
+      "parallelizable": true,
+      "delegated": true,
+      "reason": "Native tests can verify receipt behavior, while semantic investigation and study design need separate review and can proceed concurrently with acquisition work.",
+      "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
+    }
+  ],
+  "next_action": "Implement independent versioned policy admission and an immutable plan from approved scope; continue backend-independent M01 discovery, M04 evidence and benign profile controls while B01–B03 remain open."
+}
