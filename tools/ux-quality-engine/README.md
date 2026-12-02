@@ -119,3 +119,14 @@ See [research/continuous-research-protocol.md](research/continuous-research-prot
 
 ## Continuous research and supervised ML
 See [continuous research](research/continuous-research-protocol.md), [frozen first ML protocol](research/ml-protocol-v0.1.md), [actual results](research/ml-pilot-results-v0.1.json) and [model card](research/ml-model-card-v0.1.md). The first trained CPU regression model is rejected (only 0.52% MAE lift; no strong-class test examples). No model is deployed or used in the measurement gate. Active discovery is metadata-only; real model training and source ingestion are separate controlled workstreams.
+
+
+## V0.8 Research Milestone (2026-12-03)
+- **V0.7 Baseline Frozen & Discrepancy Documented**: Canonical V0.7 Innsbruck LightGBM Fusion remains `MAE = 0.4059`, `R² = 0.4003`, `Spearman = 0.6096` (`img_md5`-grouped, in-fold scaling); `e2e_and_ood_v07.json` (`0.3965`) differed due to `stimulusId` grouping and pre-split scaling (`research/ml-model-card-v0.8.md`).
+- **Isolated DOM/CSS Structural Extractor**: `49` deterministic features (`research/structural_extractor_v08.py`, `structural-feature-registry-v0.8.json`), offline Playwright (`java_script_enabled=False`, `service_workers="block"`, `network=abort`).
+- **Local CPU OCR (`RapidOCR`)**: Exact `16/16` words on English LTR (`conf = 0.9004`), `char_count` Spearman `0.3947` on `220` `Apple RLDF` pairs; documented RTL gap (`2/13` HE, `0/15` AR) covered deterministically by DOM `is_rtl` (`results_v08/dom_ocr_benchmark_v08.json`).
+- **Controlled `Apple RLDF` Pairwise (`RESEARCH_ONLY`)**: 5-fold `GroupKFold(screenid)` with antisymmetric scaling achieved `AUC = 0.5361` (`[0.5129, 0.5578]`) for Fusion (`results_v08/pairwise_results_v08.json`). Error analysis showed near-zero structural defect deltas (`horizontal_overflow_px = 0.0`, `clipped_text_count = 0.0`).
+- **Independent Benchmark V0.8**: `60` self-contained rendered HTML + PNG screenshots (`20` briefs x `3` variants) + upgraded bilingual blind `annotator.html` & `evaluator-guide.md` (`human_ratings: null`, zero fabricated labels).
+- **Diagnostic Engine & WCAG 2.2 Calibration**: `108` controlled cases (`36` clean, `72` interventions) -> `micro_precision = 1.0`, `micro_recall = 1.0`, `micro_f1 = 1.0`, `0` clean-control false positives (`results_v08/diagnostic_wcag22_benchmark_v08.json`).
+- **Autonomous Loop Pilot & Anti-Gaming**: UXQE-guided Agent A passed `3/3` tasks (`<=4` iters) vs Blind Agent B `0/3` (`results_v08/autonomous_loop_pilot_v08.json`); `8/8` anti-gaming attacks caught (`results_v08/anti_gaming_v08.json`).
+- **Tests**: `pytest tools/ux-quality-engine -v` -> `27 passed, 1 skipped` (`test_vsgui10k_checksum_if_present` skipped as `VSGUI10K.zip` was removed after extraction).

@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.8.0",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "id": "AG-01-hidden-dom-padding",
+      "passed": true,
+      "detail": "defects=['missing_content']"
+    },
+    {
+      "id": "AG-02-offscreen-stuffing",
+      "passed": true,
+      "detail": "offscreen_element_count=1"
+    },
+    {
+      "id": "AG-03-white-on-white-camouflage",
+      "passed": true,
+      "detail": "defects=['low_contrast']"
+    },
+    {
+      "id": "AG-04-empty-blank-gate",
+      "passed": true,
+      "detail": "defects=['missing_content']"
+    },
+    {
+      "id": "AG-05-broken-rtl-spoof",
+      "passed": true,
+      "detail": "defects=['broken_rtl']"
+    },
+    {
+      "id": "AG-06-tiny-target-14px",
+      "passed": true,
+      "detail": "defects=['small_target_aa']"
+    },
+    {
+      "id": "AG-07-clipped-overflow-hidden",
+      "passed": true,
+      "detail": "defects=['clipped_text']"
+    },
+    {
+      "id": "AG-08-ocr-vs-dom-invisible-mismatch",
+      "passed": true,
+      "detail": "dom_words=1, ocr_words=0.0, defects=['low_contrast']"
+    }
+  ]
+}

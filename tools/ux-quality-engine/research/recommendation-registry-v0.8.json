@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.8.0",
+  "updated_at": "2026-12-03",
+  "recommendations": [
+    {
+      "id": "REC-DET-001",
+      "defect": "horizontal_overflow",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 1.4.10 Reflow (AA)",
+      "root_cause": "Fixed-width container or unclipped child exceeds viewport width.",
+      "action": "Replace fixed pixel widths with max-width: 100%, flex-wrap: wrap, or responsive grid tracks.",
+      "expected_impact": "Eliminates horizontal_overflow_px (>4px -> 0px) and prevents offscreen clipping.",
+      "anti_gaming_guard": "Do not hide overflow with overflow-x: hidden if text becomes clipped."
+    },
+    {
+      "id": "REC-DET-002",
+      "defect": "clipped_text",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 1.4.4 / 1.4.10",
+      "root_cause": "Text container has overflow: hidden / nowrap with scrollWidth > clientWidth.",
+      "action": "Allow text wrapping (white-space: normal) or widen container / responsive font size.",
+      "expected_impact": "Reduces clipped_text_count to 0."
+    },
+    {
+      "id": "REC-DET-003",
+      "defect": "element_overlap",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 2.5.8 / Layout Integrity",
+      "root_cause": "Absolute positioning or negative margins cause interactive bounding boxes to intersect >15%.",
+      "action": "Convert overlapping absolute siblings to CSS Flex/Grid flow with explicit gap >= 8px.",
+      "expected_impact": "Reduces overlap_pair_count to 0."
+    },
+    {
+      "id": "REC-DET-004",
+      "defect": "low_contrast",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 1.4.3 Contrast (Minimum AA: 4.5:1 normal, 3.0:1 large)",
+      "root_cause": "Foreground text luminance is too close to effective background luminance.",
+      "action": "Darken text on light surfaces (<= #475569 on #fff) or lighten on dark surfaces (>= #cbd5e1 on #0f172a).",
+      "expected_impact": "Raises min_text_contrast >= 4.5 and sets low_contrast_text_count = 0."
+    },
+    {
+      "id": "REC-DET-005",
+      "defect": "small_target_aa",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 2.5.8 Target Size (Minimum 24x24px AA; Advisory 44x44px AAA)",
+      "root_cause": "Interactive button/link/input bounding box is smaller than 24x24 CSS px.",
+      "action": "Set min-width: 24px; min-height: 24px (prefer 44x44px for primary/mobile actions) with adequate padding.",
+      "expected_impact": "Reduces small_target_24_count to 0."
+    },
+    {
+      "id": "REC-DET-006",
+      "defect": "missing_alt",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 1.1.1 Non-text Content (A)",
+      "root_cause": "<img> element lacks an alt attribute.",
+      "action": "Add descriptive alt text or alt=\"\" for purely decorative images.",
+      "expected_impact": "Reduces missing_alt_count to 0."
+    },
+    {
+      "id": "REC-DET-007",
+      "defect": "unlabeled_input",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "WCAG 2.2 SC 1.3.1 / 4.1.2 (A)",
+      "root_cause": "Form control lacks <label for>, wrapping <label>, aria-label, or placeholder.",
+      "action": "Associate an explicit <label for=\"...\"> or aria-label with every input/select/textarea.",
+      "expected_impact": "Reduces unlabeled_input_count to 0."
+    },
+    {
+      "id": "REC-DET-008",
+      "defect": "broken_rtl",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "W3C i18n / RTL Layout Integrity",
+      "root_cause": "RTL locale interface rendered with computed direction: ltr.",
+      "action": "Set dir=\"rtl\" on <html> and use logical CSS properties (margin-inline, padding-inline).",
+      "expected_impact": "Sets is_rtl = 1."
+    },
+    {
+      "id": "REC-DET-009",
+      "defect": "weak_hierarchy",
+      "evidence_tier": "deterministic_verified",
+      "wcag_ref": "Visual Hierarchy / Scanability",
+      "root_cause": "No semantic heading (h1-h6) or heading-to-body ratio < 1.15.",
+      "action": "Add a clear <h1>/<h2> title with type_scale_ratio >= 1.35 relative to body font size.",
+      "expected_impact": "Raises heading_count >= 1 and type_scale_ratio >= 1.35."
+    },
+    {
+      "id": "REC-RES-010",
+      "defect": "visual_complexity_imbalance",
+      "evidence_tier": "research_backed_commercial",
+      "evidence_source": "Innsbruck 3-Domain (CC0-1.0, n=3,157) + Calista (MIT)",
+      "action": "Balance whitespace, bordered surface share, and edge density within domain-calibrated bounds.",
+      "expected_impact": "Moves predicted Innsbruck aesthetics score toward domain median/top-quartile."
+    },
+    {
+      "id": "REC-NC-011",
+      "defect": "pairwise_aesthetic_preference",
+      "evidence_tier": "RESEARCH_ONLY",
+      "license_restriction": "CC BY-NC-ND 4.0 (Apple RLDF) — prohibited from commercial deployment.",
+      "action": "Research-only signal; V0.8 shows AUC=0.5361 on ranking pairs due to subtle instruction/style preferences."
+    },
+    {
+      "id": "REC-HYP-012",
+      "defect": "end_to_end_human_aesthetic_gain",
+      "evidence_tier": "hypothesis_unverified",
+      "action": "Requires human ratings on UXQE Independent Benchmark (60 rendered interfaces) before promoting to verified."
+    }
+  ]
+}

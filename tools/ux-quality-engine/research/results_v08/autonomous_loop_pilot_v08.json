@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.8.0",
+  "simulation_note": "Deterministic engineering pilot (zero LLM calls in measurement or patching); validates closed-loop defect resolution vs blind baseline.",
+  "tasks_total": 3,
+  "agent_a_pass_count": 3,
+  "agent_b_pass_count": 0,
+  "results": [
+    {
+      "task_id": "LOOP-01-SAAS-OVERFLOW-CONTRAST",
+      "initial_defects": [
+        "horizontal_overflow",
+        "low_contrast",
+        "small_target_aa",
+        "weak_hierarchy"
+      ],
+      "agent_a_uxqe_guided": {
+        "iterations_used": 1,
+        "final_defects": [],
+        "gate_passed": true,
+        "history": [
+          {
+            "iter": 0,
+            "defect_count": 4,
+            "defects": [
+              "horizontal_overflow",
+              "low_contrast",
+              "small_target_aa",
+              "weak_hierarchy"
+            ]
+          },
+          {
+            "iter": 1,
+            "defect_count": 0,
+            "defects": []
+          }
+        ]
+      },
+      "agent_b_blind_baseline": {
+        "final_defects": [
+          "horizontal_overflow",
+          "low_contrast",
+          "small_target_aa",
+          "weak_hierarchy"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "task_id": "LOOP-02-HE-RTL-FORM",
+      "initial_defects": [
+        "broken_rtl",
+        "clipped_text",
+        "missing_alt",
+        "small_target_aa",
+        "unlabeled_input"
+      ],
+      "agent_a_uxqe_guided": {
+        "iterations_used": 1,
+        "final_defects": [],
+        "gate_passed": true,
+        "history": [
+          {
+            "iter": 0,
+            "defect_count": 5,
+            "defects": [
+              "broken_rtl",
+              "clipped_text",
+              "missing_alt",
+              "small_target_aa",
+              "unlabeled_input"
+            ]
+          },
+          {
+            "iter": 1,
+            "defect_count": 0,
+            "defects": []
+          }
+        ]
+      },
+      "agent_b_blind_baseline": {
+        "final_defects": [
+          "broken_rtl",
+          "clipped_text",
+          "missing_alt",
+          "small_target_aa",
+          "unlabeled_input"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "task_id": "LOOP-03-MODAL-OVERLAP",
+      "initial_defects": [
+        "element_overlap"
+      ],
+      "agent_a_uxqe_guided": {
+        "iterations_used": 1,
+        "final_defects": [],
+        "gate_passed": true,
+        "history": [
+          {
+            "iter": 0,
+            "defect_count": 1,
+            "defects": [
+              "element_overlap"
+            ]
+          },
+          {
+            "iter": 1,
+            "defect_count": 0,
+            "defects": []
+          }
+        ]
+      },
+      "agent_b_blind_baseline": {
+        "final_defects": [
+          "element_overlap"
+        ],
+        "gate_passed": false
+      }
+    }
+  ]
+}
