@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.4 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.5 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -50,3 +50,6 @@ G5 partial, local fixture only: actual compiler result bytes verified by SHA-256
 
 ## V0.8 qualification record
 G1/G3/G6 partial: actual GitHub-hosted ubuntu-24.04 standard runner on public research branch; approved fixture harness only. Pinned official Gitleaks v8.30.1 archive SHA-256 matched, binary SHA-256/version recorded; 4/4 native scanner controls, 14/14 result normalization tests, 35/35 previous Python regressions, run 46973405834. No target checkout execution, no real secrets, no production credentials supplied; read-only repository permissions, persist-credentials:false. CI runner is not a qualified general execution sandbox. No enforced network deny, hard CPU/memory/filesystem quotas, independent collector, teardown probe or externally protected evidence keys. Temporary fixture directory and timeouts do not prove those boundaries. Artifact provider digest not independently rehashed. G2 fixture-only; G4/G5/G7/G8 open for production scope. See [evidence](../../tools/engineering-verification/evidence/v0.8-gitleaks-fixture-ci.json) and [workflow](../../.github/workflows/verification-fixture-ci.yml).
+
+## V0.9 qualification record
+G5 partial: exact GitHub run/attempt/repository/commit/job/step/artifact metadata validated in n8n, 26/26 fixed contract cases and successful live read-only intake. Independent local download and byte hash verification of actual fixture archive, exact canonical member summary against prior job log, 13/13 archive verifier tests. No extraction. The local verifier is not connected to n8n; live workflow correctly reports artifact_bytes_verified=false. No independent signed runner attestation, generalized authorized dispatch, integrated replay ledger or full raw scanner report custody. G1/G3/G6 fixture scope only, G2 synthetic only, G4/G7/G8 unqualified. All outputs NO_GO and no release authority. [Evidence](../../tools/engineering-verification/evidence/v0.9-ci-ingestion.json).
