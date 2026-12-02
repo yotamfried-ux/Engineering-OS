@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.2 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.3 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -44,3 +44,6 @@ Runner backend/host capacity and cost; tool distribution and version pinning; id
 ## V0.6 qualification record
 G2 partial: fixed-fixture manual admission broker 28/28; deny arbitrary fields, wrong target/policy/adapter/approval and invalid limits. Positive case is SIMULATED_ADMISSION only, no actual dispatch. Fixed clock/approval/digests are synthetic and replay is not enforced. Source: [broker snapshot](../../tools/engineering-verification/runner-broker/qualification-snapshot.json).
 G6 exploratory: native CPython compilation adapter 11/11 fixture tests in separate local working environment, not an approved runner backend or production scanner. Input bytes limited and hashed; no bytecode executed; no raw source/error text returned. Actual resource isolation, timeout, artifact signatures, supervisor and teardown not qualified. G1/G3/G4/G5/G7/G8 remain open; G6 proper static security-tool controls pending. No target code execution authorized. No provisioned runner or cost approved. [Adapter](../../tools/engineering-verification/fixture-syntax/syntax_adapter.py).
+
+## V0.7 qualification record
+G5 partial, local fixture only: actual compiler result bytes verified by SHA-256, HMAC-SHA256 receipt with fixed test key and exact expected bindings, freshness and strict output semantics; SQLite atomic unique consumption across calls, new receipt IDs and concurrent requests. 24/24 receipt tests, 11/11 compiler regressions. The expected context and signing key are test harness inputs, not separately protected authority; local ledger can be tampered with or reset by its host, no failover or multi-host protection. No independent evidence issuer, raw external scanner artifact or production runner. G5 remains unqualified for production. See [verifier](../../tools/engineering-verification/fixture-syntax/receipt.py) and [tests](../../tools/engineering-verification/fixture-syntax/test_receipt.py). G1/G3/G4/G7/G8 still open, G2/G6 fixture scope only; no target execution authorized.
