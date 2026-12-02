@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "ea5fcdc2286418f92a3de48f1936c300ab1baaef",
+  "api": {
+    "scope": "Live loopback WSGI fixture with separate token fingerprints and the research SQLite store. No self-hosted n8n network connection or deployed service.",
+    "routes": [
+      "POST /v1/plans/{request_id}",
+      "GET /v1/plans/{request_id}"
+    ],
+    "red": "API fixture import failed before the endpoint module existed.",
+    "cases": 5,
+    "controls": [
+      "Missing or wrong bearer credential",
+      "Signed submission and identical retry",
+      "Different tenant receives 404",
+      "Conflicting request preserves original",
+      "Caller cannot supply tenant, mirror, policy or command",
+      "Malformed base64, duplicate fields, oversized request, invalid signature, invalid route and method"
+    ],
+    "independent_observation": "Native curl 8.14.1 reproduced authenticated HTTP POST and GET, unrelated tenant HTTP 404, one SQLite row, and an independently recomputed digest matching the returned draft SHA-256.",
+    "remaining": "Protected initialization of tenant configuration and credential provisioning, operator TLS and quotas, real self-hosted n8n transport, CLI/MCP, lifecycle and readiness results."
+  },
+  "local": {
+    "passed": 181,
+    "previous_suites_retested": 176,
+    "research_api_cases": 5,
+    "tested_sha256": {
+      "research_api.py": "9fe95758caea692c6cb89477d757059abc9e32f18bb7ae30844003aa86374351",
+      "test_research_api.py": "165bd6616fbe8d65de91d0e71a81bd671e6cc1aac0c4ffc4b79429d5a1950b3f"
+    }
+  },
+  "github_actions": {
+    "run_id": 46992064518,
+    "job_id": 143861434646,
+    "conclusion": "success",
+    "contract_counts": {
+      "acquisition": 10,
+      "compiler-receipt": 36,
+      "policy": 10,
+      "planning": 11,
+      "scope-approval": 8,
+      "plan-store": 8,
+      "research-api": 5,
+      "gitleaks-normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15665715909,
+      "zip_sha256": "d7d88ca3471c8861992c7c0fd76330ba11898b7325aa34f0868fb40a0c1a91ac",
+      "zip_size": 931,
+      "member_sha256": "f0316c0cfd5d357fc91bbf326fa07e7e5e27280c6d1f00cedcb2fe0b549bfe33",
+      "member_bytes": 2349
+    }
+  },
+  "release_authorized": false
+}

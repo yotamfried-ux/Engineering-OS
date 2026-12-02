@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 06
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `ea5fcdc2286418f92a3de48f1936c300ab1baaef`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-06.json)
+
+- The research API authenticates bearer credentials and reads or submits only drafts for the associated tenant. Real loopback requests exercised valid signed input, retry/conflict, different-tenant 404, invalid signatures, malformed or oversized input and attempted caller overrides. Native curl matched the saved digest against the SQLite row independently. [API contract](engineering-verification-engine.md#research-plan-http-interface)
+- Passed 181 local tests, 102 exact-revision CI contracts and four native Gitleaks fixture controls. The sanitized scanner archive was independently verified. [Run 46992064518](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46992064518)
+- The self-hosted n8n connection still needs a reproducible protected service launch and an approved route. Runner and browser isolation, tool execution on real authorized projects, and independent acceptance and research remain open.
+
 ## V1.0 continuation checkpoint 05
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `4f7f0dea1c1016c1d4e07d0eb2e4b10327c19871`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-05.json)

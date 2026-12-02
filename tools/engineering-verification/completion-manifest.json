@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "4f7f0dea1c1016c1d4e07d0eb2e4b10327c19871",
+  "latest_verified_implementation_revision": "ea5fcdc2286418f92a3de48f1936c300ab1baaef",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -34,14 +34,16 @@
     "M01-NPM-01": "evidence/v1.0-continuation-03.json",
     "M01-COMPONENT-PLAN-01": "evidence/v1.0-continuation-04.json",
     "M02-SCOPE-APPROVAL-01": "evidence/v1.0-continuation-04.json",
-    "M02-PLAN-STORE-01": "evidence/v1.0-continuation-05.json"
+    "M02-PLAN-STORE-01": "evidence/v1.0-continuation-05.json",
+    "M09-RESEARCH-API-01": "evidence/v1.0-continuation-06.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
     "evidence/v1.0-continuation-02.json": "84c3ac1fcebe1089224d32d7aa0177c45deac283dd8d9b6057e78b4f1d75c3a7",
     "evidence/v1.0-continuation-03.json": "893fc78bc40de5cc94cd9e8defe4421079b6a4d9cbdd0b499bff0830e5cf5701",
     "evidence/v1.0-continuation-04.json": "e777b61734e17c07b44670f6f9876547a9b3ea2d32446869f4c65f8e8be74f99",
-    "evidence/v1.0-continuation-05.json": "5f1753738f0167a2f43bd70122399527860d12b7cf6798358b5c860279f93f2e"
+    "evidence/v1.0-continuation-05.json": "5f1753738f0167a2f43bd70122399527860d12b7cf6798358b5c860279f93f2e",
+    "evidence/v1.0-continuation-06.json": "fd87a0485aa620b3b11fb3f73f8851cd971eaa8bbd84c4e2ab382a21761f21c9"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -62,7 +64,8 @@
     "M01-NPM-01": "Validate exact committed npm manifest objects and scoped direct dependency name extraction, rejecting malformed manifests and keeping specifiers and scripts out of results.",
     "M01-COMPONENT-PLAN-01": "Connect immutable Git metadata and independently declared scope through versioned component classification with real Git fixture controls.",
     "M02-SCOPE-APPROVAL-01": "Verify real domain-separated Ed25519 signatures and reject mutated, expired, revoked, mismatched or outside-scope approvals before choosing a trusted Git mirror.",
-    "M02-PLAN-STORE-01": "Persist a signed-scope NO_GO draft and verify restart, tenant-scoped retries, conflicts under concurrency, revocation and corrupted bytes."
+    "M02-PLAN-STORE-01": "Persist a signed-scope NO_GO draft and verify restart, tenant-scoped retries, conflicts under concurrency, revocation and corrupted bytes.",
+    "M09-RESEARCH-API-01": "Verify trusted-tenant signed research plan submission/read through real local HTTP and confirm DB identity, idempotency, authorization and rejection."
   },
   "milestones": [
     {
@@ -82,7 +85,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -317,7 +320,7 @@
     },
     {
       "id": "M09",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "M01",
         "M02",
@@ -340,11 +343,14 @@
       "deliverable": "Connect self-hosted n8n orchestration, state, findings, report and teardown.",
       "acceptance": "Observe clean, defective and blocked full runs with real adapters, crash/recovery, cancellation, idempotent retries and zero runtime AI.",
       "test_ids": [
-        "M09-ACCEPTANCE"
+        "M09-ACCEPTANCE",
+        "M09-RESEARCH-API-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run.",
-      "evidence": [],
-      "remaining": "Authoritative plan, runner and collector interfaces, deterministic state, structured reports and observed lifecycle.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification.",
+      "evidence": [
+        "evidence/v1.0-continuation-06.json"
+      ],
+      "remaining": "Authoritative plan, runner and collector interfaces, deterministic state, structured reports and observed lifecycle. Trust configuration and approved self-hosted n8n connectivity are still required. No live runner or end-to-end qualification.",
       "blocker_owner": "Engineering"
     },
     {
@@ -840,6 +846,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Implement a tenant-authenticated research submission/status boundary around the plan store with out-of-checkout trust configuration. Use it for a manual self-hosted n8n test after an approved service connection exists.",
+  "next_action": "Provide a reproducible research service launcher with protected startup configuration, then verify the self-hosted n8n connection on an approved private endpoint. Continue runner qualification and CLI/MCP separately.",
   "source_catalog": "source-catalog.json"
 }
