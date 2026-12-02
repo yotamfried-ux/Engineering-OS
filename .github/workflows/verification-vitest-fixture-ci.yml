@@ -1,0 +1,46 @@
+name: Verification Vitest fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-vitest-fixture-ci.yml'
+      - 'tools/engineering-verification/unit-runner/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-vitest-fixture-ci
+  cancel-in-progress: false
+jobs:
+  vitest-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit result contract
+        working-directory: tools/engineering-verification/unit-runner
+        run: python3 -m unittest -v test_vitest_adapter
+      - name: Install exact fixture test framework without lifecycle scripts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eos-vitest"
+          cd "$RUNNER_TEMP/eos-vitest"
+          node --version
+          npm --version
+          printf '%s\n' '{"name":"eos-unit-fixture","version":"1.0.0","private":true,"type":"module","devDependencies":{"vitest":"5.0.4"}}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/vitest --version
+          sha256sum package-lock.json
+      - name: Run functional mutation controls
+        run: python3 tools/engineering-verification/unit-runner/qualify_vitest.py "$RUNNER_TEMP/eos-vitest" "$RUNNER_TEMP/eos-vitest-summary.json"
+      - name: Preserve sanitized results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-vitest-summary
+          path: |
+            ${{ runner.temp }}/eos-vitest-summary.json
+            ${{ runner.temp }}/eos-vitest/package-lock.json
+          if-no-files-found: warn
+          retention-days: 1
