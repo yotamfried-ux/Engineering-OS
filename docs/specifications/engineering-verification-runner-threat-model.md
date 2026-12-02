@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.3 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.4 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -47,3 +47,6 @@ G6 exploratory: native CPython compilation adapter 11/11 fixture tests in separa
 
 ## V0.7 qualification record
 G5 partial, local fixture only: actual compiler result bytes verified by SHA-256, HMAC-SHA256 receipt with fixed test key and exact expected bindings, freshness and strict output semantics; SQLite atomic unique consumption across calls, new receipt IDs and concurrent requests. 24/24 receipt tests, 11/11 compiler regressions. The expected context and signing key are test harness inputs, not separately protected authority; local ledger can be tampered with or reset by its host, no failover or multi-host protection. No independent evidence issuer, raw external scanner artifact or production runner. G5 remains unqualified for production. See [verifier](../../tools/engineering-verification/fixture-syntax/receipt.py) and [tests](../../tools/engineering-verification/fixture-syntax/test_receipt.py). G1/G3/G4/G7/G8 still open, G2/G6 fixture scope only; no target execution authorized.
+
+## V0.8 qualification record
+G1/G3/G6 partial: actual GitHub-hosted ubuntu-24.04 standard runner on public research branch; approved fixture harness only. Pinned official Gitleaks v8.30.1 archive SHA-256 matched, binary SHA-256/version recorded; 4/4 native scanner controls, 14/14 result normalization tests, 35/35 previous Python regressions, run 46973405834. No target checkout execution, no real secrets, no production credentials supplied; read-only repository permissions, persist-credentials:false. CI runner is not a qualified general execution sandbox. No enforced network deny, hard CPU/memory/filesystem quotas, independent collector, teardown probe or externally protected evidence keys. Temporary fixture directory and timeouts do not prove those boundaries. Artifact provider digest not independently rehashed. G2 fixture-only; G4/G5/G7/G8 open for production scope. See [evidence](../../tools/engineering-verification/evidence/v0.8-gitleaks-fixture-ci.json) and [workflow](../../.github/workflows/verification-fixture-ci.yml).
