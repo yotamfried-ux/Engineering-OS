@@ -1,0 +1,134 @@
+{
+  "scope": "initial version-tag pull, observed image digest used in offline container scans",
+  "run_id": 46977777867,
+  "job_id": 143810145995,
+  "revision": "1bd81bb903afffa8a3e85cf219d3314bf082621e",
+  "red_run": 46977646604,
+  "red_failures": 17,
+  "contract_tests": 17,
+  "summary": {
+    "cases": [
+      {
+        "case": "literal-data",
+        "expected_rule_ids": [],
+        "input_sha256": "8b5bb58ae232ea60899d0a12565ecfde78e326f0bc022734e138ce0c5a49aa6b",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "37bef3ee6ae24a68ca087fbef127e6fd5fb9918a210dc8a1286376153b018849",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "dynamic-evaluation",
+        "expected_rule_ids": [
+          "eos-fixture-eval"
+        ],
+        "input_sha256": "01628b14fb6f9503e275f2cc2ffef408dd2a5d1e0bd73bacb4516afaf2fc84ff",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "e82af40a8b498b759b35d092f53a9ce261b67f035a3cf18cc1d281368fdaed51",
+          "rule_ids": [
+            "eos-fixture-eval"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "case": "shell-disabled",
+        "expected_rule_ids": [],
+        "input_sha256": "55c3da2159aa752e4ba257684150ee368cfc92d184da088f09544681ec7d3c88",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "58adbdf8d0c3cd216dd3b2b0e1a81aa9171ea8946b7ff7ef5bebb86e1bb836f5",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "shell-enabled",
+        "expected_rule_ids": [
+          "eos-fixture-shell"
+        ],
+        "input_sha256": "7a5e93e56dcccaccd212e6085347829e3fedd07689abb1ca603a9ec5a05b0418",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "6e6d4e4aca24cebd74145b0070bee3d5fc621e65ab26ef8f537f00ca0fe75811",
+          "rule_ids": [
+            "eos-fixture-shell"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "case": "sha256",
+        "expected_rule_ids": [],
+        "input_sha256": "11ffbbea53ee892169830f2faf51313e504ef0fff00df331d9fa44e12b264278",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "63b503076e90255ac0b1089540023071b1bb01a09167aa51f2ab7326188d9d38",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "weak-hash",
+        "expected_rule_ids": [
+          "eos-fixture-md5"
+        ],
+        "input_sha256": "9af3a073ae9301c82b214db8c1f282e4a541efca9c0b9c4e8b8a29aacaa50647",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "5a80e2a9fdbe9d9d6c9d7b4c1a53cf9ec89fc744af9ffc210aeff689f26bb9b3",
+          "rule_ids": [
+            "eos-fixture-md5"
+          ],
+          "status": "FAIL"
+        }
+      }
+    ],
+    "image": "semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062",
+    "passed": 6,
+    "release_authorized": false,
+    "revision": "1bd81bb903afffa8a3e85cf219d3314bf082621e",
+    "rules_sha256": "d2cbeeabd7f1cc5de8057b82993007e2194f8eb1e6da0f8fa519812662d09069",
+    "run_id": "46977777867",
+    "scope": "six self-authored code fixtures; three local rules; not comprehensive SAST",
+    "tool": "semgrep",
+    "total": 6,
+    "version": "1.187.0"
+  },
+  "artifact": [
+    {
+      "id": 15656819160,
+      "digest": "sha256:c765a8986e881fae2f240afaa7df1e440579d827dad4cd78f3101ccde45c8e6e",
+      "size": 1240,
+      "independently_downloaded": false
+    }
+  ],
+  "release_authorized": false
+}
