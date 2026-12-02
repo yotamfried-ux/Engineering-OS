@@ -1,0 +1,154 @@
+{
+  "scope": "self-authored booking logic fixtures only",
+  "run_id": 46979301264,
+  "job_id": 143815533352,
+  "revision": "dd83c51750b21fe0d295780fb048eca2f1642800",
+  "conclusion": "success",
+  "red": {
+    "run_id": 46978917802,
+    "failures": 21,
+    "reason": "NOT_IMPLEMENTED"
+  },
+  "integration_failures": [
+    {
+      "run_id": 46979065012,
+      "reason": "npm edgesOut crash; 21 contract tests passed"
+    },
+    {
+      "run_id": 46979204488,
+      "reason": "missing Vite peer; five ERROR results; no assertion execution"
+    }
+  ],
+  "contract_tests": {
+    "passed": 21,
+    "total": 21
+  },
+  "summary": {
+    "cases": [
+      {
+        "case": "baseline",
+        "expected": "PASS",
+        "expected_failed_tests": [],
+        "matched": true,
+        "result": {
+          "executed": 3,
+          "exit_code": 0,
+          "failed_tests": [],
+          "reason": "ALL_EXPECTED_TESTS_PASSED",
+          "release_authorized": false,
+          "report_sha256": "a62740d6abd0547f9d66fd77ec69694cdb2f8951eeb0f82b5053eb1cd2876c11",
+          "status": "PASS"
+        },
+        "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+        "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+      },
+      {
+        "case": "overlap-mutant",
+        "expected": "FAIL",
+        "expected_failed_tests": [
+          "rejects overlapping slot"
+        ],
+        "matched": true,
+        "result": {
+          "executed": 3,
+          "exit_code": 1,
+          "failed_tests": [
+            "rejects overlapping slot"
+          ],
+          "reason": "ASSERTION_FAILURE",
+          "release_authorized": false,
+          "report_sha256": "30471b960e01cdbb841ec721d304a3d57a1c311f27560f5f53554062db9bd4f1",
+          "status": "FAIL"
+        },
+        "source_sha256": "9e034bb0a5ce8072357d6f0918af70a6d9b51d2eaa15f6594a71785fa459a994",
+        "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+      },
+      {
+        "case": "duration-mutant",
+        "expected": "FAIL",
+        "expected_failed_tests": [
+          "rejects invalid duration"
+        ],
+        "matched": true,
+        "result": {
+          "executed": 3,
+          "exit_code": 1,
+          "failed_tests": [
+            "rejects invalid duration"
+          ],
+          "reason": "ASSERTION_FAILURE",
+          "release_authorized": false,
+          "report_sha256": "b07f5b5bc8194b37db7b57bc9635b9eea8ed8364ad69b568b96a2d4769b003cc",
+          "status": "FAIL"
+        },
+        "source_sha256": "7284dc0f6d64ce30d5f965ccfafa06ccb86fecfe4b6713ae27d012833e4754a6",
+        "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+      },
+      {
+        "case": "skipped-assertion",
+        "expected": "BLOCKED",
+        "expected_failed_tests": [],
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "reason": "INCOMPLETE_EXECUTION",
+          "release_authorized": false,
+          "status": "BLOCKED"
+        },
+        "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+        "test_sha256": "61e06dbbcbc1ad4cba662cd4872f374fb8e5430cc13002090ca3d2abcf9ecefe"
+      },
+      {
+        "case": "missing-assertion",
+        "expected": "BLOCKED",
+        "expected_failed_tests": [],
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "reason": "TEST_COVERAGE",
+          "release_authorized": false,
+          "status": "BLOCKED"
+        },
+        "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+        "test_sha256": "2c505ae7053037009ae4aeee9cbb9eed35167bcf7297522a861ffa232180d50e"
+      }
+    ],
+    "lock_sha256": "46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181",
+    "passed": 5,
+    "release_authorized": false,
+    "revision": "dd83c51750b21fe0d295780fb048eca2f1642800",
+    "run_id": "46979301264",
+    "scope": "self-authored unit-test fixtures; not target project testing",
+    "tool": "vitest",
+    "total": 5,
+    "version": "vitest/5.0.4 linux-x64 node-v22.23.5"
+  },
+  "artifact": [
+    {
+      "id": 15659550607,
+      "digest": "sha256:1b295360e77ecd38e492d68ee1a02e24ebe704a05a8adbc28de5254d5f3b3274",
+      "size": 9482,
+      "independently_downloaded": false
+    }
+  ],
+  "regression": {
+    "n8n_contracts": 144,
+    "executions": [
+      "65221",
+      "65222",
+      "65223",
+      "65224",
+      "65225",
+      "65226"
+    ],
+    "other_suites_not_rerun": true
+  },
+  "limits": [
+    "Vitest 5.0.4 and Vite 8.0.10 fixed; transitive lock generated per CI run, hash recorded, not yet committed",
+    "npm lifecycle scripts disabled; no independently enforced network deny/resource limits for Vitest process",
+    "self-authored fixtures, not Tori or other target code",
+    "only two selected mutations; not general mutation score",
+    "no independent artifact custody or automatic n8n dispatch"
+  ],
+  "release_authorized": false
+}
