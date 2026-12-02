@@ -1,0 +1,72 @@
+{
+  "expected": {
+    "approval_issuer": "owner-1",
+    "approval_ref": "scope-1",
+    "approval_sha256": "b0827339611b92916cb16d7498b29865fdc8a0827ce5c11619f64584aa1318fc",
+    "check_ids": [
+      ".:review"
+    ],
+    "policy_sha256": "75f4ce2d7a69f972b0ebbcec5af50a554aead81cd1940a445289575fb440cbb8",
+    "profile": "research",
+    "risk_tier": "default",
+    "scope": {
+      ".": [
+        "node"
+      ]
+    },
+    "target": {
+      "commit": "1e6282d20080fbd8a439b26779f71aabf52d5b47",
+      "repository": "example/fixture",
+      "tree": "3891d6e194bfb639b855605c7e1e8845fb971412"
+    }
+  },
+  "request": {
+    "approval": "eyJhcHByb3ZhbCI6eyJhcHByb3ZhbF9yZWYiOiJzY29wZS0xIiwiY29tbWl0IjoiMWU2MjgyZDIwMDgwZmJkOGE0MzliMjY3NzlmNzFhYWJmNTJkNWI0NyIsInBvbGljeV9zaGEyNTYiOiI3NWY0Y2UyZDdhNjlmOTcyYjBlYmJjZWM1YWY1MGE1NTRhZWFkODFjZDE5NDBhNDQ1Mjg5NTc1ZmI0NDBjYmI4IiwicHJvZmlsZSI6InJlc2VhcmNoIiwicmVwb3NpdG9yeSI6ImV4YW1wbGUvZml4dHVyZSIsInJpc2tfdGllciI6ImRlZmF1bHQiLCJzY29wZSI6eyIuIjpbIm5vZGUiXX0sInRyZWUiOiIzODkxZDZlMTk0YmZiNjM5Yjg1NTYwNWM3ZTFlODg0NWZiOTcxNDEyIn0sImV4cGlyZXNfYXQiOjIxMDAsImtleV9pZCI6Im93bmVyLTEiLCJub3RfYmVmb3JlIjoxOTAwLCJzY2hlbWFfdmVyc2lvbiI6MX0=",
+    "request_id": "offline-fixture",
+    "signature": "C3CcHbxPkBkrksRri03InmptXwl3c+bmugeUJ6yxWubcy7L918lsvxeCoLIwt/6SAaCNmZVm/YS/oiNBdXWOBw=="
+  },
+  "response": {
+    "body": {
+      "plan": {
+        "approval_issuer": "owner-1",
+        "approval_ref": "scope-1",
+        "approval_sha256": "b0827339611b92916cb16d7498b29865fdc8a0827ce5c11619f64584aa1318fc",
+        "checks": [
+          {
+            "check_id": "review",
+            "component": ".",
+            "critical": true,
+            "mode": "manual",
+            "plan_check_id": ".:review",
+            "required_evidence": [
+              "review"
+            ],
+            "status": "NOT_TESTED"
+          }
+        ],
+        "decision": "NO_GO",
+        "discovery_version": 1,
+        "execution_authorized": false,
+        "inventory_sha256": "95324a3c54c858b07dd72cca9e3b72721a76f58389f46844b0c88880c914c3ea",
+        "policy_sha256": "75f4ce2d7a69f972b0ebbcec5af50a554aead81cd1940a445289575fb440cbb8",
+        "policy_version": "1",
+        "profile": "research",
+        "release_authorized": false,
+        "risk_tier": "default",
+        "schema_version": 1,
+        "scope": {
+          ".": [
+            "node"
+          ]
+        },
+        "target": {
+          "commit": "1e6282d20080fbd8a439b26779f71aabf52d5b47",
+          "repository": "example/fixture",
+          "tree": "3891d6e194bfb639b855605c7e1e8845fb971412"
+        }
+      },
+      "sha256": "76c077bbb1fc44b8b2627820abdc7c99dda1914734118c754fc3730ed1e443b2"
+    },
+    "statusCode": 200
+  }
+}
