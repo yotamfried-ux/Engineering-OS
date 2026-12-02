@@ -1,0 +1,60 @@
+name: Verification runner boundary fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-runner-boundary-ci.yml'
+      - 'tools/engineering-verification/runner-boundary/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-runner-boundary-ci
+  cancel-in-progress: false
+jobs:
+  boundary-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire pinned image
+        run: docker pull mcr.microsoft.com/playwright/python@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+      - name: Observe actual fixture isolation and bounded cleanup
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='mcr.microsoft.com/playwright/python@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1'
+          output="$RUNNER_TEMP/eos-boundary"
+          mkdir -p "$output" "$RUNNER_TEMP/eos-host-canary"
+          printf '%s' 'fixture-only' > "$RUNNER_TEMP/eos-host-canary/marker"
+          export EOS_HOST_SENTINEL=fixture-only
+          first="eos-boundary-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          second="$first-timeout"
+          trap 'docker rm -f "$first" "$second" >/dev/null 2>&1 || true' EXIT
+          opts=(--init --network none --user pwuser --cap-drop ALL --security-opt no-new-privileges --read-only --memory 2g --cpus 2 --pids-limit 256 --shm-size 256m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1 --mount "type=bind,source=$GITHUB_WORKSPACE/tools/engineering-verification/runner-boundary,target=/fixture,readonly")
+          docker create --name "$first" "${opts[@]}" "$image" python /fixture/fixture_probe.py >/dev/null
+          docker inspect "$first" | python3 -c 'import json,sys; h=json.load(sys.stdin)[0]["HostConfig"]; checks={"network_none":h["NetworkMode"]=="none","read_only_root":h["ReadonlyRootfs"] is True,"not_privileged":h["Privileged"] is False,"cpu_limit":h["NanoCpus"]==2000000000,"memory_limit":h["Memory"]==2147483648,"pids_limit":h["PidsLimit"]==256,"cap_drop_all":"ALL" in h["CapDrop"],"no_new_privileges":any(x.startswith("no-new-privileges") for x in h["SecurityOpt"]),"no_extra_bind":len(h["Mounts"])==1 and h["Mounts"][0]["Target"]=="/fixture" and h["Mounts"][0]["ReadOnly"] is True}; print(json.dumps(checks,sort_keys=True)); sys.exit(not all(checks.values()))' | tee "$output/host-config.json"
+          (ulimit -f 2048; timeout --kill-after=2s 20s docker start -a "$first") | tee "$output/runtime.json"
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$first")" = 0
+          docker rm "$first" >/dev/null
+          ! docker inspect "$first" >/dev/null 2>&1
+          docker create --name "$second" "${opts[@]}" "$image" python /fixture/fixture_probe.py timeout-control >/dev/null
+          set +e
+          (ulimit -f 2048; timeout --kill-after=2s 5s docker start -a "$second") > "$output/timeout.txt" 2>&1
+          rc=$?
+          set -e
+          cat "$output/timeout.txt"
+          test "$rc" = 124
+          grep -q '^TIMEOUT_CONTROL_STARTED$' "$output/timeout.txt"
+          docker rm -f "$second" >/dev/null
+          ! docker inspect "$second" >/dev/null 2>&1
+          printf '%s\n' '{"normal_container_removed":true,"timeout_observed":true,"timeout_container_removed":true,"release_authorized":false}' | tee "$output/cleanup.json"
+      - name: Preserve observed fixture evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-runner-boundary-fixture
+          path: ${{ runner.temp }}/eos-boundary/
+          if-no-files-found: warn
+          retention-days: 1
