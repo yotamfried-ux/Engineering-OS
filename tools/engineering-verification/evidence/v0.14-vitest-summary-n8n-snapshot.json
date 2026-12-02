@@ -1,0 +1,256 @@
+{
+  "schema": "eos-n8n-research-snapshot-v1",
+  "workflow_id": "Ko4tyLAFLLFkrbLG",
+  "name": "[DRAFT] EOS Engineering Verification — Vitest verified summary intake",
+  "active": false,
+  "version_id": "194fe5e0-a42b-4166-8401-e4126eb5526f",
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60,
+    "saveManualExecutions": true
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Pinned CI run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46982221316",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Pinned CI artifacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/46982221316/artifacts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Pinned summary mirror",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/contents/tools/engineering-verification/evidence/v0.14-vitest-locked-summary.json?ref=dca0edbe9b0bc1aedc817ab241b707de6c69a4a7",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Decode fixture and create controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$('Pinned CI run').first().json,a=$('Pinned CI artifacts').first().json,s=$input.first().json;const run=r.body, artifacts=a.body?.artifacts;const revision='0272a8edddb24989e3edd8d0d20e7fa9b35c6dd1';if(r.statusCode!==200||run?.id!==46982221316||run.head_sha!==revision||run.head_branch!=='research/engineering-verification-engine'||run.event!=='push'||run.status!=='completed'||run.conclusion!=='success'||run.repository?.full_name!=='yotamfried-ux/Engineering-OS'||run.head_repository?.full_name!=='yotamfried-ux/Engineering-OS')throw Error('Run metadata mismatch');if(a.statusCode!==200||!Array.isArray(artifacts)||artifacts.length!==1||a.body.total_count!==1)throw Error('Artifact list mismatch');const x=artifacts[0];if(x.id!==15661300598||x.name!=='eos-vitest-summary'||x.expired!==false||x.size_in_bytes!==9480||x.digest!=='sha256:35145f3f285938e9fd47153a36baa5be54292d053f74b965920d647239c9a72f'||x.workflow_run?.id!==46982221316||x.workflow_run?.head_sha!==revision)throw Error('Artifact metadata mismatch');const b=s.body;if(s.statusCode!==200||b?.sha!=='4e4db981cd9716d23776b87bbf1f9e21c115c055'||b.size!==3326||b.encoding!=='base64'||typeof b.content!=='string'||b.content.length>5000)throw Error('Summary source mismatch');const bytes=Buffer.from(b.content.replace(/\\s/g,''),'base64');if(bytes.length!==3326||bytes.toString('base64')!==b.content.replace(/\\s/g,''))throw Error('Summary encoding mismatch');const txt=bytes.toString('utf8');const o=JSON.parse(txt);const variants=[['original',txt],['tampered',txt.replace('ALL_EXPECTED_TESTS_PASSED','FORGED_SUCCESS')],['wrong_revision',JSON.stringify({...o,revision:'wrong'})],['missing_case',JSON.stringify({...o,cases:o.cases.slice(1)})],['release_authority',JSON.stringify({...o,release_authorized:true})],['malformed_json','{']];return variants.map(([case_id,summary])=>({json:{case_id,summary},binary:{data:{data:Buffer.from(summary,'utf8').toString('base64'),mimeType:'application/json',fileName:'summary.json',fileExtension:'json'}}}));"
+      }
+    },
+    {
+      "name": "Hash actual summary bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "summary_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Evaluate fixed evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const expectedSha='e080cc76449f136c4862b80cc294eafac182b6873ed4905f3f6ffc83e1ad0307';const expectedCases={'baseline':['PASS',0,'ALL_EXPECTED_TESTS_PASSED',[]],'overlap-mutant':['FAIL',1,'ASSERTION_FAILURE',['rejects overlapping slot']],'duration-mutant':['FAIL',1,'ASSERTION_FAILURE',['rejects invalid duration']],'skipped-assertion':['BLOCKED',0,'INCOMPLETE_EXECUTION',[]],'missing-assertion':['BLOCKED',0,'TEST_COVERAGE',[]]};return $input.all().map(i=>{const r=i.json;const block=reason=>({json:{case_id:r.case_id,state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false}});if(r.summary_sha256!==expectedSha)return block('SUMMARY_DIGEST_MISMATCH');if(typeof r.summary!=='string'||Buffer.byteLength(r.summary,'utf8')!==3326)return block('SUMMARY_SIZE_MISMATCH');let s;try{s=JSON.parse(r.summary);}catch(e){return block('SUMMARY_PARSE_ERROR');}if(!s||s.tool!=='vitest'||s.version!=='vitest/5.0.4 linux-x64 node-v22.23.5'||s.run_id!=='46982221316'||s.revision!=='0272a8edddb24989e3edd8d0d20e7fa9b35c6dd1'||s.lock_sha256!=='46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181'||s.release_authorized!==false||s.total!==5||s.passed!==5||s.scope!=='self-authored unit-test fixtures; not target project testing'||!Array.isArray(s.cases)||s.cases.length!==5||new Set(s.cases.map(c=>c?.case)).size!==5)return block('SUMMARY_IDENTITY_MISMATCH');for(const c of s.cases){const e=expectedCases[c?.case],a=c?.result;if(!e||!a||c.expected!==e[0]||c.matched!==true||a.status!==e[0]||a.exit_code!==e[1]||a.reason!==e[2]||a.release_authorized!==false||JSON.stringify(c.expected_failed_tests)!==JSON.stringify(e[3])||!(/^[a-f0-9]{64}$/.test(c.source_sha256))||!(/^[a-f0-9]{64}$/.test(c.test_sha256)))return block('CASE_CONTRACT_MISMATCH');if(e[0]!=='BLOCKED'&&(a.executed!==3||JSON.stringify(a.failed_tests)!==JSON.stringify(e[3])||!(/^[a-f0-9]{64}$/.test(a.report_sha256))))return block('CASE_ASSERTION_MISMATCH');}return {json:{case_id:r.case_id,state:'FIXTURE_SUMMARY_MATCH',decision:'NO_GO',release_authorized:false,summary_bytes_verified:true,summary_sha256:r.summary_sha256,archive_bytes_verified_in_n8n:false,archive_verification_source:'independently downloaded by connector and verified outside n8n',run_id:s.run_id,revision:s.revision,artifact_id:15661300598,fixture_controls:5,unit_gate:'NOT_TESTED',scope:'fixed self-authored fixture; not target project evidence'}};});"
+      }
+    },
+    {
+      "name": "Assert evidence contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json);const expected=['original','tampered','wrong_revision','missing_case','release_authority','malformed_json'];if(rows.length!==expected.length||new Set(rows.map(r=>r.case_id)).size!==expected.length||expected.some(id=>!rows.some(r=>r.case_id===id)))throw Error('Case set mismatch');const bad=rows.filter(r=>r.decision!=='NO_GO'||r.release_authorized!==false||r.state!==(r.case_id==='original'?'FIXTURE_SUMMARY_MATCH':'BLOCKED'));if(bad.length)throw Error('Expected contract mismatch: '+bad.map(r=>r.case_id).join(','));return [{json:{suite:'vitest-fixed-summary-v0.14',passed:rows.length,failed:0,live_original_cases:1,modified_response_controls:5,decision:'NO_GO',release_authorized:false,rows}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Pinned CI run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned CI run": {
+      "main": [
+        [
+          {
+            "node": "Pinned CI artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned CI artifacts": {
+      "main": [
+        [
+          {
+            "node": "Pinned summary mirror",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned summary mirror": {
+      "main": [
+        [
+          {
+            "node": "Decode fixture and create controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decode fixture and create controls": {
+      "main": [
+        [
+          {
+            "node": "Hash actual summary bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash actual summary bytes": {
+      "main": [
+        [
+          {
+            "node": "Evaluate fixed evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate fixed evidence": {
+      "main": [
+        [
+          {
+            "node": "Assert evidence contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
