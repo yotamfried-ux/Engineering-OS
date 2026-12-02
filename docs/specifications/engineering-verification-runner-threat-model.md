@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.7 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.8 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -59,3 +59,6 @@ G5 partial: native n8n archive and member SHA-256 checks against fixed known pub
 
 ## V0.11 qualification record
 G6 partial: actual pinned OSV-Scanner v2.7.1 on hosted Ubuntu fixture CI, 17/17 result contracts and two offline single-advisory controls. No package installation or execution; historical derived advisory pinned and scope explicit. Incorrect cache path and changed upstream bytes blocked; malformed falsy finding data regression repaired. 144/144 existing n8n contract regressions. No general target isolation, independent artifact signing, authenticated dispatcher or new credentials. Direct download remains unresolved. G1/G3/G6 fixture-only; G2 synthetic; G4/G5/G7/G8 unqualified for arbitrary projects. See [evidence](../../tools/engineering-verification/evidence/v0.11-osv-pinned-fixture-ci.json).
+
+## V0.12 qualification record
+G6 partial: digest-pinned Semgrep CE 1.187.0, 17/17 result contracts and 6/6 actual local-rule controls. Scans completed under Docker network none, read-only root and mount, nonroot UID, dropped capabilities, no-new-privileges, memory/CPU/PID/tmpfs limits and timeout. G4/G7/G8 not independently qualified: no boundary probes, hard streaming output cap or demonstrated timeout cleanup. G5 not independently signed or integrated. G1/G3/G6 fixture-only, G2 synthetic. No general target execution, new credentials or production changes. See [evidence](../../tools/engineering-verification/evidence/v0.12-semgrep-pinned-fixture-ci.json).
