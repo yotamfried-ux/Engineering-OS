@@ -103,6 +103,13 @@ def _policy(raw: bytes) -> tuple[dict, dict, dict]:
     return policy, checks, tiers
 
 
+def validate_policy(policy_bytes: bytes) -> None:
+    """Check the complete operator-owned policy catalog before serving."""
+    if type(policy_bytes) is not bytes or not 1 <= len(policy_bytes) <= 128 * 1024:
+        raise PlanBlocked("INVALID_POLICY")
+    _policy(policy_bytes)
+
+
 def _safe_component(path: object) -> bool:
     if not isinstance(path, str) or len(path) > 512:
         return False
