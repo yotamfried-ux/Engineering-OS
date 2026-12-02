@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import tomllib
 
 
 _SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -16,6 +17,7 @@ _NPM_NAME = re.compile(
     r"(?:@[A-Z0-9][A-Z0-9._~-]*/)?[A-Z0-9][A-Z0-9._~-]*", re.IGNORECASE | re.ASCII,
 )
 _NPM_GROUPS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
+_PYTHON_DEPENDENCY = re.compile(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)(?=\s*(?:$|[<>=!~@;\[(]))")
 _MANIFESTS = frozenset({"package.json", "pyproject.toml", "Pipfile", "setup.cfg"})
 _LOCKS = frozenset({"package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml",
                     "yarn.lock", "uv.lock", "poetry.lock", "Pipfile.lock"})
@@ -38,7 +40,7 @@ class Approval:
     tree: str
 
 
-def _npm_dependencies(data: bytes) -> dict[str, list[str]]:
+def _npm_metadata(data: bytes) -> dict:
     error = "INVALID_NPM_MANIFEST"
 
     def unique_object(pairs: list[tuple]) -> dict:
@@ -69,7 +71,36 @@ def _npm_dependencies(data: bytes) -> dict[str, list[str]]:
         ):
             raise InventoryError(error)
         groups[field] = sorted(group)
-    return groups
+    metadata = {"npm_dependencies": groups}
+    if "workspaces" in manifest:
+        metadata["declares_npm_workspaces"] = True
+    return metadata
+
+
+def _python_metadata(data: bytes) -> dict:
+    error = "INVALID_PYTHON_MANIFEST"
+    try:
+        project = tomllib.loads(data.decode("utf-8")).get("project")
+    except (ValueError, RecursionError) as exc:
+        raise InventoryError(error) from exc
+    if project is None:
+        return {"python_dependencies_complete": False}
+    if type(project) is not dict:
+        raise InventoryError(error)
+    dynamic = project.get("dynamic", [])
+    if type(dynamic) is not list or any(type(key) is not str for key in dynamic):
+        raise InventoryError(error)
+    declared = project.get("dependencies", [])
+    if type(declared) is not list:
+        raise InventoryError(error)
+    names = set()
+    for requirement in declared:
+        match = _PYTHON_DEPENDENCY.match(requirement) if isinstance(requirement, str) else None
+        if not match:
+            raise InventoryError(error)
+        names.add(re.sub(r"[-_.]+", "-", match[1].lower()))
+    return {"python_dependencies": sorted(names),
+            "python_dependencies_complete": "dependencies" not in dynamic}
 
 
 def inventory(git_dir: Path, approval: Approval) -> dict:
@@ -157,10 +188,13 @@ def inventory(git_dir: Path, approval: Approval) -> dict:
             paths.append(path)
             if name in _MANIFESTS or name in _LOCKS or name == "requirements.txt":
                 blob = read_object("blob", oid)
-                manifests[path] = {"blob": oid, "size": len(blob),
-                                   "sha256": hashlib.sha256(blob).hexdigest()}
+                metadata = {"blob": oid, "size": len(blob),
+                            "sha256": hashlib.sha256(blob).hexdigest()}
                 if name == "package.json":
-                    manifests[path]["npm_dependencies"] = _npm_dependencies(blob)
+                    metadata.update(_npm_metadata(blob))
+                elif name == "pyproject.toml":
+                    metadata.update(_python_metadata(blob))
+                manifests[path] = metadata
                 if name in _MANIFESTS or name == "requirements.txt":
                     components.add(prefix or ".")
 

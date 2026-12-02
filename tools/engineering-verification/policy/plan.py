@@ -124,7 +124,9 @@ def _scope(value: object, capabilities: dict) -> dict:
     return components
 
 
-def compile_plan(policy_bytes: bytes, approval: dict, observed: dict) -> CompiledPlan:
+def compile_plan(policy_bytes: bytes, approval: dict, observed: dict, *,
+                 inventory_sha256: str | None = None,
+                 discovery_version: int | None = None) -> CompiledPlan:
     """Build an immutable, canonical plan for an exact approved inventory.
 
     Policy bytes come from a protected catalog. Approval and observed scope
@@ -132,6 +134,10 @@ def compile_plan(policy_bytes: bytes, approval: dict, observed: dict) -> Compile
     """
     _object(approval, _APPROVAL_FIELDS, "INVALID_APPROVAL")
     _object(observed, _OBSERVATION_FIELDS, "INVALID_OBSERVATION")
+    if inventory_sha256 is not None or discovery_version is not None:
+        if (not _matches(_SHA256, inventory_sha256)
+                or type(discovery_version) is not int or discovery_version < 1):
+            raise PlanBlocked("INVALID_DISCOVERY_BINDING")
     repository = approval["repository"]
     if (not _matches(_TOKEN, approval["approval_ref"])
             or not _matches(_TOKEN, approval["profile"])
@@ -177,7 +183,7 @@ def compile_plan(policy_bytes: bytes, approval: dict, observed: dict) -> Compile
                 "status": "NOT_TESTED",
                 **definitions[check_id],
             })
-    payload = json.dumps({
+    document = {
         "schema_version": 1,
         "target": target,
         "approval_ref": approval["approval_ref"],
@@ -190,5 +196,9 @@ def compile_plan(policy_bytes: bytes, approval: dict, observed: dict) -> Compile
         "decision": "NO_GO",
         "execution_authorized": False,
         "release_authorized": False,
-    }, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    }
+    if inventory_sha256 is not None:
+        document["inventory_sha256"] = inventory_sha256
+        document["discovery_version"] = discovery_version
+    payload = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return CompiledPlan(payload, hashlib.sha256(payload).hexdigest())
