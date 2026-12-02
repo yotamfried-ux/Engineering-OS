@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.6.0",
+  "benchmark_name": "UXQE Independent Multi-Domain Benchmark",
+  "target_domains": [
+    "SaaS", "CRM", "Dashboards", "Desktop", "Professional/Medical/Financial",
+    "Mobile", "Hebrew/Arabic RTL", "Dark Mode", "Dense Operational UIs", "Creative/Landing"
+  ],
+  "evaluation_protocols": {
+    "absolute": { "scale": "1-7 anchored rubric per dimension", "min_raters_per_screen": 3, "dimensions": ["aesthetics", "hierarchy", "typography", "color", "perceived_usability", "trustworthiness"] },
+    "pairwise": { "presentation": "randomized_left_right", "tie_allowed": true, "split_unit": "product_and_brief" },
+    "task_performance": { "metrics": ["task_success", "completion_time_s", "error_count"], "evidence_level": "Level B" }
+  },
+  "ground_truth_policy": "LLM-generated scores and synthetic perturbations are strictly prohibited as human quality ground truth."
+}

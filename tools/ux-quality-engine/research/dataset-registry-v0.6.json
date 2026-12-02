@@ -1,0 +1,14 @@
+{
+  "schema_version": 6,
+  "updated_at": "2026-12-02",
+  "embedding_models": [
+    { "id": "clip_b32", "source": "Xenova/clip-vit-base-patch32", "license": "MIT", "commercial_eligible": true, "dim": 512 },
+    { "id": "dinov2_s", "source": "Xenova/dinov2-small", "license": "Apache-2.0", "commercial_eligible": true, "dim": 384 }
+  ],
+  "datasets": [
+    { "id": "innsbruck_3domain", "classification": "COMMERCIAL_ELIGIBLE", "license": "CC0-1.0", "observations": 3157, "unique_md5": 3156, "notes": "MD5-deduplicated split enforced in V0.6." },
+    { "id": "calista", "classification": "COMMERCIAL_ELIGIBLE_WITH_IMAGE_AUDIT", "license": "MIT (code/scores; screenshot copyrights belong to original websites)", "observations": 398, "notes": "Used as development benchmark only; 0 MD5 overlap with Innsbruck." },
+    { "id": "vsgui10k", "classification": "COMMERCIAL_ELIGIBLE", "license": "CC-BY-4.0 / MIT", "observations": 10282 },
+    { "id": "apple_rldf", "classification": "RESEARCH_ONLY", "license": "CC-BY-NC-ND-4.0", "pairs": 1499, "notes": "Strictly isolated; 68 direct Revisions separated from 333 AI-regenerated Comment/Sketch pairs." }
+  ]
+}
