@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.1 | 2026-12-02 | PROPOSED, NOT IMPLEMENTED OR QUALIFIED
+Version 0.2 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -40,3 +40,7 @@ G1 approved isolation backend and verified boundaries; G2 job schema and allowli
 
 ## Open decisions
 Runner backend/host capacity and cost; tool distribution and version pinning; identity and approval issuer; storage retention and access; attestation scheme and durable replay store; acceptable output and execution limits; first clean/fault fixtures. Next implement a small broker/runner contract qualification on a disposable, non-production environment and record actual independent evidence. Sources: existing EOS [qualification](../../patterns/testing/project-qualification.md), [security registry](../../capability-registry/security/README.md) and [release evidence](../../capability-registry/release-readiness/RELEASE-EVIDENCE-AND-GATES.md); SLSA, in-toto and NIST SSDF in the research map remain candidate authoritative sources pending current review.
+
+## V0.6 qualification record
+G2 partial: fixed-fixture manual admission broker 28/28; deny arbitrary fields, wrong target/policy/adapter/approval and invalid limits. Positive case is SIMULATED_ADMISSION only, no actual dispatch. Fixed clock/approval/digests are synthetic and replay is not enforced. Source: [broker snapshot](../../tools/engineering-verification/runner-broker/qualification-snapshot.json).
+G6 exploratory: native CPython compilation adapter 11/11 fixture tests in separate local working environment, not an approved runner backend or production scanner. Input bytes limited and hashed; no bytecode executed; no raw source/error text returned. Actual resource isolation, timeout, artifact signatures, supervisor and teardown not qualified. G1/G3/G4/G5/G7/G8 remain open; G6 proper static security-tool controls pending. No target code execution authorized. No provisioned runner or cost approved. [Adapter](../../tools/engineering-verification/fixture-syntax/syntax_adapter.py).
