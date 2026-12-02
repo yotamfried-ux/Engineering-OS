@@ -33,6 +33,7 @@ def hex_digest(value, length=64):
 def verify(receipt, signature, artifact, expected, key, now, db_path):
     """Verify bounded fixture evidence against caller-independent expected bindings.
 
+    Artifacts are JSON encoded as UTF-8 without a byte-order mark.
     Key, clock, expected bindings and ledger path are trusted local test inputs.
     This HMAC experiment does not establish production issuer isolation.
     """
@@ -65,7 +66,7 @@ def verify(receipt, signature, artifact, expected, key, now, db_path):
     if hashlib.sha256(artifact).hexdigest() != receipt['artifact_sha256']:
         return blocked('ARTIFACT_DIGEST')
     try:
-        result = json.loads(artifact, object_pairs_hook=unique_object)
+        result = json.loads(artifact.decode('utf-8'), object_pairs_hook=unique_object)
         if type(result) is not dict or set(result) != ARTIFACT_FIELDS:
             return blocked('ARTIFACT_CONTRACT')
         if any(result[k] != receipt[k] for k in ('adapter_id', 'tool_version', 'source_sha256', 'status')):

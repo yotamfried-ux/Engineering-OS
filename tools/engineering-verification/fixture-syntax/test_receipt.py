@@ -130,6 +130,17 @@ class ReceiptTests(unittest.TestCase):
         raw=self.raw[:-1]+b',"status":"PASS"}'
         self.check('ARTIFACT_CONTRACT',dict(self.receipt,artifact_sha256=hashlib.sha256(raw).hexdigest()),raw)
 
+    def test_artifact_requires_utf8_without_bom(self):
+        artifact_text = self.raw.decode('utf-8')
+        for encoding in ('utf-8-sig', 'utf-16', 'utf-16-le', 'utf-32', 'utf-32-le'):
+            with self.subTest(encoding=encoding):
+                raw = artifact_text.encode(encoding)
+                receipt = dict(self.receipt, artifact_sha256=hashlib.sha256(raw).hexdigest())
+                db = self.db.with_name(f'{encoding}.sqlite')
+                self.assertEqual(self.check('ARTIFACT_CONTRACT', receipt, raw, db=db)['decision'],
+                                 'BLOCKED')
+                self.assertEqual(self.check('VERIFIED', db=db)['decision'], 'FIXTURE_PASS')
+
     def test_oversized_artifact(self):
         raw=b'x'*16385
         self.check('ARTIFACT_LIMIT',dict(self.receipt,artifact_sha256=hashlib.sha256(raw).hexdigest()),raw)
