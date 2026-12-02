@@ -1,0 +1,158 @@
+{
+  "scope": "fixture-only, no production qualification",
+  "run_id": 46977957516,
+  "job_id": 143810685535,
+  "revision": "5c4b64a94f74d3fca1489fb03fc59767866e8522",
+  "conclusion": "success",
+  "red_run": 46977646604,
+  "red_failures": 17,
+  "initial_green_run": 46977777867,
+  "contract_tests": {
+    "passed": 17,
+    "total": 17
+  },
+  "summary": {
+    "cases": [
+      {
+        "case": "literal-data",
+        "expected_rule_ids": [],
+        "input_sha256": "8b5bb58ae232ea60899d0a12565ecfde78e326f0bc022734e138ce0c5a49aa6b",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "c9ac9330ea27c9234347cbb539bb9391f8c4fffb4cba108593448f45e34ff29b",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "dynamic-evaluation",
+        "expected_rule_ids": [
+          "eos-fixture-eval"
+        ],
+        "input_sha256": "01628b14fb6f9503e275f2cc2ffef408dd2a5d1e0bd73bacb4516afaf2fc84ff",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "e47ee00fbb5c14db6e4b1c2f68c6a950d26d556f9e2dbcb25a5cb313d73e8c9b",
+          "rule_ids": [
+            "eos-fixture-eval"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "case": "shell-disabled",
+        "expected_rule_ids": [],
+        "input_sha256": "55c3da2159aa752e4ba257684150ee368cfc92d184da088f09544681ec7d3c88",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "5f7f802151b42861885e50599d9e3a9e19be88dbd8a8104b8cdd143078d38efe",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "shell-enabled",
+        "expected_rule_ids": [
+          "eos-fixture-shell"
+        ],
+        "input_sha256": "7a5e93e56dcccaccd212e6085347829e3fedd07689abb1ca603a9ec5a05b0418",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "807c17e613aaac08d1436e9e681c3188658816ba9da2cc3a142305ccf3761180",
+          "rule_ids": [
+            "eos-fixture-shell"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "case": "sha256",
+        "expected_rule_ids": [],
+        "input_sha256": "11ffbbea53ee892169830f2faf51313e504ef0fff00df331d9fa44e12b264278",
+        "matched": true,
+        "result": {
+          "exit_code": 0,
+          "findings": 0,
+          "reason": "NO_FINDINGS_IN_RULESET",
+          "release_authorized": false,
+          "report_sha256": "29f8fc40a8a18c0e7db5a597a2ac54454aede46960781f526a87eca312c80f02",
+          "rule_ids": [],
+          "status": "PASS"
+        }
+      },
+      {
+        "case": "weak-hash",
+        "expected_rule_ids": [
+          "eos-fixture-md5"
+        ],
+        "input_sha256": "9af3a073ae9301c82b214db8c1f282e4a541efca9c0b9c4e8b8a29aacaa50647",
+        "matched": true,
+        "result": {
+          "exit_code": 1,
+          "findings": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "fdaf0f83a631876449dfc4a35f9281e078083c2493de3b07218086037cdf9cc2",
+          "rule_ids": [
+            "eos-fixture-md5"
+          ],
+          "status": "FAIL"
+        }
+      }
+    ],
+    "image": "semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062",
+    "passed": 6,
+    "release_authorized": false,
+    "revision": "5c4b64a94f74d3fca1489fb03fc59767866e8522",
+    "rules_sha256": "d2cbeeabd7f1cc5de8057b82993007e2194f8eb1e6da0f8fa519812662d09069",
+    "run_id": "46977957516",
+    "scope": "six self-authored code fixtures; three local rules; not comprehensive SAST",
+    "tool": "semgrep",
+    "total": 6,
+    "version": "1.187.0"
+  },
+  "artifact": [
+    {
+      "id": 15658980303,
+      "digest": "sha256:b356c94be91be43be83861cce460810dade8bd20d7fb7b218cb3f2d23fc3bd0b",
+      "size": 1243,
+      "independently_downloaded": false
+    }
+  ],
+  "regression": {
+    "n8n_contracts": 144,
+    "executions": [
+      "65209",
+      "65210",
+      "65211",
+      "65213",
+      "65214",
+      "65215"
+    ],
+    "other_suites_not_rerun": true
+  },
+  "limits": [
+    "3 custom syntactic rules, six small Python examples only",
+    "official image tag initially resolved then pinned to observed digest; no signature verification",
+    "container configuration tested by successful scans, isolation boundary probes not executed",
+    "raw scan reports not independently retained or verified",
+    "no automatic n8n dispatch or production release authority"
+  ],
+  "release_authorized": false
+}
