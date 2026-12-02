@@ -1,0 +1,117 @@
+{
+  "increment": "V0.14-partial-2",
+  "date": "2026-12-03",
+  "base_commit": "6f88b4dcc6e9978fdd0cfdb668294f6bd70e12c0",
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "vitest": {
+    "commit": "0272a8edddb24989e3edd8d0d20e7fa9b35c6dd1",
+    "run_id": 46982221316,
+    "job_id": 143826246480,
+    "conclusion": "success",
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "vitest": "5.0.4",
+    "contract_tests": {
+      "passed": 21,
+      "total": 21
+    },
+    "native_fixture_controls": {
+      "passed": 5,
+      "total": 5
+    },
+    "lock_sha256": "46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181",
+    "lock_committed": true,
+    "lock_reproduced_with_npm_ci": true,
+    "lifecycle_scripts_disabled": true,
+    "artifact_id": 15661300598,
+    "archive_bytes": 9480,
+    "archive_sha256": "35145f3f285938e9fd47153a36baa5be54292d053f74b965920d647239c9a72f",
+    "archive_independently_downloaded_and_hashed": true,
+    "summary_bytes": 3326,
+    "summary_sha256": "e080cc76449f136c4862b80cc294eafac182b6873ed4905f3f6ffc83e1ad0307",
+    "summary_mirror_commit": "dca0edbe9b0bc1aedc817ab241b707de6c69a4a7",
+    "limitations": [
+      "No dependency security audit",
+      "No general target-code isolation"
+    ]
+  },
+  "playwright": {
+    "latest_commit": "e29230deaf1af3784d445b83f01a1321f1b1fe2a",
+    "attempts": [
+      {
+        "run_id": 46982396061,
+        "conclusion": "failure",
+        "reason": "greenlet native library failed to map from non-executable temporary filesystem"
+      },
+      {
+        "run_id": 46982631459,
+        "conclusion": "failure",
+        "reason": "same failure, intermediate lock-only commit"
+      },
+      {
+        "run_id": 46982636913,
+        "conclusion": "failure",
+        "reason": "Chromium sandboxing failed; TargetClosedError",
+        "artifact_id": 15659298093
+      }
+    ],
+    "contract_tests": {
+      "passed": 11,
+      "total": 11
+    },
+    "native_browser_controls": {
+      "completed": 0,
+      "planned": 5
+    },
+    "toolchain": {
+      "playwright": "1.57.0",
+      "image_digest": "sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1",
+      "wheel_hashes_pinned": 4
+    },
+    "boundary_config": [
+      "network none",
+      "nonroot pwuser",
+      "capabilities dropped",
+      "no-new-privileges",
+      "read-only root and dependency mounts",
+      "noexec tmpfs",
+      "CPU/memory/PID/output/time bounds"
+    ],
+    "limitations": [
+      "Browser sandbox launch not supported in the current configuration",
+      "No sandbox disabling or privileged override",
+      "General boundary and cleanup probes not qualified",
+      "Wheel and image hashes from first observed fixture acquisition, not independent supply-chain audit"
+    ]
+  },
+  "n8n": {
+    "workflow_id": "Ko4tyLAFLLFkrbLG",
+    "version_id": "194fe5e0-a42b-4166-8401-e4126eb5526f",
+    "active": false,
+    "credentials": 0,
+    "red": {
+      "execution_id": "65258",
+      "status": "error",
+      "reason": "Expected contract mismatch: original"
+    },
+    "green": {
+      "execution_id": "65259",
+      "status": "success",
+      "passed": 6,
+      "total": 6,
+      "live_original": 1,
+      "mutated_controls_blocked": 5
+    },
+    "summary_bytes_verified": true,
+    "archive_bytes_verified_in_n8n": false,
+    "unit_gate": "NOT_TESTED",
+    "decision": "NO_GO",
+    "limitations": [
+      "Fixed historical public run; manual sanitized summary mirror",
+      "No general dispatch or authenticated artifact retrieval",
+      "No independently protected signing or replay ledger",
+      "Five mutations blocked at digest gate; semantic parser not separately qualified by those mutations"
+    ]
+  }
+}
