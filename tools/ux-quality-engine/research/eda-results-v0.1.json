@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "scope": "descriptive EDA, not model training or qualification; UICrit full corpus already inspected, not a fresh holdout; OR no human labels, heterogeneous screens, benchmark captures potentially degraded",
+  "uicrit": {
+    "rows": 2981,
+    "valid": 2980,
+    "rejected": 1,
+    "bad_shape": 0,
+    "bad_id": 0,
+    "missing": {
+      "aesthetics_rating": 0,
+      "learnability": 1,
+      "efficency": 0,
+      "usability_rating": 0,
+      "design_quality_rating": 0
+    },
+    "invalid": {
+      "aesthetics_rating": 0,
+      "learnability": 0,
+      "efficency": 0,
+      "usability_rating": 0,
+      "design_quality_rating": 0
+    },
+    "exact_duplicate_rows": 0,
+    "unique_screens": 1000,
+    "raters_per_screen": {
+      "1": 1,
+      "2": 26,
+      "3": 965,
+      "4": 8
+    },
+    "labels": {
+      "aesthetics_rating": {
+        "annotation": {
+          "n": 2980,
+          "mean": 5.747315,
+          "sd": 1.08602,
+          "min": 1,
+          "p05": 4,
+          "q1": 5,
+          "median": 6,
+          "q3": 6,
+          "p95": 7,
+          "max": 10,
+          "iqr_outliers": 211
+        },
+        "screen_mean": {
+          "n": 1000,
+          "mean": 5.747667,
+          "sd": 0.642084,
+          "min": 3.666667,
+          "p05": 4.666667,
+          "q1": 5.333333,
+          "median": 5.666667,
+          "q3": 6.333333,
+          "p95": 6.666667,
+          "max": 7.666667,
+          "iqr_outliers": 4
+        },
+        "mean_within_screen_sd": 0.745748,
+        "screens_with_rater_range_ge2": 516,
+        "histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 72,
+          "5": 455,
+          "6": 437,
+          "7": 32,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        }
+      },
+      "learnability": {
+        "annotation": {
+          "n": 2980,
+          "mean": 3.009396,
+          "sd": 0.610791,
+          "min": 1,
+          "p05": 2,
+          "q1": 3,
+          "median": 3,
+          "q3": 3,
+          "p95": 4,
+          "max": 5,
+          "iqr_outliers": 1076
+        },
+        "screen_mean": {
+          "n": 1000,
+          "mean": 3.008167,
+          "sd": 0.35042,
+          "min": 1.666667,
+          "p05": 2.333333,
+          "q1": 2.666667,
+          "median": 3,
+          "q3": 3.333333,
+          "p95": 3.5,
+          "max": 4,
+          "iqr_outliers": 0
+        },
+        "mean_within_screen_sd": 0.415437,
+        "screens_with_rater_range_ge2": 171,
+        "histogram": {
+          "1": 2,
+          "2": 281,
+          "3": 711,
+          "4": 6,
+          "5": 0
+        }
+      },
+      "efficency": {
+        "annotation": {
+          "n": 2980,
+          "mean": 3.019128,
+          "sd": 0.651253,
+          "min": 1,
+          "p05": 2,
+          "q1": 3,
+          "median": 3,
+          "q3": 3,
+          "p95": 4,
+          "max": 5,
+          "iqr_outliers": 1226
+        },
+        "screen_mean": {
+          "n": 1000,
+          "mean": 3.02,
+          "sd": 0.376132,
+          "min": 1.666667,
+          "p05": 2.333333,
+          "q1": 2.666667,
+          "median": 3,
+          "q3": 3.333333,
+          "p95": 3.666667,
+          "max": 4,
+          "iqr_outliers": 0
+        },
+        "mean_within_screen_sd": 0.448251,
+        "screens_with_rater_range_ge2": 213,
+        "histogram": {
+          "1": 1,
+          "2": 293,
+          "3": 699,
+          "4": 7,
+          "5": 0
+        }
+      },
+      "usability_rating": {
+        "annotation": {
+          "n": 2980,
+          "mean": 5.815436,
+          "sd": 1.063502,
+          "min": 1,
+          "p05": 4,
+          "q1": 5,
+          "median": 6,
+          "q3": 6,
+          "p95": 8,
+          "max": 10,
+          "iqr_outliers": 168
+        },
+        "screen_mean": {
+          "n": 1000,
+          "mean": 5.81575,
+          "sd": 0.642805,
+          "min": 3.333333,
+          "p05": 4.666667,
+          "q1": 5.333333,
+          "median": 5.666667,
+          "q3": 6.333333,
+          "p95": 6.7625,
+          "max": 7.666667,
+          "iqr_outliers": 2
+        },
+        "mean_within_screen_sd": 0.734778,
+        "screens_with_rater_range_ge2": 545,
+        "histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 58,
+          "5": 446,
+          "6": 444,
+          "7": 50,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        }
+      },
+      "design_quality_rating": {
+        "annotation": {
+          "n": 2980,
+          "mean": 5.815772,
+          "sd": 1.018925,
+          "min": 1,
+          "p05": 4,
+          "q1": 5,
+          "median": 6,
+          "q3": 6,
+          "p95": 7,
+          "max": 9,
+          "iqr_outliers": 171
+        },
+        "screen_mean": {
+          "n": 1000,
+          "mean": 5.8165,
+          "sd": 0.602652,
+          "min": 3.666667,
+          "p05": 4.666667,
+          "q1": 5.333333,
+          "median": 6,
+          "q3": 6.333333,
+          "p95": 6.666667,
+          "max": 7.666667,
+          "iqr_outliers": 2
+        },
+        "mean_within_screen_sd": 0.69812,
+        "screens_with_rater_range_ge2": 476,
+        "histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 55,
+          "5": 441,
+          "6": 469,
+          "7": 33,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        }
+      }
+    },
+    "correlation": {
+      "pearson": {
+        "aesthetics_rating": {
+          "aesthetics_rating": 1,
+          "learnability": 0.565981,
+          "efficency": 0.63121,
+          "usability_rating": 0.807959,
+          "design_quality_rating": 0.938248
+        },
+        "learnability": {
+          "aesthetics_rating": 0.565981,
+          "learnability": 1,
+          "efficency": 0.693657,
+          "usability_rating": 0.772305,
+          "design_quality_rating": 0.647968
+        },
+        "efficency": {
+          "aesthetics_rating": 0.63121,
+          "learnability": 0.693657,
+          "efficency": 1,
+          "usability_rating": 0.766415,
+          "design_quality_rating": 0.712576
+        },
+        "usability_rating": {
+          "aesthetics_rating": 0.807959,
+          "learnability": 0.772305,
+          "efficency": 0.766415,
+          "usability_rating": 1,
+          "design_quality_rating": 0.904858
+        },
+        "design_quality_rating": {
+          "aesthetics_rating": 0.938248,
+          "learnability": 0.647968,
+          "efficency": 0.712576,
+          "usability_rating": 0.904858,
+          "design_quality_rating": 1
+        }
+      },
+      "spearman": {
+        "aesthetics_rating": {
+          "aesthetics_rating": 1,
+          "learnability": 0.546076,
+          "efficency": 0.609343,
+          "usability_rating": 0.805098,
+          "design_quality_rating": 0.93343
+        },
+        "learnability": {
+          "aesthetics_rating": 0.546076,
+          "learnability": 1,
+          "efficency": 0.686134,
+          "usability_rating": 0.743339,
+          "design_quality_rating": 0.628265
+        },
+        "efficency": {
+          "aesthetics_rating": 0.609343,
+          "learnability": 0.686134,
+          "efficency": 1,
+          "usability_rating": 0.738915,
+          "design_quality_rating": 0.690994
+        },
+        "usability_rating": {
+          "aesthetics_rating": 0.805098,
+          "learnability": 0.743339,
+          "efficency": 0.738915,
+          "usability_rating": 1,
+          "design_quality_rating": 0.903372
+        },
+        "design_quality_rating": {
+          "aesthetics_rating": 0.93343,
+          "learnability": 0.628265,
+          "efficency": 0.690994,
+          "usability_rating": 0.903372,
+          "design_quality_rating": 1
+        }
+      }
+    },
+    "frozen_pilot_class_counts": {
+      "weak": 37,
+      "medium": 961,
+      "strong": 2
+    }
+  },
+  "or": {
+    "n": 58,
+    "duplicate_case_group": 0,
+    "groups": {
+      "benchmarks": {
+        "n": 28,
+        "features": {
+          "type_scale_ratio": {
+            "missing": 0,
+            "n": 28,
+            "mean": 3.604286,
+            "sd": 1.421019,
+            "min": 1.88,
+            "p05": 1.88,
+            "q1": 2.4925,
+            "median": 3.48,
+            "q3": 4.3425,
+            "p95": 6.625,
+            "max": 7.5,
+            "iqr_outliers": 2
+          },
+          "media_full_share": {
+            "missing": 0,
+            "n": 28,
+            "mean": 0.307857,
+            "sd": 0.132976,
+            "min": 0.095,
+            "p05": 0.1087,
+            "q1": 0.20525,
+            "median": 0.2845,
+            "q3": 0.42725,
+            "p95": 0.5158,
+            "max": 0.546,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "missing": 0,
+            "n": 28,
+            "mean": 0.261429,
+            "sd": 0.258702,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.06,
+            "median": 0.235,
+            "q3": 0.345,
+            "p95": 0.8025,
+            "max": 1,
+            "iqr_outliers": 2
+          },
+          "heavy_text_share": {
+            "missing": 0,
+            "n": 28,
+            "mean": 0.0475,
+            "sd": 0.080032,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.02,
+            "q3": 0.06,
+            "p95": 0.2318,
+            "max": 0.327,
+            "iqr_outliers": 2
+          },
+          "repeat_share": {
+            "missing": 0,
+            "n": 28,
+            "mean": 0.061321,
+            "sd": 0.086338,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.00075,
+            "median": 0.017,
+            "q3": 0.08025,
+            "p95": 0.22545,
+            "max": 0.334,
+            "iqr_outliers": 2
+          },
+          "colourfulness": {
+            "missing": 0,
+            "n": 28,
+            "mean": 27.303571,
+            "sd": 13.637749,
+            "min": 4.8,
+            "p05": 9.035,
+            "q1": 17.1,
+            "median": 27.75,
+            "q3": 33.7,
+            "p95": 54.81,
+            "max": 61.7,
+            "iqr_outliers": 2
+          }
+        }
+      },
+      "daybreak_i2": {
+        "n": 12,
+        "features": {
+          "type_scale_ratio": {
+            "missing": 0,
+            "n": 12,
+            "mean": 2.643333,
+            "sd": 0.910516,
+            "min": 1.86,
+            "p05": 1.8655,
+            "q1": 2,
+            "median": 2.325,
+            "q3": 2.9825,
+            "p95": 4.0895,
+            "max": 5.25,
+            "iqr_outliers": 1
+          },
+          "media_full_share": {
+            "missing": 0,
+            "n": 12,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "missing": 0,
+            "n": 12,
+            "mean": 0.800833,
+            "sd": 0.126521,
+            "min": 0.63,
+            "p05": 0.641,
+            "q1": 0.715,
+            "median": 0.75,
+            "q3": 0.95,
+            "p95": 0.9745,
+            "max": 0.98,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "missing": 0,
+            "n": 12,
+            "mean": 0.47075,
+            "sd": 0.148642,
+            "min": 0.276,
+            "p05": 0.309,
+            "q1": 0.348,
+            "median": 0.477,
+            "q3": 0.519,
+            "p95": 0.7357,
+            "max": 0.816,
+            "iqr_outliers": 1
+          },
+          "repeat_share": {
+            "missing": 0,
+            "n": 12,
+            "mean": 0.133833,
+            "sd": 0.193862,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.0335,
+            "q3": 0.17225,
+            "p95": 0.5066,
+            "max": 0.643,
+            "iqr_outliers": 1
+          },
+          "colourfulness": {
+            "missing": 0,
+            "n": 12,
+            "mean": 18.216667,
+            "sd": 6.46759,
+            "min": 6.4,
+            "p05": 7.115,
+            "q1": 13.9,
+            "median": 20.45,
+            "q3": 22.425,
+            "p95": 25.845,
+            "max": 25.9,
+            "iqr_outliers": 0
+          }
+        }
+      },
+      "daybreak_new_pages": {
+        "n": 18,
+        "features": {
+          "type_scale_ratio": {
+            "missing": 0,
+            "n": 18,
+            "mean": 2.428889,
+            "sd": 0.49129,
+            "min": 1.75,
+            "p05": 1.852,
+            "q1": 2,
+            "median": 2.375,
+            "q3": 2.75,
+            "p95": 3.14,
+            "max": 3.14,
+            "iqr_outliers": 0
+          },
+          "media_full_share": {
+            "missing": 0,
+            "n": 18,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "missing": 0,
+            "n": 18,
+            "mean": 0.831111,
+            "sd": 0.148955,
+            "min": 0.5,
+            "p05": 0.5595,
+            "q1": 0.73,
+            "median": 0.895,
+            "q3": 0.95,
+            "p95": 0.98,
+            "max": 0.98,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "missing": 0,
+            "n": 18,
+            "mean": 0.438056,
+            "sd": 0.200913,
+            "min": 0.169,
+            "p05": 0.17665,
+            "q1": 0.28475,
+            "median": 0.4255,
+            "q3": 0.54175,
+            "p95": 0.82615,
+            "max": 0.827,
+            "iqr_outliers": 0
+          },
+          "repeat_share": {
+            "missing": 0,
+            "n": 18,
+            "mean": 0.331556,
+            "sd": 0.278775,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.4035,
+            "q3": 0.474,
+            "p95": 0.7776,
+            "max": 0.781,
+            "iqr_outliers": 0
+          },
+          "colourfulness": {
+            "missing": 0,
+            "n": 18,
+            "mean": 8.694444,
+            "sd": 4.18044,
+            "min": 3.8,
+            "p05": 4.225,
+            "q1": 4.8,
+            "median": 8.65,
+            "q3": 10.75,
+            "p95": 16.445,
+            "max": 16.7,
+            "iqr_outliers": 0
+          }
+        }
+      }
+    },
+    "strata": {
+      "benchmarks@390": {
+        "n": 14,
+        "features": {
+          "type_scale_ratio": {
+            "n": 14,
+            "mean": 3.2,
+            "sd": 0.997389,
+            "min": 1.88,
+            "p05": 1.893,
+            "q1": 2.38,
+            "median": 3.48,
+            "q3": 3.7175,
+            "p95": 5,
+            "max": 5,
+            "iqr_outliers": 0
+          },
+          "media_full_share": {
+            "n": 14,
+            "mean": 0.323429,
+            "sd": 0.137338,
+            "min": 0.108,
+            "p05": 0.1093,
+            "q1": 0.21825,
+            "median": 0.336,
+            "q3": 0.42975,
+            "p95": 0.5291,
+            "max": 0.546,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 14,
+            "mean": 0.259286,
+            "sd": 0.230573,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.0625,
+            "median": 0.25,
+            "q3": 0.375,
+            "p95": 0.6705,
+            "max": 0.82,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "n": 14,
+            "mean": 0.047786,
+            "sd": 0.078439,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.00225,
+            "median": 0.02,
+            "q3": 0.06325,
+            "p95": 0.1622,
+            "max": 0.313,
+            "iqr_outliers": 1
+          },
+          "repeat_share": {
+            "n": 14,
+            "mean": 0.0755,
+            "sd": 0.104675,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.0025,
+            "median": 0.0165,
+            "q3": 0.12525,
+            "p95": 0.28005,
+            "max": 0.334,
+            "iqr_outliers": 1
+          },
+          "colourfulness": {
+            "n": 14,
+            "mean": 28.478571,
+            "sd": 13.475543,
+            "min": 4.8,
+            "p05": 11.235,
+            "q1": 18.975,
+            "median": 27.3,
+            "q3": 35.875,
+            "p95": 50.79,
+            "max": 59.5,
+            "iqr_outliers": 0
+          }
+        }
+      },
+      "benchmarks@1440": {
+        "n": 14,
+        "features": {
+          "type_scale_ratio": {
+            "n": 14,
+            "mean": 4.008571,
+            "sd": 1.648306,
+            "min": 1.88,
+            "p05": 1.88,
+            "q1": 3.015,
+            "median": 3.565,
+            "q3": 4.5,
+            "p95": 7.5,
+            "max": 7.5,
+            "iqr_outliers": 2
+          },
+          "media_full_share": {
+            "n": 14,
+            "mean": 0.292286,
+            "sd": 0.126565,
+            "min": 0.095,
+            "p05": 0.108,
+            "q1": 0.20625,
+            "median": 0.27,
+            "q3": 0.39375,
+            "p95": 0.4833,
+            "max": 0.508,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 14,
+            "mean": 0.263571,
+            "sd": 0.284042,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.06,
+            "median": 0.21,
+            "q3": 0.2875,
+            "p95": 0.8505,
+            "max": 1,
+            "iqr_outliers": 2
+          },
+          "heavy_text_share": {
+            "n": 14,
+            "mean": 0.047214,
+            "sd": 0.081593,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.0025,
+            "median": 0.0195,
+            "q3": 0.05475,
+            "p95": 0.16385,
+            "max": 0.327,
+            "iqr_outliers": 1
+          },
+          "repeat_share": {
+            "n": 14,
+            "mean": 0.047143,
+            "sd": 0.059579,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.00175,
+            "median": 0.019,
+            "q3": 0.067,
+            "p95": 0.17175,
+            "max": 0.175,
+            "iqr_outliers": 2
+          },
+          "colourfulness": {
+            "n": 14,
+            "mean": 26.128571,
+            "sd": 13.697624,
+            "min": 6.9,
+            "p05": 10.865,
+            "q1": 13.85,
+            "median": 28.95,
+            "q3": 31.7,
+            "p95": 46.23,
+            "max": 61.7,
+            "iqr_outliers": 1
+          }
+        }
+      },
+      "daybreak_i2@390": {
+        "n": 6,
+        "features": {
+          "type_scale_ratio": {
+            "n": 6,
+            "mean": 2.063333,
+            "sd": 0.217919,
+            "min": 1.86,
+            "p05": 1.8625,
+            "q1": 1.9025,
+            "median": 2,
+            "q3": 2.1125,
+            "p95": 2.4125,
+            "max": 2.5,
+            "iqr_outliers": 1
+          },
+          "media_full_share": {
+            "n": 6,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 6,
+            "mean": 0.801667,
+            "sd": 0.12075,
+            "min": 0.65,
+            "p05": 0.67,
+            "q1": 0.7325,
+            "median": 0.75,
+            "q3": 0.9025,
+            "p95": 0.9725,
+            "max": 0.98,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "n": 6,
+            "mean": 0.523333,
+            "sd": 0.171338,
+            "min": 0.336,
+            "p05": 0.339,
+            "q1": 0.37975,
+            "median": 0.485,
+            "q3": 0.62625,
+            "p95": 0.7795,
+            "max": 0.816,
+            "iqr_outliers": 0
+          },
+          "repeat_share": {
+            "n": 6,
+            "mean": 0.231833,
+            "sd": 0.230464,
+            "min": 0,
+            "p05": 0,
+            "q1": 0.027,
+            "median": 0.1765,
+            "q3": 0.3575,
+            "p95": 0.581,
+            "max": 0.643,
+            "iqr_outliers": 0
+          },
+          "colourfulness": {
+            "n": 6,
+            "mean": 18.316667,
+            "sd": 8.12515,
+            "min": 6.4,
+            "p05": 6.725,
+            "q1": 11.275,
+            "median": 22.05,
+            "q3": 24.875,
+            "p95": 25.875,
+            "max": 25.9,
+            "iqr_outliers": 0
+          }
+        }
+      },
+      "daybreak_i2@1440": {
+        "n": 6,
+        "features": {
+          "type_scale_ratio": {
+            "n": 6,
+            "mean": 3.223333,
+            "sd": 0.968395,
+            "min": 2.13,
+            "p05": 2.285,
+            "q1": 2.795,
+            "median": 3.035,
+            "q3": 3.14,
+            "p95": 4.7225,
+            "max": 5.25,
+            "iqr_outliers": 2
+          },
+          "media_full_share": {
+            "n": 6,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 6,
+            "mean": 0.8,
+            "sd": 0.132035,
+            "min": 0.63,
+            "p05": 0.64,
+            "q1": 0.685,
+            "median": 0.79,
+            "q3": 0.925,
+            "p95": 0.965,
+            "max": 0.97,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "n": 6,
+            "mean": 0.418167,
+            "sd": 0.096449,
+            "min": 0.276,
+            "p05": 0.294,
+            "q1": 0.35,
+            "median": 0.4175,
+            "q3": 0.5045,
+            "p95": 0.531,
+            "max": 0.537,
+            "iqr_outliers": 0
+          },
+          "repeat_share": {
+            "n": 6,
+            "mean": 0.035833,
+            "sd": 0.053318,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.008,
+            "q3": 0.04225,
+            "p95": 0.12375,
+            "max": 0.148,
+            "iqr_outliers": 1
+          },
+          "colourfulness": {
+            "n": 6,
+            "mean": 18.116667,
+            "sd": 4.197784,
+            "min": 10.6,
+            "p05": 11.7,
+            "q1": 15.95,
+            "median": 19.45,
+            "q3": 20.625,
+            "p95": 22.75,
+            "max": 23.4,
+            "iqr_outliers": 0
+          }
+        }
+      },
+      "daybreak_new_pages@390": {
+        "n": 9,
+        "features": {
+          "type_scale_ratio": {
+            "n": 9,
+            "mean": 1.957778,
+            "sd": 0.083902,
+            "min": 1.75,
+            "p05": 1.798,
+            "q1": 2,
+            "median": 2,
+            "q3": 2,
+            "p95": 2,
+            "max": 2,
+            "iqr_outliers": 2
+          },
+          "media_full_share": {
+            "n": 9,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 9,
+            "mean": 0.864444,
+            "sd": 0.129796,
+            "min": 0.57,
+            "p05": 0.626,
+            "q1": 0.86,
+            "median": 0.9,
+            "q3": 0.95,
+            "p95": 0.976,
+            "max": 0.98,
+            "iqr_outliers": 2
+          },
+          "heavy_text_share": {
+            "n": 9,
+            "mean": 0.428444,
+            "sd": 0.20413,
+            "min": 0.169,
+            "p05": 0.1826,
+            "q1": 0.281,
+            "median": 0.41,
+            "q3": 0.541,
+            "p95": 0.7488,
+            "max": 0.826,
+            "iqr_outliers": 0
+          },
+          "repeat_share": {
+            "n": 9,
+            "mean": 0.407444,
+            "sd": 0.319444,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.465,
+            "q3": 0.776,
+            "p95": 0.7794,
+            "max": 0.781,
+            "iqr_outliers": 0
+          },
+          "colourfulness": {
+            "n": 9,
+            "mean": 6.911111,
+            "sd": 2.871486,
+            "min": 4.5,
+            "p05": 4.62,
+            "q1": 4.8,
+            "median": 4.9,
+            "q3": 9.8,
+            "p95": 11.56,
+            "max": 12.4,
+            "iqr_outliers": 0
+          }
+        }
+      },
+      "daybreak_new_pages@1440": {
+        "n": 9,
+        "features": {
+          "type_scale_ratio": {
+            "n": 9,
+            "mean": 2.9,
+            "sd": 0.178326,
+            "min": 2.75,
+            "p05": 2.75,
+            "q1": 2.75,
+            "median": 2.75,
+            "q3": 3.14,
+            "p95": 3.14,
+            "max": 3.14,
+            "iqr_outliers": 0
+          },
+          "media_full_share": {
+            "n": 9,
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0,
+            "q3": 0,
+            "p95": 0,
+            "max": 0,
+            "iqr_outliers": 0
+          },
+          "bordered_top8_share": {
+            "n": 9,
+            "mean": 0.797778,
+            "sd": 0.159079,
+            "min": 0.5,
+            "p05": 0.548,
+            "q1": 0.68,
+            "median": 0.8,
+            "q3": 0.94,
+            "p95": 0.976,
+            "max": 0.98,
+            "iqr_outliers": 0
+          },
+          "heavy_text_share": {
+            "n": 9,
+            "mean": 0.447667,
+            "sd": 0.197177,
+            "min": 0.178,
+            "p05": 0.1896,
+            "q1": 0.325,
+            "median": 0.441,
+            "q3": 0.542,
+            "p95": 0.7506,
+            "max": 0.827,
+            "iqr_outliers": 0
+          },
+          "repeat_share": {
+            "n": 9,
+            "mean": 0.255667,
+            "sd": 0.204618,
+            "min": 0,
+            "p05": 0,
+            "q1": 0,
+            "median": 0.376,
+            "q3": 0.438,
+            "p95": 0.4728,
+            "max": 0.486,
+            "iqr_outliers": 0
+          },
+          "colourfulness": {
+            "n": 9,
+            "mean": 10.477778,
+            "sd": 4.510673,
+            "min": 3.8,
+            "p05": 4,
+            "q1": 7.7,
+            "median": 10.2,
+            "q3": 14.7,
+            "p95": 16.58,
+            "max": 16.7,
+            "iqr_outliers": 0
+          }
+        }
+      }
+    },
+    "quality_label_count": 0,
+    "missing_policy": "not imputed; descriptive groups only, no valid pooled reference comparison"
+  },
+  "sources": {
+    "uicrit_blob": "a7abf4ff0cb9f3879c01d89b90d2473caba44117",
+    "or_blob": "010b17988920fd87be0d4bfe7c7d3041553553aa",
+    "uicrit_license": "CC BY 4.0",
+    "uicrit_url": "https://github.com/google-research-datasets/uicrit",
+    "or_ref": "feat/deterministic-ux-quality-engine"
+  }
+}
