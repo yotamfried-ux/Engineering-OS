@@ -1,0 +1,38 @@
+name: Verification Semgrep fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-semgrep-fixture-ci.yml'
+      - 'tools/engineering-verification/sast-scanner/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-semgrep-fixture-ci
+  cancel-in-progress: false
+jobs:
+  semgrep-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: SAST result contract
+        working-directory: tools/engineering-verification/sast-scanner
+        run: python3 -m unittest -v test_semgrep_adapter
+      - name: Pull versioned official image
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 semgrep/semgrep:1.187.0
+          docker image inspect --format '{{index .RepoDigests 0}}' semgrep/semgrep:1.187.0 | tee "$RUNNER_TEMP/eos-semgrep-image"
+      - name: Run offline fixture controls
+        run: python3 tools/engineering-verification/sast-scanner/qualify_semgrep.py "$RUNNER_TEMP/eos-semgrep-image" "$RUNNER_TEMP/eos-semgrep-summary.json"
+      - name: Preserve sanitized result
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-semgrep-summary
+          path: ${{ runner.temp }}/eos-semgrep-summary.json
+          if-no-files-found: warn
+          retention-days: 1
