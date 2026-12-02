@@ -1,5 +1,5 @@
 # Engineering Verification Engine — research map
-Updated: 2026-12-02 | Version 0.2 | Companion: [specification](engineering-verification-engine.md)
+Updated: 2026-12-02 | Version 0.3 | Companion: [specification](engineering-verification-engine.md)
 
 ## Research method
 Use existing EOS [testing source map](../../patterns/testing/TESTING-KNOWLEDGE-MAP.md), [qualification](../../patterns/testing/project-qualification.md), [security registry](../../capability-registry/security/README.md) and [release evidence](../../capability-registry/release-readiness/RELEASE-EVIDENCE-AND-GATES.md) first. Every candidate source must have owner, canonical URL, license/use terms, exact version or revision, retrieval date, method, known limitations and reproducible evidence. Official standards/vendor docs outrank community examples. Links below are research starting points from existing EOS knowledge or proposed upstreams; no new external source or benchmark was independently qualified during this increment.
