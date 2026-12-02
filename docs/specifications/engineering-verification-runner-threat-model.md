@@ -1,5 +1,5 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
-Version 0.5 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
+Version 0.6 | 2026-12-02 | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
@@ -53,3 +53,6 @@ G1/G3/G6 partial: actual GitHub-hosted ubuntu-24.04 standard runner on public re
 
 ## V0.9 qualification record
 G5 partial: exact GitHub run/attempt/repository/commit/job/step/artifact metadata validated in n8n, 26/26 fixed contract cases and successful live read-only intake. Independent local download and byte hash verification of actual fixture archive, exact canonical member summary against prior job log, 13/13 archive verifier tests. No extraction. The local verifier is not connected to n8n; live workflow correctly reports artifact_bytes_verified=false. No independent signed runner attestation, generalized authorized dispatch, integrated replay ledger or full raw scanner report custody. G1/G3/G6 fixture scope only, G2 synthetic only, G4/G7/G8 unqualified. All outputs NO_GO and no release authority. [Evidence](../../tools/engineering-verification/evidence/v0.9-ci-ingestion.json).
+
+## V0.10 qualification record
+G5 partial: native n8n archive and member SHA-256 checks against fixed known public fixture digest, prior to decompression and report acceptance. One actual live metadata plus mirrored-byte success, five modified-response controls blocked before decompression; 144/144 existing contracts. Direct unauthenticated archive endpoint HTTP 401; preserved only sanitized research bytes through fixed mirror, not general artifact retrieval. No authorization changes, independent signer, arbitrary ZIP handling, integrated replay or full runner qualification. G1/G3/G6 fixture-only; G2 synthetic; G4/G7/G8 open. See [evidence](../../tools/engineering-verification/evidence/v0.10-archive-verification.json).
