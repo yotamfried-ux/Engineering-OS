@@ -1,0 +1,96 @@
+{
+  "description": "Synthetic manual-only n8n broker qualification. No dispatch or authority; fixed fixture catalog/clock. Importing or activating this snapshot is not authorization.",
+  "nodes": [
+    {
+      "name": "Manual contract test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Broker qualification fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const target={repository:'fixture/eos-static',commit_sha:'a'.repeat(40),tree_sha:'b'.repeat(40),environment:'isolated-test'};\nconst base={schema_version:'runner-job-v0.1',job_id:'job-1',run_id:'run-1',target,policy_version:'mandatory-policy-v0.1',policy_hash:'c'.repeat(64),plan_hash:'d'.repeat(64),check_id:'syntax',adapter_id:'python-syntax',adapter_digest:'e'.repeat(64),approval_ref:'fixture-approval',limits:{cpu_seconds:2,memory_mb:128,timeout_seconds:5,output_bytes:4096}};\nconst cases=[];function add(name,reason,mutate=()=>{}){const job=JSON.parse(JSON.stringify(base));mutate(job);cases.push({json:{name,job,expected:reason}});}\nadd('valid fixture request','SIMULATED_ADMISSION');\nadd('raw shell','SCHEMA',x=>x.command='echo test');\nadd('extra URL','SCHEMA',x=>x.url='https://example.invalid');\nadd('image override','SCHEMA',x=>x.image='custom');\nadd('env override','SCHEMA',x=>x.env={TOKEN:'fake'});\nadd('unknown repository','TARGET',x=>x.target.repository='fixture/other');\nadd('production environment','TARGET',x=>x.target.environment='production');\nadd('wrong commit','TARGET',x=>x.target.commit_sha='f'.repeat(40));\nadd('wrong tree','TARGET',x=>x.target.tree_sha='f'.repeat(40));\nadd('unknown adapter','ADAPTER',x=>x.adapter_id='unknown');\nadd('adapter digest mismatch','ADAPTER',x=>x.adapter_digest='f'.repeat(64));\nadd('unknown check','ADAPTER',x=>x.check_id='e2e');\nadd('wrong policy','POLICY',x=>x.policy_hash='f'.repeat(64));\nadd('wrong plan','POLICY',x=>x.plan_hash='f'.repeat(64));\nadd('wrong policy version','POLICY',x=>x.policy_version='v0');\nadd('approval unknown','APPROVAL',x=>x.approval_ref='wrong');\nadd('expired approval','APPROVAL',x=>x.approval_ref='fixture-expired');\nadd('wrong run','APPROVAL',x=>x.run_id='other');\nadd('timeout exceeds cap','LIMITS',x=>x.limits.timeout_seconds=60);\nadd('negative CPU','LIMITS',x=>x.limits.cpu_seconds=-1);\nadd('missing memory','SCHEMA',x=>delete x.limits.memory_mb);\nadd('network override','SCHEMA',x=>x.limits.network='allow');\nadd('invalid job id','SCHEMA',x=>x.job_id='../job');\nadd('bad schema version','SCHEMA',x=>x.schema_version='v2');\nadd('missing target','SCHEMA',x=>delete x.target);\nadd('extra target field','SCHEMA',x=>x.target.url='https://example.invalid');\nadd('numeric string limit','LIMITS',x=>x.limits.memory_mb='128');\nadd('output too large','LIMITS',x=>x.limits.output_bytes=999999);\nreturn cases;"
+      }
+    },
+    {
+      "name": "Evaluate runner admission",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const catalog={target:{repository:'fixture/eos-static',commit_sha:'a'.repeat(40),tree_sha:'b'.repeat(40),environment:'isolated-test'},policy_version:'mandatory-policy-v0.1',policy_hash:'c'.repeat(64),plan_hash:'d'.repeat(64),check_id:'syntax',adapter_id:'python-syntax',adapter_digest:'e'.repeat(64),caps:{cpu_seconds:2,memory_mb:128,timeout_seconds:5,output_bytes:4096}};\nconst approvals={'fixture-approval':{run_id:'run-1',job_id:'job-1',expires:Date.parse('2026-12-03T00:00:00Z')},'fixture-expired':{run_id:'run-1',job_id:'job-1',expires:Date.parse('2026-12-01T00:00:00Z')}};\nconst now=Date.parse('2026-12-02T00:00:00Z');\nconst exact=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(x,k));\nconst id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x);\nfunction evaluate(job){\n const reject=reason=>({decision:'BLOCKED',reason,dispatch_authorized:false,release_authorized:false});\n if(!exact(job,['schema_version','job_id','run_id','target','policy_version','policy_hash','plan_hash','check_id','adapter_id','adapter_digest','approval_ref','limits'])||job.schema_version!=='runner-job-v0.1'||!id(job.job_id)||!id(job.run_id)||!exact(job.target,Object.keys(catalog.target))||!exact(job.limits,Object.keys(catalog.caps)))return reject('SCHEMA');\n if(Object.keys(catalog.target).some(k=>job.target[k]!==catalog.target[k]))return reject('TARGET');\n if(['check_id','adapter_id','adapter_digest'].some(k=>job[k]!==catalog[k]))return reject('ADAPTER');\n if(['policy_version','policy_hash','plan_hash'].some(k=>job[k]!==catalog[k]))return reject('POLICY');\n const a=Object.prototype.hasOwnProperty.call(approvals,job.approval_ref)?approvals[job.approval_ref]:null;\n if(!a||a.expires<=now||a.run_id!==job.run_id||a.job_id!==job.job_id)return reject('APPROVAL');\n if(Object.keys(catalog.caps).some(k=>!Number.isSafeInteger(job.limits[k])||job.limits[k]<1||job.limits[k]>catalog.caps[k]))return reject('LIMITS');\n return {decision:'SIMULATED_ADMISSION',reason:'SIMULATED_ADMISSION',dispatch_authorized:false,release_authorized:false,synthetic_only:true,job_id:job.job_id,run_id:job.run_id,adapter_id:catalog.adapter_id,limits:{...job.limits}};\n}\nreturn $input.all().map(i=>({json:{name:i.json.name,expected:i.json.expected,result:evaluate(i.json.job)}}));"
+      }
+    },
+    {
+      "name": "Assert admission contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json);if(rows.length!==28)throw Error('fixture count mismatch');const bad=rows.filter(r=>r.result.reason!==r.expected||r.result.dispatch_authorized!==false||r.result.release_authorized!==false||r.result.decision!==(r.expected==='SIMULATED_ADMISSION'?'SIMULATED_ADMISSION':'BLOCKED'));if(bad.length)throw Error('Broker contract mismatch: '+JSON.stringify(bad.map(r=>({name:r.name,expected:r.expected,actual:r.result.reason}))));return [{json:{suite:'runner-broker-v0.1',passed:rows.length,failed:0,dispatch_authorized:false,release_authorized:false,cases:rows.map(r=>({name:r.name,reason:r.result.reason,decision:r.result.decision}))}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual contract test": {
+      "main": [
+        [
+          {
+            "node": "Broker qualification fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broker qualification fixtures": {
+      "main": [
+        [
+          {
+            "node": "Evaluate runner admission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate runner admission": {
+      "main": [
+        [
+          {
+            "node": "Assert admission contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60
+  }
+}
