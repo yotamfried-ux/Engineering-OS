@@ -1,5 +1,6 @@
 """Observe and attest two fixed, self-authored CPython compile-only controls."""
 
+import base64
 import hashlib
 import json
 import os
@@ -199,11 +200,17 @@ def run_fixture() -> dict:
                                       key: observed[key] for key in
                                       ("started_at", "finished_at", "elapsed_ms", "exit_code")
                                   }})
-            verified = verify_syntax_evidence(receipt, _attest(key, receipt), artifact, binding,
+            signature = _attest(key, receipt)
+            verified_at = int(time.time())
+            verified = verify_syntax_evidence(receipt, signature, artifact, binding,
                                               {"fixture-observer": public_key}, frozenset(), ledger,
-                                              now=int(time.time()))
-            results.append({"case": case, **observed, **verified, "binding": binding})
+                                              now=verified_at)
+            proof = {name: base64.b64encode(data).decode("ascii") for name, data in
+                     (("receipt", receipt), ("signature", signature), ("artifact", artifact))}
+            results.append({"case": case, **observed, **verified, "binding": binding,
+                            "proof": proof, "verified_at": verified_at})
     return {"revision": revision, "image": image_binding, "run_id": run_id, "cases": results,
+            "fixture_observer_public_key": public_key.hex(),
             "scope": "self-authored isolated compile fixture", "release_authorized": False}
 
 
