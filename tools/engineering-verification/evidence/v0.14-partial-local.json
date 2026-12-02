@@ -7,7 +7,38 @@
   "n8n": {
     "active_workflows": 0,
     "research_workflows": 9,
-    "new_executions": 0
+    "new_executions": 6,
+    "regression": {
+      "passed": 144,
+      "failed": 0,
+      "synthetic_only": true,
+      "executions": [
+        {
+          "id": "65238",
+          "passed": 19
+        },
+        {
+          "id": "65239",
+          "passed": 21
+        },
+        {
+          "id": "65241",
+          "passed": 20
+        },
+        {
+          "id": "65242",
+          "passed": 30
+        },
+        {
+          "id": "65243",
+          "passed": 28
+        },
+        {
+          "id": "65244",
+          "passed": 26
+        }
+      ]
+    }
   },
   "vitest": {
     "original_run": 46979301264,
