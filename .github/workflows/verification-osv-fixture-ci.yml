@@ -1,0 +1,44 @@
+name: Verification OSV fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-osv-fixture-ci.yml'
+      - 'tools/engineering-verification/dependency-scanner/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-osv-fixture-ci
+  cancel-in-progress: false
+jobs:
+  osv-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Dependency scanner contract
+        working-directory: tools/engineering-verification/dependency-scanner
+        run: python3 -m unittest -v test_osv_adapter
+      - name: Verify pinned OSV binary
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eos-osv"
+          cd "$RUNNER_TEMP/eos-osv"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --retry 1 -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          printf '%s  %s\n' fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8 osv-scanner | sha256sum --check --strict
+          chmod 0555 osv-scanner
+          ./osv-scanner --version
+      - name: Acquire single public advisory and run bounded fixture controls
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 -o "$RUNNER_TEMP/eos-osv/advisory.json" https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm
+          python3 tools/engineering-verification/dependency-scanner/qualify_osv.py "$RUNNER_TEMP/eos-osv/osv-scanner" "$RUNNER_TEMP/eos-osv/advisory.json" "$RUNNER_TEMP/eos-osv-summary.json"
+      - name: Preserve sanitized result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-osv-summary
+          path: ${{ runner.temp }}/eos-osv-summary.json
+          if-no-files-found: error
+          retention-days: 1
