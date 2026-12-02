@@ -60,6 +60,13 @@ class OsvContract(unittest.TestCase):
     def test_bad_advisory(self):
         self.check(1,report(ids=["raw text!"]),"ERROR","INVALID_REPORT")
 
+    def test_invalid_empty_vulnerability_field(self):
+        for value in (False, "", {}, 0):
+            with self.subTest(value=value):
+                obj=json.loads(report())
+                obj["results"][0]["packages"][0]["vulnerabilities"]=value
+                self.check(0,json.dumps(obj).encode(),"ERROR","INVALID_REPORT")
+
     def test_duplicate_package(self):
         obj=json.loads(report())
         obj["results"][0]["packages"]*=2
