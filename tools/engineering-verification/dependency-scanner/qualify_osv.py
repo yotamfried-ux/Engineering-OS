@@ -14,6 +14,8 @@ def main():
     binary, advisory_path, out = (Path(x).resolve() for x in sys.argv[1:])
     advisory = advisory_path.read_bytes()
     obj = json.loads(advisory)
+    if hashlib.sha256(advisory).hexdigest() != "1cee82c254d58a08d607beb6930b1d2713d7d2206f2e355dd432f0db74f8b915":
+        raise SystemExit("advisory snapshot changed; review and re-pin before qualification")
     if len(advisory)>1048576 or obj.get("id")!=ID or not any(
         a.get("package",{}).get("name")=="lodash" and a.get("package",{}).get("ecosystem")=="npm"
         for a in obj.get("affected",[])):
@@ -21,7 +23,7 @@ def main():
     cases=[]
     with tempfile.TemporaryDirectory(prefix="eos-osv-") as td:
         base=Path(td)
-        db=base/"cache"/"osv-scanner"/"npm"
+        db=base/"cache"/"osv-scalibr"/"npm"
         db.mkdir(parents=True)
         with zipfile.ZipFile(db/"all.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr(ID+".json",advisory)
