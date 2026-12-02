@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from planning import plan_from_signed_git
+from plan_store import PlanStore
 from policy.plan import PlanBlocked
 from policy.scope_approval import ApprovalBlocked, verify_scope_approval
 
@@ -137,6 +138,21 @@ class ScopeApprovalTest(unittest.TestCase):
         self.mirrors = {("example/fixture", "other-owner"): self.repo / ".git"}
         with self.assertRaisesRegex(ApprovalBlocked, "UNAPPROVED_REPOSITORY"):
             self.build()
+
+    def test_signed_submission_rechecks_approval_after_restart(self):
+        database = self.repo / "drafts.sqlite3"
+        payload = self.payload()
+        signature = self.sign(payload)
+        submitted = PlanStore(database).submit(
+            "team", "request-1", self.mirrors, self.policy, payload, signature,
+            self.keyring, frozenset(), now=_NOW,
+        )
+        reopened = PlanStore(database)
+        self.assertEqual(reopened.get("team", "request-1"), submitted)
+        with self.assertRaisesRegex(ApprovalBlocked, "REVOKED_APPROVAL"):
+            reopened.submit("team", "request-1", self.mirrors, self.policy, payload,
+                            signature, self.keyring, {("owner-1", "scope-1")}, now=_NOW)
+        self.assertEqual(reopened.get("team", "request-1"), submitted)
 
 
 if __name__ == "__main__":
