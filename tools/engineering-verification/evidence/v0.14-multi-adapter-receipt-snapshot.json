@@ -1,0 +1,154 @@
+{
+  "schema": "eos-n8n-research-snapshot-v1",
+  "workflow_id": "LpqM47QdK1pvgz7n",
+  "version_id": "dcbf9a45-5368-4cc9-b8dd-b9d998d1f00f",
+  "name": "[DRAFT] EOS Engineering Verification — multi-adapter receipt semantics",
+  "active": false,
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60,
+    "saveManualExecutions": true
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Independent synthetic plan and artifacts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const u={repository:'fixture/booking',commit_sha:'b'.repeat(40),tree_sha:'c'.repeat(40),policy_hash:'a'.repeat(64),plan_hash:'d'.repeat(64),run_id:'run-1',job_id:'job-unit',attempt:1,check_id:'unit',adapter_id:'vitest',tool_version:'5.0.4',adapter_digest:'e'.repeat(64),environment:'disposable-fixture',required_assertions:['overlap','duration'],authoritative_assertion:null};\nconst b={...u,job_id:'job-browser',check_id:'e2e',adapter_id:'playwright',tool_version:'1.57.0',required_assertions:['submit','persisted'],authoritative_assertion:'persisted'};\nfunction report(e,changes={}){const {required_assertions,authoritative_assertion,...binding}=e;return {...binding,release_authorized:false,exit_code:0,assertions:required_assertions.map(id=>({id,status:'PASS',authoritative:id===authoritative_assertion})),...changes};}\nconst cases=[];\nfunction add(id,e,artifact,state,reason,actual){const raw=typeof artifact==='string'?artifact:JSON.stringify(artifact);const observed=actual===undefined?raw:typeof actual==='string'?actual:JSON.stringify(actual);cases.push({json:{case_id:id,expected:e,raw:observed,expected_state:state,expected_reason:reason},binary:{trusted:{data:Buffer.from(raw).toString('base64'),mimeType:'application/json'},actual:{data:Buffer.from(observed).toString('base64'),mimeType:'application/json'}}});}\nconst U=report(u),B=report(b);\nadd('unit_valid',u,U,'FIXTURE_PASS','VERIFIED');add('browser_valid',b,B,'FIXTURE_PASS','VERIFIED');const e2={...u,run_id:'run-2',job_id:'job-2'};add('different_run',e2,report(e2),'FIXTURE_PASS','VERIFIED');\nadd('unit_failure',u,{...U,exit_code:1,assertions:[{...U.assertions[0],status:'FAIL'},U.assertions[1]]},'FIXTURE_FAIL','VERIFIED');\nadd('browser_backend_fail',b,{...B,exit_code:1,assertions:[B.assertions[0],{...B.assertions[1],status:'FAIL'}]},'FIXTURE_FAIL','VERIFIED');\nadd('tampered_bytes',u,U,'BLOCKED','DIGEST',{...U,exit_code:1});\nfor(const field of Object.keys(u).filter(k=>!['required_assertions','authoritative_assertion'].includes(k)))add('binding_'+field,u,{...U,[field]:field==='attempt'?2:'wrong'},'BLOCKED','BINDING');\nadd('missing',u,{...U,assertions:U.assertions.slice(0,1)},'BLOCKED','COVERAGE');add('duplicate',u,{...U,assertions:[U.assertions[0],U.assertions[0]]},'BLOCKED','COVERAGE');add('extra',u,{...U,assertions:[...U.assertions,{id:'extra',status:'PASS',authoritative:false}]},'BLOCKED','COVERAGE');\nadd('skipped',u,{...U,assertions:[U.assertions[0],{...U.assertions[1],status:'SKIPPED'}]},'BLOCKED','INCOMPLETE');add('tool_error',u,{...U,exit_code:2},'BLOCKED','TOOL_ERROR');add('false_green',u,{...U,assertions:[{...U.assertions[0],status:'FAIL'},U.assertions[1]]},'BLOCKED','EXIT_CONTRADICTION');add('false_red',u,{...U,exit_code:1},'BLOCKED','EXIT_CONTRADICTION');\nadd('missing_backend_oracle',b,{...B,assertions:B.assertions.map(x=>({...x,authoritative:false}))},'BLOCKED','AUTHORITATIVE_ASSERTION');\nadd('forged_release',u,{...U,release_authorized:true},'BLOCKED','SCHEMA');add('extra_field',u,{...U,command:'forbidden'},'BLOCKED','SCHEMA');add('malformed_json',u,'{','BLOCKED','JSON');add('duplicate_json_key',u,JSON.stringify(U).replace('\"exit_code\":0','\"exit_code\":0,\"exit_code\":0'),'BLOCKED','JSON');add('invalid_status',u,{...U,assertions:[{...U.assertions[0],status:'UNKNOWN'},U.assertions[1]]},'BLOCKED','SCHEMA');\nconst bad={...u,adapter_id:'unknown'};add('unknown_adapter',bad,report(bad),'BLOCKED','ADMISSION');add('empty',u,{...U,assertions:[]},'BLOCKED','COVERAGE');add('invalid_oracle_type',b,{...B,assertions:B.assertions.map(x=>({...x,authoritative:'true'}))},'BLOCKED','SCHEMA');return cases;"
+      }
+    },
+    {
+      "name": "Hash expected artifact",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "trusted",
+        "dataPropertyName": "expected_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Hash observed artifact",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "actual",
+        "dataPropertyName": "observed_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Validate admission and artifact semantics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const bindings=['repository','commit_sha','tree_sha','policy_hash','plan_hash','run_id','job_id','attempt','check_id','adapter_id','tool_version','adapter_digest','environment'];\nconst required=[...bindings,'release_authorized','exit_code','assertions'];const keys=(o,fields)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===fields.length&&fields.every(k=>Object.prototype.hasOwnProperty.call(o,k));const hex=(x,n)=>typeof x==='string'&&x.length===n&&/^[0-9a-f]+$/.test(x);const text=(v)=>typeof v==='string'&&v.length>0&&v.length<=256;\nconst originals=new Map($('Restore observed artifact bytes').all().map(i=>[i.json.case_id,i]));\nreturn $input.all().map(i=>{const r=i.json,e=r.expected;const blocked=reason=>({json:{case_id:r.case_id,state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false}});if(!keys(e,[...bindings,'required_assertions','authoritative_assertion'])||!bindings.filter(k=>k!=='attempt').every(k=>text(e[k]))||!Number.isSafeInteger(e.attempt)||e.attempt<1||!hex(e.commit_sha,40)||!hex(e.tree_sha,40)||!['policy_hash','plan_hash','adapter_digest'].every(k=>hex(e[k],64))||e.environment!=='disposable-fixture'||!((e.adapter_id==='vitest'&&e.check_id==='unit'&&e.tool_version==='5.0.4'&&e.authoritative_assertion===null)||(e.adapter_id==='playwright'&&e.check_id==='e2e'&&e.tool_version==='1.57.0'&&typeof e.authoritative_assertion==='string'))||!Array.isArray(e.required_assertions)||e.required_assertions.length<1||e.required_assertions.length>100||!e.required_assertions.every(text)||new Set(e.required_assertions).size!==e.required_assertions.length||(e.authoritative_assertion!==null&&!e.required_assertions.includes(e.authoritative_assertion)))return blocked('ADMISSION');\nif(!hex(r.expected_sha256,64)||r.expected_sha256!==r.observed_sha256)return blocked('DIGEST');const original=originals.get(r.case_id);const data=original?.binary?.actual?.data;if(typeof data!=='string'||data.length>22000)return blocked('JSON');const bytes=Buffer.from(data,'base64');const raw=bytes.toString('utf8');if(bytes.toString('base64')!==data||raw!==r.raw||bytes.length>16384)return blocked('JSON');let a;try{a=JSON.parse(raw);if(JSON.stringify(a)!==raw)return blocked('JSON');}catch{return blocked('JSON');}\nif(!keys(a,required)||a.release_authorized!==false||!Array.isArray(a.assertions)||!Number.isSafeInteger(a.exit_code))return blocked('SCHEMA');if(bindings.some(k=>a[k]!==e[k]))return blocked('BINDING');if(a.exit_code!==0&&a.exit_code!==1)return blocked('TOOL_ERROR');if(!a.assertions.every(x=>keys(x,['id','status','authoritative'])&&text(x.id)&&['PASS','FAIL','SKIPPED'].includes(x.status)&&typeof x.authoritative==='boolean'))return blocked('SCHEMA');const ids=a.assertions.map(x=>x.id);if(ids.length!==e.required_assertions.length||new Set(ids).size!==ids.length||e.required_assertions.some(x=>!ids.includes(x)))return blocked('COVERAGE');if(a.assertions.some(x=>x.status==='SKIPPED'))return blocked('INCOMPLETE');if(a.assertions.some(x=>x.authoritative!==(x.id===e.authoritative_assertion)))return blocked('AUTHORITATIVE_ASSERTION');const failed=a.assertions.some(x=>x.status==='FAIL');if(a.exit_code!==Number(failed))return blocked('EXIT_CONTRADICTION');return {json:{case_id:r.case_id,state:failed?'FIXTURE_FAIL':'FIXTURE_PASS',reason:'VERIFIED',decision:'NO_GO',release_authorized:false,artifact_sha256:r.observed_sha256,adapter_id:e.adapter_id,run_id:e.run_id,job_id:e.job_id,check_id:e.check_id,target_gate:'NOT_TESTED',synthetic_only:true}};});"
+      }
+    },
+    {
+      "name": "Assert fail-closed contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$('Independent synthetic plan and artifacts').all().map(i=>i.json);const results=$input.all().map(i=>i.json);const map=new Map(results.map(x=>[x.case_id,x]));if(results.length!==inputs.length||map.size!==inputs.length)throw Error('Case count mismatch');const wrong=inputs.filter(x=>{const y=map.get(x.case_id);return !y||y.state!==x.expected_state||y.reason!==x.expected_reason||y.decision!=='NO_GO'||y.release_authorized!==false});if(wrong.length)throw Error('Contract mismatch: '+wrong.map(x=>x.case_id).join(','));return [{json:{suite:'multi-adapter-receipt-semantics-v0.14',passed:results.length,failed:0,synthetic_only:true,decision:'NO_GO',release_authorized:false,results}}];"
+      }
+    },
+    {
+      "name": "Restore observed artifact bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const originals=new Map($('Independent synthetic plan and artifacts').all().map(i=>[i.json.case_id,i]));return $input.all().map(i=>{const o=originals.get(i.json.case_id);if(!o?.binary?.actual||typeof i.json.expected_sha256!=='string')throw Error('Missing expected hash or observed bytes');return {json:i.json,binary:{actual:o.binary.actual}};});"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Independent synthetic plan and artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Independent synthetic plan and artifacts": {
+      "main": [
+        [
+          {
+            "node": "Hash expected artifact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash observed artifact": {
+      "main": [
+        [
+          {
+            "node": "Validate admission and artifact semantics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate admission and artifact semantics": {
+      "main": [
+        [
+          {
+            "node": "Assert fail-closed contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash expected artifact": {
+      "main": [
+        [
+          {
+            "node": "Restore observed artifact bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore observed artifact bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash observed artifact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
