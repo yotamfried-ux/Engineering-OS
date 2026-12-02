@@ -1,5 +1,5 @@
 """Self-authored loopback fixture only. Not a general project runner."""
-import json, threading, secrets, importlib.metadata, subprocess
+import json, threading, secrets, importlib.metadata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright, expect
 from browser_contract import classify
@@ -50,12 +50,13 @@ def main():
     scenarios={'clean':'PASS','broken_submit':'FAIL','silent_data_loss':'FAIL','missing':'BLOCKED','skipped':'BLOCKED'}
     try:
         with sync_playwright() as p:
-            browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,chromium_sandbox=True)
+            browser=p.chromium.launch(headless=True,chromium_sandbox=True)
+            browser_version=browser.version
             try: rows=[run(mode,browser) for mode in scenarios]
             finally: browser.close()
     except Exception as exc:
-        print(json.dumps({'status':'ERROR','error_type':type(exc).__name__,'release_authorized':False}))
+        print(json.dumps({'status':'ERROR','error_type':type(exc).__name__,'detail':str(exc)[:1200],'release_authorized':False}))
         return 2
-    result={'playwright':importlib.metadata.version('playwright'),'chromium':subprocess.check_output(['chromium','--version'],text=True).strip(),'scope':'self-authored loopback fixture; not runner qualification','results':rows,'release_authorized':False}
+    result={'playwright':importlib.metadata.version('playwright'),'chromium':browser_version,'scope':'self-authored loopback fixture; not runner qualification','results':rows,'release_authorized':False}
     print(json.dumps(result,indent=2));return int(any(r['status']!=scenarios[r['mode']] for r in rows))
 if __name__=='__main__': raise SystemExit(main())
