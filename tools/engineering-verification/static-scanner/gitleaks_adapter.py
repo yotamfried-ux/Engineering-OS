@@ -6,6 +6,7 @@ The caller must supply a verified executable from the trusted CI installation.
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -27,7 +28,7 @@ def normalize(exit_code, raw):
         return result
     if not isinstance(rows, list) or any(
         type(x) is not dict or not isinstance(x.get("RuleID"), str)
-        or not x["RuleID"] or type(x.get("StartLine")) is not int
+        or re.fullmatch(r"[A-Za-z0-9_-]{1,128}", x["RuleID"]) is None or type(x.get("StartLine")) is not int
         or x["StartLine"] < 1 for x in rows
     ):
         return result
@@ -35,7 +36,8 @@ def normalize(exit_code, raw):
         return dict(result, reason="EXIT_REPORT_MISMATCH")
     return dict(result, status="PASS" if not rows else "FAIL",
                 reason="NO_FINDINGS" if not rows else "FINDINGS",
-                findings=len(rows), artifact_sha256=hashlib.sha256(raw).hexdigest())
+                findings=len(rows), rule_ids=sorted({x["RuleID"] for x in rows}),
+                artifact_sha256=hashlib.sha256(raw).hexdigest())
 
 
 def scan_fixture(binary, source, config):
