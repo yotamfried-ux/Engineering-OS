@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/verification-runner-boundary-ci.yml'
       - 'tools/engineering-verification/runner-boundary/**'
+      - 'tools/engineering-verification/isolated_fixture.py'
+      - 'tools/engineering-verification/evidence_attestation.py'
 permissions:
   contents: read
 concurrency:
@@ -50,6 +52,12 @@ jobs:
           docker rm -f "$second" >/dev/null
           ! docker inspect "$second" >/dev/null 2>&1
           printf '%s\n' '{"normal_container_removed":true,"timeout_observed":true,"timeout_container_removed":true,"release_authorized":false}' | tee "$output/cleanup.json"
+      - name: Verify separate signed compile fixture evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/engineering-verification/isolated_fixture.py |
+            tee "$RUNNER_TEMP/eos-boundary/signed-compile-fixtures.json"
       - name: Preserve observed fixture evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
