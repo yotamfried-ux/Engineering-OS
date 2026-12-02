@@ -1,0 +1,43 @@
+{
+  "increment": "V0.14-partial-3",
+  "run_id": 46984413350,
+  "job_id": 143834082386,
+  "commit": "debe132e577cf30a23483976c3222b9a4c4b7287",
+  "conclusion": "success",
+  "host_config": {
+    "passed": 9,
+    "total": 9
+  },
+  "runtime": {
+    "passed": 11,
+    "total": 11
+  },
+  "cleanup": {
+    "passed": 3,
+    "total": 3,
+    "normal_container_removed": true,
+    "timeout_observed": true,
+    "timeout_container_removed": true
+  },
+  "artifact": {
+    "id": 15661083214,
+    "bytes": 952,
+    "sha256": "4fe84b8705bfe118110339a5777d40d1e686bd1d78deb1b739f91e072a5c7417",
+    "independently_downloaded_and_hashed": true,
+    "members": {
+      "cleanup.json": "189012a59a914ccdc19fa09926a6703ee0de1dfda83954c53656b67cf3c0ad57",
+      "runtime.json": "f3020dd9d98bde8a808c5a4685be159fdc262146aee7a5c98adb17eceb5d8754",
+      "host-config.json": "c18a699e0735a0b69d3d22a747caef816f8ebeaa8683fb27094feef0f59470e4",
+      "timeout.txt": "c9071d3e99398931bd0f4fc0aac6bba3a3deeb6df37a8fada2c38f1afb40a731"
+    }
+  },
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "limitations": [
+    "Host config observations not resource saturation tests",
+    "Loopback interface and route observations not complete network boundary testing",
+    "Canary and socket absence checks do not prove all host secrets inaccessible",
+    "Timeout removal verified, no independent descendant process enumeration",
+    "Single fixture run; Chromium sandbox and arbitrary target execution remain unqualified"
+  ]
+}
