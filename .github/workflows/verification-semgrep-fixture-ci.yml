@@ -21,11 +21,11 @@ jobs:
       - name: SAST result contract
         working-directory: tools/engineering-verification/sast-scanner
         run: python3 -m unittest -v test_semgrep_adapter
-      - name: Pull versioned official image
+      - name: Pull digest-pinned official image
         run: |
           set -euo pipefail
-          docker pull --platform linux/amd64 semgrep/semgrep:1.187.0
-          docker image inspect --format '{{index .RepoDigests 0}}' semgrep/semgrep:1.187.0 | tee "$RUNNER_TEMP/eos-semgrep-image"
+          docker pull --platform linux/amd64 semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+          printf '%s\n' 'semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062' | tee "$RUNNER_TEMP/eos-semgrep-image"
       - name: Run offline fixture controls
         run: python3 tools/engineering-verification/sast-scanner/qualify_semgrep.py "$RUNNER_TEMP/eos-semgrep-image" "$RUNNER_TEMP/eos-semgrep-summary.json"
       - name: Preserve sanitized result
