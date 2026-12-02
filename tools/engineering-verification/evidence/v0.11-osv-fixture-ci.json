@@ -1,0 +1,77 @@
+{
+  "scope": "single public advisory fixture only; not a full vulnerability scan",
+  "run_id": 46976456198,
+  "job_id": 143805217149,
+  "revision": "efc40ee4cdf531c6122b502bc81231bbec60a174",
+  "conclusion": "success",
+  "red": {
+    "run_id": 46976182895,
+    "tests": 16,
+    "failures": 16,
+    "reason": "NOT_IMPLEMENTED"
+  },
+  "initial_integration_failure": {
+    "run_id": 46976314473,
+    "reason": "offline cache directory changed in v2.7.1; scanner exit 127 correctly normalized ERROR"
+  },
+  "diagnostic_run_id": 46976430199,
+  "contract_tests": 16,
+  "actual_tool_controls": 2,
+  "artifact": {
+    "id": 15658322170,
+    "size": 865,
+    "digest": "sha256:f9966a32809a37df34b2911b6a0258b36774a70779d1fd3fbb1af6b01e7da0f8",
+    "independently_downloaded": false
+  },
+  "summary": {
+    "advisory": "GHSA-35jh-r3h4-6jhm",
+    "advisory_modified": "2026-10-17T02:55:38.085813876Z",
+    "advisory_sha256": "1cee82c254d58a08d607beb6930b1d2713d7d2206f2e355dd432f0db74f8b915",
+    "binary_sha256": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8",
+    "cases": [
+      {
+        "expected": "FAIL",
+        "input_sha256": "3673d81cfa6370c3532c5aa2f8f0464867fc7107ba306c5772a51f83b75ac033",
+        "matched": true,
+        "package": "lodash",
+        "result": {
+          "advisory_ids": [
+            "GHSA-35jh-r3h4-6jhm"
+          ],
+          "exit_code": 1,
+          "packages": 1,
+          "reason": "FINDINGS",
+          "release_authorized": false,
+          "report_sha256": "52dcee635b098de9835e7fc3ad8781ce8800627c2265f8eec91ac3dc59a0e05b",
+          "status": "FAIL"
+        },
+        "version": "4.17.20"
+      },
+      {
+        "expected": "PASS",
+        "input_sha256": "d9ac63a1824b52aa67de319dd11c2effb8ea97507c281991b6ed79f41a490c9d",
+        "matched": true,
+        "package": "lodash",
+        "result": {
+          "advisory_ids": [],
+          "exit_code": 0,
+          "packages": 1,
+          "reason": "NO_FINDINGS_IN_CORPUS",
+          "release_authorized": false,
+          "report_sha256": "b6bede8cb4750cae53739911666a5d5e0d1357d2ab849ded9c62d7b8f569a4b6",
+          "status": "PASS"
+        },
+        "version": "4.17.21"
+      }
+    ],
+    "passed": 2,
+    "release_authorized": false,
+    "revision": "efc40ee4cdf531c6122b502bc81231bbec60a174",
+    "run_id": "46976456198",
+    "scope": "one advisory only; NOT complete vulnerability coverage",
+    "tool": "osv-scanner",
+    "total": 2,
+    "version": "2.7.1"
+  },
+  "release_authorized": false
+}
