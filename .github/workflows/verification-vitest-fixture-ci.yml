@@ -28,7 +28,7 @@ jobs:
           cd "$RUNNER_TEMP/eos-vitest"
           node --version
           npm --version
-          printf '%s\n' '{"name":"eos-unit-fixture","version":"1.0.0","private":true,"type":"module","devDependencies":{"vitest":"5.0.4"}}' > package.json
+          printf '%s\n' '{"name":"eos-unit-fixture","version":"1.0.0","private":true,"type":"module","devDependencies":{"vitest":"5.0.4","vite":"8.0.10"}}' > package.json
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --legacy-peer-deps
           npm ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
           ./node_modules/.bin/vitest --version
