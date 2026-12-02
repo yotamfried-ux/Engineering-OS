@@ -29,7 +29,8 @@ jobs:
           node --version
           npm --version
           printf '%s\n' '{"name":"eos-unit-fixture","version":"1.0.0","private":true,"type":"module","devDependencies":{"vitest":"5.0.4"}}' > package.json
-          npm install --ignore-scripts --no-audit --no-fund
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+          npm ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
           ./node_modules/.bin/vitest --version
           sha256sum package-lock.json
       - name: Run functional mutation controls
