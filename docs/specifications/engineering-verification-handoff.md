@@ -2,6 +2,16 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 02
+
+**Status: RESEARCH / NO_GO.** Latest tested branch revision `e6878b86ad9beb533938b1d8fe2ef0157acc72a2`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-02.json) · [Source catalog](../../tools/engineering-verification/source-catalog.json)
+
+- M02 now has a deterministic local plan compiler. It binds the exact policy bytes, approved target and component capability scope, and requires catalog-defined evidence for native, manual and external gates. The initial test run failed before implementation, then 10 scoped fixture contracts passed. The fixture assumes its inputs have already been authenticated. A protected approval service, expiry, independently authorized N/A, persistence/signatures and live n8n wiring are still open. [Compiler](../../tools/engineering-verification/policy/plan.py)
+- The nine local suites passed 147 checks. CI at the tested revision independently ran 68 contracts and four actual Gitleaks fixture controls. The retrieved archive and its single member matched the recorded run, tested revision, exact digest and expected fixture verdicts. [Run 46988675166](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46988675166)
+- The Cloud rootless Docker backend separately reproduced 9 host settings, 11 guest checks, normal container removal, timeout exit 124 and removal after timeout for trusted fixture code. Rootless process observation could not establish descendant termination. Configuration observations alone do not establish enforced CPU/memory/PID limits. The browser sandbox remains blocked from checkpoint 01. [Boundary observations](../../tools/engineering-verification/evidence/v1.0-continuation-02.json)
+
+Continue with authenticated scope admission, authoritative component and dependency discovery, and protected plan/evidence intake. The study remains unregistered and unrun pending authorized corpus, independent oracle and runnable candidate.
+
 ## V1.0 continuation checkpoint 01
 
 **Status: RESEARCH / NO_GO.** Use the [completion manifest](../../tools/engineering-verification/completion-manifest.json) for milestone state, requirements and runner-gate traceability, planned acceptance tests, evidence hashes and blockers. The verified implementation revision for this checkpoint is `e1a83e2d43a68b8f3fdf70f701c72c776546c058`. The planning baseline inspected was `db1c0b1e8288b6f7a4c7f7efb8923006de172a89`.

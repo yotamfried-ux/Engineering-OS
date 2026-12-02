@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_implementation_revision": "b08d03650a9c6cff45b660c391a4188c3db11b6f",
+  "ci_revision": "e6878b86ad9beb533938b1d8fe2ef0157acc72a2",
+  "local": {
+    "python": "3.12.14",
+    "passed": 147,
+    "suites": {
+      "acquisition": 8,
+      "browser-runner": 11,
+      "ci-ingestion": 13,
+      "dependency-scanner": 17,
+      "fixture-syntax": 36,
+      "policy": 10,
+      "sast-scanner": 17,
+      "static-scanner": 14,
+      "unit-runner": 21
+    }
+  },
+  "policy": {
+    "scope": "Deterministic research compiler in local and CI fixture harness. Trusted policy and approval inputs supplied by harness. No running admission service, signature, approved N/A, expiry, durable plan store, dispatch or readiness PASS.",
+    "initial_red": "Import failed before compiler implementation.",
+    "green": "10 contract cases, covering exact target and policy bytes, stable scope ordering, policy changes, distinct per-component gates, malformed catalog and unsupported/unknown/rejected scope.",
+    "tested_sha256": {
+      "policy/plan.py": "937702c5ea9101d8914cad9de9adcf2ec0f5edd0e329eaa2535087564e15049a",
+      "policy/test_plan.py": "35d5c9054ca721c3f293af15dfef4b40923240712b9195e55478037c38d0ec0b"
+    }
+  },
+  "runner_boundary": {
+    "source_revision": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
+    "scope": "Trusted self-authored non-browser fixture in managed Cloud rootless Docker 29.9.2. Resource settings recorded as configuration observations, not enforcement under load.",
+    "observed": {
+      "host_config": 9,
+      "guest": 11,
+      "cleanup": 3
+    },
+    "checks": {
+      "normal_container_removed": true,
+      "timeout_exit": 124,
+      "timeout_container_removed": true
+    },
+    "unclosed": "First timeout observation failed to enumerate processes through docker top due to rootless cgroup visibility. Alternate host process observation could not independently identify the descendant. No descendant termination, repeated cold jobs, quantitative enforcement or general arbitrary target execution qualification claimed.",
+    "report_sha256": {
+      "host": "c18a699e0735a0b69d3d22a747caef816f8ebeaa8683fb27094feef0f59470e4",
+      "guest": "f3020dd9d98bde8a808c5a4685be159fdc262146aee7a5c98adb17eceb5d8754",
+      "cleanup": "7717b808f24c4fcb8a0a4ee8010daef6a47b2d26457cb42f53e8c50f8c970df8"
+    }
+  },
+  "github_actions": {
+    "run_id": 46988675166,
+    "job_id": 143849332045,
+    "conclusion": "success",
+    "git_version": "2.56.1",
+    "contract_counts": {
+      "acquisition": 8,
+      "compiler_receipt": 36,
+      "policy": 10,
+      "gitleaks_normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15663582311,
+      "zip_size": 932,
+      "zip_sha256": "9bf6b3d0df373a3bd7d7dda32a390b2d975beabf0763fcbc80b16c6a9ef6168e",
+      "member_bytes": 2349,
+      "member_sha256": "43979faedc451d400fade3cc58ab26c0d3f8edab31bb9d8f7558d1ddca7215d6",
+      "native_controls_passed": 4,
+      "gitleaks": "8.30.1"
+    }
+  },
+  "release_authorized": false
+}

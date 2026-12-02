@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-03",
+  "status": "PARTIAL_SOURCE_CATALOG",
+  "scope": "This checkpoint records tools used in observed continuation runs. The normative research map holds other candidate sources. The catalog does not grant distribution or execution approval.",
+  "sources": [
+    {
+      "id": "git",
+      "status": "LOCAL_FIXTURE_OBSERVED",
+      "authority": "Git project",
+      "source": "https://github.com/git/git/tree/a52a24e03c8c711f1d5e252fba78f9276908129b",
+      "version": "2.47.3",
+      "license": "Upstream COPYING describes GPL version 2 except where explicitly stated otherwise.",
+      "license_source": "https://github.com/git/git/blob/a52a24e03c8c711f1d5e252fba78f9276908129b/COPYING",
+      "method": "Compared pinned tag target and read release-specific COPYING; exercised Git cat-file against real fixture objects and Git 2.56.1 ls-tree as path oracle.",
+      "limitation": "OS-packaged executable used. The run did not verify an upstream signature or correlate an executable hash to the source tag. The product does not distribute Git."
+    },
+    {
+      "id": "cpython",
+      "status": "LOCAL_FIXTURE_OBSERVED",
+      "authority": "Python Software Foundation",
+      "source": "https://github.com/python/cpython/tree/v3.12.14",
+      "version": "3.12.14",
+      "license": "Python license and historical notices",
+      "license_source": "https://github.com/python/cpython/blob/v3.12.14/LICENSE",
+      "method": "Read upstream release-specific LICENSE using GitHub. Runtime version observed locally.",
+      "limitation": "The preinstalled runtime was not independently attested or redistributed."
+    },
+    {
+      "id": "gitleaks",
+      "status": "NATIVE_FIXTURE_OBSERVED",
+      "authority": "Gitleaks project",
+      "source": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
+      "version": "8.30.1",
+      "license": "MIT",
+      "license_source": "https://github.com/gitleaks/gitleaks/blob/v8.30.1/LICENSE",
+      "method": "Read release-specific LICENSE. The existing fixture CI validates official archive SHA-256 and records actual tool outcomes and binary digest.",
+      "limitation": "Only four generated fixture controls. Historical rule behavior cannot establish application security or history coverage; no software distribution review."
+    },
+    {
+      "id": "playwright-python",
+      "status": "STARTUP_BLOCKED",
+      "authority": "Microsoft Playwright project",
+      "source": "https://github.com/microsoft/playwright-python/tree/v1.57.0",
+      "version": "1.57.0",
+      "license": "Apache-2.0 for the Python project",
+      "license_source": "https://github.com/microsoft/playwright-python/blob/v1.57.0/LICENSE",
+      "documentation": "https://playwright.dev/docs/docker",
+      "method": "Read release-specific LICENSE. Pulled the same digest-pinned Docker image used by prior fixture CI and compared all four wheel hashes to the repository lock before offline execution.",
+      "limitation": "Chromium sandbox failed before any case. Browser image/component and wheels' transitive distribution review remains open. Image pin is not an upstream attestation."
+    },
+    {
+      "id": "n8n-research",
+      "status": "DRAFT_CONTRACT_OBSERVED",
+      "authority": "Connected self-hosted n8n",
+      "source": "https://docs.n8n.io/",
+      "version": "Exact workflow versions in the checkpoint 01 evidence; server version unobserved.",
+      "license": "Server version-specific terms and redistribution review pending.",
+      "method": "Verified inactive workflow graph and recent manual execution results via existing local connector.",
+      "limitation": "Server version/installation not reproduced. Draft graph inspection is only structural evidence for runtime AI claims."
+    }
+  ],
+  "consulted_eos": [
+    "../../capability-registry/ROUTING-MAP.md",
+    "../../capability-registry/SOURCE-POLICY.md",
+    "../../patterns/testing/project-qualification.md",
+    "../../patterns/testing/FAST-PATH.json"
+  ],
+  "remaining": "Complete exact source, authorship, distribution/use, reproducibility and limitations for all product adapters, infrastructure and approved benchmark corpora."
+}

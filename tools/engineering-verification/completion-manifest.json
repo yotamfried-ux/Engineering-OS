@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "e1a83e2d43a68b8f3fdf70f701c72c776546c058",
+  "latest_verified_implementation_revision": "e6878b86ad9beb533938b1d8fe2ef0157acc72a2",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -27,10 +27,14 @@
     "M01-GIT-01": "evidence/v1.0-continuation-01.json",
     "BROWSER-CLOUD-01": "evidence/v1.0-continuation-01.json",
     "HISTORICAL": "evidence/",
-    "STUDY-DRAFT": "../../docs/specifications/engineering-verification-study-protocol.md"
+    "STUDY-DRAFT": "../../docs/specifications/engineering-verification-study-protocol.md",
+    "M02-POLICY-01": "evidence/v1.0-continuation-02.json",
+    "M03-BOUNDARY-CLOUD-01": "evidence/v1.0-continuation-02.json",
+    "CHECKPOINT-02-LOCAL-CI": "evidence/v1.0-continuation-02.json"
   },
   "evidence_sha256": {
-    "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172"
+    "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
+    "evidence/v1.0-continuation-02.json": "84c3ac1fcebe1089224d32d7aa0177c45deac283dd8d9b6057e78b4f1d75c3a7"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -44,7 +48,10 @@
     "M09-ACCEPTANCE": "Manual n8n submission to final report and cleanup for three end-to-end outcomes.",
     "M10-BENCHMARK": "Preregister and run independent three-repeat held-out benchmark.",
     "M10-VALUE": "Preregister and run paired baseline/Engine value study.",
-    "M11-ACCEPTANCE": "Independent clean installation and end-to-end acceptance report."
+    "M11-ACCEPTANCE": "Independent clean installation and end-to-end acceptance report.",
+    "M02-POLICY-01": "Compile exact approved scope and versioned policy into an immutable plan, exercising both valid and fail-closed cases.",
+    "M03-BOUNDARY-CLOUD-01": "Observe normal and timeout container cleanup, host configuration and independent process observability for benign fixture.",
+    "CHECKPOINT-02-LOCAL-CI": "Reproduce local Python regressions and exact-revision fixture CI; independently verify sanitized Gitleaks archive."
   },
   "milestones": [
     {
@@ -60,11 +67,13 @@
       "test_ids": [
         "BASELINE-LOCAL",
         "BASELINE-N8N",
-        "BASELINE-CI"
+        "BASELINE-CI",
+        "CHECKPOINT-02-LOCAL-CI"
       ],
-      "actual_result": "137 local tests, 179 n8n synthetic assertions, 4 Gitleaks native controls and an independent SHA-256 archive match. Initial traceability recorded.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned.",
       "evidence": [
-        "evidence/v1.0-continuation-01.json"
+        "evidence/v1.0-continuation-01.json",
+        "evidence/v1.0-continuation-02.json"
       ],
       "remaining": "Complete and independently review source provenance and freeze acceptance decisions.",
       "blocker_owner": "Engineering and independent reviewer"
@@ -110,13 +119,15 @@
       "deliverable": "Compile a versioned immutable policy plan from independently approved scope.",
       "acceptance": "Required checks, risk tiers, artifact assertions, N/A approvals, manual gates, stable digests and invalidation; no customer policy overrides.",
       "test_ids": [
-        "BASELINE-N8N"
+        "BASELINE-N8N",
+        "M02-POLICY-01"
       ],
-      "actual_result": "20 compiler and 30 plan-bound synthetic controls passed in the current manual runs.",
+      "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest.",
       "evidence": [
-        "evidence/v1.0-continuation-01.json"
+        "evidence/v1.0-continuation-01.json",
+        "evidence/v1.0-continuation-02.json"
       ],
-      "remaining": "Protected approved scope and authoritative policy/catalog; component-level matching, real N/A authorization and signed plan storage.",
+      "remaining": "Authenticate and protect separately approved scope and authoritative policy, qualify N/A and expiry, persist signed immutable plans and wire them into n8n plus the collector.",
       "blocker_owner": "Engineering and policy owner"
     },
     {
@@ -142,11 +153,13 @@
       "acceptance": "Verify G1–G8 per profile; bounded benign probes, default-deny egress, independently witnessed teardown, supported browser sandbox.",
       "test_ids": [
         "BASELINE-N8N",
-        "BROWSER-CLOUD-01"
+        "BROWSER-CLOUD-01",
+        "M03-BOUNDARY-CLOUD-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. Historical Docker boundary observations, 9 host/11 guest/3 cleanup. Cloud Chromium blocked before all five browser controls.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls.",
       "evidence": [
-        "evidence/v1.0-continuation-01.json"
+        "evidence/v1.0-continuation-01.json",
+        "evidence/v1.0-continuation-02.json"
       ],
       "remaining": "Existing Cloud rootless Docker profile fails Chromium launch with sandbox enabled. Need an already-approved compatible disposable runner and independent profile qualification. Non-browser controls can progress separately.",
       "blocker_owner": "Runner owner and independent reviewer"
@@ -806,5 +819,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Implement independent versioned policy admission and an immutable plan from approved scope; continue backend-independent M01 discovery, M04 evidence and benign profile controls while B01–B03 remain open."
+  "next_action": "Wire the verified Git metadata and deterministic policy core to a protected, independently authenticated approval store; then connect a standalone scoped evidence intake and expand benign runner qualification.",
+  "source_catalog": "source-catalog.json"
 }
