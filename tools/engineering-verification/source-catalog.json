@@ -69,6 +69,17 @@
       "license_source": "https://github.com/npm/cli/blob/v11.6.2/LICENSE",
       "method": "Read the tagged package.json reference and LICENSE from upstream; tested strict direct dependency group extraction on committed fixture and application metadata.",
       "limitation": "The inventory does not invoke or distribute npm. Resolver, registry, lockfile and dependency graph behavior remain unqualified."
+    },
+    {
+      "id": "openssl-ed25519",
+      "status": "FIXTURE_VERIFIED",
+      "authority": "OpenSSL project",
+      "source": "https://docs.openssl.org/3.5/man1/openssl-pkeyutl/",
+      "version": "3.5.7 local and 3.0.13 GitHub runner",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/openssl/openssl/blob/openssl-3.5.7/LICENSE.txt",
+      "method": "Checked upstream release license. Used the local and CI OpenSSL executables on real ephemeral Ed25519 signatures for scope approval acceptance and rejection.",
+      "limitation": "No OpenSSL redistribution, binary attestation, production signing key custody or qualified evidence attestation service."
     }
   ],
   "consulted_eos": [

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "9f015d9733360751c53d62792b6985bc1b866614",
+  "scope_discovery": {
+    "marker_model_version": 1,
+    "fixture_cases": 11,
+    "red": "Test module import failed before the planner existed. The positive and negative integration expectations were written first.",
+    "scope": "Read-only committed Node and Python metadata and component-owned path markers. Unsupported known markers and unresolved packages/workspaces block planning. This does not measure discovery against a representative labelled corpus.",
+    "historical_project": {
+      "repository": "yotamfried-ux/Appointment-scheduling-system",
+      "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+      "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+      "files": 697,
+      "component_scope": {
+        ".": [
+          "api",
+          "database",
+          "node",
+          "supabase",
+          "web"
+        ]
+      },
+      "inventory_sha256": "4ccafa1305868315d64fd20781180957b4660fb708c726f2bee623f1438c46c3",
+      "known_marker_blockers": [],
+      "plan_type": "Historical read-only calibration fixture with synthetic policy and scope approval.",
+      "approval_ref": "historical-research-1",
+      "risk_tier": "research",
+      "calibration_policy": {
+        "version": "research-tori-1",
+        "profile": "research",
+        "checks": {
+          "node": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          },
+          "web": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          },
+          "api": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          },
+          "database": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          },
+          "supabase": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          },
+          "baseline": {
+            "mode": "manual",
+            "critical": true,
+            "required_evidence": [
+              "research-review"
+            ]
+          }
+        },
+        "tiers": {
+          "research": {
+            "baseline": [
+              "baseline"
+            ],
+            "capabilities": {
+              "node": [
+                "node"
+              ],
+              "web": [
+                "web"
+              ],
+              "api": [
+                "api"
+              ],
+              "database": [
+                "database"
+              ],
+              "supabase": [
+                "supabase"
+              ]
+            }
+          }
+        }
+      },
+      "policy_sha256": "9af9c8ade52c85efd64744542c870248857a806882d5378d30bb56b929db6891",
+      "plan_sha256": "9a94b2d250b278d91881caa43e5c15540a6e72ca87d8c0d18408c4f8ede03bfa",
+      "planned_checks": 6,
+      "check_status": "NOT_TESTED",
+      "decision": "NO_GO",
+      "execution_authorized": false
+    }
+  },
+  "signed_approval": {
+    "fixture_cases": 7,
+    "backend": "Real OpenSSL Ed25519 signing and verification with temporary separately held fixture keys. Fixture approval generation took place outside the target Git worktree.",
+    "red": "Signed planner import absent before implementation.",
+    "measured": "Valid signed scope and exact envelope digest carried into the draft. Negative controls cover altered payload, different signer/domain, unknown issuer, expired and future approvals, revoked reference, malformed signed scope, wrong policy and unauthorized repository-issuer mapping.",
+    "limitations": "No production issuer keys, tenant trust store, approved key custody, persistent revocation/audit/replay service, or independently authenticated n8n submission."
+  },
+  "local": {
+    "passed": 167,
+    "python": "3.12.14",
+    "openssl": "3.5.7",
+    "suites": {
+      "acquisition": 10,
+      "browser-runner": 11,
+      "ci-ingestion": 13,
+      "dependency-scanner": 17,
+      "fixture-syntax": 36,
+      "policy": 10,
+      "sast-scanner": 17,
+      "static-scanner": 14,
+      "unit-runner": 21,
+      "planning": 11,
+      "scope-approval": 7
+    },
+    "tested_sha256": {
+      "planning.py": "36d93c813c816cbf6cffa4073502520ad64f7906327f0b3cab271f68c73d1f7e",
+      "test_planning.py": "d07ab167a6aa433c864c0c54d73ed7ce2ef6652db88526b8028fc7224262bb02",
+      "test_scope_approval.py": "11ea0190c86d1c38362b33d1899c8b22b830104eacafd5a6312ab7636fdce688",
+      "acquisition/inventory.py": "69df9c7a6eef3aeedcbcdbc4c1d70947841d15c11098bd4c517e6fe39c4e2b05",
+      "policy/plan.py": "7f00efb49f0c4ae070c24c24182a7a1b813214cbd483cf3e06085421e146b81d",
+      "policy/scope_approval.py": "a87eda75691cc7850fc2b861b7f846a711be17f9a9ec50cdc6d607e1bea373cd"
+    }
+  },
+  "github_actions": {
+    "run_id": 46990841754,
+    "job_id": 143857070319,
+    "conclusion": "success",
+    "openssl": "3.0.13",
+    "contract_counts": {
+      "acquisition": 10,
+      "compiler_receipt": 36,
+      "policy": 10,
+      "planning": 11,
+      "scope_approval": 7,
+      "gitleaks_normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15665050393,
+      "zip_size": 931,
+      "zip_sha256": "9ee7e07d6cfaa036dd1fba9e077e0239020b13ee9f1441b7d1c930488bc78f0e",
+      "member_bytes": 2349,
+      "member_sha256": "53d7c8bc79229e734e164147d520cce162c0ab6a748b03213df2f89f58aeac78",
+      "native_controls_passed": 4,
+      "gitleaks": "8.30.1"
+    }
+  },
+  "earlier_ci": [
+    {
+      "revision": "fd2a8446f9e80d42e78e46adfd1bf4f565d749a1",
+      "run_id": 46990218950,
+      "conclusion": "success",
+      "scope": "Discovery before signature verification"
+    },
+    {
+      "revision": "3fa135a212bda3334b7fde4bc515a8ebb45c6811",
+      "run_id": 46990708847,
+      "conclusion": "success",
+      "scope": "Signing integration before final shape validation"
+    }
+  ],
+  "release_authorized": false
+}

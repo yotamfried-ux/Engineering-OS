@@ -2,6 +2,16 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 04
+
+**Status: RESEARCH / NO_GO.** Latest tested revision `9f015d9733360751c53d62792b6985bc1b866614`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-04.json)
+
+- M01/M02 now connect verified Git metadata to component-scoped policy planning. The read-only Tori calibration reproduced the capability set for 697 paths and produced a stable six-check draft, bound to the inventory and policy digests. Six checks remained NOT_TESTED. The research policy and scope approval for this calibration were synthetic. Workspace links, transitive dependency resolution, unknown stack coverage and a representative labelled corpus remain open. [Planner](../../tools/engineering-verification/planning.py)
+- The signed planning entry point verifies exact scope envelope bytes with OpenSSL Ed25519, validates the trusted clock and revocation set, and restricts mirror selection to the service's repository/issuer map. The fixture used temporary keys and exercised altered, expired, revoked and outside-scope approvals. Production custody, durable trust state, immutable plan persistence and live n8n usage remain open. [Protocol](engineering-verification-engine.md#research-scope-approval-protocol)
+- Passed 167 local tests, 88 exact-revision CI contracts and four native Gitleaks fixture controls. The sanitized scanner archive and sole member were independently verified. The browser sandbox still requires a compatible approved runner. [Run 46990841754](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46990841754)
+
+Continue with durable plan persistence and idempotent submission, then connect the independently controlled research service to a self-hosted n8n test tenant. Keep runtime dispatch disabled until the applicable runner and evidence gates are qualified.
+
 ## V1.0 continuation checkpoint 03
 
 **Status: RESEARCH / NO_GO.** Latest tested revision `10cbb4f5d2b6b9f53beee1585721c2160aebd449`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-03.json)
