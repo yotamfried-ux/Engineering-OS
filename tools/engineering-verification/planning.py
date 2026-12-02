@@ -1,12 +1,14 @@
 """Connect verified source inventory to the research policy compiler."""
 
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 
 from acquisition.inventory import Approval, inventory
-from policy.plan import CompiledPlan, PlanBlocked, compile_plan
+from policy.plan import CompiledPlan, compile_plan, validate_approval_shape
+from policy.scope_approval import ApprovalBlocked, VerifiedApproval, verify_scope_approval
 
 
 _DISCOVERY_VERSION = 1
@@ -147,12 +149,28 @@ def discover_scope(source_inventory: dict) -> Discovery:
     return Discovery(observation, hashlib.sha256(data).hexdigest(), tuple(blockers))
 
 
-def plan_from_git(git_dir: Path, policy_bytes: bytes, approval: dict) -> CompiledPlan:
-    """Draft a plan from a previously authorized mirror, policy and approval."""
-    if type(approval) is not dict or any(type(approval.get(key)) is not str for key in _TARGET_FIELDS):
-        raise PlanBlocked("INVALID_APPROVAL")
-    identity = Approval(**{key: approval[key] for key in _TARGET_FIELDS})
+def _plan_from_git(git_dir: Path, policy_bytes: bytes, approval: dict,
+                   proof: VerifiedApproval | None) -> CompiledPlan:
+    identity = Approval(**validate_approval_shape(approval))
     report = discover_scope(inventory(git_dir, identity))
     return compile_plan(policy_bytes, approval, report.observation,
                         inventory_sha256=report.inventory_sha256,
-                        discovery_version=_DISCOVERY_VERSION)
+                        discovery_version=_DISCOVERY_VERSION,
+                        approval_issuer=proof.issuer if proof else None,
+                        approval_sha256=proof.sha256 if proof else None)
+
+
+def plan_from_git(git_dir: Path, policy_bytes: bytes, approval: dict) -> CompiledPlan:
+    """Draft a research plan from an already trusted mirror and approval."""
+    return _plan_from_git(git_dir, policy_bytes, approval, None)
+
+
+def plan_from_signed_git(mirrors: Mapping[tuple[str, str], Path], policy_bytes: bytes,
+                         payload: bytes, signature: bytes, public_keys: Mapping[str, bytes],
+                         revoked: Collection[tuple[str, str]], *, now: int) -> CompiledPlan:
+    """Verify scope approval before selecting a repository from the trusted mapping."""
+    proof = verify_scope_approval(payload, signature, public_keys, revoked, now=now)
+    mirror = mirrors.get((proof.approval["repository"], proof.issuer))
+    if mirror is None:
+        raise ApprovalBlocked("UNAPPROVED_REPOSITORY")
+    return _plan_from_git(mirror, policy_bytes, proof.approval, proof)

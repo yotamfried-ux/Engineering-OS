@@ -124,20 +124,9 @@ def _scope(value: object, capabilities: dict) -> dict:
     return components
 
 
-def compile_plan(policy_bytes: bytes, approval: dict, observed: dict, *,
-                 inventory_sha256: str | None = None,
-                 discovery_version: int | None = None) -> CompiledPlan:
-    """Build an immutable, canonical plan for an exact approved inventory.
-
-    Policy bytes come from a protected catalog. Approval and observed scope
-    are distinct records from authorized services, outside the target checkout.
-    """
+def validate_approval_shape(approval: object) -> dict:
+    """Validate structural claims and return the target identity."""
     _object(approval, _APPROVAL_FIELDS, "INVALID_APPROVAL")
-    _object(observed, _OBSERVATION_FIELDS, "INVALID_OBSERVATION")
-    if inventory_sha256 is not None or discovery_version is not None:
-        if (not _matches(_SHA256, inventory_sha256)
-                or type(discovery_version) is not int or discovery_version < 1):
-            raise PlanBlocked("INVALID_DISCOVERY_BINDING")
     repository = approval["repository"]
     if (not _matches(_TOKEN, approval["approval_ref"])
             or not _matches(_TOKEN, approval["profile"])
@@ -150,9 +139,30 @@ def compile_plan(policy_bytes: bytes, approval: dict, observed: dict, *,
             or not _matches(_SHA1, approval["commit"])
             or not _matches(_SHA1, approval["tree"])):
         raise PlanBlocked("INVALID_APPROVAL")
+    return {key: approval[key] for key in _TARGET_FIELDS}
+
+
+def compile_plan(policy_bytes: bytes, approval: dict, observed: dict, *,
+                 inventory_sha256: str | None = None,
+                 discovery_version: int | None = None,
+                 approval_issuer: str | None = None,
+                 approval_sha256: str | None = None) -> CompiledPlan:
+    """Build an immutable, canonical plan for an exact approved inventory.
+
+    Policy bytes come from a protected catalog. Approval and observed scope
+    are distinct records from authorized services, outside the target checkout.
+    """
+    target = validate_approval_shape(approval)
+    _object(observed, _OBSERVATION_FIELDS, "INVALID_OBSERVATION")
+    if inventory_sha256 is not None or discovery_version is not None:
+        if (not _matches(_SHA256, inventory_sha256)
+                or type(discovery_version) is not int or discovery_version < 1):
+            raise PlanBlocked("INVALID_DISCOVERY_BINDING")
+    if approval_issuer is not None or approval_sha256 is not None:
+        if not _matches(_TOKEN, approval_issuer) or not _matches(_SHA256, approval_sha256):
+            raise PlanBlocked("INVALID_APPROVAL_BINDING")
     if observed["complete"] is not True:
         raise PlanBlocked("INCOMPLETE_SCOPE")
-    target = {key: approval[key] for key in _TARGET_FIELDS}
     if any(observed[key] != value for key, value in target.items()):
         raise PlanBlocked("TARGET_MISMATCH")
     if type(policy_bytes) is not bytes or not 1 <= len(policy_bytes) <= 128 * 1024:
@@ -200,5 +210,8 @@ def compile_plan(policy_bytes: bytes, approval: dict, observed: dict, *,
     if inventory_sha256 is not None:
         document["inventory_sha256"] = inventory_sha256
         document["discovery_version"] = discovery_version
+    if approval_sha256 is not None:
+        document["approval_issuer"] = approval_issuer
+        document["approval_sha256"] = approval_sha256
     payload = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return CompiledPlan(payload, hashlib.sha256(payload).hexdigest())

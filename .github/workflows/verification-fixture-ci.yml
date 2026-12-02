@@ -9,6 +9,7 @@ on:
       - 'tools/engineering-verification/policy/**'
       - 'tools/engineering-verification/planning.py'
       - 'tools/engineering-verification/test_planning.py'
+      - 'tools/engineering-verification/test_scope_approval.py'
       - 'tools/engineering-verification/static-scanner/**'
 permissions:
   contents: read
@@ -29,10 +30,11 @@ jobs:
           set -euo pipefail
           python3 --version
           git --version
+          openssl version
           (cd tools/engineering-verification/acquisition && python3 -m unittest -v test_inventory)
           (cd tools/engineering-verification/fixture-syntax && python3 -m unittest -v test_receipt test_syntax_adapter)
           (cd tools/engineering-verification/policy && python3 -m unittest -v test_plan)
-          (cd tools/engineering-verification && python3 -m unittest -v test_planning)
+          (cd tools/engineering-verification && python3 -m unittest -v test_planning test_scope_approval)
           (cd tools/engineering-verification/static-scanner && python3 -m unittest -v test_gitleaks_adapter)
       - name: Verify pinned scanner archive
         shell: bash
