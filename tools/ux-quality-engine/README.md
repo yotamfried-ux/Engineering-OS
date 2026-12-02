@@ -27,3 +27,6 @@ OR's V1 §25 makes reusable measurement a project objective. The initial extract
 
 ## Continuous research
 See [research/continuous-research-protocol.md](research/continuous-research-protocol.md) for quality labels, source admission, observed UICrit import and active public discovery workflows. The original static UX measurement worker and Product Intelligence receiver remain separate, unqualified for live application data. Related synthetic receiver reference: PR #328; not a deployment claim.
+
+## Continuous research and supervised ML
+See [continuous research](research/continuous-research-protocol.md), [frozen first ML protocol](research/ml-protocol-v0.1.md), [actual results](research/ml-pilot-results-v0.1.json) and [model card](research/ml-model-card-v0.1.md). The first trained CPU regression model is rejected (only 0.52% MAE lift; no strong-class test examples). No model is deployed or used in the measurement gate. Active discovery is metadata-only; real model training and source ingestion are separate controlled workstreams.
