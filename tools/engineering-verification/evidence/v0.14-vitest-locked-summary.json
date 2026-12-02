@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "expected": "PASS",
+      "expected_failed_tests": [],
+      "matched": true,
+      "result": {
+        "executed": 3,
+        "exit_code": 0,
+        "failed_tests": [],
+        "reason": "ALL_EXPECTED_TESTS_PASSED",
+        "release_authorized": false,
+        "report_sha256": "7047d6e0e90be237f324ff4fcec4123a1f5ae4eedb5ec42c93677b048f557838",
+        "status": "PASS"
+      },
+      "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+      "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+    },
+    {
+      "case": "overlap-mutant",
+      "expected": "FAIL",
+      "expected_failed_tests": [
+        "rejects overlapping slot"
+      ],
+      "matched": true,
+      "result": {
+        "executed": 3,
+        "exit_code": 1,
+        "failed_tests": [
+          "rejects overlapping slot"
+        ],
+        "reason": "ASSERTION_FAILURE",
+        "release_authorized": false,
+        "report_sha256": "c73c1d1ed4eb77dae587232885f6e0db7778d445a0e676cb6af475ec04499be5",
+        "status": "FAIL"
+      },
+      "source_sha256": "9e034bb0a5ce8072357d6f0918af70a6d9b51d2eaa15f6594a71785fa459a994",
+      "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+    },
+    {
+      "case": "duration-mutant",
+      "expected": "FAIL",
+      "expected_failed_tests": [
+        "rejects invalid duration"
+      ],
+      "matched": true,
+      "result": {
+        "executed": 3,
+        "exit_code": 1,
+        "failed_tests": [
+          "rejects invalid duration"
+        ],
+        "reason": "ASSERTION_FAILURE",
+        "release_authorized": false,
+        "report_sha256": "55ccafb173602a7b946b6d7f4a6bd4ec8c6ea39c12ce20deb2406833ce77ce19",
+        "status": "FAIL"
+      },
+      "source_sha256": "7284dc0f6d64ce30d5f965ccfafa06ccb86fecfe4b6713ae27d012833e4754a6",
+      "test_sha256": "f31cf33c0e93fb2786237644ca33d0a413d272660ae40716b004efe65da84878"
+    },
+    {
+      "case": "skipped-assertion",
+      "expected": "BLOCKED",
+      "expected_failed_tests": [],
+      "matched": true,
+      "result": {
+        "exit_code": 0,
+        "reason": "INCOMPLETE_EXECUTION",
+        "release_authorized": false,
+        "status": "BLOCKED"
+      },
+      "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+      "test_sha256": "61e06dbbcbc1ad4cba662cd4872f374fb8e5430cc13002090ca3d2abcf9ecefe"
+    },
+    {
+      "case": "missing-assertion",
+      "expected": "BLOCKED",
+      "expected_failed_tests": [],
+      "matched": true,
+      "result": {
+        "exit_code": 0,
+        "reason": "TEST_COVERAGE",
+        "release_authorized": false,
+        "status": "BLOCKED"
+      },
+      "source_sha256": "35231fd67be4e97536570d33d1caec8e5502c892979cd3d36ede7341ac2fa3d2",
+      "test_sha256": "2c505ae7053037009ae4aeee9cbb9eed35167bcf7297522a861ffa232180d50e"
+    }
+  ],
+  "lock_sha256": "46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181",
+  "passed": 5,
+  "release_authorized": false,
+  "revision": "0272a8edddb24989e3edd8d0d20e7fa9b35c6dd1",
+  "run_id": "46982221316",
+  "scope": "self-authored unit-test fixtures; not target project testing",
+  "tool": "vitest",
+  "total": 5,
+  "version": "vitest/5.0.4 linux-x64 node-v22.23.5"
+}
