@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "10cbb4f5d2b6b9f53beee1585721c2160aebd449",
+  "acquisition": {
+    "scope": "Read-only exact Git objects from the previously approved historical Tori acquisition experiment. No checkout, install, package scripts, application execution or production interaction.",
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "exact_path_count": 697,
+    "verified_manifest_lock_count": 2,
+    "candidate_component_count": 1,
+    "root_manifest_blob": "29837af1ef0da6e9eeb0eb4efb3790213033bf89",
+    "root_direct_and_dev_names": 40,
+    "inventory_sha256": "4ccafa1305868315d64fd20781180957b4660fb708c726f2bee623f1438c46c3",
+    "verification": "Exact sorted path set independently derived using native Git ls-tree. Verified committed package object ID and the previously recorded count of distinct direct and dev dependency names. Package specifiers, scripts and raw source are omitted.",
+    "limits": "One repository revision previously observed. Presence of a lockfile is byte provenance only. Transitive versions, Python manifests/dependencies, workspace links, unsupported stack classification and protected production approval remain incomplete."
+  },
+  "local": {
+    "passed": 149,
+    "suites": {
+      "acquisition": 10,
+      "browser-runner": 11,
+      "ci-ingestion": 13,
+      "dependency-scanner": 17,
+      "fixture-syntax": 36,
+      "policy": 10,
+      "sast-scanner": 17,
+      "static-scanner": 14,
+      "unit-runner": 21
+    },
+    "acquisition_regression": "RED: two missing dependency data errors and four malformed-dependency subtests accepted. GREEN: 10/10 acquisition controls and all nine suites.",
+    "tested_sha256": {
+      "acquisition/inventory.py": "56fac2f54ad11c9fd87d61288b38d25d4fd1f97202937d4a13d515e071d9f057",
+      "acquisition/test_inventory.py": "86425f817645f406deee8c237c9efa8879b11726f8286f5cb3b4079c7657d9cb"
+    }
+  },
+  "github_actions": {
+    "run_id": 46989282938,
+    "job_id": 143851501200,
+    "conclusion": "success",
+    "contract_counts": {
+      "acquisition": 10,
+      "compiler_receipt": 36,
+      "policy": 10,
+      "gitleaks_normalizer": 14
+    },
+    "native_gitleaks": {
+      "version": "8.30.1",
+      "passed": 4,
+      "scope": "self-authored fixture bytes"
+    },
+    "downloaded_and_verified_artifact": {
+      "id": 15664470087,
+      "zip_size": 931,
+      "zip_sha256": "7ae4ed42d92b519bd5c9361dc3f6accf56599b34304563762b0f411767cb9664",
+      "member_bytes": 2349,
+      "member_sha256": "6632843ba7d8ffeeb4d496d791ee0557012f8c371a6648f406519d87e67ab41f",
+      "native_controls_passed": 4,
+      "gitleaks": "8.30.1"
+    }
+  },
+  "runner_inventory_access": {
+    "source": "repository GitHub Actions self-hosted runner list",
+    "result": "HTTP 403 Resource not accessible by integration",
+    "limitation": "Existing access cannot establish whether a compatible separately approved runner is present."
+  },
+  "release_authorized": false
+}

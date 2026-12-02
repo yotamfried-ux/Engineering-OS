@@ -2,6 +2,16 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 03
+
+**Status: RESEARCH / NO_GO.** Latest tested revision `10cbb4f5d2b6b9f53beee1585721c2160aebd449`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-03.json)
+
+- M01 now extracts npm dependency names from independently verified manifest bytes and rejects malformed dependency declarations. Versions, URLs, scripts and raw source remain outside the inventory report. Separate read-only acquisition of the previously used pinned Tori revision verified 697 tracked paths, two manifest/lock objects, one candidate component and 40 distinct direct/development npm names. Native Git independently matched the exact path set. No repository commands or application code executed. This is acquisition evidence for one known revision, not target qualification or representative discovery benchmark evidence.
+- Nine local suites passed 149 checks. The matching CI run passed 70 contracts and four self-authored native Gitleaks controls. The sanitized ZIP and its only member were independently verified. [Run 46989282938](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46989282938)
+- The existing GitHub integration returned HTTP 403 when listing self-hosted runners. A compatible approved browser runner has yet to be identified. The protected approval and evidence services, actual application execution, and comparative M10 evaluation remain open.
+
+Continue with immutable workspace/dependency linkage and authenticated repository approval, using approved fixture data until the relevant runner and evidence gates are qualified.
+
 ## V1.0 continuation checkpoint 02
 
 **Status: RESEARCH / NO_GO.** Latest tested branch revision `e6878b86ad9beb533938b1d8fe2ef0157acc72a2`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-02.json) · [Source catalog](../../tools/engineering-verification/source-catalog.json)

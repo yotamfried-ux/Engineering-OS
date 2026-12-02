@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "e6878b86ad9beb533938b1d8fe2ef0157acc72a2",
+  "latest_verified_implementation_revision": "10cbb4f5d2b6b9f53beee1585721c2160aebd449",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -30,11 +30,13 @@
     "STUDY-DRAFT": "../../docs/specifications/engineering-verification-study-protocol.md",
     "M02-POLICY-01": "evidence/v1.0-continuation-02.json",
     "M03-BOUNDARY-CLOUD-01": "evidence/v1.0-continuation-02.json",
-    "CHECKPOINT-02-LOCAL-CI": "evidence/v1.0-continuation-02.json"
+    "CHECKPOINT-02-LOCAL-CI": "evidence/v1.0-continuation-02.json",
+    "M01-NPM-01": "evidence/v1.0-continuation-03.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
-    "evidence/v1.0-continuation-02.json": "84c3ac1fcebe1089224d32d7aa0177c45deac283dd8d9b6057e78b4f1d75c3a7"
+    "evidence/v1.0-continuation-02.json": "84c3ac1fcebe1089224d32d7aa0177c45deac283dd8d9b6057e78b4f1d75c3a7",
+    "evidence/v1.0-continuation-03.json": "893fc78bc40de5cc94cd9e8defe4421079b6a4d9cbdd0b499bff0830e5cf5701"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -51,7 +53,8 @@
     "M11-ACCEPTANCE": "Independent clean installation and end-to-end acceptance report.",
     "M02-POLICY-01": "Compile exact approved scope and versioned policy into an immutable plan, exercising both valid and fail-closed cases.",
     "M03-BOUNDARY-CLOUD-01": "Observe normal and timeout container cleanup, host configuration and independent process observability for benign fixture.",
-    "CHECKPOINT-02-LOCAL-CI": "Reproduce local Python regressions and exact-revision fixture CI; independently verify sanitized Gitleaks archive."
+    "CHECKPOINT-02-LOCAL-CI": "Reproduce local Python regressions and exact-revision fixture CI; independently verify sanitized Gitleaks archive.",
+    "M01-NPM-01": "Validate exact committed npm manifest objects and scoped direct dependency name extraction, rejecting malformed manifests and keeping specifiers and scripts out of results."
   },
   "milestones": [
     {
@@ -68,12 +71,14 @@
         "BASELINE-LOCAL",
         "BASELINE-N8N",
         "BASELINE-CI",
-        "CHECKPOINT-02-LOCAL-CI"
+        "CHECKPOINT-02-LOCAL-CI",
+        "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
-        "evidence/v1.0-continuation-02.json"
+        "evidence/v1.0-continuation-02.json",
+        "evidence/v1.0-continuation-03.json"
       ],
       "remaining": "Complete and independently review source provenance and freeze acceptance decisions.",
       "blocker_owner": "Engineering and independent reviewer"
@@ -93,13 +98,15 @@
       "acceptance": "Authenticate read-only scope; verify full immutable inventory, manifests and dependencies across components; unsupported or incomplete scope blocks; labelled benchmark.",
       "test_ids": [
         "M01-GIT-01",
-        "BASELINE-N8N"
+        "BASELINE-N8N",
+        "M01-NPM-01"
       ],
-      "actual_result": "8 local Git controls. On exact EOS baseline, 654 paths agree with a native Git listing and one manifest/lock blob was verified. Historical one-pinned-project discovery and live discovery contract remain scoped.",
+      "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count.",
       "evidence": [
-        "evidence/v1.0-continuation-01.json"
+        "evidence/v1.0-continuation-01.json",
+        "evidence/v1.0-continuation-03.json"
       ],
-      "remaining": "Authenticate repository-to-mirror binding; parse dependency manifests and lockfiles; connect discovery and type/unsupported handling; run independently labelled benchmark.",
+      "remaining": "Authenticate repository-to-mirror binding; parse lock and Python dependency semantics, workspace links and unsupported scope; compose discovery with policy admission and qualify against a representative labelled benchmark.",
       "blocker_owner": "Engineering and scope authority"
     },
     {
@@ -762,7 +769,7 @@
       ],
       "state": "OPEN",
       "owner": "Runner owner",
-      "condition": "Approved disposable runner with supported Chromium sandbox and applicable G1–G8 qualification. Cloud shell and GH fixture runs failed Chromium launch. No environment change requested at this checkpoint."
+      "condition": "Approved disposable runner with supported Chromium sandbox and applicable G1–G8 qualification. Cloud shell and GH fixture runs failed Chromium launch. No environment change requested at this checkpoint. The existing GitHub integration returns HTTP 403 for the self-hosted runner inventory."
     },
     {
       "id": "B02",

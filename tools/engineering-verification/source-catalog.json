@@ -58,6 +58,17 @@
       "license": "Server version-specific terms and redistribution review pending.",
       "method": "Verified inactive workflow graph and recent manual execution results via existing local connector.",
       "limitation": "Server version/installation not reproduced. Draft graph inspection is only structural evidence for runtime AI claims."
+    },
+    {
+      "id": "npm-manifest-format",
+      "status": "FORMAT_REFERENCE_OBSERVED",
+      "authority": "npm CLI project",
+      "source": "https://github.com/npm/cli/blob/v11.6.2/docs/lib/content/configuring-npm/package-json.md",
+      "version": "11.6.2 documentation",
+      "license": "The npm application is Artistic-2.0; the release LICENSE describes additional dependency terms.",
+      "license_source": "https://github.com/npm/cli/blob/v11.6.2/LICENSE",
+      "method": "Read the tagged package.json reference and LICENSE from upstream; tested strict direct dependency group extraction on committed fixture and application metadata.",
+      "limitation": "The inventory does not invoke or distribute npm. Resolver, registry, lockfile and dependency graph behavior remain unqualified."
     }
   ],
   "consulted_eos": [
