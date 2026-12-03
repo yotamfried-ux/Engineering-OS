@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "38558335e293cfc3b5bf56fecfb1e84c30e75168",
+  "latest_verified_implementation_revision": "716133e466ba42cb87c538a3458a6635cacaa22d",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -51,7 +51,8 @@
     "M03-MEMORY-LIMIT-TERMINATION-01": "evidence/v1.0-continuation-19.json",
     "M03-M09-AUTHENTICATED-CANCELLATION-01": "evidence/v1.0-continuation-20.json",
     "M03-M09-INTERRUPTED-CANCELLATION-01": "evidence/v1.0-continuation-21.json",
-    "M04-M09-PLAN-BOUND-REPORT-01": "evidence/v1.0-continuation-22.json"
+    "M04-M09-PLAN-BOUND-REPORT-01": "evidence/v1.0-continuation-22.json",
+    "M03-M07-M09-HOSTED-PLAYWRIGHT-01": "evidence/v1.0-continuation-23.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -77,7 +78,10 @@
     "evidence/v1.0-continuation-20.json": "3d6095715f0526469066422c6cd33433e849956608f11eadb8deb2b3311e3bf0",
     "evidence/v1.0-continuation-21.json": "518b41180f233b3a516ca8ffb48c2bd4c050e76bf01e55aba09fb61c6246e787",
     "evidence/v1.0-continuation-22.json": "409005ad0eccb2669b58d8e93c590e9d022e0c62bbb6a1f0f27a5683bbff9e46",
-    "evidence/v1.0-research-report-sample.json": "3df52942c204a7abe6b977530a07c61854579dbf504f2a7ccacf9ba35829d785"
+    "evidence/v1.0-research-report-sample.json": "3df52942c204a7abe6b977530a07c61854579dbf504f2a7ccacf9ba35829d785",
+    "evidence/v1.0-continuation-23.json": "0d88af823704bd170a23729eda7f20f3b3a8741068f95b2429593b86906f480a",
+    "evidence/v1.0-playwright-hosted-report.json": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+    "evidence/v1.0-playwright-hosted-n8n-snapshot.json": "dce2eaab5cf460fd266f4e6834563318dc3aa30be864ddf4cc09b9da2f31b3df"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -115,7 +119,8 @@
     "M03-MEMORY-LIMIT-TERMINATION-01": "Independently verify exact container cgroup membership, 64 MiB with zero swap, local kernel OOM accounting, a second container OOM termination, exact process disappearance and container removal.",
     "M03-M09-AUTHENTICATED-CANCELLATION-01": "Verify tenant-scoped authenticated cancellation, a single durable claim under overlap, external process and container teardown, safe status on observer refusal and unchanged terminal status after reopening.",
     "M03-M09-INTERRUPTED-CANCELLATION-01": "Interrupt and restart an exclusive coordinator before teardown, after a durable teardown witness and before witness persistence. Reconcile only the exact workload or verified witness, and keep unverified absence blocked.",
-    "M04-M09-PLAN-BOUND-REPORT-01": "Verify a signed-plan-bound compile-only observation, atomic persistence with replay consumption, retained failure and retries, rejection of invalid binding/corrupt storage, tenant-scoped read-only HTTP report and identical report across two clean service processes. Independently hash the resulting archive and member."
+    "M04-M09-PLAN-BOUND-REPORT-01": "Verify a signed-plan-bound compile-only observation, atomic persistence with replay consumption, retained failure and retries, rejection of invalid binding/corrupt storage, tenant-scoped read-only HTTP report and identical report across two clean service processes. Independently hash the resulting archive and member.",
+    "M03-M07-M09-HOSTED-PLAYWRIGHT-01": "Reproduce denied Docker namespace operation, run real sandboxed packaged Chromium through Playwright in a transient non-root private-network service on a disposable hosted VM; observe 9 boundary and 4 browser sandbox checks, execute five booking fixture controls, verify archive bytes independently, then read pinned provider metadata and exact report bytes in inactive self-hosted n8n with 11 negative byte/semantic controls. Fixture scope only."
   },
   "milestones": [
     {
@@ -234,9 +239,10 @@
         "M03-DESCENDANT-DEADLINE-01",
         "M03-MEMORY-LIMIT-TERMINATION-01",
         "M03-M09-AUTHENTICATED-CANCELLATION-01",
-        "M03-M09-INTERRUPTED-CANCELLATION-01"
+        "M03-M09-INTERRUPTED-CANCELLATION-01",
+        "M03-M07-M09-HOSTED-PLAYWRIGHT-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown. Checkpoint 21 refused altered container and process identities without stopping the workload. Two separate memory containers independently recorded one Docker OOM each, correcting intermittent event attribution when both stages shared one container.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown. Checkpoint 21 refused altered container and process identities without stopping the workload. Two separate memory containers independently recorded one Docker OOM each, correcting intermittent event attribution when both stages shared one container. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -246,9 +252,10 @@
         "evidence/v1.0-continuation-12.json",
         "evidence/v1.0-continuation-19.json",
         "evidence/v1.0-continuation-20.json",
-        "evidence/v1.0-continuation-21.json"
+        "evidence/v1.0-continuation-21.json",
+        "evidence/v1.0-continuation-23.json"
       ],
-      "remaining": "Repeat resource and cancellation probes across qualified cold hosts, qualify external default-deny egress, remaining limits, cross-host job recovery and a compatible Chromium sandbox before real project execution. Managed Cloud rootless remains unqualified for job quotas or independent process observation.",
+      "remaining": "Hosted browser fixture path demonstrated; original Docker profile remains incompatible. Independently qualify G1–G8 per execution profile, cold repeatability, external resource and process teardown, egress, immutable browser toolchain and admitted target runner before real target execution. Managed Cloud rootless remains unqualified.",
       "blocker_owner": "Runner owner and independent reviewer"
     },
     {
@@ -272,17 +279,19 @@
         "BASELINE-CI",
         "M04-DETACHED-CPYTHON-EVIDENCE-01",
         "M03-M04-ISOLATED-COMPILE-01",
-        "M04-M09-PLAN-BOUND-REPORT-01"
+        "M04-M09-PLAN-BOUND-REPORT-01",
+        "M03-M07-M09-HOSTED-PLAYWRIGHT-01"
       ],
-      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO.",
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-09.json",
         "evidence/v1.0-continuation-10.json",
         "evidence/v1.0-isolated-compile-ci-proof.json",
-        "evidence/v1.0-continuation-22.json"
+        "evidence/v1.0-continuation-22.json",
+        "evidence/v1.0-continuation-23.json"
       ],
-      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance.",
+      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance. Browser evidence still needs independently admitted run binding, trusted collector signature, durable replay and authenticated raw artifact retrieval.",
       "blocker_owner": "Engineering and evidence custodian"
     },
     {
@@ -351,7 +360,7 @@
     },
     {
       "id": "M07",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "M03",
         "M04",
@@ -368,13 +377,15 @@
       "test_ids": [
         "BASELINE-LOCAL",
         "BROWSER-CLOUD-01",
-        "M07-ACCEPTANCE"
+        "M07-ACCEPTANCE",
+        "M03-M07-M09-HOSTED-PLAYWRIGHT-01"
       ],
-      "actual_result": "11 local parser contract tests passed; current Cloud run stopped at Chromium sandbox startup, 0/5 controls executed.",
+      "actual_result": "11 local parser contract tests passed; current Cloud run stopped at Chromium sandbox startup, 0/5 controls executed. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority.",
       "evidence": [
-        "evidence/v1.0-continuation-01.json"
+        "evidence/v1.0-continuation-01.json",
+        "evidence/v1.0-continuation-23.json"
       ],
-      "remaining": "Compatible approved sandbox and disposable application backend; real browser, accessibility and visual evidence.",
+      "remaining": "Initial browser fixture startup solved in hosted alternative; repeat cold runs with immutable toolchain and host-level teardown/limits, build real database-backed journeys, qualify axe-core/accessibility, visual/responsive/browser coverage and authorized target execution.",
       "blocker_owner": "Runner owner and engineering"
     },
     {
@@ -432,18 +443,20 @@
         "M09-N8N-PLANNING-01",
         "M03-M09-AUTHENTICATED-CANCELLATION-01",
         "M03-M09-INTERRUPTED-CANCELLATION-01",
-        "M04-M09-PLAN-BOUND-REPORT-01"
+        "M04-M09-PLAN-BOUND-REPORT-01",
+        "M03-M07-M09-HOSTED-PLAYWRIGHT-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
         "evidence/v1.0-continuation-07.json",
         "evidence/v1.0-continuation-08.json",
         "evidence/v1.0-continuation-20.json",
         "evidence/v1.0-continuation-21.json",
-        "evidence/v1.0-continuation-22.json"
+        "evidence/v1.0-continuation-22.json",
+        "evidence/v1.0-continuation-23.json"
       ],
-      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance.",
+      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance. Browser fixture evidence now read through a pinned n8n workflow; integrate real authenticated dynamic dispatch and evidence intake instead of fixed historical metadata/mirror.",
       "blocker_owner": "Engineering"
     },
     {
@@ -887,7 +900,7 @@
       ],
       "state": "OPEN",
       "owner": "Runner owner",
-      "condition": "Approved disposable runner with supported Chromium sandbox and applicable G1–G8 qualification. Cloud shell and GH fixture runs failed Chromium launch. No environment change requested at this checkpoint. The existing GitHub integration returns HTTP 403 for the self-hosted runner inventory."
+      "condition": "Original Docker/Cloud browser sandbox startup still fails. Alternate hosted VM with existing Chrome AppArmor profile demonstrated actual sandboxed native Playwright 5/5 fixture controls. General approved runner and applicable G1–G8, browser supply chain pinning, repeatability and real target execution still require independent qualification; no host policy relaxation. Existing integration cannot list self-hosted runners (HTTP 403)."
     },
     {
       "id": "B02",
@@ -944,6 +957,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Integrate the new report endpoint and immutable plan with a trusted admitted-run context and independently authorized receipt intake; qualify the private n8n transport and actual dispatch. Continue browser sandbox and remaining native adapters without relaxing permissions. Verify report read access using the existing generated n8n planning contract once approved connectivity exists.",
+  "next_action": "Generalize trusted admission/dispatch and plan-bound evidence intake from the new hosted Playwright fixture path and historical report. Repeat on cold hosted runners with measured resource/teardown and immutable browser supply chain, expand actual axe-core/accessibility and database-backed journeys. Connect protected evidence and n8n over approved private transport; continue unblocked adapters.",
   "source_catalog": "source-catalog.json"
 }
