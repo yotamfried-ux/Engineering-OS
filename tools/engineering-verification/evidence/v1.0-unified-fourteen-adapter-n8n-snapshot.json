@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "workflow_id": "L3DJsQVdnPKhTwXg",
+  "version_id": "025e7a12-b2e7-4520-a781-d2b55026a18e",
+  "tested_version_id": "e8211d43-1e67-475d-a1b5-74628079d363",
+  "name": "[DRAFT] EOS Engineering Verification — unified tool coverage and native evidence",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveManualExecutions": true,
+    "executionTimeout": 60,
+    "callerPolicy": "none"
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Fixed native evidence catalog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{\"id\":\"k6\",\"file\":\"v1.0-k6-native-report.json\",\"rev\":\"e0f201523adb34a422bd1fc996dd92849020ef01\",\"blob\":\"79be51e8b7d0c0ac01fc8963779cae498edebb64\",\"size\":9924,\"hash\":\"6ac75a3445355d8fd6c21a4c65666db759c80140ea23b2bb5d3129234ba5ed35\"},{\"id\":\"ui-quality\",\"file\":\"v1.0-ui-quality-native-report.json\",\"rev\":\"3a9c82aaadc28f8d0758a53235cc4d9cb49072fd\",\"blob\":\"9511aba430c04b69848b52328d0ba4b219a716d9\",\"size\":23995,\"hash\":\"b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0\"},{\"id\":\"syft\",\"file\":\"v1.0-syft-native-summary.json\",\"rev\":\"2b915fb1c62fe4059829360403c02d7e0ca14b48\",\"blob\":\"18b727c1582f5ba0e00bdad8adaa9e70ccc2c05f\",\"size\":1332,\"hash\":\"3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd\"},{\"id\":\"playwright\",\"file\":\"v1.0-playwright-hosted-report.json\",\"rev\":\"52f23de988f8992afbb7cf2751cb960e6c8327df\",\"blob\":\"36ad2c2f19f747a242c99f99594153509aa5281f\",\"size\":1504,\"hash\":\"4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f\"},{\"id\":\"python-quality\",\"file\":\"v1.0-python-quality-pinned-report.json\",\"rev\":\"b3915aabeff99d8e2277b6cdc7c97ee532ec020a\",\"blob\":\"e9bcbb6ee5e90346c13bb064e112983d8540622a\",\"size\":8017,\"hash\":\"7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec\"},{\"id\":\"visual\",\"file\":\"v1.0-visual-native-report.json\",\"rev\":\"f8e7fbbb2bccc3154954608c5341952c4b47bb1e\",\"blob\":\"4eb7f90c2281db696c7d44b99eb9f82b15b999a0\",\"size\":1906,\"hash\":\"9ba216eea2d9b865a1c458bda1529bd9558d8368b53ea01629835e7667fc63ca\"},{\"id\":\"promtool\",\"file\":\"v1.0-promtool-native-report.json\",\"rev\":\"a95acc574d8824ffd16d4305d98516e837960d55\",\"blob\":\"df46141c6749b4054e192d1ddd1a90995d96665e\",\"size\":1327,\"hash\":\"6fc7ec21845ed2aa9f4c88604ab455a81de8ecd55a5b688d8ef21505ac0d1998\"},{\"id\":\"trivy\",\"file\":\"v1.0-trivy-native-report.json\",\"rev\":\"0be229eba0c2a81f83da9a8ce9893bff7f3337b7\",\"blob\":\"65a6afae7a16a78d4aaea787c0e7f4d0e52f80a9\",\"size\":43828,\"hash\":\"7fee51e7d4ac62e5b2913ac91d031903ed02a4a0bb1552116e56d2de0d78a6bc\"},{\"id\":\"zap\",\"file\":\"v1.0-zap-native-summary.json\",\"rev\":\"fd5201a480306345148df49963312ad89749f3ca\",\"blob\":\"780ed87813b0f088f054ee11616b5e529852f062\",\"size\":413,\"hash\":\"662987eaf60c9a1f4efc647211cec97779047b7d3b90551279355652e91ba3bf\"},{\"id\":\"vitest\",\"file\":\"v0.14-vitest-locked-summary.json\",\"rev\":\"b3a856c21455c5d442d9f383f391c7af6ee5c402\",\"blob\":\"4e4db981cd9716d23776b87bbf1f9e21c115c055\",\"size\":3326,\"hash\":\"e080cc76449f136c4862b80cc294eafac182b6873ed4905f3f6ffc83e1ad0307\"},{\"id\":\"axe-sqlite\",\"file\":\"v1.0-accessibility-db-native-report.json\",\"rev\":\"b3a856c21455c5d442d9f383f391c7af6ee5c402\",\"blob\":\"f6e0ab26600dd86bad4a43bb2c6dce21f43367ec\",\"size\":27103,\"hash\":\"f21db508f9d44fed555db49e9ec8aad91090e8c1fa5b14fa5efb71accaeedbf1\"},{\"id\":\"postgres\",\"file\":\"v1.0-continuation-13.json\",\"rev\":\"b3a856c21455c5d442d9f383f391c7af6ee5c402\",\"blob\":\"2154eb81817181238cb0231ab021e4ca65b13096\",\"size\":5642,\"hash\":\"6afb744acd12de4220e7f2d43cc52cd9cb5cb04fb7d564c84c9948c5a9d08492\"},{\"id\":\"openapi\",\"file\":\"v1.0-continuation-17.json\",\"rev\":\"b3a856c21455c5d442d9f383f391c7af6ee5c402\",\"blob\":\"51c5fca22004b67141e8dba92edf05a952978c81\",\"size\":6876,\"hash\":\"57eab314a5a79b1c993651c7e42d765ea0b6472bd4c41483aff29db05138b373\"},{\"id\":\"webhook\",\"file\":\"v1.0-continuation-18.json\",\"rev\":\"b3a856c21455c5d442d9f383f391c7af6ee5c402\",\"blob\":\"7f2c94b7803e4327dbc72047d64509f817504963\",\"size\":6046,\"hash\":\"c76a6eccce311895a603cbb68b2a5de6dc97927e1f07b73c8f18c6632d5491a1\"}].map(s=>({json:{...s,url:'https://api.github.com/repos/yotamfried-ux/Engineering-OS/contents/tools/engineering-verification/evidence/'+s.file+'?ref='+s.rev}}));"
+      }
+    },
+    {
+      "name": "Retrieve fixed evidence bytes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate source and prepare byte controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const pins=$('Fixed native evidence catalog').all().map(i=>i.json); const items=$input.all(); if(items.length!==pins.length)throw Error('INCOMPLETE_SOURCE_SET');const out=[];const seen=new Set();for(const i of items){const b=i.json.body;const p=pins.find(x=>x.blob===b?.sha);if(!p||seen.has(p.id)||i.json.statusCode!==200||b.size!==p.size||b.encoding!=='base64'||typeof b.content!=='string'||b.content.length>100000)throw Error('SOURCE_MISMATCH');seen.add(p.id);const enc=b.content.replace(/\\s/g,'');const bytes=Buffer.from(enc,'base64');if(bytes.length!==p.size||bytes.toString('base64')!==enc)throw Error('ENCODING');for(const [control,raw] of [['original',bytes.toString('utf8')],['tampered',bytes.toString('utf8')+' ']])out.push({json:{id:p.id,pin:p.hash,size:p.size,control,raw},binary:{data:{data:Buffer.from(raw).toString('base64'),mimeType:'application/json'}}});}return out;"
+      }
+    },
+    {
+      "name": "Hash native evidence bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "report_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Verify adapter evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const boundary5=['nonroot','no_effective_caps','no_new_privileges','loopback_only'];\nconst boundary9=['docker_socket_inaccessible','fixture_read_only','host_environment_absent','host_secret_inaccessible','loopback_only','no_effective_caps','no_new_privileges','nonroot','root_read_only'];\nconst sand=['Network namespaces','PID namespaces','Seccomp-BPF sandbox','adequate'];\nconst exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(obj,k));\nconst allTrue=(obj,keys)=>exact(obj,keys)&&keys.every(k=>obj[k]===true);\nconst eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst uiKeys=['horizontal_overflow','clipped_text','overlaps','small_targets','off_grid','placeholder_text','missing_copy','copy_mismatch','heading_order','visual_hierarchy','primary_action','spacing_tokens','color_tokens','typography_tokens','focus_order','landmarks','interaction_feedback','contrast','broken_assets'];\nconst widths=[[320,568],[375,667],[390,844],[568,320],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080],[2560,1440]];\nfunction validate(id,x){\n if(id==='vitest'){\n  if(!x||x.release_authorized!==false||x.tool!=='vitest'||x.version!=='vitest/5.0.4 linux-x64 node-v22.23.5'||x.scope!=='self-authored unit-test fixtures; not target project testing'||x.run_id!=='46982221316'||x.revision!=='0272a8edddb24989e3edd8d0d20e7fa9b35c6dd1'||x.lock_sha256!=='46be14d0b9bd8cda397c913fa738ec352d734b9398176fccb975a0e25b08c181'||x.passed!==5||x.total!==5||x.cases?.length!==5)return false;\n  const e=[['baseline','PASS',0,'ALL_EXPECTED_TESTS_PASSED',[]],['overlap-mutant','FAIL',1,'ASSERTION_FAILURE',['rejects overlapping slot']],['duration-mutant','FAIL',1,'ASSERTION_FAILURE',['rejects invalid duration']],['skipped-assertion','BLOCKED',0,'INCOMPLETE_EXECUTION',[]],['missing-assertion','BLOCKED',0,'TEST_COVERAGE',[]]];\n  return x.cases.every((v,i)=>{const r=v.result,z=e[i];return v.case===z[0]&&v.expected===z[1]&&v.matched===true&&eq(v.expected_failed_tests,z[4])&&r?.status===z[1]&&r.exit_code===z[2]&&r.reason===z[3]&&r.release_authorized===false&&/^[a-f0-9]{64}$/.test(v.source_sha256)&&/^[a-f0-9]{64}$/.test(v.test_sha256)&&(i>=3||r.executed===3&&eq(r.failed_tests,z[4])&&/^[a-f0-9]{64}$/.test(r.report_sha256))});\n }\n if(id==='axe-sqlite'){\n  if(!x||x.status!=='FIXTURE_VERIFIED'||x.scope!=='self-authored three-rule accessibility and SQLite fixture only'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||x.axe!=='4.11.1'||x.axe_script_sha256!=='7dbfabdfc6062936d79c873ddbb5f811a1219fca3928bd8cc9dd81f1e65f4720'||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||x.accessibility?.length!==5||x.database_journeys?.length!==4)return false;\n  const rules=['button-name','image-alt','label'],e=[['clean',[]],['missing_label',['label']],['missing_alt',['image-alt']],['missing_button_name',['button-name']],['multiple',rules]];\n  if(!x.accessibility.every((v,i)=>{const r=v.result,z=e[i],a=v.raw_report,p=rules.filter(k=>!z[1].includes(k));return v.scenario===z[0]&&v.matched===true&&eq(v.expected_violations,z[1])&&a?.testEngine?.version==='4.11.1'&&eq(a.toolOptions?.runOnly?.values,rules)&&eq(a.passes?.map(k=>k.id),p)&&eq(a.violations?.map(k=>k.id),z[1])&&eq(a.incomplete,[])&&eq(a.inapplicable,[])&&eq(r?.rules,rules)&&eq(r.passed_rules,p)&&eq(r.missing_rules,[])&&eq(r.incomplete_rules,[])&&eq(r.inapplicable_rules,[])&&r.manual_review_required===true&&r.release_authorized===false&&r.status===(i?'FAIL':'PASS')&&eq(r.violations,a.violations.map(k=>({id:k.id,impact:k.impact,nodes:k.nodes.length})))&&/^[a-f0-9]{64}$/.test(v.raw_sha256)}))return false;\n  const d=[['clean',1,2],['lost_commit',0,2],['duplicate_write',2,2],['submit_error',0,0]];\n  return x.database_journeys.every((v,i)=>{const z=d[i];return v.scenario===z[0]&&v.database==='sqlite-file-reopened-readonly'&&v.integrity==='ok'&&v.server_stopped===true&&v.matched===true&&v.independent_db_row_count===z[1]&&eq(v.observed_rows,Array.from({length:z[1]},()=>['fixed-request','Fixture']))&&v.ui_successes===z[2]&&v.persisted_exactly_once===(i===0)&&v.expected===(i?'FAIL':'PASS')&&v.status===v.expected});\n }\n if(id==='postgres'){\n  const c=x?.ci,l=x?.local,d=c?.separate_snapshot;if(x?.schema_version!==1||x.release_authorized!==false||x.tested_revision!=='493e60acce2d92ebb80a986ddb5ca02581cc555d'||x.image?.manifest_sha256!=='c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03'||c?.conclusion!=='success'||c.run_id!==47066007887||c.fixture_checks!==12||c.same_backend_bytes_as_local!==true||!eq(d,l?.separate_snapshot))return false;\n  return d?.listen_addresses===''&&d.row_security_enabled===true&&d.row_security_forced===true&&d.server_version_num===170012&&eq(d.fixture_roles,[['fixture_tenant_a',false,false,false],['fixture_tenant_b',false,false,false]])&&eq(d.rows,[['fixture_tenant_a',101,2],['fixture_tenant_a',102,4],['fixture_tenant_b',201,3]])&&c.member_sha256?.['backend-snapshot.json']===l.member_sha256?.['backend-snapshot.json'];\n }\n if(id==='openapi'){\n  const c=x?.ci,r=c?.application_report,o=r?.openapi;\n  const checks={duplicate_field:400,empty_note:400,extra_field:400,first_foreign_read:404,first_foreign_write:404,first_own_read:200,first_own_write:200,first_updated_read:200,invalid_token:401,long_note:400,malformed_json:400,missing_row:404,missing_token:401,oversize_body:413,second_foreign_read:404,second_foreign_write:404,second_own_read:200,second_unmodified_read:200,unauthenticated_write:401,wrong_media:415,wrong_type:400};\n  return x?.release_authorized===false&&x.tested_revision==='415f74d77d8040d94c40bb4d9cb8df17c98685ed'&&x.tool?.id==='openapi-core'&&x.tool.version==='0.23.1'&&c?.run_id===47069106266&&c.conclusion==='success'&&c.same_fixture_report_bytes_across_cloud_and_ci===true&&r?.status==='FIXTURE_HTTP_RLS_OBSERVED'&&r.release_authorized===false&&r.address==='127.0.0.1'&&eq(r.checks,checks)&&eq(r.database_rows_after_denials,[['fixture_login_a',1,'initial'],['fixture_login_b',2,'initial']])&&eq(r.independent_database_rows,[['fixture_login_a',1,\"Guest's room \\\\ north\"],['fixture_login_b',2,'initial']])&&o?.responses_conforming===21&&exact(o.request_results,Object.keys(checks))&&Object.values(o.request_results).filter(v=>v!=='valid').length===9&&eq(o.response_drift_rejections,{invalid_booking_id:'InvalidData',invalid_note:'InvalidData',undeclared_status:'ResponseNotFound',unexpected_field:'InvalidData',wrong_media_type:'DataValidationError'});\n }\n if(id==='webhook'){\n  const c=x?.ci,r=c?.webhook_report;const checks={altered_body:401,business_constraint:422,expired_signature:401,first_delivery:202,future_signature:401,invalid_signature:401,missing_signature:401,new_delivery_after_rollback:202,oversize_body:413,retry_with_new_signature:200,same_id_changed_body:409,signed_duplicate_fields:400,unsupported_media:415};\n  return x?.release_authorized===false&&x.tested_revision==='aad6c80ba1268a2f92ee76faa1d36d14c2c11d8c'&&c?.run_id===47069982893&&c.conclusion==='success'&&c.same_fixture_report_bytes_across_cloud_and_ci===true&&r?.status==='FIXTURE_SIGNED_WEBHOOK_OBSERVED'&&r.release_authorized===false&&r.both_writers_observed_blocked===true&&eq(r.http_checks,checks)&&eq(r.race_http_statuses,[200,202])&&eq(r.database_after_rejections,{credits:[],deliveries:[],total_minor:0})&&eq(r.database_after_failed_transaction,{credits:[['evt_first',125,'USD']],deliveries:['evt_first'],total_minor:125})&&eq(r.database_final,{credits:[['evt_first',125,'USD'],['evt_race',175,'USD'],['evt_recovered',50,'USD']],deliveries:['evt_first','evt_race','evt_recovered'],total_minor:350})&&eq(r.writer_scope_denials,['booking_read','credit_update']);\n }\n if(id==='promtool'){\n  if(!x||x.status!=='FIXTURE_VERIFIED'||x.scope!=='fixed offline promtool fixture only'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||x.tool!=='promtool'||x.tool_sha256!=='09da9c2ab7b1aa7ab30d70a83669a0aa243eeeb19396b90a014ed9778c26848c'||!allTrue(x.boundary,[...boundary5,'tool_readonly'])||!Array.isArray(x.results)||x.results.length!==3)return false;\n  const e=[['clean','PASS',0],['inverted_alert','FAIL',1],['invalid_rule','FAIL',1]];\n  return x.results.every((r,i)=>r.scenario===e[i][0]&&r.status===e[i][1]&&r.native_exit===e[i][2]&&typeof r.native_output==='string'&&(i===0?r.native_output.includes('SUCCESS'):i===1?r.native_output.includes('ServiceDown')&&r.native_output.includes('got:')&&r.native_output.includes('exp:'):r.native_output.includes('parse error')));\n }\n if(id==='trivy'){\n  if(!x||x.status!=='FIXTURE_VERIFIED'||x.scope!=='fixed offline trivy fixture only'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||x.tool!=='trivy'||x.tool_sha256!=='f9d23b40e7a15294e7d3664fb7bdd9e6940cf982b6d8d647e1b1ab9d795e2235'||!allTrue(x.boundary,[...boundary5,'tool_readonly'])||!Array.isArray(x.results)||x.results.length!==2)return false;\n  return x.results.every((r,i)=>{const expected=i?'FAIL':'PASS',raw=r.raw_report,checks=raw?.Results?.flatMap(a=>a.Misconfigurations||[]).filter(v=>v.AVDID==='AVD-DS-0002'||v.ID==='DS002');return r.scenario===(i?'root':'nonroot')&&r.rule==='AVD-DS-0002'&&r.expected===expected&&r.status===expected&&r.native_exit===0&&checks?.length===1&&checks[0].Status===expected&&/^[a-f0-9]{64}$/.test(r.raw_sha256)});\n }\n if(id==='zap'){\n  return !!x&&x.status==='FIXTURE_VERIFIED'&&x.scope==='fixed loopback ZAP passive baseline only'&&x.target_status==='NOT_TESTED'&&x.release_authorized===false&&allTrue(x.boundary,[...boundary5,'fixture_readonly'])&&x.rule==='10021'&&x.native_exit===0&&x.clean_status==='PASS'&&x.missing_status==='FAIL'&&eq(x.alert_urls,['http://127.0.0.1:18765/missing']);\n }\n if(id==='python-quality'){\n  if(!x||x.status!=='FIXTURE_VERIFIED'||x.scope!=='self-authored Python quality fixture only'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||!allTrue(x.boundary,[...boundary5,'tool_readonly'])||!eq(x.versions,{coverage:'7.8.2',pytest:'8.3.5',ruff:'0.11.13'}))return false;\n  if(!Array.isArray(x.static)||x.static.length!==3||!Array.isArray(x.unit_coverage_mutation)||x.unit_coverage_mutation.length!==3)return false;\n  const a=x.static;if(a[0].scenario!=='clean'||a[0].status!=='PASS'||a[0].compile_exit!==0||a[0].lint_exit!==0||!eq(a[0].codes,[])||a[1].scenario!=='syntax'||a[1].status!=='FAIL'||a[1].compile_exit!==1||a[1].lint!=='NOT_TESTED'||a[2].scenario!=='undefined'||a[2].status!=='FAIL'||a[2].compile_exit!==0||a[2].lint_exit!==1||!eq(a[2].codes,['F821']))return false;\n  const expected=[['clean','PASS',0,2,0,2],['missing_branch','FAIL',0,1,0,1],['mutant','FAIL',1,2,1,2]];\n  return x.unit_coverage_mutation.every((v,i)=>{const e=expected[i],c=v.coverage,t=v.tests,r=v.raw_coverage,f=r?.files?.['app.py'];return v.scenario===e[0]&&v.status===e[1]&&v.exit_code===e[2]&&t?.tests===e[3]&&t.failures===e[4]&&t.errors===0&&t.skipped===0&&c?.num_branches===2&&c.covered_branches===e[5]&&c.missing_branches===2-e[5]&&eq(c,r?.totals)&&eq(c,f?.summary)&&r.meta?.branch_coverage===true&&r.meta?.version==='7.8.2'&&f.executed_branches?.length===e[5]&&f.missing_branches?.length===2-e[5]&&/^[a-f0-9]{64}$/.test(v.junit_sha256)});\n }\n if(id==='visual'){\n  if(!x||x.status!=='FIXTURE_VERIFIED'||x.scope!=='fixed same-run pixel and layout shift fixture only'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||!Array.isArray(x.visual)||x.visual.length!==3||!Array.isArray(x.layout_shift)||x.layout_shift.length!==2)return false;\n  const sizes=[[320,568],[768,1024],[1440,900]];if(!x.visual.every((v,i)=>{const [w,h]=sizes[i];return eq(v.viewport,sizes[i])&&v.status==='FIXTURE_MATCH'&&v.clean?.changed_pixels===0&&v.clean.total_pixels===w*h&&v.mutated?.changed_pixels===18000&&v.mutated.total_pixels===w*h&&/^[a-f0-9]{64}$/.test(v.baseline_sha256)&&/^[a-f0-9]{64}$/.test(v.mutant_sha256)&&v.baseline_sha256!==v.mutant_sha256}))return false;\n  return x.layout_shift.every((v,i)=>{const e=v.entries;return Array.isArray(e)&&e.every(n=>Number.isFinite(n)&&n>=0)&&Math.abs(e.reduce((a,b)=>a+b,0)-v.observed_shift_sum)<1e-9&&v.scenario===(i?'shift':'stable')&&v.status===(i?'FAIL':'PASS')&&(i?v.observed_shift_sum>.01:v.observed_shift_sum===0)});\n }\n if(!x||x.status!=='FIXTURE_VERIFIED'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||!Array.isArray(x.results))return false;\n if(id==='k6'){\n  if(x.scope!=='bounded local k6 fixture only'||x.tool_sha256!=='e1ce9275e9f0a012d1224ef7d87f031fb1640ec5ea72de647cd9278e39764abe'||!allTrue(x.boundary,[...boundary5,'fixture_readonly'])||x.results.length!==3)return false;\n  const modes=['clean','slow','errors'];for(let i=0;i<3;i++){const a=x.results[i],m=a.raw_summary?.metrics,r=a.result; if(a.scenario!==modes[i]||!m||!r||a.server_stopped!==true||r.requests!==20||m.http_reqs?.values?.count!==20||m.iterations?.values?.count!==20)return false;const err=m.http_req_failed?.values?.rate,p95=m.http_req_duration?.values?.['p(95)'],check=m.checks?.values?.rate;if(![err,p95,check].every(Number.isFinite)||err<0||err>1||p95<0||check<0||check>1||err!==r.error_rate||p95!==r.p95_ms||check!==r.check_rate)return false;const t={checks:check===1,http_req_duration:p95<200,http_req_failed:err<.01},pass=Object.values(t).every(Boolean);if(!eq(t,r.thresholds)||r.status!==(pass?'PASS':'FAIL')||r.exit_code!==(pass?0:99)||a.expected!==(i===0?'PASS':'FAIL')||r.status!==a.expected)return false;if(i===1&&t.http_req_duration||i===2&&t.http_req_failed)return false;if(m.checks.thresholds?.['rate==1']?.ok!==t.checks||m.http_req_failed.thresholds?.['rate<0.01']?.ok!==t.http_req_failed||m.http_req_duration.thresholds?.['p(95)<200']?.ok!==t.http_req_duration)return false;}return true;\n }\n if(id==='syft'){\n  if(x.scope!=='npm lock manifest inventory fixture only'||x.tool_sha256!=='3aa0fd1c2479f8976122802422480e45dd6c814a693da4f550b4d39af14f8cae'||!allTrue(x.boundary,[...boundary5,'tool_readonly'])||x.results.length!==3)return false;\n  const expected=[['clean','PASS',[['lodash','4.17.21'],['minimist','1.2.8']],[],[]],['changed','FAIL',[['lodash','4.17.20'],['minimist','1.2.8']],[['lodash','4.17.21']],[['lodash','4.17.20']]],['missing','FAIL',[['lodash','4.17.21']],[['minimist','1.2.8']],[]]];\n  return x.results.every((a,i)=>{const e=expected[i];return a.scenario===e[0]&&a.status===e[1]&&eq(a.inventory,e[2])&&eq(a.delta?.missing,e[3])&&eq(a.delta?.unexpected,e[4])&&/^[a-f0-9]{64}$/.test(a.raw_sha256)});\n }\n if(id==='ui-quality'){\n  if(x.scope!=='fixed Hebrew UI policy fixture only'||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||x.results.length!==34)return false;\n  const expected=[...widths.map(([w,h])=>['clean',w,h]),...[...uiKeys,'direction'].map(k=>[k,375,667]),...[[320,568],[768,1024],[1440,900],[2560,1440]].map(([w,h])=>['horizontal_overflow',w,h])];\n  for(let i=0;i<34;i++){const row=x.results[i],e=expected[i],o=row.observation,r=row.result;if(row.scenario!==e[0]||row.width!==e[1]||row.height!==e[2]||row.matched!==true||!exact(o,[...uiKeys,'viewport_width','document_width','direction'])||o.viewport_width!==e[1]||!r||r.release_authorized!==false||r.manual_review_required!==true)return false;if(uiKeys.some(k=>!Array.isArray(o[k])||o[k].some(v=>typeof v!=='string')))return false;const findings=uiKeys.filter(k=>o[k].length);if(o.direction!=='rtl')findings.push('direction');if(o.document_width>o.viewport_width+1&&!findings.includes('horizontal_overflow'))findings.push('horizontal_overflow');if(!eq(findings,r.findings)||r.status!==(findings.length?'FAIL':'PASS'))return false;if(e[0]==='clean'?r.status!=='PASS':r.status!=='FAIL'||!findings.includes(e[0]))return false;}return true;\n }\n if(id==='playwright'){\n  if(x.scope!=='self-authored fixture only'||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||x.results.length!==5)return false;\n  const expected=[['clean','PASS',0,[['submit','PASS'],['persisted','PASS']]],['broken_submit','FAIL',1,[['submit','FAIL'],['persisted','FAIL']]],['silent_data_loss','FAIL',1,[['submit','PASS'],['persisted','FAIL']]],['missing','BLOCKED',0,[['submit','PASS']]],['skipped','BLOCKED',0,[['submit','PASS'],['persisted','SKIPPED']]]];\n  return x.results.every((r,i)=>r.mode===expected[i][0]&&r.status===expected[i][1]&&r.logical_exit===expected[i][2]&&r.release_authorized===false&&eq(r.cases?.map(c=>[c.id,c.status]),expected[i][3]));\n }return false;\n}\nreturn $input.all().map(i=>{const r=i.json,base={id:r.id,control:r.control,decision:'NO_GO',release_authorized:false};const block=reason=>({json:{...base,state:'BLOCKED',reason,semantic_negative:false}});if(r.report_sha256!==r.pin||Buffer.byteLength(r.raw,'utf8')!==r.size)return block('DIGEST_OR_LENGTH');let x;try{x=JSON.parse(r.raw)}catch{return block('JSON');}if(!validate(r.id,x))return block('SEMANTIC_MISMATCH');if(r.control!=='original')return block('UNEXPECTED_CONTROL');const mutant=JSON.parse(r.raw);if(r.id==='k6')mutant.results[1].result.status='PASS';else if(r.id==='ui-quality')mutant.results[10].result.findings=[];else if(r.id==='syft')mutant.results[2].inventory=[];else if(r.id==='playwright')mutant.sandbox.adequate=false;else if(r.id==='python-quality')mutant.unit_coverage_mutation[1].status='PASS';else if(r.id==='visual')mutant.visual[0].mutated.changed_pixels=0;else if(r.id==='promtool')mutant.results[1].native_exit=0;else if(r.id==='trivy')mutant.results[1].raw_report.Results[0].Misconfigurations.find(v=>v.AVDID==='AVD-DS-0002').Status='PASS';else if(r.id==='zap')mutant.alert_urls=[];else if(r.id==='vitest')mutant.cases[3].result.status='PASS';else if(r.id==='axe-sqlite')mutant.database_journeys[2].persisted_exactly_once=true;else if(r.id==='postgres')mutant.ci.separate_snapshot.row_security_forced=false;else if(r.id==='openapi')mutant.ci.application_report.checks.first_foreign_write=200;else if(r.id==='webhook')mutant.ci.webhook_report.database_final.total_minor=525;return {json:{...base,state:'FIXTURE_MATCH',semantic_negative:!validate(r.id,mutant),report_sha256:r.report_sha256,native_cases:r.id==='vitest'?5:r.id==='axe-sqlite'?9:r.id==='postgres'?12:r.id==='openapi'?26:r.id==='webhook'?15:r.id==='zap'?2:r.id==='python-quality'?x.static.length+x.unit_coverage_mutation.length:r.id==='visual'?x.visual.length+x.layout_shift.length:x.results.length,target_status:'NOT_TESTED',archive_bytes_verified_in_n8n:false}};});"
+      }
+    },
+    {
+      "name": "Assert unified intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json);const ids=['k6','ui-quality','syft','playwright','python-quality','visual','promtool','trivy','zap','vitest','axe-sqlite','postgres','openapi','webhook'];if(rows.length!==28||new Set(rows.map(x=>x.id+':'+x.control)).size!==28||ids.some(id=>!rows.some(x=>x.id===id&&x.control==='original')||!rows.some(x=>x.id===id&&x.control==='tampered')))throw Error('CASE_SET');for(const x of rows){if(x.decision!=='NO_GO'||x.release_authorized!==false||x.state!==(x.control==='original'?'FIXTURE_MATCH':'BLOCKED')||(x.control==='original'&&x.semantic_negative!==true))throw Error('CONTRACT_MISMATCH');}return [{json:{suite:'unified-historical-native-evidence-v1',passed:42,failed:0,original_reports:14,byte_negative_controls:14,semantic_negative_controls:14,rows,decision:'NO_GO',target_status:'NOT_TESTED',release_authorized:false,dispatch_authorized:false,limitations:'Fixed historical evidence only; no dynamic execution or protected target evidence.'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Fixed native evidence catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed native evidence catalog": {
+      "main": [
+        [
+          {
+            "node": "Retrieve fixed evidence bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve fixed evidence bytes": {
+      "main": [
+        [
+          {
+            "node": "Validate source and prepare byte controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate source and prepare byte controls": {
+      "main": [
+        [
+          {
+            "node": "Hash native evidence bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash native evidence bytes": {
+      "main": [
+        [
+          {
+            "node": "Verify adapter evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify adapter evidence": {
+      "main": [
+        [
+          {
+            "node": "Assert unified intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "restoration": "Catalog and assertion restored to verified 14-source state; exact restored version not executed because rate limit."
+}
