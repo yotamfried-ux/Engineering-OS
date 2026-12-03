@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "scope": "V1.0 deterministic tool coverage; fixture evidence is not target evidence",
+  "runtime_ai": false,
+  "release_authorized": false,
+  "profiles": [
+    {
+      "id": "source",
+      "tools": "Git inventory/lock parser",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "protected mirror and transitive multi-ecosystem discovery"
+    },
+    {
+      "id": "build",
+      "tools": "native build, TypeScript tsc, ESLint, Ruff",
+      "status": "PENDING",
+      "remaining": "pinned build/type/lint adapters and actual project fixtures"
+    },
+    {
+      "id": "unit",
+      "tools": "Vitest, pytest, CPython",
+      "status": "PARTIAL",
+      "remaining": "Vitest and compile fixture verified; pytest native suite and target coverage"
+    },
+    {
+      "id": "coverage",
+      "tools": "coverage.py, V8/Istanbul",
+      "status": "PENDING",
+      "remaining": "branch coverage, requirement traceability, known missed paths"
+    },
+    {
+      "id": "mutation",
+      "tools": "Stryker, mutmut",
+      "status": "PENDING",
+      "remaining": "bounded mutants, equivalent-mutant adjudication"
+    },
+    {
+      "id": "secrets",
+      "tools": "Gitleaks",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "history and secret redaction"
+    },
+    {
+      "id": "sast",
+      "tools": "Semgrep",
+      "status": "PARTIAL",
+      "remaining": "rule-pack pin and broader labeled evaluation"
+    },
+    {
+      "id": "sca",
+      "tools": "OSV-Scanner",
+      "status": "PARTIAL",
+      "remaining": "advisory snapshot and transitive ecosystems"
+    },
+    {
+      "id": "sbom",
+      "tools": "Syft",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "npm manifest drift; image SBOM, SPDX/CycloneDX and license obligations remain"
+    },
+    {
+      "id": "container",
+      "tools": "Trivy",
+      "status": "PENDING",
+      "remaining": "offline pinned DB, known image/config faults, license and IaC"
+    },
+    {
+      "id": "api",
+      "tools": "OpenAPI Core",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "native contract fixture; general schema and auth/negative coverage"
+    },
+    {
+      "id": "database",
+      "tools": "PostgreSQL, SQLite, pgTAP",
+      "status": "PARTIAL",
+      "remaining": "PostgreSQL and SQLite controls; pgTAP and authorized local Supabase"
+    },
+    {
+      "id": "payment",
+      "tools": "native HMAC/webhook fixture",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "provider test mode and authorized integrations"
+    },
+    {
+      "id": "e2e",
+      "tools": "Playwright",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "sandboxed Chromium fixture; target integration and Firefox/WebKit/device coverage"
+    },
+    {
+      "id": "accessibility",
+      "tools": "axe-core",
+      "status": "PARTIAL",
+      "remaining": "three native rules; broader WCAG rule profiles, focus/assistive tech/manual checks"
+    },
+    {
+      "id": "ui_quality",
+      "tools": "Playwright DOM and CSS policy",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "20 defect families and ten viewport profiles; general approved design policy and further UI matrix"
+    },
+    {
+      "id": "visual",
+      "tools": "Playwright screenshots/pixel comparison",
+      "status": "PENDING",
+      "remaining": "approved baseline, masks, fonts, stable animation and thresholds"
+    },
+    {
+      "id": "copy",
+      "tools": "dictionary, terminology, approved copy rules",
+      "status": "PARTIAL",
+      "remaining": "exact approved copy, placeholders and clipping observed; dictionary/terminology/localization grammar rules remain"
+    },
+    {
+      "id": "performance",
+      "tools": "k6",
+      "status": "FIXTURE_VERIFIED",
+      "remaining": "three bounded HTTP scenarios; representative SLO workloads, load/stress/soak"
+    },
+    {
+      "id": "web_vitals",
+      "tools": "Lighthouse or web-vitals",
+      "status": "PENDING",
+      "remaining": "controlled browser timings and budgets"
+    },
+    {
+      "id": "dast",
+      "tools": "OWASP ZAP",
+      "status": "PENDING",
+      "remaining": "authorized loopback only, pinned passive/active profile and known defects"
+    },
+    {
+      "id": "resilience",
+      "tools": "bounded native runner fault injection",
+      "status": "PARTIAL",
+      "remaining": "cancellation/memory/cleanup observed; app failure, backup/restore, RTO/RPO"
+    },
+    {
+      "id": "observability",
+      "tools": "OpenTelemetry/Prometheus contract checks",
+      "status": "PENDING",
+      "remaining": "synthetic telemetry, alert and redaction controls"
+    },
+    {
+      "id": "orchestration",
+      "tools": "self-hosted n8n",
+      "status": "PARTIAL",
+      "remaining": "inactive historical workflows; authenticated dynamic dispatch/collector transport"
+    },
+    {
+      "id": "interfaces",
+      "tools": "research HTTP API, CLI, MCP",
+      "status": "PARTIAL",
+      "remaining": "loopback reader/collector tested; product CLI/MCP and installation"
+    }
+  ],
+  "ui_ux": {
+    "scope": "Deterministic rules require independently approved project design tokens, semantics, device/browser support matrix, copy and interaction journeys. Do not impose fixture colors or sizes on unrelated design.",
+    "native_fixture_checks": [
+      "horizontal_overflow",
+      "clipped_text",
+      "overlaps",
+      "small_targets",
+      "off_grid",
+      "placeholder_text",
+      "missing_copy",
+      "copy_mismatch",
+      "heading_order",
+      "visual_hierarchy",
+      "primary_action",
+      "spacing_tokens",
+      "color_tokens",
+      "typography_tokens",
+      "focus_order",
+      "landmarks",
+      "interaction_feedback",
+      "contrast",
+      "broken_assets",
+      "direction"
+    ],
+    "native_viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        375,
+        667
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ]
+    ],
+    "mandatory_remaining": [
+      "Responsive: discover CSS/container breakpoints and check below/at/above, continuous bounded width sampling, orientation and live resize, DPR, touch/coarse pointer, small height, safe areas, zoom/reflow, text-only enlargement, long and mixed-direction content, supported browser/device matrix. Assert visible reachable actions and no loss, not just absence of overflow.",
+      "Hierarchy: independent semantic heading/landmark/read order and visual order, main/secondary CTA emphasis, grouping, proximity, whitespace, density, emphasis and consistency with approved design policy, focus order and visible focus; intentional overlaps and exceptions independently approved.",
+      "Aesthetic consistency: design tokens, typography scales, line lengths/heights, spacing, alignment, component variants, border/shadow/radius/icon sizes, image aspect ratios, color/contrast and dark themes. Screenshot pixel/perceptual comparison to approved baselines with fixed fonts/browser/viewport/DPR, masking and thresholds; not universal beauty score.",
+      "Text: exact approved copy and labels, placeholders, duplicate or contradictory specified terms, glossary/spelling dictionary including Hebrew, punctuation and locale formats, truncation, error clarity against approved messages, translation key gaps and pseudo-localization; no open-ended semantic/grammar or tone guarantee.",
+      "Interaction/usability: critical task state machines, click/keystroke budgets, form validation and recovery, disabled/loading/empty/error/success, no-op actions, focus traps, modals, scrolling, keyboard/mouse/touch, back/forward, destructive confirmation, backend persisted state, navigation and broken links.",
+      "Accessibility: full applicable axe rules plus contrast on supported states, accessible names and roles, live regions, keyboard and focus, reduced motion, text zoom, target size, language; manual assistive-tech checks where automation insufficient.",
+      "Rendering/performance: layout shift, loading regressions, INP/LCP budgets where measurable, console errors, broken images/fonts, network request failures, browser compatibility.",
+      "Subjective/ambiguous: user testing and human review of beauty, trust, comprehension, information architecture suitability and visual intent. Keep separate from autonomous pass; no runtime LLM or integration with separate ML project."
+    ]
+  }
+}
