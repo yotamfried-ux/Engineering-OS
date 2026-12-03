@@ -26,7 +26,7 @@ def build_summary_payload() -> dict:
         "schema_version": "1.0.0",
         "datasets_count": len(inv.get("top_datasets_summary", {})),
         "total_gb": inv.get("total_gb", 0.0),
-        "acquired_samples": acq.get("acquired_samples_count", 0),
+        "acquired_samples": acq.get("original_html_interfaces_acquired", acq.get("acquired_samples_count", 0)),
         "discovered_sources": acq.get("discovered_sources_count", 0),
     }
 

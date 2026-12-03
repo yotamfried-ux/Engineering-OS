@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.1",
+  "license_tier": "RESEARCH_ONLY (McGill-NLP/WebLINX CC-BY-NC-SA-4.0)",
+  "split_protocol": "GroupKFold(n_splits=5) by demo_id, direct WCAG rule counters excluded",
+  "eda": {
+    "n_samples": 82,
+    "n_unique_demos": 13,
+    "positive_partial_fail_count": 2,
+    "positive_rate": 0.0244,
+    "mean_visible_elements": 3.39,
+    "mean_word_count": 351.98
+  },
+  "models": {
+    "dummy_most_frequent": {
+      "auc": 0.0812,
+      "balanced_acc": 0.5,
+      "brier": 0.0252
+    },
+    "logreg_l2": {
+      "auc": 0.0812,
+      "balanced_acc": 0.4938,
+      "brier": 0.0281
+    },
+    "lightgbm": {
+      "auc": 0.0812,
+      "balanced_acc": 0.5,
+      "brier": 0.0265
+    }
+  },
+  "elapsed_sec": 1.92
+}

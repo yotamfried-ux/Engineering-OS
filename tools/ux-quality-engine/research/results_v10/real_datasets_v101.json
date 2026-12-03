@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.1",
+  "license_inspections": {
+    "wiserui_bench": {
+      "repo": "jeochris/wiserui-bench",
+      "spdx": "NOASSERTION",
+      "snippet": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)"
+    },
+    "uijudge_bench": {
+      "repo": "gojiplus/uijudge-bench",
+      "spdx": "NOASSERTION",
+      "snippet": "MIT License"
+    }
+  },
+  "mind2web_tasks_acquired": 20,
+  "mind2web_parquet": "C:\\Users\\Yotam\\Engineering-OS\\tools\\ux-quality-engine\\research\\results_v10\\mind2web_tasks_v101.parquet",
+  "w3c_act_html_examples_acquired": 0,
+  "w3c_act_parquet": null,
+  "elapsed_sec": 237.22
+}

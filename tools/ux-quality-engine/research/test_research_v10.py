@@ -69,7 +69,7 @@ def test_acquisition_pilot_and_dashboard_auth(monkeypatch):
     acq = json.loads((RESEARCH_DIR / "results_v10/autonomous_acquisition_pilot_v10.json").read_text(encoding="utf-8"))
     assert acq["zero_llm_calls"] is True
     assert acq["discovered_sources_count"] >= 10
-    assert acq["acquired_samples_count"] >= 50
+    assert acq["original_html_interfaces_acquired"] >= 50
 
     monkeypatch.setenv("UXQE_DASHBOARD_TOKEN", "secret-test-token")
     assert authorize_bearer("Bearer secret-test-token") is True
@@ -77,3 +77,21 @@ def test_acquisition_pilot_and_dashboard_auth(monkeypatch):
     assert authorize_bearer("") is False
     summary = build_summary_payload()
     assert summary["acquired_samples"] >= 50
+
+
+def test_v101_fixes_migration_and_real_acquisition():
+    mig = json.loads((RESEARCH_DIR / "results_v10/migration_engine_verification_v101.json").read_text(encoding="utf-8"))
+    assert mig["missing_local_files"] == 0
+    assert mig["rehash_matched"] == mig["rehash_checked"]
+    assert mig["staging_transfer_test"]["remote_sha256_and_restore_verified"] > 0
+    assert mig["local_files_deleted_gb"] == 0.0
+
+    acq = json.loads((RESEARCH_DIR / "results_v10/autonomous_acquisition_pilot_v10.json").read_text(encoding="utf-8"))
+    assert acq["synthetic_samples_created"] == 0
+    assert acq["original_html_interfaces_acquired"] >= 50
+    assert acq["source_artifact_missing_count"] > 0
+    assert Path(acq["persistent_parquet_path"]).exists()
+
+    ws = json.loads((RESEARCH_DIR / "results_v10/website_scanner_pilot_v101.json").read_text(encoding="utf-8"))
+    assert ws["example_com_status"] == "SCANNED_READ_ONLY"
+    assert ws["ssrf_localhost_blocked"]["status"] == "BLOCKED"
