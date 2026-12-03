@@ -46,6 +46,8 @@ Read-only capability inspection verified missing service:register for engineerin
 
 ## Execution readiness — ordered gates
 
+Checkpoint 38 added pinned PostgreSQL 17 static grammar and statement review. All 80 files parsed and the CI report matched the Git copy byte for byte. All 32 SQL tests contain visible BEGIN and ROLLBACK statements, 30 contain a `no_plan` marker, and two contain explicit RLS-disable statements. These facts identify reviews for test isolation, expected assertion counts and real tenant permissions. SQL transactions, routines, RLS and persistence have yet to be observed with the actual target. [Full static review](sql-review-proof.json) · [Evidence](../../evidence/v1.0-continuation-38.json)
+
 Checkpoint 37 verified bounded dispatch supervision on the self-authored compile fixture and a controlled deadline. The supplied SSH endpoint refused TCP from managed Cloud, so the dedicated server remains unqualified and no Tori obligations were executed. [Checkpoint evidence](../../evidence/v1.0-continuation-37.json) · [Operator request](runner-owner-request.md)
 
 | Gate | Current status | Required acceptance |

@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 38 — Tori static SQL review
+
+**NO_GO.** Pinned PostgreSQL 17.7 grammar parsed 3,324 statements across all 48 migrations and 32 SQL test files in the exact Tori revision. The report identifies statement ordinals for RLS changes, privilege changes and routine review. Two SQL test files contain RLS-disable statements. A separate execution oracle must show that required role and tenant checks run with RLS active. GitHub CI reproduced the exact report and passed six parser contracts. No target SQL or server pilot ran. All 196 pilot obligations remain `NOT_TESTED`. [CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47119895878) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-38.json)
+
 ## V1.0 checkpoint 37 — bounded fixture worker and operator access
 
 **BLOCKED / NO_GO.** The dispatch launcher now supervises its fixed worker as a separate process group with a 90-second deadline and a 128 KiB output limit. A native deadline control recorded `BLOCKED`, retained that state on retry and paused the next worker claim after reopening. The separate normal run produced two verified compile receipts and both replay attempts were rejected. The deadline control records cleanup as unverified. The dedicated Hetzner runner remains undeployed. The supplied SSH endpoint refused connection before authentication from the Cloud executor. [CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47118756629) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-37.json) · [Operator request](../../tools/engineering-verification/pilots/tori/runner-owner-request.md)

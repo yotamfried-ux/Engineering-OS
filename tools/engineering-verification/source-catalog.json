@@ -102,6 +102,17 @@
       "license_source": "https://github.com/python-openapi/openapi-core/blob/0.23.1/LICENSE",
       "method": "Installed hash-locked PyPI wheels in temporary CI and Cloud environments and ran native validation on a versioned OpenAPI document, live loopback HTTP exchanges and modified-response controls.",
       "limitation": "One controlled OpenAPI 3.1 fixture. Credential authenticity, duplicate JSON fields and encoded byte limits are independently enforced by the application. General adapter and approved project qualification remain open."
+    },
+    {
+      "id": "pglast-postgres-17",
+      "status": "NATIVE_FIXTURE_OBSERVED",
+      "authority": "pglast project",
+      "source": "https://pglast.readthedocs.io/en/v7/",
+      "version": "7.25; PostgreSQL grammar 17.7",
+      "license": "GPL-3.0-or-later per the exact PyPI wheel metadata",
+      "license_source": "https://pypi.org/project/pglast/7.25/",
+      "method": "Compared the selected CPython 3.12 Linux x86-64 wheel digest with PyPI metadata, locked the hash and reproduced static AST review of 80 exact Tori SQL blobs in cloud and CI.",
+      "limitation": "A static research parser invoked in the test environment. Top-level grammar and visible AST only. No runtime or catalog validation, no wheel bundled in the repository."
     }
   ],
   "consulted_eos": [

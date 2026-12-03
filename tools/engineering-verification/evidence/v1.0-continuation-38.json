@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 38,
+  "tested_revision": "fef564217f0215f40536205e140b0e8295eeddc4",
+  "scope": "Pinned PostgreSQL 17 top-level grammar and static review cues for exact Tori Git blobs. Read-only, no application, database server, SQL or Hetzner pilot execution.",
+  "parser": {
+    "name": "pglast",
+    "version": "7.25",
+    "postgres_version": [
+      17,
+      7
+    ],
+    "pyPI_wheel_sha256": "5f238eb3e9808d1b919ad3673ad66ef25299a84f908e19a8b33d0d861163e83d",
+    "lock_sha256": "2ac2c7ee9db93480602cc92e0b2390583eb195efbb422be072345f5a3ae7a978",
+    "license_metadata": "GPL-3.0-or-later"
+  },
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "observations": {
+    "migrations": 48,
+    "sql_test_files": 32,
+    "sql_bytes": 871222,
+    "top_level_statements": 3324,
+    "migration_statements": 879,
+    "test_statements": 2445,
+    "grammar_errors": 0,
+    "files_with_security_definer_statements": 44,
+    "migrations_with_security_definer_statements": 42,
+    "sql_test_files_with_rls_disable": 2,
+    "tests_with_begin_and_rollback": 32,
+    "tests_with_no_plan_marker": 30,
+    "tests_with_plan_marker": 2,
+    "semantic_review_complete": false,
+    "limitations": "Outer grammar and visible AST only. Labels are review cues, not evidence of runtime effects, complete coverage or SQL safe execution. Procedural and routine-body semantics and mandatory persistence, role and tenant checks await independent verification."
+  },
+  "cloud_regression": {
+    "engine_python_cases": 291,
+    "n8n_contract_cases": 13,
+    "tori_preflight_cases": 37,
+    "total_cases": 341
+  },
+  "ci": {
+    "run_id": 47119895878,
+    "job_id": 144300801249,
+    "artifact_id": 15729695668,
+    "conclusion": "success",
+    "prior_contract_cases": 16,
+    "sql_review_contract_cases": 6,
+    "archive_bytes": 18156,
+    "archive_sha256": "7fe7e052c03a5bab116e282049241f9471146af22d9110c03305d0f3938aef54",
+    "byte_identical_report": true,
+    "member_sha256": {
+      "tori-database-inventory.json": "0fe197600d7c4d65783c2110278143540487c62fd847f33896c1c84303bb20fb",
+      "tori-seed-preflight.json": "354b2b880a0f51bcd88b060ed9f0b54fc4988ef08042e02084a564e94b8f9716",
+      "tori-sql-review.json": "52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2"
+    },
+    "source_hashes_matched": 80
+  },
+  "tori_obligations_not_tested": 196,
+  "target_sql_executed": false,
+  "target_execution_authorized": false,
+  "decision": "NO_GO",
+  "release_authorized": false
+}

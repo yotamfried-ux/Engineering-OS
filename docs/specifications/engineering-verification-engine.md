@@ -1,6 +1,10 @@
 # Engineering Verification Engine — system specification
 Version: V0.14 (partial) | Updated: 2026-12-03 | State: research / isolated draft, NOT production-ready
 
+## V1.0 checkpoint 38 — Tori SQL source review
+
+A hash-locked PostgreSQL 17 parser scans the pinned Tori migration and test blobs. It records top-level grammar, statement ordinals for authorization and data changes, explicit extension declarations, visible service schema references and pgTAP transaction markers. Quoted routine bodies, catalog references, callable privileges and runtime effects require separate review and admitted tests. The engine preserves all current target verdicts as `NOT_TESTED`. [Source review](../../tools/engineering-verification/pilots/tori/sql-review-proof.json)
+
 ## V1.0 checkpoint 37 — bounded fixture dispatch
 
 A separate subprocess executes the allowlisted compile fixture under a 90-second deadline and a 128 KiB reply limit. Its owning supervisor stops the process group on a deadline or output cap. If the result or cleanup cannot be verified, dispatch records a quarantined job as `BLOCKED`, with a stable retry response and no subsequent worker claims. Release of that hold requires operator review. Native CI checked normal receipt acceptance and replay, and the blocked deadline behavior. Live n8n transport and Tori execution remain pending. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-37.json)
