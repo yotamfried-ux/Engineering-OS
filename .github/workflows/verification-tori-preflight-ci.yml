@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Test Tori pilot preflight
         working-directory: tools/engineering-verification/pilots/tori
-        run: python3 -B -m unittest -v test_pilot_plan test_dependency_policy test_traceability
+        run: python3 -B -m unittest -v test_pilot_plan test_dependency_policy test_traceability test_runtime_contract
       - name: Acquire pinned target Git objects only
         run: |
           set -euo pipefail
