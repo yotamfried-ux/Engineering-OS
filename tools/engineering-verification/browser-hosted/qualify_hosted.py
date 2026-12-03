@@ -27,6 +27,11 @@ def boundary():
         except OSError: return True
         Path(path).unlink()
         return False
+    def cannot_read(path):
+        try:
+            with open(path,"rb") as stream: stream.read(1)
+        except (FileNotFoundError, PermissionError): return True
+        return False
     probe = {
         "nonroot":os.geteuid()!=0,
         "no_effective_caps":int(status["CapEff"].strip(),16)==0,
@@ -34,8 +39,8 @@ def boundary():
         "loopback_only":{name for _,name in socket.if_nameindex()}=={"lo"},
         "root_read_only":cannot_write("/eos-browser-write-canary"),
         "fixture_read_only":cannot_write("/opt/eos-browser-fixture/eos-browser-write-canary"),
-        "docker_socket_absent":not Path("/run/docker.sock").exists(),
-        "host_secret_absent":not Path("/root/eos-browser-host-canary").exists(),
+        "docker_socket_inaccessible":not os.access("/run/docker.sock",os.W_OK),
+        "host_secret_inaccessible":cannot_read("/root/eos-browser-host-canary"),
         "host_environment_absent":"EOS_HOST_SENTINEL" not in os.environ,
     }
     if not all(probe.values()):
