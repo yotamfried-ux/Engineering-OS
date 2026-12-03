@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 20
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `2465adf3a8842dd8cbebcb8a9cbe7d1c68bfd59a`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-20.json)
+
+- Runner CI passed 18 HTTP controls for authenticated cancellation. An overlapping retry saw `CANCELLING`. Exactly one authorized request stopped the actual fixture, and the host verified all four original process identities and the container were gone before the service recorded `CANCELLED`. Other-tenant requests were denied, a completed job retained its outcome and simulated missing teardown evidence returned `CANCEL_BLOCKED`. A fresh HTTP server and a separate SQLite connection confirmed the final states. [Runner CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47071937329)
+- Passed 229 Cloud regression checks. The native workload ran only in CI. Interrupted claim recovery, final integration with an approved runner and self-hosted n8n, browser coverage, and independent acceptance remain open.
+
 ## V1.0 continuation checkpoint 19
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `aceb87394caf0d7780cd9441e112ac377c828032`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-19.json)

@@ -49,6 +49,12 @@ The tested loopback WSGI app exposes `POST /v1/plans/{request_id}` and `GET /v1/
 
 Host-deployed TLS, protected startup configuration, token provisioning, access control for the SQLite file, timeouts and quotas are service prerequisites. This implementation has loopback evidence and has yet to be reached from the existing self-hosted n8n instance. The interface issues research drafts with `NO_GO` and exposes no dispatch path. [Research API](../../tools/engineering-verification/research_api.py)
 
+## Research job cancellation fixture
+
+The separate loopback fixture supports authenticated `GET /v1/jobs/{job_id}` and `POST /v1/jobs/{job_id}/cancel`. The service resolves the tenant from its configured Bearer-token fingerprints. A client supplies only the job identifier, and can cancel only a job registered by the trusted caller for its own tenant. SQLite atomically claims a running job for one teardown callback. Concurrent retries see `CANCELLING`, completed jobs retain their outcome, and subsequent cancellation requests return the recorded terminal result. The callback marks `CANCELLED` only after host observation confirms the fixed process tree and container are gone. An unverified callback records `CANCEL_BLOCKED`.
+
+The fixture reopens the same database to verify retained terminal states. An unresolved claim stays visible as `CANCELLING` after reopening. Automatic crash reconciliation, protected production storage, deployment in the standard launcher and an authenticated self-hosted n8n cancellation path remain open. [Cancellation service](../../tools/engineering-verification/job_cancellation.py) · [Host and HTTP fixture](../../tools/engineering-verification/cancellation_observation.py)
+
 ## Local research service setup
 
 The launcher uses the Python standard library, Git with `--no-lazy-fetch`, and OpenSSL 3. Provide a protected operator-owned directory outside evaluated repositories. Place `service.json` and its named policy files there. Use a protected database directory and a private database file if one already exists. The launcher rejects group/world-writable configuration files and their immediate directory, symlinked configuration files, and exposed or symlinked database files. The fixture verifies a restart using an existing SQLite database.

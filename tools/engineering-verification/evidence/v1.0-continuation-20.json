@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "2465adf3a8842dd8cbebcb8a9cbe7d1c68bfd59a",
+  "scope": {
+    "method": "A threaded loopback WSGI cancellation service authenticates two fixture tenants via credential fingerprints. Trusted code registers three job states. SQLite atomically reserves one teardown callback for an active job, and a fixture gate holds it pending while an overlapping request and completion attempt execute. The callback observes four original Docker/Linux process identities, terminates the fixed container, confirms exit 137 and removal, then permits the terminal state. A separate SQLite connection checks exact states after reopening the HTTP service.",
+    "environment": "GitHub-hosted Ubuntu systemd cgroup v2 with the existing pinned, unprivileged, no-network Docker process-tree fixture. Temporary loopback service, temporary credentials, temporary SQLite. No runtime AI.",
+    "limitation": "One fixed authenticated cancellation fixture. The unverified-teardown control injects an observer refusal. Reopening checks recorded states; full crash reconciliation, production configuration, self-hosted n8n transport and arbitrary target code acceptance remain open."
+  },
+  "input_sha256": {
+    "job_cancellation.py": "46fd57547a7847c5f101077795d053e6129f5ec2482f874d31a007fd3967a86c",
+    "cancellation_observation.py": "f33f966ecdc4f6b672c5c416e95f44e27b3405556ceacd726d3d251e1394dd59",
+    "test_job_cancellation.py": "818df0571fb761af12526902343accda947dd52644781919c497d5351bc8d69e",
+    "descendant_observation.py": "ba80e29c30f3723e75989daf02915b926dff9ca70ac7cd95e9e087c0699a44dd",
+    "research_api.py": "c6b39fca2da0b2f0a26dee2ef1f86e92a2acaabec07979eb1c19eda5e6099208"
+  },
+  "cloud_regression": {
+    "python_cases": 216,
+    "javascript_cases": 13,
+    "total_checks": 229,
+    "cancellation_store_cases": 6,
+    "profile_probe": {
+      "status": "UNQUALIFIED_HOST_OBSERVER",
+      "host_cgroup": "none/2",
+      "exit_code": 2,
+      "workload_started": false,
+      "fixture_container_absent": true
+    }
+  },
+  "ci": {
+    "run_id": 47071937329,
+    "job_id": 144133290379,
+    "conclusion": "success",
+    "artifact_id": 15702615837,
+    "cancellation_store_cases": 6,
+    "cancellation_report": {
+      "database_states": [
+        [
+          "owner",
+          "blocked",
+          "CANCEL_BLOCKED"
+        ],
+        [
+          "owner",
+          "finished",
+          "COMPLETED"
+        ],
+        [
+          "owner",
+          "running",
+          "CANCELLED"
+        ]
+      ],
+      "host_cgroup": "systemd/2",
+      "http_checks": {
+        "blocked_retry": {
+          "outcome": "CANCEL_BLOCKED",
+          "status": 503
+        },
+        "concurrent_cancel": {
+          "outcome": "CANCELLING",
+          "status": 202
+        },
+        "cross_tenant_cancel": {
+          "outcome": "NOT_FOUND",
+          "status": 404
+        },
+        "cross_tenant_read": {
+          "outcome": "NOT_FOUND",
+          "status": 404
+        },
+        "finished_job_preserved": {
+          "outcome": "COMPLETED",
+          "status": 409
+        },
+        "first_cancel": {
+          "outcome": "CANCELLED",
+          "status": 200
+        },
+        "missing_credentials": {
+          "outcome": "UNAUTHORIZED",
+          "status": 401
+        },
+        "owner_sees_running": {
+          "outcome": "RUNNING",
+          "status": 200
+        },
+        "reopened_blocked_status": {
+          "outcome": "CANCEL_BLOCKED",
+          "status": 200
+        },
+        "reopened_cancel": {
+          "outcome": "CANCELLED",
+          "status": 200
+        },
+        "repeated_cancel": {
+          "outcome": "CANCELLED",
+          "status": 200
+        },
+        "status_during_teardown": {
+          "outcome": "CANCELLING",
+          "status": 200
+        },
+        "unexpected_body": {
+          "outcome": "INVALID_REQUEST",
+          "status": 400
+        },
+        "unexpected_query": {
+          "outcome": "INVALID_REQUEST",
+          "status": 400
+        },
+        "unknown_job": {
+          "outcome": "NOT_FOUND",
+          "status": 404
+        },
+        "unverified_teardown": {
+          "outcome": "CANCEL_BLOCKED",
+          "status": 503
+        },
+        "wrong_credentials": {
+          "outcome": "UNAUTHORIZED",
+          "status": 401
+        },
+        "wrong_method": {
+          "outcome": "METHOD_NOT_ALLOWED",
+          "status": 405
+        }
+      },
+      "native_teardown_invocations": 1,
+      "observer": {
+        "container_removed": true,
+        "exit_code": 137,
+        "roles_observed_before_stop": [
+          "init",
+          "parent",
+          "child",
+          "grandchild"
+        ],
+        "signal_requested": "SIGKILL",
+        "verified_absent_after_stop": [
+          "init",
+          "parent",
+          "child",
+          "grandchild"
+        ]
+      },
+      "release_authorized": false,
+      "revision": "2465adf3a8842dd8cbebcb8a9cbe7d1c68bfd59a",
+      "scope": "authenticated loopback cancellation of one fixed Docker fixture",
+      "status": "FIXTURE_AUTHENTICATED_CANCELLATION_OBSERVED",
+      "unverified_teardown_controls": 1,
+      "workload_started": true
+    },
+    "member_sha256": {
+      "cancellation-observer.json": "9ae93a0ba794cb787dc73364408ff01a4e59db1e716055b855520ded73f7c4a3",
+      "cleanup.json": "189012a59a914ccdc19fa09926a6703ee0de1dfda83954c53656b67cf3c0ad57",
+      "descendant-observer.json": "d69fc13a8eefff7ef0e050ac6aede575ac12188fc65606073e2630dc11689e63",
+      "host-config.json": "c18a699e0735a0b69d3d22a747caef816f8ebeaa8683fb27094feef0f59470e4",
+      "memory-limit-observer.json": "10a74a7d44edfe486311f0135c10121b5dd28fde56a4773c5b7aa488af66aea4",
+      "resource-host-cgroup.txt": "9d14e8766966392354541d925a5c84631e1d9a73602c002d2fa7a4a8c4981429",
+      "resource-observer.json": "26c19614e6d057507184891254ede3b36430d42ed313c1f8acf57428ccaa8da5",
+      "resource-probe.json": "bdb1d72491701c05ee754bb39915e6788e2865933d0f5882e93cf1b67b277002",
+      "resource-requested-limits.txt": "a02d9a9e7a9392ce982bf6fe0182364a5c064ce3e1f48aef4e8d8c1eac569688",
+      "runtime.json": "f3020dd9d98bde8a808c5a4685be159fdc262146aee7a5c98adb17eceb5d8754",
+      "signed-compile-fixtures.json": "cd5dd0ea1825171229574086ff95c85bc82800a8311a1731aceb33d031ca6a4e",
+      "timeout.txt": "c9071d3e99398931bd0f4fc0aac6bba3a3deeb6df37a8fada2c38f1afb40a731"
+    },
+    "zip_sha256": "3b61b735550622ef944d0167044db3f9c19f587486aa31b42e52573b2c58024e",
+    "zip_size": 7810
+  },
+  "release_authorized": false
+}
