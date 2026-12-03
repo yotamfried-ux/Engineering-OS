@@ -1,0 +1,94 @@
+name: Verification browser hosted isolation fixture
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-browser-hosted-ci.yml'
+      - 'tools/engineering-verification/browser-hosted/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-browser-hosted-ci
+  cancel-in-progress: false
+jobs:
+  browser-hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Record existing namespace policy and reproduce denied Docker operation
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-browser-hosted"
+          mkdir -p "$out/wheels"
+          image='mcr.microsoft.com/playwright/python@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1'
+          docker pull "$image"
+          {
+            uname -sr
+            sysctl kernel.apparmor_restrict_unprivileged_userns || true
+            sysctl kernel.unprivileged_userns_clone || true
+            sysctl user.max_user_namespaces
+            sudo aa-status --enabled && echo apparmor_enabled || true
+            sudo cat /sys/kernel/security/apparmor/profiles | grep -E 'chrome|chromium|docker-default' || true
+            docker run --rm --network none --user pwuser --cap-drop ALL --security-opt no-new-privileges --read-only "$image" sh -c 'grep -E "^(Uid|CapEff|NoNewPrivs|Seccomp):" /proc/self/status; cat /proc/self/attr/current; unshare -Ur true; echo namespace_probe_exit=$?'
+          } | tee "$out/diagnosis.txt"
+      - name: Acquire pinned Python toolchain and stage fixed fixture
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-browser-hosted"
+          test "$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = 3.12
+          python3 -m pip download --index-url https://pypi.org/simple --only-binary=:all: --no-deps --dest "$out/wheels" playwright==1.57.0 pyee==13.0.0 greenlet==3.2.4 typing-extensions==4.15.0
+          (cd "$out/wheels" && sha256sum *.whl) | tee "$out/wheels.sha256"
+          cmp "$GITHUB_WORKSPACE/tools/engineering-verification/browser-runner/wheels.sha256" "$out/wheels.sha256"
+          python3 -m pip install --no-index --no-deps --target "$out/deps" "$out/wheels/"*.whl
+          test -x /opt/google/chrome/chrome
+          /opt/google/chrome/chrome --version | tee "$out/chrome-version.txt"
+          sha256sum /opt/google/chrome/chrome | tee "$out/chrome.sha256"
+          sudo install -d -m 0755 /opt/eos-browser-fixture
+          sudo cp -a "$out/deps" /opt/eos-browser-fixture/deps
+          sudo install -m 0444 tools/engineering-verification/browser-runner/{browser_contract,qualify_browser}.py tools/engineering-verification/browser-hosted/qualify_hosted.py /opt/eos-browser-fixture/
+          sudo chown -R root:root /opt/eos-browser-fixture
+          sudo chmod -R a-w /opt/eos-browser-fixture
+      - name: Native sandbox under private transient service
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-browser-hosted"
+          unit="eos-browser-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'sudo systemctl stop "$unit" >/dev/null 2>&1 || true; sudo rm -rf /opt/eos-browser-fixture /root/eos-browser-host-canary' EXIT
+          sudo touch /root/eos-browser-host-canary
+          export EOS_HOST_SENTINEL=fixture-only
+          set +e
+          (ulimit -f 2048; timeout --kill-after=5s 150s sudo systemd-run --unit="$unit" --wait --pipe --collect --quiet \
+            --property=DynamicUser=yes --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
+            --property=PrivateNetwork=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+            --property=PrivateDevices=yes --property=PrivateTmp=yes --property=ProtectKernelTunables=yes \
+            --property=ProtectKernelModules=yes --property=ProtectControlGroups=yes --property=RestrictSUIDSGID=yes \
+            --property=InaccessiblePaths=-/run/docker.sock --property=MemoryMax=2G --property=MemorySwapMax=0 \
+            --property=CPUQuota=200% --property=TasksMax=256 --property=RuntimeMaxSec=120 \
+            --property=KillMode=control-group --property=TimeoutStopSec=5 \
+            --setenv=HOME=/tmp --setenv=PYTHONPATH=/opt/eos-browser-fixture/deps --setenv=PYTHONDONTWRITEBYTECODE=1 \
+            /usr/bin/python3 /opt/eos-browser-fixture/qualify_hosted.py) >"$out/result.json" 2>"$out/diagnostics.txt"
+          rc=$?
+          set -e
+          cat "$out/result.json"
+          tail -c 8000 "$out/diagnostics.txt"
+          test "$(sudo systemctl is-active "$unit" || true)" != active
+          test "$rc" = 0
+      - name: Preserve observed proof
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-browser-hosted
+          path: ${{ runner.temp }}/eos-browser-hosted/*.txt
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Preserve report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-browser-hosted-report
+          path: ${{ runner.temp }}/eos-browser-hosted/result.json
+          if-no-files-found: warn
+          retention-days: 1
