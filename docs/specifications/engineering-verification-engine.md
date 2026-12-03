@@ -1,6 +1,10 @@
 # Engineering Verification Engine — system specification
 Version: V0.14 (partial) | Updated: 2026-12-03 | State: research / isolated draft, NOT production-ready
 
+## Deferred continuous evidence and improvement requirement
+
+After Tori end-to-end pilot readiness, design a deterministic recurring collection pipeline for verified run outcomes, independently labeled missed defects/false positives, licensed external research, advisory snapshots and tool updates. Version and validate provenance, scope, privacy, labels and digests; separate calibration from held-out evaluation. Candidate improvements must pass independent regression/benchmark gates and require appropriate approval before changing production policy or tools. No runtime AI, uncontrolled self-modification or collection of customer/production data. This is deferred, not implemented and not a blocking dependency for the first Tori pilot.
+
 ## V1.0 continuation checkpoint 32 — controlled Tori pilot readiness
 
 **Status: BLOCKED / NO_GO.** [Pilot gates](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-32.json) · [Source proof](../../tools/engineering-verification/pilots/tori/source-proof.json).
