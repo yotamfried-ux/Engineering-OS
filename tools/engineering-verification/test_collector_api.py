@@ -87,7 +87,14 @@ class CollectorTest(unittest.TestCase):
                      self.body|{"tenant":"research"},self.body|{"signature":"YQ=="}):
             with self.subTest(body=str(body)[:50]):
                 self.assertEqual(self.call(self.writer,body=body)[0],400)
-        self.assertEqual(self.call(self.writer,body=b"x"*750001)[0],413)
+        conn=http.client.HTTPConnection("127.0.0.1",self.server.server_port,timeout=4)
+        try:
+            conn.request("POST","/v1/fixture-evidence",headers={"Authorization":"Bearer "+self.writer,
+                "Content-Type":"application/json","Content-Length":"750001"})
+            res=conn.getresponse()
+            self.assertEqual(res.status,413)
+            self.assertEqual(json.loads(res.read())["error"],"REQUEST_TOO_LARGE")
+        finally:conn.close()
         self.assertEqual(self.call(self.writer,content_type="text/plain")[0],415)
         self.assertEqual(self.call(self.writer,method="GET")[0],405)
         self.assertEqual(self.call(self.writer,path="/v1/fixture-evidence?tenant=other")[0],400)
