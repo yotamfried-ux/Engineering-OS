@@ -78,7 +78,8 @@
     "member": "eos-mixed-report.json",
     "member_bytes": 3804,
     "member_sha256": "89d0df629a724334ef22aca7c879cd80deeff30a96a149cb61f70a4bc58fd775",
-    "downloaded_and_hashed": true
+    "downloaded_and_hashed": true,
+    "mirror": "evidence/v1.0-mixed-admitted-report.json"
   },
   "limitations": [
     "Trusted internal registration is not an exposed or mandatory intake path for all callers; legacy internal accept_fixture remains.",
