@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 34,
+  "scope": "Tori locked JS/Next toolchain and isolated PostgreSQL/pgTAP controls; exact read-only database source inventory; no target execution",
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "javascript": {
+    "run": 47105899693,
+    "job": 144251501338,
+    "revision": "e7f9274b1f0b8c26c32d702cc5883ef1cc4367eb",
+    "contracts": 13,
+    "native_controls": 8,
+    "boundary_observations": 7,
+    "artifact": {
+      "id": 15720670212,
+      "bytes": 9816,
+      "sha256": "47ac98180980bd09ef6bb165016db87dbcaf07417b745f516a167369264c27c8",
+      "members": [
+        {
+          "path": "tori-runtime-result.json",
+          "sha256": "a2fe8c80e604bcbbfb802baf6f4b51ee5260ffd9e2d56d97199d51f1ed4a4cdb",
+          "mirror": "pilots/tori/js-runtime-proof.json"
+        },
+        {
+          "path": "tori-build-result.json",
+          "sha256": "ec44a0e773c07339df66f5ef184fe26e30ded730450432fce233a1569b21397f",
+          "mirror": "pilots/tori/next-build-proof.json"
+        }
+      ]
+    }
+  },
+  "database": {
+    "red": {
+      "run": 47110732332,
+      "job": 144268500861,
+      "failures": 1
+    },
+    "initial": {
+      "run": 47111005508,
+      "job": 144269552846,
+      "artifact": 15722755590,
+      "archive_sha256": "a61eb0c21c3de5e37a2fd17ba65042957e168bf239d6d925b9de008b4d57185a"
+    },
+    "pinned": {
+      "run": 47111782302,
+      "job": 144272221224,
+      "revision": "672d9e77d32fe73f1a90b945939995afba383e2c",
+      "contracts": 2,
+      "scenarios": 2,
+      "tap_assertions": 4,
+      "boundary_observations": 10,
+      "container_removed": true,
+      "image": "supabase/postgres@sha256:178f0976b54a39237096bfa310c1a352dbc82fb1b08dda45cdb8acb5d40c1426",
+      "postgres": "17.6",
+      "pgtap": "1.2.0",
+      "artifact": {
+        "id": 15722851045,
+        "bytes": 1057,
+        "sha256": "4f7914d6c84c63e1a85a0fd72e8b2be645198e3d96ea561f4d597c04264cc891",
+        "report_bytes": 1489,
+        "report_sha256": "82f7553e08999989f0340f4e84cc05591d3aff517414dccd122e76505904b23b",
+        "mirror": "pilots/tori/database-runtime-proof.json",
+        "identical_report_bytes_to_initial": true
+      }
+    }
+  },
+  "inventory": {
+    "red": {
+      "run": 47112051808,
+      "job": 144273084957,
+      "failures": 6
+    },
+    "initial": {
+      "run": 47112240618,
+      "job": 144273737113,
+      "contracts": 3,
+      "source_inventory": "failure: no seed"
+    },
+    "green": {
+      "run": 47112388521,
+      "job": 144274253714,
+      "revision": "ecc323994122af1015eb1f83b100e2de8711dfe0",
+      "contracts": 3,
+      "files": 80,
+      "migrations": 48,
+      "pgtap_candidates": 32,
+      "seed": 0,
+      "total_source_bytes": 871222,
+      "seed_review": "MISSING_DECLARED_SEED_REVIEW_REQUIRED",
+      "extension_marker_review": "Only matching line in catalog_availability migration is CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA extensions; lexical marker is not an external network operation",
+      "artifact": {
+        "id": 15722891903,
+        "bytes": 7441,
+        "sha256": "8047f8842022f7c2ccb8f72c47e6adf67884e4f996ba4d2282905909f42cb568",
+        "report_bytes": 29892,
+        "report_sha256": "0fe197600d7c4d65783c2110278143540487c62fd847f33896c1c84303bb20fb",
+        "summary_mirror": "pilots/tori/database-inventory-summary.json"
+      }
+    }
+  },
+  "limitations": [
+    "Actual native controls are fixed self-authored examples, not Tori migrations or app tests. No full local Supabase Auth/REST/mail stack. All target obligations NOT_TESTED.",
+    "Inventory markers are lexical review aids, not SQL safety proof. Seed absence is a source/config mismatch requiring independent review and synthetic seed design; not proof of a production issue. The seed classification fix was observed green on real source, not a separately isolated regression test.",
+    "Archives independently downloaded and hashed; inventory full archive is short-retention, summary persisted. No protected cache, no independent production issuer, no live n8n connection or new service deployed.",
+    "Supporting TDD test guide unavailable; primary TDD instructions used. No permission expansion, main merge, production access, target code execution or runtime AI."
+  ],
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false
+}
