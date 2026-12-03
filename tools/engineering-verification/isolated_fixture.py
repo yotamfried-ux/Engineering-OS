@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import selectors
 import shutil
@@ -157,7 +158,11 @@ def _attest(observer_key: Path, payload: bytes) -> bytes:
     return _command(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", observer_key, "-in", path])
 
 
-def run_fixture() -> dict:
+def run_fixture(*, run_id: str | None = None, tenant: str = 'research') -> dict:
+    if run_id is not None and (type(run_id) is not str or not re.fullmatch(r'dispatch-[a-f0-9]{48}',run_id)):
+        raise ObservationBlocked('INVALID_DISPATCH_RUN')
+    if type(tenant) is not str or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}',tenant):
+        raise ObservationBlocked('INVALID_DISPATCH_TENANT')
     executable = shutil.which("docker")
     if executable is None:
         raise ObservationBlocked("DOCKER_CLIENT_UNAVAILABLE")
@@ -167,7 +172,7 @@ def run_fixture() -> dict:
         raise ObservationBlocked("IMAGE_DIGEST_MISMATCH")
     revision = _command(["git", "-C", _ROOT, "rev-parse", "HEAD"]).decode().strip()
     tree = _command(["git", "-C", _ROOT, "rev-parse", "HEAD^{tree}"]).decode().strip()
-    run_id = "compile-fixture-" + uuid.uuid4().hex
+    run_id = run_id or "compile-fixture-" + uuid.uuid4().hex
     results = []
     with tempfile.TemporaryDirectory(prefix="eos-private-observer-") as directory:
         key = Path(directory) / "observer.pem"
@@ -180,7 +185,7 @@ def run_fixture() -> dict:
             if observed["exit_code"] != expected_exit:
                 raise ObservationBlocked("UNEXPECTED_CONTROL_EXIT")
             binding = {
-                "tenant": "research", "run_id": run_id, "job_id": f"job-{case}",
+                "tenant": tenant, "run_id": run_id, "job_id": f"job-{case}",
                 "check_id": f".:syntax-{case}", "attempt_id": "attempt-1",
                 "repository": "yotamfried-ux/Engineering-OS", "issuer": "fixture-observer",
                 "commit_sha": revision, "tree_sha": tree,
