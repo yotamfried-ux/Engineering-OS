@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import sqlite3
 
 from policy.ed25519 import SignatureBlocked, verify_signature
@@ -151,7 +152,7 @@ def _decode(raw: bytes, fields: set, code: str) -> dict:
 
 def _valid_binding(binding: object) -> bool:
     return (type(binding) is dict and binding.keys() == _BINDING_FIELDS
-            and binding["adapter_id"] == "python-syntax"
+            and binding["adapter_id"] in ("python-syntax", "browser-axe-db")
             and _matches(_REPOSITORY, binding["repository"])
             and _matches(_SCOPED_ID, binding["check_id"])
             and all(_matches(_ID, binding[key]) for key in
@@ -179,14 +180,45 @@ def _syntax_status(artifact: bytes, binding: dict, exit_code: int) -> str:
     raise EvidenceBlocked(code)
 
 
-def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
+_BROWSER_FIELDS = {"accessibility","axe","axe_script_sha256","boundary","browser_sha256",
+                   "chromium","database_journeys","playwright","release_authorized","sandbox",
+                   "scope","sqlite","status","target_status"}
+_BROWSER_BOUNDARY = {"docker_socket_inaccessible","fixture_read_only","host_environment_absent",
+                     "host_secret_inaccessible","loopback_only","no_effective_caps",
+                     "no_new_privileges","nonroot","root_read_only"}
+_BROWSER_VERIFIER = Path(__file__).resolve().parent / "browser-accessibility" / "verify_native_report.py"
+_BROWSER_MAX = 512 * 1024
+
+def _browser_status(artifact: bytes, binding: dict, exit_code: int) -> str:
+    """Re-evaluate a bounded historical native fixture report, not target execution."""
+    code = "ARTIFACT_CONTRACT"
+    result = _decode(artifact, _BROWSER_FIELDS, code)
+    if (exit_code != 0 or result["scope"] != "self-authored three-rule accessibility and SQLite fixture only"
+            or result["playwright"] != binding["tool_version"]
+            or result["browser_sha256"] != binding["tool_sha256"]
+            or result["axe_script_sha256"] != "7dbfabdfc6062936d79c873ddbb5f811a1219fca3928bd8cc9dd81f1e65f4720"
+            or type(result["boundary"]) is not dict or set(result["boundary"]) != _BROWSER_BOUNDARY):
+        raise EvidenceBlocked(code)
+    try:
+        # This is a fixed, operator-owned verifier path, never a path from a receipt.
+        verifier = runpy.run_path(str(_BROWSER_VERIFIER))["verify"]
+        verdict = verifier(result)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError, OverflowError) as exc:
+        raise EvidenceBlocked(code) from exc
+    if verdict != {"status":"FIXTURE_EVIDENCE_MATCH","raw_axe_cases":5,"database_cases":4,
+                   "target_status":"NOT_TESTED","release_authorized":False}:
+        raise EvidenceBlocked(code)
+    return "FIXTURE_PASS"
+
+
+def verify_fixture_evidence(payload: bytes, signature: bytes, artifact: bytes,
                            expected: dict, public_keys: Mapping[str, bytes],
                            revoked: Collection[tuple[str, str]], ledger: EvidenceLedger, *,
                            now: int) -> dict:
-    """Verify one bounded CPython syntax fixture result and consume its receipt."""
+    """Verify a bounded allowlisted historical fixture result and consume its receipt."""
     if type(payload) is not bytes or not 1 <= len(payload) <= _MAX_BYTES:
         raise EvidenceBlocked("EVIDENCE_SIZE")
-    if type(artifact) is not bytes or not 1 <= len(artifact) <= _MAX_BYTES:
+    if type(artifact) is not bytes or not 1 <= len(artifact) <= _BROWSER_MAX:
         raise EvidenceBlocked("ARTIFACT_SIZE")
     receipt = _decode(payload, _FIELDS, "INVALID_EVIDENCE")
     binding = receipt["binding"]
@@ -199,6 +231,8 @@ def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
         raise EvidenceBlocked("INVALID_EVIDENCE")
     if binding != expected:
         raise EvidenceBlocked("EVIDENCE_BINDING_MISMATCH")
+    if binding["adapter_id"] == "python-syntax" and len(artifact) > _MAX_BYTES:
+        raise EvidenceBlocked("ARTIFACT_SIZE")
     issuer = binding["issuer"]
     if issuer not in public_keys:
         raise EvidenceBlocked("UNTRUSTED_EVIDENCE_ISSUER")
@@ -215,7 +249,9 @@ def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
     artifact_sha256 = hashlib.sha256(artifact).hexdigest()
     if artifact_sha256 != receipt["artifact_sha256"]:
         raise EvidenceBlocked("ARTIFACT_DIGEST_MISMATCH")
-    status = _syntax_status(artifact, binding, receipt["exit_code"])
+    status = (_syntax_status(artifact, binding, receipt["exit_code"])
+              if binding["adapter_id"] == "python-syntax" else
+              _browser_status(artifact, binding, receipt["exit_code"]))
     receipt_sha256 = hashlib.sha256(payload).hexdigest()
     verdict = {"status": status, "receipt_sha256": receipt_sha256, "artifact_sha256": artifact_sha256,
                "execution_authorized": False, "release_authorized": False}
@@ -225,3 +261,13 @@ def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
                    binding["check_id"], binding["attempt_id"], receipt_sha256,
                    observation=observation)
     return verdict
+
+def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
+                           expected: dict, public_keys: Mapping[str, bytes],
+                           revoked: Collection[tuple[str, str]], ledger: EvidenceLedger, *,
+                           now: int) -> dict:
+    """Preserve the original syntax-only entry point for existing callers."""
+    if type(expected) is not dict or expected.get("adapter_id") != "python-syntax":
+        raise EvidenceBlocked("INVALID_EVIDENCE")
+    return verify_fixture_evidence(payload, signature, artifact, expected, public_keys,
+                                   revoked, ledger, now=now)
