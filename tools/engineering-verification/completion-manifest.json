@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "5ecce06b5b08ff51f400553a17b3cab008f465ed",
+  "latest_verified_implementation_revision": "16ffe0695311c82199accf550f8e7126b8f55bad",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -53,7 +53,8 @@
     "M03-M09-INTERRUPTED-CANCELLATION-01": "evidence/v1.0-continuation-21.json",
     "M04-M09-PLAN-BOUND-REPORT-01": "evidence/v1.0-continuation-22.json",
     "M03-M07-M09-HOSTED-PLAYWRIGHT-01": "evidence/v1.0-continuation-23.json",
-    "M06-M07-AXE-DB-JOURNEY-01": "evidence/v1.0-continuation-24.json"
+    "M06-M07-AXE-DB-JOURNEY-01": "evidence/v1.0-continuation-24.json",
+    "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01": "evidence/v1.0-continuation-25.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -85,7 +86,9 @@
     "evidence/v1.0-playwright-hosted-n8n-snapshot.json": "dce2eaab5cf460fd266f4e6834563318dc3aa30be864ddf4cc09b9da2f31b3df",
     "evidence/v1.0-accessibility-db-first-report.json": "fe5102aba61e365dabc00a87cfc62441441bc8383beb8367e2134167ae5a78fd",
     "evidence/v1.0-accessibility-db-native-report.json": "f21db508f9d44fed555db49e9ec8aad91090e8c1fa5b14fa5efb71accaeedbf1",
-    "evidence/v1.0-continuation-24.json": "8ef6b5c6ffb67820523390b254936540042557ce8d96cba442d1fd65c075a713"
+    "evidence/v1.0-continuation-24.json": "8ef6b5c6ffb67820523390b254936540042557ce8d96cba442d1fd65c075a713",
+    "evidence/v1.0-continuation-25.json": "489fe8bcd506108997d458ac6b95ea0a30202c219b0ffd4248a6a328f82c5d9f",
+    "evidence/v1.0-mixed-admitted-report.json": "89d0df629a724334ef22aca7c879cd80deeff30a96a149cb61f70a4bc58fd775"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -125,7 +128,8 @@
     "M03-M09-INTERRUPTED-CANCELLATION-01": "Interrupt and restart an exclusive coordinator before teardown, after a durable teardown witness and before witness persistence. Reconcile only the exact workload or verified witness, and keep unverified absence blocked.",
     "M04-M09-PLAN-BOUND-REPORT-01": "Verify a signed-plan-bound compile-only observation, atomic persistence with replay consumption, retained failure and retries, rejection of invalid binding/corrupt storage, tenant-scoped read-only HTTP report and identical report across two clean service processes. Independently hash the resulting archive and member.",
     "M03-M07-M09-HOSTED-PLAYWRIGHT-01": "Reproduce denied Docker namespace operation, run real sandboxed packaged Chromium through Playwright in a transient non-root private-network service on a disposable hosted VM; observe 9 boundary and 4 browser sandbox checks, execute five booking fixture controls, verify archive bytes independently, then read pinned provider metadata and exact report bytes in inactive self-hosted n8n with 11 negative byte/semantic controls. Fixture scope only.",
-    "M06-M07-AXE-DB-JOURNEY-01": "Run 12 strict accessibility contract controls with RED/GREEN; two cold hosted sandboxed native runs with 5 three-rule accessibility cases and 4 file-backed SQLite browser journeys, verify reopened rows, archive raw axe output and independently replay frozen labels outside browser service, verify archive/member hashes."
+    "M06-M07-AXE-DB-JOURNEY-01": "Run 12 strict accessibility contract controls with RED/GREEN; two cold hosted sandboxed native runs with 5 three-rule accessibility cases and 4 file-backed SQLite browser journeys, verify reopened rows, archive raw axe output and independently replay frozen labels outside browser service, verify archive/member hashes.",
+    "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01": "Verify historical browser and native compile receipts under signed plan, reject signed semantic mutations and replay, register immutable exact artifact/bindings through trusted operator API, reject missing/conflicting/expired/corrupted admission, then authenticate mixed report on reopened store."
   },
   "milestones": [
     {
@@ -202,14 +206,16 @@
         "BASELINE-N8N",
         "M02-POLICY-01",
         "M02-SCOPE-APPROVAL-01",
-        "M02-PLAN-STORE-01"
+        "M02-PLAN-STORE-01",
+        "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01"
       ],
-      "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest. Seven local and CI fixture cases exercise real OpenSSL Ed25519 signatures, trusted repository-issuer allowlisting, validity and revocation. Drafts bind the exact approval envelope and discovery inventory. Local SQLite persists signed-scope drafts and rejects conflicting concurrent retries. A separate process reproduced the exact draft digest from the stored bytes.",
+      "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest. Seven local and CI fixture cases exercise real OpenSSL Ed25519 signatures, trusted repository-issuer allowlisting, validity and revocation. Drafts bind the exact approval envelope and discovery inventory. Local SQLite persists signed-scope drafts and rejects conflicting concurrent retries. A separate process reproduced the exact draft digest from the stored bytes. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
         "evidence/v1.0-continuation-04.json",
-        "evidence/v1.0-continuation-05.json"
+        "evidence/v1.0-continuation-05.json",
+        "evidence/v1.0-continuation-25.json"
       ],
       "remaining": "Establish owner-controlled issuer and tenant/approval/revocation storage. Expose authenticated self-hosted n8n submission and status access. Qualify explicit approved N/A, deployment persistence and runner replay controls.",
       "blocker_owner": "Engineering and policy owner"
@@ -288,9 +294,10 @@
         "M03-M04-ISOLATED-COMPILE-01",
         "M04-M09-PLAN-BOUND-REPORT-01",
         "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
-        "M06-M07-AXE-DB-JOURNEY-01"
+        "M06-M07-AXE-DB-JOURNEY-01",
+        "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01"
       ],
-      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance.",
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-09.json",
@@ -298,9 +305,10 @@
         "evidence/v1.0-isolated-compile-ci-proof.json",
         "evidence/v1.0-continuation-22.json",
         "evidence/v1.0-continuation-23.json",
-        "evidence/v1.0-continuation-24.json"
+        "evidence/v1.0-continuation-24.json",
+        "evidence/v1.0-continuation-25.json"
       ],
-      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance. Browser evidence still needs independently admitted run binding, trusted collector signature, durable replay and authenticated raw artifact retrieval.",
+      "remaining": "Protect and deploy independently controlled issuer, collector and admissions/ledger; connect actual run-bound exit/identity and authenticated artifact retrieval. Historical local import is not fresh target proof; require admitted context for external service intake and qualify multi-host recovery, retention and revocations.",
       "blocker_owner": "Engineering and evidence custodian"
     },
     {
@@ -457,9 +465,10 @@
         "M03-M09-AUTHENTICATED-CANCELLATION-01",
         "M03-M09-INTERRUPTED-CANCELLATION-01",
         "M04-M09-PLAN-BOUND-REPORT-01",
-        "M03-M07-M09-HOSTED-PLAYWRIGHT-01"
+        "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
+        "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
         "evidence/v1.0-continuation-07.json",
@@ -467,9 +476,10 @@
         "evidence/v1.0-continuation-20.json",
         "evidence/v1.0-continuation-21.json",
         "evidence/v1.0-continuation-22.json",
-        "evidence/v1.0-continuation-23.json"
+        "evidence/v1.0-continuation-23.json",
+        "evidence/v1.0-continuation-25.json"
       ],
-      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance. Browser fixture evidence now read through a pinned n8n workflow; integrate real authenticated dynamic dispatch and evidence intake instead of fixed historical metadata/mirror.",
+      "remaining": "Connect protected runner admission, authenticated dynamic dispatch and artifact collection over approved private n8n transport; integrate cancellation/recovery and complete real target end-to-end acceptance. No authenticated external intake service or live n8n integration yet.",
       "blocker_owner": "Engineering"
     },
     {
@@ -970,6 +980,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Generalize trusted admission/dispatch and plan-bound evidence intake from native browser/axe/database fixtures. Expand accessibility rule coverage and authorized PostgreSQL-backed journeys. Qualify the hosted runner resource and cleanup boundary and immutable browser toolchain; connect n8n over approved private transport.",
+  "next_action": "Integrate operator-controlled admitted context with live runner supervisor and bounded authenticated intake, without accepting receipt-supplied expectations. Qualify private n8n transport, durable lifecycle and runner environment; extend native adapters and target qualification without expanding permissions.",
   "source_catalog": "source-catalog.json"
 }
