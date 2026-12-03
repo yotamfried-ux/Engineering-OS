@@ -3,11 +3,13 @@
 from dataclasses import replace
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from cancellation_recovery import (Binding, CoordinatorBusy, RecoveryJournal, _expected_witness, reconcile)
+from cancellation_recovery_observation import _worker_command
 from isolated_fixture import ObservationBlocked
 
 
@@ -68,3 +70,13 @@ class RecoveryJournalTest(unittest.TestCase):
         exact, stored = reopened.read("owner", "job")
         self.assertEqual(exact, self.binding)
         self.assertEqual(json.loads(stored), witness)
+
+    def test_fresh_coordinator_can_import_sibling_modules(self):
+        docker = self.directory / "docker"
+        docker.write_text("#!/bin/sh\nexit 1\n", encoding="ascii")
+        docker.chmod(0o700)
+        run = subprocess.run(_worker_command("recover", self.directory, "before_stop"),
+                             cwd=self.directory, env={"PATH": str(self.directory)},
+                             capture_output=True, text=True, timeout=5)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), {"state": None, "action": "NO_TRANSITION"})

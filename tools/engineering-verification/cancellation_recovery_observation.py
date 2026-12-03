@@ -55,7 +55,7 @@ def _interruptible_worker(docker, journal, phase):
 
 
 def _worker_command(mode, directory, phase):
-    return [sys.executable, "-IB", str(Path(__file__).resolve()), mode, str(directory), phase]
+    return [sys.executable, "-EBs", str(Path(__file__).resolve()), mode, str(directory), phase]
 
 
 def _invoke_recovery(directory, phase):
@@ -67,7 +67,7 @@ def _invoke_recovery(directory, phase):
 
 def _interrupt(directory, phase, journal, binding):
     worker = subprocess.Popen(_worker_command("owner", directory, phase), stdin=subprocess.PIPE,
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                              stdout=subprocess.PIPE)
     try:
         with selectors.DefaultSelector() as selector:
             selector.register(worker.stdout, selectors.EVENT_READ)
