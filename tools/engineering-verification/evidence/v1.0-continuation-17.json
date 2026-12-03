@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "415f74d77d8040d94c40bb4d9cb8df17c98685ed",
+  "scope": {
+    "environment": "Temporary Cloud and GitHub-hosted loopback HTTP in front of a disposable, pinned PostgreSQL 17.12 container with network disabled. PostgreSQL access is over a Unix socket.",
+    "method": "OpenAPI Core validates the committed OpenAPI document and all 21 observed HTTP exchanges. Nine deliberately invalid requests are rejected by their expected validator class. Five independent altered response objects are rejected. The application independently enforces Bearer credential validity, duplicate-field rejection and the encoded byte limit, and native PostgreSQL enforces row scope. Separate database observations confirm the rejected requests did not change either row and the permitted update changed only its target.",
+    "limitations": "One trusted synthetic HTTP fixture. Bearer credential validity, duplicate JSON keys and encoded body size require independent runtime checks. No provider session, external service, Supabase, authorized project or general OpenAPI adapter qualification."
+  },
+  "tool": {
+    "id": "openapi-core",
+    "version": "0.23.1",
+    "source": "https://github.com/python-openapi/openapi-core/tree/0.23.1",
+    "spec_version": "3.1.0",
+    "fixture_api_version": "1.0.0",
+    "contract_sha256": "e6839df1b3ec2e6e3f4e25f1076a336d1af9585855148f5df32288dd7ebfeaa2",
+    "lock_sha256": "22b439a21f123893bac195b0cadb60980dbff914884d45e01537a4ae7fb84a00"
+  },
+  "cloud_regression": {
+    "python_cases": 205,
+    "javascript_cases": 13,
+    "total_checks": 218,
+    "backend": "none/2",
+    "member_sha256": {
+      "application-api.json": "c3acf6180aba107fb6a773a854843345b545dc0c354fcee64b0f047cb0e8f243",
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "1a5fadb4e1251a34b59e9bf6b085239feee328e966b9e278d26d9c9e6b827777",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "login.json": "2eb8f5c64f68a6f3fa4a3cba468833f17db9206c68355872d546e13a377cd624",
+      "revision.txt": "dde7c193fbcf068a9b1e65f5aa76b68ec4eb94fc0376e4cdc7234df1cf9ed277",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    }
+  },
+  "ci": {
+    "run_id": 47069106266,
+    "job_id": 144123645116,
+    "conclusion": "success",
+    "artifact_id": 15700147838,
+    "backend": "systemd/2",
+    "same_fixture_report_bytes_across_cloud_and_ci": true,
+    "application_report": {
+      "address": "127.0.0.1",
+      "checks": {
+        "duplicate_field": 400,
+        "empty_note": 400,
+        "extra_field": 400,
+        "first_foreign_read": 404,
+        "first_foreign_write": 404,
+        "first_own_read": 200,
+        "first_own_write": 200,
+        "first_updated_read": 200,
+        "invalid_token": 401,
+        "long_note": 400,
+        "malformed_json": 400,
+        "missing_row": 404,
+        "missing_token": 401,
+        "oversize_body": 413,
+        "second_foreign_read": 404,
+        "second_foreign_write": 404,
+        "second_own_read": 200,
+        "second_unmodified_read": 200,
+        "unauthenticated_write": 401,
+        "wrong_media": 415,
+        "wrong_type": 400
+      },
+      "database_rows_after_denials": [
+        [
+          "fixture_login_a",
+          1,
+          "initial"
+        ],
+        [
+          "fixture_login_b",
+          2,
+          "initial"
+        ]
+      ],
+      "independent_database_rows": [
+        [
+          "fixture_login_a",
+          1,
+          "Guest's room \\ north"
+        ],
+        [
+          "fixture_login_b",
+          2,
+          "initial"
+        ]
+      ],
+      "openapi": {
+        "request_results": {
+          "duplicate_field": "valid",
+          "empty_note": "InvalidRequestBody",
+          "extra_field": "InvalidRequestBody",
+          "first_foreign_read": "valid",
+          "first_foreign_write": "valid",
+          "first_own_read": "valid",
+          "first_own_write": "valid",
+          "first_updated_read": "valid",
+          "invalid_token": "valid",
+          "long_note": "InvalidRequestBody",
+          "malformed_json": "RequestBodyValidationError",
+          "missing_row": "valid",
+          "missing_token": "SecurityValidationError",
+          "oversize_body": "RequestBodyValidationError",
+          "second_foreign_read": "valid",
+          "second_foreign_write": "valid",
+          "second_own_read": "valid",
+          "second_unmodified_read": "valid",
+          "unauthenticated_write": "SecurityValidationError",
+          "wrong_media": "RequestBodyValidationError",
+          "wrong_type": "InvalidRequestBody"
+        },
+        "response_drift_rejections": {
+          "invalid_booking_id": "InvalidData",
+          "invalid_note": "InvalidData",
+          "undeclared_status": "ResponseNotFound",
+          "unexpected_field": "InvalidData",
+          "wrong_media_type": "DataValidationError"
+        },
+        "responses_conforming": 21
+      },
+      "release_authorized": false,
+      "status": "FIXTURE_HTTP_RLS_OBSERVED"
+    },
+    "member_sha256": {
+      "application-api.json": "c3acf6180aba107fb6a773a854843345b545dc0c354fcee64b0f047cb0e8f243",
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "28070277b0df8f4dc8bd73139078a831980c59b324fe7191c8b9d97c76e9ec8a",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "login.json": "2eb8f5c64f68a6f3fa4a3cba468833f17db9206c68355872d546e13a377cd624",
+      "revision.txt": "dde7c193fbcf068a9b1e65f5aa76b68ec4eb94fc0376e4cdc7234df1cf9ed277",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "zip_sha256": "7a2276abd2fa328a0467caae455e6aa28d3b8b1bb62a9c933ef654691fb24e3c",
+    "zip_size": 3310
+  },
+  "release_authorized": false
+}

@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 17
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `415f74d77d8040d94c40bb4d9cb8df17c98685ed`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-17.json)
+
+- OpenAPI Core 0.23.1 validated all 21 live booking fixture responses, classified nine invalid requests and rejected five controlled response changes. Forced PostgreSQL row policies remained active, and independent database observations confirmed no effects from rejected requests. The GitHub Actions archive matched the Cloud fixture reports byte for byte. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47069106266)
+- Passed 218 Cloud regression checks. GitHub holds the versioned contract and sanitized proof. Provider-backed sessions, a reusable OpenAPI adapter, authorized project coverage, browser verification and live self-hosted n8n transport remain open.
+
 ## V1.0 continuation checkpoint 16
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `64c3158858707dfe5030374ec432544c1da1a230`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-16.json)
