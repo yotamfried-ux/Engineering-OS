@@ -7,9 +7,9 @@ class ToriPlanTest(unittest.TestCase):
     def test_frozen_real_inventory(self):
         p=compile_plan(self.inventory)
         self.assertEqual(p["target"]["commit"],"57f30cb64411bb5c473c5973d1d19871743cd49b")
-        self.assertEqual(p["counts"],{"scenarios":144,"required":143,"critical":63,"layer_obligations":188,"excluded_review":1})
-        self.assertEqual(len(p["obligations"]),188)
-        self.assertEqual(len({x["id"] for x in p["obligations"]}),188)
+        self.assertEqual(p["counts"],{"scenarios":144,"required":143,"critical":63,"layer_obligations":196,"excluded_review":1})
+        self.assertEqual(len(p["obligations"]),196)
+        self.assertEqual(len({x["id"] for x in p["obligations"]}),196)
         self.assertTrue(all(x["target_status"]=="NOT_TESTED" for x in p["obligations"]))
         self.assertEqual(p["excluded_review"],["BIL-12"])
         self.assertEqual(p["decision"],"NO_GO")
@@ -17,9 +17,11 @@ class ToriPlanTest(unittest.TestCase):
         self.assertFalse(p["release_authorized"])
     def test_all_layers_and_critical_requirements_mapped(self):
         p=compile_plan(self.inventory)
-        self.assertEqual({x["layer"] for x in p["obligations"]},set("UDICE SFXA".replace(" ","")))
+        self.assertEqual({x["layer"] for x in p["obligations"]},set("UDICESFXAR"))
         self.assertTrue(all(x["required_tools"] for x in p["obligations"]))
         self.assertEqual({x["scenario"] for x in p["obligations"] if x["priority"]=="P0"},{x["id"] for x in self.inventory["scenarios"] if x["priority"]=="P0"})
+        self.assertEqual({x["scenario"] for x in p["obligations"] if x["layer"]=="R"},{"CAT-07","BKG-18","NTF-07","BIL-10","BIL-11","OPS-07","OPS-08","OPS-09"})
+        self.assertTrue(all(x["target_status"]=="NOT_TESTED" and x["resolution"]=="SCOPE_OR_LAYER_REVIEW_REQUIRED" for x in p["obligations"] if x["layer"]=="R"))
         self.assertIn("pgTAP",next(x for x in p["obligations"] if x["layer"]=="D")["required_tools"])
         self.assertIn("Playwright",next(x for x in p["obligations"] if x["layer"]=="E")["required_tools"])
     def test_drift_and_unsafe_claims_fail_closed(self):
