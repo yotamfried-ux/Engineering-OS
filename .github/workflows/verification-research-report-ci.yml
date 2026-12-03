@@ -26,6 +26,15 @@ jobs:
         with:
           persist-credentials: false
       - name: Run report contract
+        env:
+          EOS_REPORT_PROOF_PATH: ${{ runner.temp }}/eos-report.json
         run: python3 -B -m unittest -v test_research_report
       - name: Regression of planning, evidence and API
         run: python3 -B -m unittest -v test_planning test_scope_approval test_plan_store test_research_api test_research_server test_evidence_attestation test_isolated_fixture test_descendant_observation test_memory_limit_observation test_job_cancellation test_cancellation_recovery
+      - name: Preserve observed fixture report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-research-report
+          path: ${{ runner.temp }}/eos-report.json
+          if-no-files-found: error
+          retention-days: 1
