@@ -20,8 +20,8 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/eos-zap"
           mkdir -p "$out"
-          docker pull ghcr.io/zaproxy/zaproxy:2.16.1
-          docker image inspect ghcr.io/zaproxy/zaproxy:2.16.1 --format '{{index .RepoDigests 0}}' | tee "$out/image.txt"
+          docker pull ghcr.io/zaproxy/zaproxy@sha256:7840969c7c9fead565bf9734b12f49f6886db90b1d35b1f74d79710bbd081dab
+          docker image inspect ghcr.io/zaproxy/zaproxy@sha256:7840969c7c9fead565bf9734b12f49f6886db90b1d35b1f74d79710bbd081dab --format '{{index .RepoDigests 0}}' | tee "$out/image.txt"
           grep -E '^ghcr.io/zaproxy/zaproxy@sha256:[a-f0-9]{64}$' "$out/image.txt"
       - name: Passive scan fixed loopback fixture in private container
         run: |
@@ -32,7 +32,7 @@ jobs:
           image="$(cat "$out/image.txt")"
           timeout --kill-after=5s 230s docker run --name "$name" --network none --user 1000:1000 \
             --cap-drop ALL --security-opt no-new-privileges --read-only --memory 2g --cpus 2 --pids-limit 256 \
-            --tmpfs /tmp:rw,nosuid,nodev,size=256m --tmpfs /home/zap/.ZAP:rw,nosuid,nodev,uid=1000,gid=1000,size=256m \
+            --tmpfs /tmp:rw,nosuid,nodev,size=256m --tmpfs /home/zap:rw,nosuid,nodev,uid=1000,gid=1000,size=384m \
             --tmpfs /zap/wrk:rw,nosuid,nodev,uid=1000,gid=1000,size=128m \
             --mount type=bind,src="$GITHUB_WORKSPACE/tools/engineering-verification/dast-fixture",dst=/fixture,readonly \
             --entrypoint python3 "$image" -B /fixture/qualify_zap.py >"$out/result.json"
