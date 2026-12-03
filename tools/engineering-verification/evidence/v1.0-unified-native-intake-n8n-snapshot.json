@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "workflow_id": "L3DJsQVdnPKhTwXg",
+  "version_id": "54fa9b43-48c6-482c-a6d9-43b8da947a68",
+  "name": "[DRAFT] EOS Engineering Verification — unified tool coverage and native evidence",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveManualExecutions": true,
+    "executionTimeout": 60,
+    "callerPolicy": "none"
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Fixed native evidence catalog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{\"id\":\"k6\",\"file\":\"v1.0-k6-native-report.json\",\"rev\":\"e0f201523adb34a422bd1fc996dd92849020ef01\",\"blob\":\"79be51e8b7d0c0ac01fc8963779cae498edebb64\",\"size\":9924,\"hash\":\"6ac75a3445355d8fd6c21a4c65666db759c80140ea23b2bb5d3129234ba5ed35\"},{\"id\":\"ui-quality\",\"file\":\"v1.0-ui-quality-native-report.json\",\"rev\":\"3a9c82aaadc28f8d0758a53235cc4d9cb49072fd\",\"blob\":\"9511aba430c04b69848b52328d0ba4b219a716d9\",\"size\":23995,\"hash\":\"b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0\"},{\"id\":\"syft\",\"file\":\"v1.0-syft-native-summary.json\",\"rev\":\"2b915fb1c62fe4059829360403c02d7e0ca14b48\",\"blob\":\"18b727c1582f5ba0e00bdad8adaa9e70ccc2c05f\",\"size\":1332,\"hash\":\"3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd\"},{\"id\":\"playwright\",\"file\":\"v1.0-playwright-hosted-report.json\",\"rev\":\"52f23de988f8992afbb7cf2751cb960e6c8327df\",\"blob\":\"36ad2c2f19f747a242c99f99594153509aa5281f\",\"size\":1504,\"hash\":\"4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f\"}].map(s=>({json:{...s,url:'https://api.github.com/repos/yotamfried-ux/Engineering-OS/contents/tools/engineering-verification/evidence/'+s.file+'?ref='+s.rev}}));"
+      }
+    },
+    {
+      "name": "Retrieve fixed evidence bytes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate source and prepare byte controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const pins=$('Fixed native evidence catalog').all().map(i=>i.json); const items=$input.all(); if(items.length!==pins.length)throw Error('INCOMPLETE_SOURCE_SET');const out=[];const seen=new Set();for(const i of items){const b=i.json.body;const p=pins.find(x=>x.blob===b?.sha);if(!p||seen.has(p.id)||i.json.statusCode!==200||b.size!==p.size||b.encoding!=='base64'||typeof b.content!=='string'||b.content.length>100000)throw Error('SOURCE_MISMATCH');seen.add(p.id);const enc=b.content.replace(/\\s/g,'');const bytes=Buffer.from(enc,'base64');if(bytes.length!==p.size||bytes.toString('base64')!==enc)throw Error('ENCODING');for(const [control,raw] of [['original',bytes.toString('utf8')],['tampered',bytes.toString('utf8')+' ']])out.push({json:{id:p.id,pin:p.hash,size:p.size,control,raw},binary:{data:{data:Buffer.from(raw).toString('base64'),mimeType:'application/json'}}});}return out;"
+      }
+    },
+    {
+      "name": "Hash native evidence bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "report_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Verify adapter evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const boundary5=['nonroot','no_effective_caps','no_new_privileges','loopback_only'];\nconst boundary9=['docker_socket_inaccessible','fixture_read_only','host_environment_absent','host_secret_inaccessible','loopback_only','no_effective_caps','no_new_privileges','nonroot','root_read_only'];\nconst sand=['Network namespaces','PID namespaces','Seccomp-BPF sandbox','adequate'];\nconst exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(obj,k));\nconst allTrue=(obj,keys)=>exact(obj,keys)&&keys.every(k=>obj[k]===true);\nconst eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst uiKeys=['horizontal_overflow','clipped_text','overlaps','small_targets','off_grid','placeholder_text','missing_copy','copy_mismatch','heading_order','visual_hierarchy','primary_action','spacing_tokens','color_tokens','typography_tokens','focus_order','landmarks','interaction_feedback','contrast','broken_assets'];\nconst widths=[[320,568],[375,667],[390,844],[568,320],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080],[2560,1440]];\nfunction validate(id,x){\n if(!x||x.status!=='FIXTURE_VERIFIED'||x.target_status!=='NOT_TESTED'||x.release_authorized!==false||!Array.isArray(x.results))return false;\n if(id==='k6'){\n  if(x.scope!=='bounded local k6 fixture only'||x.tool_sha256!=='e1ce9275e9f0a012d1224ef7d87f031fb1640ec5ea72de647cd9278e39764abe'||!allTrue(x.boundary,[...boundary5,'fixture_readonly'])||x.results.length!==3)return false;\n  const modes=['clean','slow','errors'];for(let i=0;i<3;i++){const a=x.results[i],m=a.raw_summary?.metrics,r=a.result; if(a.scenario!==modes[i]||!m||!r||a.server_stopped!==true||r.requests!==20||m.http_reqs?.values?.count!==20||m.iterations?.values?.count!==20)return false;const err=m.http_req_failed?.values?.rate,p95=m.http_req_duration?.values?.['p(95)'],check=m.checks?.values?.rate;if(![err,p95,check].every(Number.isFinite)||err<0||err>1||p95<0||check<0||check>1||err!==r.error_rate||p95!==r.p95_ms||check!==r.check_rate)return false;const t={checks:check===1,http_req_duration:p95<200,http_req_failed:err<.01},pass=Object.values(t).every(Boolean);if(!eq(t,r.thresholds)||r.status!==(pass?'PASS':'FAIL')||r.exit_code!==(pass?0:99)||a.expected!==(i===0?'PASS':'FAIL')||r.status!==a.expected)return false;if(i===1&&t.http_req_duration||i===2&&t.http_req_failed)return false;if(m.checks.thresholds?.['rate==1']?.ok!==t.checks||m.http_req_failed.thresholds?.['rate<0.01']?.ok!==t.http_req_failed||m.http_req_duration.thresholds?.['p(95)<200']?.ok!==t.http_req_duration)return false;}return true;\n }\n if(id==='syft'){\n  if(x.scope!=='npm lock manifest inventory fixture only'||x.tool_sha256!=='3aa0fd1c2479f8976122802422480e45dd6c814a693da4f550b4d39af14f8cae'||!allTrue(x.boundary,[...boundary5,'tool_readonly'])||x.results.length!==3)return false;\n  const expected=[['clean','PASS',[['lodash','4.17.21'],['minimist','1.2.8']],[],[]],['changed','FAIL',[['lodash','4.17.20'],['minimist','1.2.8']],[['lodash','4.17.21']],[['lodash','4.17.20']]],['missing','FAIL',[['lodash','4.17.21']],[['minimist','1.2.8']],[]]];\n  return x.results.every((a,i)=>{const e=expected[i];return a.scenario===e[0]&&a.status===e[1]&&eq(a.inventory,e[2])&&eq(a.delta?.missing,e[3])&&eq(a.delta?.unexpected,e[4])&&/^[a-f0-9]{64}$/.test(a.raw_sha256)});\n }\n if(id==='ui-quality'){\n  if(x.scope!=='fixed Hebrew UI policy fixture only'||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||x.results.length!==34)return false;\n  const expected=[...widths.map(([w,h])=>['clean',w,h]),...[...uiKeys,'direction'].map(k=>[k,375,667]),...[[320,568],[768,1024],[1440,900],[2560,1440]].map(([w,h])=>['horizontal_overflow',w,h])];\n  for(let i=0;i<34;i++){const row=x.results[i],e=expected[i],o=row.observation,r=row.result;if(row.scenario!==e[0]||row.width!==e[1]||row.height!==e[2]||row.matched!==true||!exact(o,[...uiKeys,'viewport_width','document_width','direction'])||o.viewport_width!==e[1]||!r||r.release_authorized!==false||r.manual_review_required!==true)return false;if(uiKeys.some(k=>!Array.isArray(o[k])||o[k].some(v=>typeof v!=='string')))return false;const findings=uiKeys.filter(k=>o[k].length);if(o.direction!=='rtl')findings.push('direction');if(o.document_width>o.viewport_width+1&&!findings.includes('horizontal_overflow'))findings.push('horizontal_overflow');if(!eq(findings,r.findings)||r.status!==(findings.length?'FAIL':'PASS'))return false;if(e[0]==='clean'?r.status!=='PASS':r.status!=='FAIL'||!findings.includes(e[0]))return false;}return true;\n }\n if(id==='playwright'){\n  if(x.scope!=='self-authored fixture only'||!allTrue(x.boundary,boundary9)||!allTrue(x.sandbox,sand)||x.results.length!==5)return false;\n  const expected=[['clean','PASS',0,[['submit','PASS'],['persisted','PASS']]],['broken_submit','FAIL',1,[['submit','FAIL'],['persisted','FAIL']]],['silent_data_loss','FAIL',1,[['submit','PASS'],['persisted','FAIL']]],['missing','BLOCKED',0,[['submit','PASS']]],['skipped','BLOCKED',0,[['submit','PASS'],['persisted','SKIPPED']]]];\n  return x.results.every((r,i)=>r.mode===expected[i][0]&&r.status===expected[i][1]&&r.logical_exit===expected[i][2]&&r.release_authorized===false&&eq(r.cases?.map(c=>[c.id,c.status]),expected[i][3]));\n }return false;\n}\nreturn $input.all().map(i=>{const r=i.json,base={id:r.id,control:r.control,decision:'NO_GO',release_authorized:false};const block=reason=>({json:{...base,state:'BLOCKED',reason,semantic_negative:false}});if(r.report_sha256!==r.pin||Buffer.byteLength(r.raw,'utf8')!==r.size)return block('DIGEST_OR_LENGTH');let x;try{x=JSON.parse(r.raw)}catch{return block('JSON');}if(!validate(r.id,x))return block('SEMANTIC_MISMATCH');if(r.control!=='original')return block('UNEXPECTED_CONTROL');const mutant=JSON.parse(r.raw);if(r.id==='k6')mutant.results[1].result.status='PASS';else if(r.id==='ui-quality')mutant.results[10].result.findings=[];else if(r.id==='syft')mutant.results[2].inventory=[];else if(r.id==='playwright')mutant.sandbox.adequate=false;return {json:{...base,state:'FIXTURE_MATCH',semantic_negative:!validate(r.id,mutant),report_sha256:r.report_sha256,native_cases:x.results.length,target_status:'NOT_TESTED',archive_bytes_verified_in_n8n:false}};});"
+      }
+    },
+    {
+      "name": "Assert unified intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json);const ids=['k6','ui-quality','syft','playwright'];if(rows.length!==8||new Set(rows.map(x=>x.id+':'+x.control)).size!==8||ids.some(id=>!rows.some(x=>x.id===id&&x.control==='original')||!rows.some(x=>x.id===id&&x.control==='tampered')))throw Error('CASE_SET');for(const x of rows){if(x.decision!=='NO_GO'||x.release_authorized!==false||x.state!==(x.control==='original'?'FIXTURE_MATCH':'BLOCKED')||(x.control==='original'&&x.semantic_negative!==true))throw Error('CONTRACT_MISMATCH');}return [{json:{suite:'unified-historical-native-evidence-v1',passed:12,failed:0,original_reports:4,byte_negative_controls:4,semantic_negative_controls:4,rows,decision:'NO_GO',target_status:'NOT_TESTED',release_authorized:false,dispatch_authorized:false,limitations:'Fixed historical evidence only; no dynamic execution or protected target evidence.'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Fixed native evidence catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed native evidence catalog": {
+      "main": [
+        [
+          {
+            "node": "Retrieve fixed evidence bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve fixed evidence bytes": {
+      "main": [
+        [
+          {
+            "node": "Validate source and prepare byte controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate source and prepare byte controls": {
+      "main": [
+        [
+          {
+            "node": "Hash native evidence bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash native evidence bytes": {
+      "main": [
+        [
+          {
+            "node": "Verify adapter evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify adapter evidence": {
+      "main": [
+        [
+          {
+            "node": "Assert unified intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
