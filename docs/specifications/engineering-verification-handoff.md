@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 12
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `f041728bc63d223e01cfeceff8de01322ef1c74c`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-12.json)
+
+- On the systemd-backed CI runner, the host identified Docker init, parent, child and grandchild before a five-second deadline. An explicit SIGKILL produced exit 137. Host `/proc` and Docker inspection confirmed all four original identities disappeared and the container was removed. The archived observation and scanner bundle were independently hashed. [Runner CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47065158532)
+- The first CI attempt reported STOP_EXIT_UNVERIFIED after using Docker stop with zero grace. The revised experiment sent SIGKILL directly and kept the same exit and disappearance criteria. Managed Cloud rootless remains unqualified and did not start the container fixture.
+- Passed 214 local checks, 135 CI contracts and four native Gitleaks fixture controls. The evidence is scoped to the fixed timeout fixture. Generalized cancellation, memory-limit termination, a qualified browser runner, and end-to-end n8n execution remain open. [Fixture CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47065158517)
+
 ## V1.0 continuation checkpoint 11
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `7f6287cdd892047e710ec7ccbcf7d6a2230b0f49`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-11.json)

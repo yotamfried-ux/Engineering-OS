@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "f041728bc63d223e01cfeceff8de01322ef1c74c",
+  "scope": "Bounded trusted Docker timeout fixture. Parent, child and grandchild sleep for a fixed duration, without project code or external targets.",
+  "first_ci": {
+    "run_id": 47064913579,
+    "job_id": 144109315644,
+    "revision": "71f651cb334067b619fa984cb95709453d413c8e",
+    "conclusion": "failure",
+    "reason": "STOP_EXIT_UNVERIFIED",
+    "artifact_id": 15698352524,
+    "archive_sha256": "733471a3ddd856d9ef2d4942494d89c0d43c0e5cffa000fff29ea0614f7090dd",
+    "recovery": "Docker stop with zero grace still attempts its configured stop signal. The experiment now requests SIGKILL explicitly and retains the same exit 137 and process disappearance acceptance conditions. The first state exit was not retained."
+  },
+  "local": {
+    "python_checks": 201,
+    "javascript_checks": 13,
+    "total_checks": 214,
+    "initial_red": "Three local tests could not import the observer before implementation.",
+    "host_observer_status": "UNQUALIFIED_HOST_OBSERVER",
+    "host_cgroup": "none/2",
+    "workload_started": false,
+    "independent_control": "Read Linux /proc start identity for one directly owned test process, terminated/reaped it, and verified the recorded identity disappeared.",
+    "tested_sha256": {
+      "descendant_observation.py": "13ad0e882eabd33e8b9df817eeff931c4d74e35d9296351238512cf5643ec9ab",
+      "test_descendant_observation.py": "6603294b19aa70298c5ebec784fcdb1c76571866ccc626fc5ac32868d28126b6",
+      "runner-boundary/descendant_worker.py": "5194660183529018fc264937a2fbd9e919e9523e0a5fc388f42ad2ace1f17145"
+    }
+  },
+  "ci": {
+    "boundary": {
+      "run_id": 47065158532,
+      "job_id": 144110156564,
+      "conclusion": "success",
+      "artifact_id": 15698897758,
+      "archive_sha256": "291545708f0d5697df5d2aae7ee2bfa4c6eab24a571853d6afc28e31c0d5a96c",
+      "archive_bytes": 6412,
+      "member_sha256": "e09811abb99f9b4465f2674f936fa9fbe836d29989669aeaff04437e00ed16bc",
+      "member_bytes": 504,
+      "observation": {
+        "container_removed": true,
+        "deadline_ms": 5000,
+        "exit_code": 137,
+        "host_cgroup": "systemd/2",
+        "release_authorized": false,
+        "revision": "f041728bc63d223e01cfeceff8de01322ef1c74c",
+        "roles_observed_before_stop": [
+          "init",
+          "parent",
+          "child",
+          "grandchild"
+        ],
+        "scope": "bounded self-authored timeout fixture",
+        "signal_requested": "SIGKILL",
+        "status": "FIXTURE_DESCENDANTS_REMOVED",
+        "stop_requested_at_ms": 5000,
+        "verified_absent_after_stop": [
+          "init",
+          "parent",
+          "child",
+          "grandchild"
+        ],
+        "workload_started": true
+      }
+    },
+    "regression": {
+      "run_id": 47065158517,
+      "job_id": 144110157175,
+      "conclusion": "success",
+      "python_contracts": 122,
+      "javascript_contracts": 13,
+      "total_contracts": 135,
+      "native_gitleaks_fixture_controls": 4,
+      "artifact_id": 15698977210,
+      "archive_sha256": "875a807979bd12c0572e99510a7ee80921f04cb2de8d5c110440aeb04b32502e",
+      "archive_bytes": 932,
+      "member_sha256": "0559852bc8b224b72db0aeb70b07d5e7cfcbcd36e80dd9dd3ef85ef072993e27",
+      "member_bytes": 2349
+    }
+  },
+  "limitations": "This demonstrates disappearance of the observed four Docker process identities after one host-triggered deadline in a trusted fixture. It does not qualify generalized cancellation, detached asynchronous work outside the container boundary, untrusted workloads, browser sandboxing or the managed Cloud rootless backend.",
+  "release_authorized": false
+}
