@@ -1,0 +1,31 @@
+name: Verification research report CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-research-report-ci.yml'
+      - 'tools/engineering-verification/research_report.py'
+      - 'tools/engineering-verification/test_research_report.py'
+      - 'tools/engineering-verification/evidence_attestation.py'
+      - 'tools/engineering-verification/research_api.py'
+      - 'tools/engineering-verification/research_server.py'
+permissions:
+  contents: read
+concurrency:
+  group: verification-research-report-ci
+  cancel-in-progress: false
+jobs:
+  report-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/engineering-verification
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run report contract
+        run: python3 -B -m unittest -v test_research_report
+      - name: Regression of planning, evidence and API
+        run: python3 -B -m unittest -v test_planning test_scope_approval test_plan_store test_research_api test_research_server test_evidence_attestation test_isolated_fixture test_descendant_observation test_memory_limit_observation test_job_cancellation test_cancellation_recovery
