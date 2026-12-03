@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "workflow_id": "XgVxKDgFWFw2nGBp",
+  "version_id": "322145a0-7539-4347-b99f-58fc2054d67b",
+  "name": "[DRAFT] EOS Engineering Verification — Tori pilot preflight",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveManualExecutions": true,
+    "executionTimeout": 60,
+    "callerPolicy": "none"
+  },
+  "nodes": [
+    {
+      "name": "Manual pilot research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Fixed Tori source identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const url='https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/2ebaaa08ea8bb1bba54dcd69a0d8916a6b0b310f/tools/engineering-verification/pilots/tori/source-inventory.json';return [{json:{url}}];"
+      }
+    },
+    {
+      "name": "Fetch pinned pilot inventory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Prepare original and negative controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const a=$input.all();if(a.length!==1||a[0].json.statusCode!==200)throw Error('INVENTORY_HTTP');const original=a[0].json.body;if(!original||!Array.isArray(original.scenarios))throw Error('INVENTORY_SCHEMA');const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;const clone=()=>JSON.parse(JSON.stringify(original));const mutations=[['original',x=>{}],['missing_scenario',x=>x.scenarios.pop()],['downgrade_p0',x=>x.scenarios[0].priority='P2'],['wrong_commit',x=>x.commit='f'.repeat(40)],['production_credentials',x=>x.source_observations.production_credentials_permitted=true],['execution_override',x=>x.execution_authorized=true],['duplicate_scenario',x=>x.scenarios[1]=x.scenarios[0]],['lock_drift',x=>x.sources['package-lock.json']='f'.repeat(40)],['unknown_layer',x=>x.scenarios[0].layers.push('Y')]];return mutations.map(([id,mutate])=>{const value=clone();mutate(value);const raw=JSON.stringify(canonical(value));return {json:{id,raw,expected:id==='original'?'DRAFT':'BLOCKED'},binary:{data:{data:Buffer.from(raw).toString('base64'),mimeType:'application/json'}}}});"
+      }
+    },
+    {
+      "name": "Hash canonical inventory",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "inventory_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Compile pilot obligations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const expectedDigest='ccf1a14d0e28f142f8f813b52ec66b23e4570c88f6085918a629c05f0cc88213';const tools={U:['Vitest'],D:['PostgreSQL','pgTAP','schema lint'],I:['local Supabase','independent SQL observer','HTTP contract'],C:['HTTP contract','webhook signature and replay'],E:['Playwright'],S:['Playwright journeys','independent scenario oracle'],F:['bounded fault injection','independent state observer'],X:['Gitleaks','Semgrep','OSV-Scanner','Trivy','OWASP ZAP passive','tenant access controls'],A:['axe-core','UI quality','visual regression','k6','manual accessibility review'],R:['independent scope review','approved manual or native evidence']};return $input.all().map(item=>{const j=item.json;const base={id:j.id,expected:j.expected,execution_authorized:false,release_authorized:false,decision:'NO_GO'};if(j.inventory_sha256!==expectedDigest)return {json:{...base,state:'BLOCKED',reason:'INVENTORY_DRIFT_OR_UNAPPROVED'}};const d=JSON.parse(j.raw);if(d.repository!=='yotamfried-ux/Appointment-scheduling-system'||d.commit!=='57f30cb64411bb5c473c5973d1d19871743cd49b'||d.execution_authorized!==false||d.release_authorized!==false||d.source_observations.production_credentials_permitted!==false)throw Error('SCOPE_MISMATCH');const rows=d.scenarios.filter(x=>x.scope==='REQUIRED'),excluded=d.scenarios.filter(x=>x.scope!=='REQUIRED').map(x=>x.id),obligations=rows.flatMap(x=>(x.layers.length?x.layers:['R']).map(layer=>({id:x.id+':'+layer,scenario:x.id,priority:x.priority,layer,tools:tools[layer],target_status:'NOT_TESTED',resolution:layer==='R'?'SCOPE_OR_LAYER_REVIEW_REQUIRED':'TARGET_EVIDENCE_REQUIRED'})));if(new Set(obligations.map(o=>o.id)).size!==obligations.length||obligations.some(o=>!o.tools))throw Error('OBLIGATIONS_MISMATCH');return {json:{...base,state:'DRAFT',readiness:'BLOCKED',target:{repository:d.repository,commit:d.commit,tree:d.tree},counts:{scenarios:d.scenarios.length,required:rows.length,critical:rows.filter(x=>x.priority==='P0').length,layer_obligations:obligations.length,unlayered_review:rows.filter(x=>!x.layers.length).length},excluded_review:excluded,unlayered:obligations.filter(o=>o.layer==='R').map(o=>o.scenario),blockers:['source_tree','signed_scope','runner','private_n8n_transport','independent_evidence','approved_oracle','cleanup'],obligations}}});"
+      }
+    },
+    {
+      "name": "Assert pilot preflight",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const a=$input.all().map(x=>x.json);if(a.length!==9||new Set(a.map(x=>x.id)).size!==9||a.some(x=>x.expected!==x.state||x.execution_authorized!==false||x.release_authorized!==false))throw Error('PILOT_PREFLIGHT_MISMATCH');const original=a.find(x=>x.id==='original');if(!original||original.counts?.scenarios!==144||original.counts?.required!==143||original.counts?.critical!==63||original.counts?.layer_obligations!==196||original.counts?.unlayered_review!==8||original.readiness!=='BLOCKED'||original.decision!=='NO_GO')throw Error('PILOT_PLAN_MISMATCH');return [{json:{passed:9,failed:0,original:original,mutations_blocked:8,target_status:'NOT_TESTED',execution_authorized:false,release_authorized:false,decision:'NO_GO'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual pilot research only": {
+      "main": [
+        [
+          {
+            "node": "Fixed Tori source identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed Tori source identity": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned pilot inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned pilot inventory": {
+      "main": [
+        [
+          {
+            "node": "Prepare original and negative controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare original and negative controls": {
+      "main": [
+        [
+          {
+            "node": "Hash canonical inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash canonical inventory": {
+      "main": [
+        [
+          {
+            "node": "Compile pilot obligations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile pilot obligations": {
+      "main": [
+        [
+          {
+            "node": "Assert pilot preflight",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
