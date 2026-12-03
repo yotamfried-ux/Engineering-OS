@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 16
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `64c3158858707dfe5030374ec432544c1da1a230`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-16.json)
+
+- Eighteen HTTP requests ran against a temporary loopback booking application backed by real PostgreSQL SCRAM sessions and forced row-level security. Separate database observations showed both rows unchanged after the rejected requests and exactly one row changed after the authorized update. The hash-verified GitHub Actions archive matched the Cloud fixture reports byte for byte. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47068193203)
+- Passed 218 Cloud regression checks. The code and sanitized evidence are stored in the GitHub research branch. Provider-backed sessions, an OpenAPI contract, Supabase, approved project testing, browser coverage and live self-hosted n8n transport remain open.
+
 ## V1.0 continuation checkpoint 15
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `92b84a1b49dd037ec547a36e6fe3070cc9eddc0b`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-15.json)

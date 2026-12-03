@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "64c3158858707dfe5030374ec432544c1da1a230",
+  "scope": {
+    "environment": "Loopback HTTP on the disposable cloud test host and GitHub-hosted CI. PostgreSQL 17.12 accepts only Unix socket connections in a pinned no-network container. No persistent service, credentials or data were provisioned.",
+    "method": "A Bearer token chosen independently of its PostgreSQL password maps to one restricted login. Real HTTP GET and PATCH use separate native SCRAM sessions and unchanged forced RLS. A separate owner connection inspects both rows immediately after the denied requests, and again after the permitted write and follow-up reads.",
+    "limitations": "Synthetic two-tenant fixture only. Managed Cloud runner lacks per-job quotas. Provider sessions, OpenAPI, Supabase and independent acceptance on a real authorized project remain open."
+  },
+  "cloud_regression": {
+    "python_cases": 205,
+    "javascript_cases": 13,
+    "total_checks": 218,
+    "backend": "none/2",
+    "member_sha256": {
+      "application-api.json": "7de50314101bd3b0070d08b956c5fa6665ae80ff84285cc3d546dd32517db61c",
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "1a5fadb4e1251a34b59e9bf6b085239feee328e966b9e278d26d9c9e6b827777",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "login.json": "2eb8f5c64f68a6f3fa4a3cba468833f17db9206c68355872d546e13a377cd624",
+      "revision.txt": "f9fe52f9b6489b0e7634cdb2784de35bdc2bacb2e38e3c70dcc52e84598b6a1b",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    }
+  },
+  "ci": {
+    "run_id": 47068193203,
+    "job_id": 144120523570,
+    "conclusion": "success",
+    "artifact_id": 15700491255,
+    "normalizer_contracts": 4,
+    "baseline_native_controls": 12,
+    "backend": "systemd/2",
+    "same_fixture_report_bytes_across_cloud_and_ci": true,
+    "application_report": {
+      "address": "127.0.0.1",
+      "checks": {
+        "duplicate_field": 400,
+        "extra_field": 400,
+        "first_foreign_read": 404,
+        "first_foreign_write": 404,
+        "first_own_read": 200,
+        "first_own_write": 200,
+        "first_updated_read": 200,
+        "invalid_token": 401,
+        "malformed_json": 400,
+        "missing_row": 404,
+        "missing_token": 401,
+        "oversize_body": 413,
+        "second_foreign_read": 404,
+        "second_foreign_write": 404,
+        "second_own_read": 200,
+        "second_unmodified_read": 200,
+        "unauthenticated_write": 401,
+        "wrong_media": 415
+      },
+      "database_rows_after_denials": [
+        [
+          "fixture_login_a",
+          1,
+          "initial"
+        ],
+        [
+          "fixture_login_b",
+          2,
+          "initial"
+        ]
+      ],
+      "independent_database_rows": [
+        [
+          "fixture_login_a",
+          1,
+          "Guest's room \\ north"
+        ],
+        [
+          "fixture_login_b",
+          2,
+          "initial"
+        ]
+      ],
+      "release_authorized": false,
+      "status": "FIXTURE_HTTP_RLS_OBSERVED"
+    },
+    "member_sha256": {
+      "application-api.json": "7de50314101bd3b0070d08b956c5fa6665ae80ff84285cc3d546dd32517db61c",
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "28070277b0df8f4dc8bd73139078a831980c59b324fe7191c8b9d97c76e9ec8a",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "login.json": "2eb8f5c64f68a6f3fa4a3cba468833f17db9206c68355872d546e13a377cd624",
+      "revision.txt": "f9fe52f9b6489b0e7634cdb2784de35bdc2bacb2e38e3c70dcc52e84598b6a1b",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "zip_sha256": "0c16e9d86a32af40fdf38891ac1c699cf170053fc92f7d7c43fae8356b8e53b4",
+    "zip_size": 3070
+  },
+  "release_authorized": false
+}
