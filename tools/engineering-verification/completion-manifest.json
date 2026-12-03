@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "90c46bc90bad1e75b2b9102ff35575f0a80a9e4d",
+  "latest_verified_implementation_revision": "5ee0057bfe4945499ca3387689b6aaccf3783cfa",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -69,7 +69,8 @@
     "M09-FOURTEEN-ADAPTER-N8N-01": "evidence/v1.0-continuation-29.json",
     "M09-SEVENTEEN-ADAPTER-N8N-01": "evidence/v1.0-continuation-30.json",
     "M09-NATIVE-FIXED-DISPATCH-01": "evidence/v1.0-continuation-31.json",
-    "TORI-PILOT-PREFLIGHT-01": "evidence/v1.0-continuation-32.json"
+    "TORI-PILOT-PREFLIGHT-01": "evidence/v1.0-continuation-32.json",
+    "TORI-PILOT-ACQUISITION-TRACE-01": "evidence/v1.0-continuation-33.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -130,7 +131,11 @@
     "pilots/tori/source-inventory.json": "743d758f1113b66137bdf4943872809675468d578fcf3b7e0da91751cd816c56",
     "pilots/tori/source-proof.json": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
     "pilots/tori/n8n-preflight-snapshot.json": "041c6b06aaecdcb5d6044964375c7ab504b09ca7419d9f78afbfd1e9d0cccde4",
-    "pilots/tori/pilot-readiness.md": "daea2f88b9712f334fa9d11110dea749a50034c02f405d3c3f10ff51f25643e4"
+    "pilots/tori/pilot-readiness.md": "d647acc18a6b00a2500c36fd70a8d6251607ab437caceb3eb48b2f3e41e4ad71",
+    "evidence/v1.0-continuation-33.json": "36db534452f646eb36aeb590fcc330ce5aca271d15f0e5d7b05466767226b870",
+    "pilots/tori/dependency-policy-proof.json": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
+    "pilots/tori/dependency-acquisition-proof.json": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
+    "pilots/tori/traceability-summary.json": "4c84050989b7440710c78ef820afa7230bae5cb6c8c2699a74dce14f73bdc28c"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -186,7 +191,8 @@
     "M09-FOURTEEN-ADAPTER-N8N-01": "Inactive self-hosted n8n fourteen historical pinned sources: 42/42 original, byte mutation and semantic negative controls. Additional scanner intake blocked by GitHub HTTP 403 rate limit; restored verified configuration, not rerun.",
     "M09-SEVENTEEN-ADAPTER-N8N-01": "Inactive self-hosted n8n historical intake of 17 pinned sources through one immutable bundle; 51/51 original, byte mutation and semantic negative controls. Three scanner sources are historical log summaries, original raw archives unverified.",
     "M09-NATIVE-FIXED-DISPATCH-01": "6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport.",
-    "TORI-PILOT-PREFLIGHT-01": "Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization."
+    "TORI-PILOT-PREFLIGHT-01": "Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
+    "TORI-PILOT-ACQUISITION-TRACE-01": "Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim."
   },
   "milestones": [
     {
@@ -233,14 +239,16 @@
         "BASELINE-N8N",
         "M01-NPM-01",
         "M01-COMPONENT-PLAN-01",
-        "TORI-PILOT-PREFLIGHT-01"
+        "TORI-PILOT-PREFLIGHT-01",
+        "TORI-PILOT-ACQUISITION-TRACE-01"
       ],
-      "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count. Verified Git metadata connects to component-scoped planning. The pinned historical Tori calibration produced a deterministic six-check NO_GO draft, with every check NOT_TESTED. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
+      "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count. Verified Git metadata connects to component-scoped planning. The pinned historical Tori calibration produced a deterministic six-check NO_GO draft, with every check NOT_TESTED. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-03.json",
         "evidence/v1.0-continuation-04.json",
-        "evidence/v1.0-continuation-32.json"
+        "evidence/v1.0-continuation-32.json",
+        "evidence/v1.0-continuation-33.json"
       ],
       "remaining": "Deploy a protected and authenticated operator mirror mapping. Complete workspace links, transitive dependency and ecosystem coverage, build identity, and labelled discovery benchmark.",
       "blocker_owner": "Engineering and scope authority"
@@ -267,16 +275,18 @@
         "M02-SCOPE-APPROVAL-01",
         "M02-PLAN-STORE-01",
         "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01",
-        "TORI-PILOT-PREFLIGHT-01"
+        "TORI-PILOT-PREFLIGHT-01",
+        "TORI-PILOT-ACQUISITION-TRACE-01"
       ],
-      "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest. Seven local and CI fixture cases exercise real OpenSSL Ed25519 signatures, trusted repository-issuer allowlisting, validity and revocation. Drafts bind the exact approval envelope and discovery inventory. Local SQLite persists signed-scope drafts and rejects conflicting concurrent retries. A separate process reproduced the exact draft digest from the stored bytes. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
+      "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest. Seven local and CI fixture cases exercise real OpenSSL Ed25519 signatures, trusted repository-issuer allowlisting, validity and revocation. Drafts bind the exact approval envelope and discovery inventory. Local SQLite persists signed-scope drafts and rejects conflicting concurrent retries. A separate process reproduced the exact draft digest from the stored bytes. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
         "evidence/v1.0-continuation-04.json",
         "evidence/v1.0-continuation-05.json",
         "evidence/v1.0-continuation-25.json",
-        "evidence/v1.0-continuation-32.json"
+        "evidence/v1.0-continuation-32.json",
+        "evidence/v1.0-continuation-33.json"
       ],
       "remaining": "Establish owner-controlled issuer and tenant/approval/revocation storage. Expose authenticated self-hosted n8n submission and status access. Qualify explicit approved N/A, deployment persistence and runner replay controls.",
       "blocker_owner": "Engineering and policy owner"
@@ -406,13 +416,15 @@
         "BASELINE-CI",
         "M05-SYFT-FIXTURE-01",
         "M05-PYTHON-QUALITY-01",
-        "M05-TRIVY-CONFIG-01"
+        "M05-TRIVY-CONFIG-01",
+        "TORI-PILOT-ACQUISITION-TRACE-01"
       ],
-      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification.",
+      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-27.json",
-        "evidence/v1.0-continuation-28.json"
+        "evidence/v1.0-continuation-28.json",
+        "evidence/v1.0-continuation-33.json"
       ],
       "remaining": "JS/TS native build/type/lint, broader Python lint, full generated mutation/coverage and requirements, SBOM/license/image vulnerability and IaC rules, pinned advisory databases and representative target tests.",
       "blocker_owner": "Engineering"
@@ -607,12 +619,14 @@
       "test_ids": [
         "M10-BENCHMARK",
         "M10-VALUE",
-        "TORI-PILOT-PREFLIGHT-01"
+        "TORI-PILOT-PREFLIGHT-01",
+        "TORI-PILOT-ACQUISITION-TRACE-01"
       ],
-      "actual_result": "Study preregistration draft only. No study run, measurements or acceptance verdict. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
+      "actual_result": "Study preregistration draft only. No study run, measurements or acceptance verdict. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
       "evidence": [
         "../../docs/specifications/engineering-verification-study-protocol.md",
-        "evidence/v1.0-continuation-32.json"
+        "evidence/v1.0-continuation-32.json",
+        "evidence/v1.0-continuation-33.json"
       ],
       "remaining": "Approved project snapshots, protected labels, independent reviewer/custodian, calibrated telemetry and frozen runnable candidate.",
       "blocker_owner": "Study owner and independent reviewer"
@@ -1086,6 +1100,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Prioritize Tori pilot-readiness.md gates T03–T08: registered protected research runner, approved source mirror and signed scope, qualify G1–G8, actual private n8n submit/poll/collect, independent current receipts, isolated local Supabase and fake providers, target JS/browser/database adapters, independent scenario oracle and cleanup. Tori revision/tree and source inventory verified only; no target execution. Maintain NO_GO.",
+  "next_action": "Only Tori pilot readiness: qualify dedicated isolated research runner and protected n8n live transport, signed exact target scope, native Next.js/TypeScript/Vitest and local Supabase/Playwright execution under G1–G8, independent scenario oracles (prioritize 18 P0 without lexical references), cleanup, evidence custody and T01–T08 signoff. Dependency acquisition verified but no target execution. Continuous research/improvement deferred. Maintain NO_GO.",
   "source_catalog": "source-catalog.json"
 }
