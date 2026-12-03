@@ -5,7 +5,7 @@ RUNNING job. This queue grants no project execution or release authority.
 """
 from contextlib import closing
 from http import HTTPStatus
-import json,re,sqlite3
+import hashlib,json,re,sqlite3
 from research_api import _reply,_configured_credentials,_authenticated_tenant,_unique_fields
 
 _ROUTE=re.compile(r"/v1/fixture-jobs/([A-Za-z0-9][A-Za-z0-9_.-]{0,127})(/cancel)?")
@@ -70,24 +70,30 @@ class DispatchStore:
                               (state,now,raw,job["tenant"],job["job_id"],job["claimed_at"])).rowcount
             if changed!=1:raise DispatchBlocked("STALE_CLAIM")
 
-def _validate_result(result):
+def dispatch_run_id(job):
+    raw=json.dumps([job["tenant"],job["job_id"],job["claimed_at"]],separators=(",",":")).encode()
+    return "dispatch-"+hashlib.sha256(raw).hexdigest()[:48]
+
+def _validate_result(result,job):
     # Only the existing native isolated compile fixture can be selected by the operator worker.
-    if type(result) is not dict or result.get("scope")!="self-authored isolated compile fixture" or result.get("release_authorized") is not False:return False
+    if type(result) is not dict or result.get("scope")!="self-authored isolated compile fixture" or result.get("release_authorized") is not False or result.get("run_id")!=dispatch_run_id(job):return False
     cases=result.get("cases")
     return (type(cases) is list and len(cases)==2 and
         all(type(c) is dict and c.get("case")==case and c.get("status")==status
             and c.get("exit_code")==exit_code and c.get("container_removed") is True
             and c.get("release_authorized") is False and c.get("execution_authorized") is False
-            and type(c.get("host")) is dict and len(c["host"])==9 and all(v is True for v in c["host"].values())
-            and type(c.get("worker")) is dict and len(c["worker"])==5 and all(v is True for v in c["worker"].values())
+            and type(c.get("host")) is dict and set(c["host"])=={"pinned_image","nonroot_user","network_disabled","read_only_root","not_privileged","capabilities_dropped","no_new_privileges","resource_limits_configured","only_fixture_bind"} and all(v is True for v in c["host"].values())
+            and type(c.get("worker")) is dict and set(c["worker"])=={"nonroot","loopback_only","no_new_privileges","no_effective_capabilities","daemon_socket_absent"} and all(v is True for v in c["worker"].values())
+            and type(c.get("binding")) is dict and c["binding"].get("tenant")==job["tenant"] and c["binding"].get("run_id")==dispatch_run_id(job)
+            and c["binding"].get("check_id")==".:syntax-"+case
             for c,(case,status,exit_code) in zip(cases,[("clean","FIXTURE_PASS",0),("syntax-error","FIXTURE_FAIL",1)])))
 
 def run_one(store,*,runner,clock):
     job=store.claim(now=int(clock()))
     if job is None:return False
     try:
-        result=runner()
-        if not _validate_result(result):raise DispatchBlocked("INVALID_FIXTURE_RESULT")
+        result=runner(job)
+        if not _validate_result(result,job):raise DispatchBlocked("INVALID_FIXTURE_RESULT")
         store.finish(job,"FIXTURE_VERIFIED",result,now=int(clock()))
     except Exception:
         # No retry: a crash or failed finalization is not proof that nothing ran.
