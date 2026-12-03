@@ -50,22 +50,24 @@ def _require(condition, reason):
         raise ValueError(reason)
 
 
-def _client(name, role, statement, password=None):
+def _client(name, role, statement, password=None, variables=None):
     env = {"PATH": os.environ["PATH"], "LC_ALL": "C"}
     docker_options = []
     if password is not None:
         docker_options.extend(("--env", "PGPASSWORD"))
         env["PGPASSWORD"] = password
+    bindings = [argument for key, value in (variables or {}).items()
+                for argument in ("-v", f"{key}={value}")]
     return subprocess.run(
         [*_DOCKER, "exec", "-i", *docker_options, name, "psql", "-X", "-A", "-t",
          "-q", "-w", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=verbose",
-         "-h", "/var/run/postgresql", "-U", role, "-d", "postgres", "-f", "-"],
+         *bindings, "-h", "/var/run/postgresql", "-U", role, "-d", "postgres", "-f", "-"],
         input=statement, text=True, capture_output=True, timeout=5, env=env,
     )
 
 
-def _query(name, role, statement, password=None):
-    result = _client(name, role, statement, password)
+def _query(name, role, statement, password=None, variables=None):
+    result = _client(name, role, statement, password, variables)
     _require(result.returncode == 0, "FIXTURE_SQL_FAILED")
     return result.stdout.strip()
 
@@ -96,9 +98,14 @@ def _setup(name, passwords):
     _require(_query(name, "postgres", "SELECT pg_reload_conf();") == "t", "HBA_RELOAD_FAILED")
 
 
-def observe(name):
+def fixture_passwords():
+    return {role: secrets.token_hex(24) for role in _ROLES}
+
+
+def observe(name, *, passwords=None):
     require_fixture_container(name)
-    passwords = {role: secrets.token_hex(24) for role in _ROLES}
+    if passwords is None:
+        passwords = fixture_passwords()
     _setup(name, passwords)
     first, second = _ROLES
     until = time.monotonic() + 4
