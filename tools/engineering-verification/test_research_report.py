@@ -3,6 +3,8 @@ import hashlib
 import http.client
 import json
 import sqlite3
+import selectors
+import subprocess
 from pathlib import Path
 import sys
 import unittest
@@ -133,11 +135,7 @@ class ReportTest(unittest.TestCase):
         tenants = {hashlib.sha256(token.encode()).hexdigest(): Tenant(
             tenant, self.s.mirrors,self.s.policy,self.s.keyring,frozenset())
             for tenant,token in (("research","a"*32),("other","b"*32))}
-        # Both API variants must be callable while this new route is developed.
-        import inspect
-        kwargs = ({"evidence_ledger":self.ledger}
-                  if "evidence_ledger" in inspect.signature(research_api).parameters else {})
-        app = research_api(self.store,tenants,**kwargs)
+        app = research_api(self.store,tenants,evidence_ledger=self.ledger)
         server = make_server("127.0.0.1",0,app,handler_class=QuietHandler)
         self.addCleanup(server.server_close)
         worker=Thread(target=server.serve_forever,kwargs={"poll_interval":0.01})
@@ -182,6 +180,50 @@ class ReportTest(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceBlocked,"STORED_OBSERVATION_INVALID"):
             self.report()
 
+
+
+    def test_standard_launcher_serves_same_persisted_report_after_restart(self):
+        self.accept()
+        self.db.chmod(0o600)
+        plan_db=self.s.repo / "reports.sqlite3"
+        plan_db.chmod(0o600)
+        config=self.e.workspace / "report-service.json"
+        (self.e.workspace / "policy.json").write_bytes(self.s.policy)
+        token="r"*40
+        config.write_text(json.dumps({"schema_version":1,"tenants":{"research":{
+            "token_sha256":[hashlib.sha256(token.encode()).hexdigest()],
+            "policy":"policy.json","issuer_keys":{"owner-1":self.s.keyring["owner-1"].hex()},
+            "mirrors":[{"repository":self.s.approval["repository"],"issuer":"owner-1",
+                        "git_dir":str(self.s.repo / ".git")}],"revoked":[]}}}))
+        server=Path(__file__).with_name("research_server.py")
+        command=[sys.executable,"-B",str(server),"--config",str(config),"--database",
+                 str(plan_db),"--evidence-database",str(self.db),"--port","0"]
+        check=subprocess.run(command+["--check"],capture_output=True,text=True,timeout=4)
+        self.assertEqual(check.returncode,0,check.stderr)
+        for _ in range(2):
+            proc=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            try:
+                with selectors.DefaultSelector() as sel:
+                    sel.register(proc.stdout,selectors.EVENT_READ)
+                    self.assertTrue(sel.select(4),"research launcher did not start")
+                ready=json.loads(proc.stdout.readline())
+                self.assertEqual(ready["host"],"127.0.0.1")
+                conn=http.client.HTTPConnection("127.0.0.1",ready["port"],timeout=3)
+                try:
+                    conn.request("GET","/v1/plans/req/reports/run-1",
+                                 headers={"Authorization":"Bearer "+token})
+                    response=conn.getresponse()
+                    self.assertEqual(response.status,200)
+                    self.assertEqual(json.loads(response.read()),self.report())
+                finally:
+                    conn.close()
+            finally:
+                proc.terminate()
+                try:
+                    proc.communicate(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.communicate(timeout=3)
 
 if __name__ == "__main__":
     unittest.main()
