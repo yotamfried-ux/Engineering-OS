@@ -5,7 +5,9 @@ on:
     paths:
       - '.github/workflows/verification-fixture-dispatch-ci.yml'
       - 'tools/engineering-verification/fixture_dispatch.py'
+      - 'tools/engineering-verification/fixture_worker.py'
       - 'tools/engineering-verification/test_fixture_dispatch.py'
+      - 'tools/engineering-verification/test_fixture_worker.py'
       - 'tools/engineering-verification/qualify_dispatch.py'
       - 'tools/engineering-verification/dispatch_service.py'
       - 'tools/engineering-verification/isolated_fixture.py'
@@ -21,7 +23,7 @@ jobs:
           persist-credentials: false
       - name: Dispatch contracts
         working-directory: tools/engineering-verification
-        run: python3 -B -m unittest -v test_fixture_dispatch
+        run: python3 -B -m unittest -v test_fixture_dispatch test_fixture_worker
       - name: Related regression
         working-directory: tools/engineering-verification
         run: python3 -B -m unittest -v test_isolated_fixture test_research_api test_collector_api.CollectorTest test_evidence_attestation

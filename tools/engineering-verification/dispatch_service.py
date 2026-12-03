@@ -9,7 +9,7 @@ import argparse,json,os,re,sys,time
 from pathlib import Path
 from wsgiref.simple_server import make_server
 from research_server import _directory,_read,_database,_QuietHandler,ConfigurationError,_pairs
-from fixture_dispatch import DispatchStore,dispatch_api,dispatch_run_id,run_one
+from fixture_dispatch import DispatchStore,dispatch_api,run_one
 
 def configuration(path):
     directory=_directory(path.parent)
@@ -45,9 +45,9 @@ def main():
                 server.serve_forever()
         else:
             if a.config is not None:raise ConfigurationError("WORKER_DOES_NOT_ACCEPT_HTTP_CREDENTIALS")
-            from isolated_fixture import run_fixture
+            from fixture_worker import supervise_fixture
             store=DispatchStore(database)
-            worked=run_one(store,runner=lambda job:run_fixture(run_id=dispatch_run_id(job),tenant=job["tenant"]),clock=time.time)
+            worked=run_one(store,runner=supervise_fixture,clock=time.time)
             print(json.dumps({"status":"CLAIM_HANDLED" if worked else "NO_JOB","release_authorized":False}),flush=True)
         return 0
     except (ValueError,OSError,RuntimeError):

@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 import selectors
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -46,12 +47,14 @@ def _sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def bounded_stdout(command: list, *, timeout: float, byte_limit: int) -> tuple[bytes, int]:
+def bounded_stdout(command: list, *, timeout: float, byte_limit: int,
+                   process_group: bool = False) -> tuple[bytes, int]:
     """Read an attached process under a common deadline and an enforced byte cap."""
     deadline = time.monotonic() + timeout
     output = bytearray()
     with subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL, env=_ENV) as process:
+                          stderr=subprocess.DEVNULL, env=_ENV, start_new_session=process_group) as process:
+        completed = False
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(process.stdout, selectors.EVENT_READ)
@@ -65,11 +68,18 @@ def bounded_stdout(command: list, *, timeout: float, byte_limit: int) -> tuple[b
                     output.extend(chunk)
                     if len(output) > byte_limit:
                         raise ObservationBlocked("OUTPUT_LIMIT")
-            return bytes(output), process.wait(timeout=max(0, deadline - time.monotonic()))
+            status = process.wait(timeout=max(0, deadline - time.monotonic()))
+            completed = True
+            return bytes(output), status
         except subprocess.TimeoutExpired as exc:
             raise ObservationBlocked("ATTACH_TIMEOUT") from exc
         finally:
-            if process.poll() is None:
+            if process_group and not completed:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            elif process.poll() is None:
                 process.kill()
 
 

@@ -1,7 +1,8 @@
 """Real HTTP -> durable queue -> separate native Docker worker -> signed receipts."""
 import base64,hashlib,http.client,json,os,selectors,subprocess,sys,tempfile,time
 from pathlib import Path
-from fixture_dispatch import DispatchStore,dispatch_run_id
+from fixture_dispatch import DispatchStore,dispatch_run_id,run_one
+from fixture_worker import collect_worker
 from evidence_attestation import EvidenceLedger,verify_syntax_evidence,EvidenceBlocked
 
 ROOT=Path(__file__).resolve().parent
@@ -58,7 +59,28 @@ def main():
                 except EvidenceBlocked as exc:require(str(exc)=="EVIDENCE_REPLAY","REPLAY_REASON")
                 else:raise RuntimeError("REPLAY_ACCEPTED")
             require(job["release_authorized"] is False and job["target_status"]=="NOT_TESTED","SCOPE")
-            print(json.dumps({"status":"FIXTURE_VERIFIED","http_queue":202,"http_terminal":200,"receipt_rechecks":2,"replays_blocked":2,"separate_worker":True,"durable_reopen":True,"duplicate_worker_blocked":True,"job":job,"release_authorized":False},sort_keys=True),flush=True)
+            def stalled_fixture(_job):
+                return collect_worker([sys.executable,"-c","import time; time.sleep(25)"],timeout=0.4)
+            body={"fixture":"compile-controls-v1"}
+            require(request("POST",job="deadline-job",body=body)[0]==202,"DEADLINE_QUEUE")
+            store=DispatchStore(database)
+            require(run_one(store,runner=stalled_fixture,clock=time.time),"DEADLINE_CONTROL_MISSING")
+            deadline_status,stalled=request("GET",job="deadline-job")
+            require(deadline_status==200 and stalled["state"]=="BLOCKED","DEADLINE_NOT_BLOCKED")
+            require(stalled["result"]=={"reason":"WORKER_OUTCOME_UNVERIFIED","cleanup_verified":False,
+                                        "operator_review_required":True},"DEADLINE_RESULT")
+            require(request("POST",job="deadline-job",body=body)==(200,stalled),"DEADLINE_REPLAY")
+            require(request("POST",job="pending-job",body=body)[0]==202,"POST_DEADLINE_QUEUE")
+            reopened=DispatchStore(database)
+            require(reopened.claim(now=int(time.time())) is None,"UNSAFE_CLAIM_AFTER_DEADLINE")
+            require(request("GET",job="pending-job")[1]["state"]=="QUEUED","PENDING_JOB_CHANGED")
+            print(json.dumps({"status":"FIXTURE_VERIFIED","http_queue":202,"http_terminal":200,
+                              "receipt_rechecks":2,"replays_blocked":2,"separate_worker":True,
+                              "durable_reopen":True,"duplicate_worker_blocked":True,
+                              "deadline_control":{"http_status":deadline_status,"state":stalled["state"],
+                                                  "duplicate_kept_blocked":True,"next_claim_paused":True,
+                                                  **stalled["result"]},
+                              "job":job,"release_authorized":False},sort_keys=True),flush=True)
         finally:
             server.terminate()
             try:server.communicate(timeout=5)

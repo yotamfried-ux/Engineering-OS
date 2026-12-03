@@ -5,7 +5,7 @@ from threading import Thread
 from concurrent.futures import ThreadPoolExecutor
 from wsgiref.simple_server import make_server
 from test_research_api import QuietHandler
-from fixture_dispatch import DispatchStore, dispatch_api, run_one
+from fixture_dispatch import DispatchStore, WorkerUncertain, dispatch_api, run_one
 
 def fingerprint(s):return hashlib.sha256(s.encode()).hexdigest()
 
@@ -76,5 +76,24 @@ class DispatchTest(unittest.TestCase):
         self.call()
         self.assertTrue(run_one(self.store,runner=lambda job:{"release_authorized":True},clock=lambda:2001))
         self.assertEqual(self.call("GET")[1]["state"],"BLOCKED")
+
+    def test_unverified_worker_pauses_claims_across_reopen(self):
+        self.call()
+
+        def uncertain(_job):
+            raise WorkerUncertain("private runtime diagnostic")
+
+        self.assertTrue(run_one(self.store, runner=uncertain, clock=lambda: 2001))
+        status, job = self.call("GET")
+        self.assertEqual(status, 200)
+        self.assertEqual(job["state"], "BLOCKED")
+        self.assertEqual(job["result"], {"reason": "WORKER_OUTCOME_UNVERIFIED",
+                                         "cleanup_verified": False, "operator_review_required": True})
+        self.assertEqual(self.call(), (200, job))
+        self.assertEqual(self.call("POST", job="job-2", token=self.other)[0], 202)
+        reopened = DispatchStore(self.path)
+        self.assertIsNone(reopened.claim(now=2002))
+        self.assertEqual(reopened.get("other", "job-2")["state"], "QUEUED")
+        self.assertEqual(reopened.get("research", "job-1"), job)
 
 if __name__=="__main__":unittest.main()

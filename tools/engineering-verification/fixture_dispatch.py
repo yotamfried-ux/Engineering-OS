@@ -19,11 +19,15 @@ _SCHEMA="""CREATE TABLE IF NOT EXISTS fixture_jobs(
 
 class DispatchBlocked(ValueError):pass
 
+
+class WorkerUncertain(RuntimeError):
+    """A supervised worker ended without a verifiable outcome."""
+
 def _row(row):
     if row is None:return None
     tenant,job,created,state,claimed,finished,result=row
     return {"tenant":tenant,"job_id":job,"fixture":_FIXTURE,"created_at":created,
-            "state":state,"claimed_at":claimed,"finished_at":finished,
+            "state":"BLOCKED" if state=="QUARANTINED" else state,"claimed_at":claimed,"finished_at":finished,
             "result":json.loads(result) if result is not None else None,
             "scope":"FIXED_RESEARCH_FIXTURE_ONLY","target_status":"NOT_TESTED",
             "execution_authorized":False,"release_authorized":False,"decision":"NO_GO"}
@@ -47,8 +51,8 @@ class DispatchStore:
         with closing(self.connect()) as c,c:
             c.execute("BEGIN IMMEDIATE")
             c.execute("UPDATE fixture_jobs SET state='BLOCKED',finished=? WHERE state='QUEUED' AND created<=?",(now,now-_WINDOW))
-            # At most one globally outstanding worker claim; ambiguous jobs require operator review.
-            if c.execute("SELECT 1 FROM fixture_jobs WHERE state='RUNNING' LIMIT 1").fetchone():return None
+            # One global worker claim, with an operator hold for uncertain teardown.
+            if c.execute("SELECT 1 FROM fixture_jobs WHERE state IN ('RUNNING','QUARANTINED') LIMIT 1").fetchone():return None
             row=c.execute("SELECT * FROM fixture_jobs WHERE state='QUEUED' AND created<=? ORDER BY created,tenant,job_id LIMIT 1",(now,)).fetchone()
             if row is None:return None
             c.execute("UPDATE fixture_jobs SET state='RUNNING',claimed=? WHERE tenant=? AND job_id=?",(now,row[0],row[1]))
@@ -62,7 +66,7 @@ class DispatchStore:
             if row[3]=="QUEUED":c.execute("UPDATE fixture_jobs SET state='CANCELLED',finished=? WHERE tenant=? AND job_id=?",(now,tenant,job))
             return _row(c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone())
     def finish(self,job,state,result,*,now):
-        if state not in ("BLOCKED","FIXTURE_VERIFIED"):raise DispatchBlocked("INVALID_STATE")
+        if state not in ("BLOCKED","FIXTURE_VERIFIED","QUARANTINED"):raise DispatchBlocked("INVALID_STATE")
         raw=json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False) if result is not None else None
         if raw is not None and len(raw.encode())>128*1024:raise DispatchBlocked("RESULT_LIMIT")
         with closing(self.connect()) as c,c:
@@ -94,10 +98,14 @@ def run_one(store,*,runner,clock):
     try:
         result=runner(job)
         if not _validate_result(result,job):raise DispatchBlocked("INVALID_FIXTURE_RESULT")
-        store.finish(job,"FIXTURE_VERIFIED",result,now=int(clock()))
+        terminal="FIXTURE_VERIFIED"
+    except WorkerUncertain:
+        terminal="QUARANTINED"
+        result={"reason":"WORKER_OUTCOME_UNVERIFIED","cleanup_verified":False,"operator_review_required":True}
     except Exception:
-        # No retry: a crash or failed finalization is not proof that nothing ran.
-        store.finish(job,"BLOCKED",None,now=int(clock()))
+        terminal="BLOCKED"
+        result=None
+    store.finish(job,terminal,result,now=int(clock()))
     return True
 
 def dispatch_api(store,credentials,*,clock):
