@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 23,
+  "scope": "Fixed self-authored loopback browser fixtures and historical read-only evidence intake; no target dispatch or production qualification.",
+  "root_cause": {
+    "previous_docker_run": 46982636913,
+    "observed": "Chromium sandbox launch failed; original restrictive Docker profile reproduced unshare -Ur true exit 1 Operation not permitted; Seccomp 2; docker-default AppArmor enforced; host unprivileged-userns clone enabled, AppArmor restrict flag 1. Exact kernel denial attribution between filters not independently determined.",
+    "alternative": "Existing preinstalled packaged Chrome with already-loaded chrome AppArmor profile, transient systemd service on disposable GitHub-hosted Ubuntu 24.04 VM; no host policy change, no sandbox disabling, no additional browser capabilities."
+  },
+  "first_attempt": {
+    "run_id": 47078115243,
+    "revision": "5a20ed50ef96c71e594197050596a0e10d2edc43",
+    "conclusion": "failure",
+    "reason": "PermissionError reading protected host canary was mistakenly treated as a probe crash; corrected to count actual denied read; native browser not reached."
+  },
+  "native": {
+    "run_id": 47078310211,
+    "job_id": 144155282101,
+    "revision": "716133e466ba42cb87c538a3458a6635cacaa22d",
+    "conclusion": "success",
+    "playwright": "1.57.0",
+    "chrome": "158.0.8127.88",
+    "browser_sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
+    "native_controls": 5,
+    "boundary_checks": 9,
+    "sandbox_checks": 4,
+    "scenario_results": {
+      "clean": "PASS",
+      "broken_submit": "FAIL",
+      "silent_data_loss": "FAIL",
+      "missing": "BLOCKED",
+      "skipped": "BLOCKED"
+    },
+    "report_archive": {
+      "id": 15704647827,
+      "size": 663,
+      "sha256": "fc5fa4bd728645202bff402ff4cb7c69fd37459fb57a39f445518289ae244f43",
+      "member": "result.json",
+      "member_bytes": 1504,
+      "member_sha256": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+      "mirror": "evidence/v1.0-playwright-hosted-report.json",
+      "mirror_commit": "52f23de988f8992afbb7cf2751cb960e6c8327df",
+      "verified_by_independent_download": true
+    },
+    "diagnostics_archive": {
+      "id": 15704892025,
+      "size": 626,
+      "sha256": "3d12490cdcc4ac269b5ef551bed407a5f43459783031cf16d96868987a0f8a90",
+      "verified_by_independent_download": true,
+      "member_sha256": {
+        "chrome-version.txt": "ec201b0e6b5713f7b2b43222257726ba39a03b338dbfb39c986520cef09d6dd8",
+        "diagnosis.txt": "02726bd2440adaf9273ee3d3773abf4f1c4cdc44038d95e33af2b546dfdf53e2",
+        "diagnostics.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "n8n": {
+    "workflow_id": "0SBo8r11oWnexPq9",
+    "version_id": "38d7afbf-d5df-4c24-aace-1fdac824063c",
+    "active": false,
+    "red_execution": "65964",
+    "red_error": "CASE_CONTRACT_MISMATCH",
+    "green_execution": "65965",
+    "summary": {
+      "suite": "playwright-hosted-evidence-v1",
+      "passed": 12,
+      "failed": 0,
+      "native_controls": 5,
+      "actual_report": 1,
+      "byte_negative_controls": 3,
+      "semantic_negative_controls": 8,
+      "decision": "NO_GO",
+      "release_authorized": false,
+      "rows": [
+        {
+          "case_id": "original",
+          "state": "FIXTURE_BROWSER_MATCH",
+          "reason": "VERIFIED",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "target_status": "NOT_TESTED",
+          "native_controls": 5,
+          "report_sha256": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+          "report_bytes_verified": true,
+          "archive_bytes_verified_in_n8n": false,
+          "run_id": 47078310211,
+          "revision": "716133e466ba42cb87c538a3458a6635cacaa22d",
+          "artifact_id": 15704647827,
+          "browser_version": "158.0.8127.88",
+          "playwright_version": "1.57.0",
+          "browser_sandbox_verified": true,
+          "boundary_checks": 9,
+          "sandbox_checks": 4,
+          "semantic_controls": [
+            {
+              "case_id": "sandbox_disabled",
+              "state": "BLOCKED",
+              "reason": "SANDBOX",
+              "expected": "SANDBOX"
+            },
+            {
+              "case_id": "boundary_network",
+              "state": "BLOCKED",
+              "reason": "BOUNDARY",
+              "expected": "BOUNDARY"
+            },
+            {
+              "case_id": "missing_scenario",
+              "state": "BLOCKED",
+              "reason": "SCENARIO_SET",
+              "expected": "SCENARIO_SET"
+            },
+            {
+              "case_id": "duplicate_scenario",
+              "state": "BLOCKED",
+              "reason": "SCENARIO_SET",
+              "expected": "SCENARIO_SET"
+            },
+            {
+              "case_id": "false_backend_green",
+              "state": "BLOCKED",
+              "reason": "ASSERTION_CONTRACT",
+              "expected": "ASSERTION_CONTRACT"
+            },
+            {
+              "case_id": "wrong_exit",
+              "state": "BLOCKED",
+              "reason": "SCENARIO_CONTRACT",
+              "expected": "SCENARIO_CONTRACT"
+            },
+            {
+              "case_id": "missing_clean_assertion",
+              "state": "BLOCKED",
+              "reason": "SCENARIO_CONTRACT",
+              "expected": "SCENARIO_CONTRACT"
+            },
+            {
+              "case_id": "release_override",
+              "state": "BLOCKED",
+              "reason": "SCOPE",
+              "expected": "SCOPE"
+            }
+          ]
+        },
+        {
+          "case_id": "changed_bytes",
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "semantic_controls": []
+        },
+        {
+          "case_id": "truncated",
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "semantic_controls": []
+        },
+        {
+          "case_id": "invalid_json",
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "semantic_controls": []
+        }
+      ]
+    },
+    "snapshot": "evidence/v1.0-playwright-hosted-n8n-snapshot.json"
+  },
+  "limitations": [
+    "One successful cold hosted VM run; Chrome supplied by rolling runner image, version and executable hash observed, not immutable browser distribution pin. First attempt used different Chrome patch version.",
+    "Existing systemd configuration enforces an outer private network and resource settings; nine in-process observations and Chrome's own sandbox status do not independently qualify all G1–G8 or prove complete egress/resource/descendant cleanup.",
+    "Backend persistence oracle is in-memory test state plus HTTP response, not native database-backed application qualification.",
+    "n8n verifies fixed public run and artifact metadata plus mirrored report bytes and semantic controls; archives verified externally, not by n8n. No authenticated dispatcher, independent issuer, general plan binding or protected replay ledger for browser evidence.",
+    "Artifact expiry blocks this historical workflow. No production activation, no arbitrary target execution, no permission expansion or runtime AI."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
