@@ -1,5 +1,12 @@
 """Trusted operator admission for historical fixture evidence, never execution."""
 import hashlib
+import http.client
+import os
+from pathlib import Path
+from threading import Thread
+from wsgiref.simple_server import make_server
+from research_api import Tenant, research_api
+from test_research_api import QuietHandler
 import json
 import sqlite3
 import unittest
@@ -84,5 +91,52 @@ class AdmissionTest(unittest.TestCase):
         with self.assertRaisesRegex(AdmissionBlocked,"STORED_ADMISSION_INVALID"):
             self.accept()
         self.assertEqual(self.f.report()["counts"]["fixture_observations"],0)
+
+
+    def test_two_admitted_adapters_in_one_authenticated_report(self):
+        self.register()
+        self.assertEqual(self.accept()["status"],"FIXTURE_PASS")
+        e=self.f.e
+        self.a.register(tenant="research",request_id="req",binding=e.expected,
+                        artifact_sha256=sha(e.artifact),now=self.now,expires_at=self.now+60)
+        raw=e.payload()
+        self.assertEqual(self.a.accept(tenant="research",request_id="req",run_id="run-1",
+            check_id=".:syntax",attempt_id="attempt-1",payload=raw,signature=e.sign(raw),
+            artifact=e.artifact,public_keys=e.keyring,revoked=frozenset(),
+            ledger=self.f.ledger,now=self.now)["status"],"FIXTURE_PASS")
+        self.a=FixtureAdmissions(self.db,self.f.store)
+        from evidence_attestation import EvidenceLedger
+        reopened=EvidenceLedger(self.f.path)
+        tenants={hashlib.sha256(token.encode()).hexdigest():Tenant(
+            tenant,self.f.s.mirrors,self.f.s.policy,self.f.s.keyring,frozenset())
+            for tenant,token in (("research","a"*32),("other","b"*32))}
+        app=research_api(self.f.store,tenants,evidence_ledger=reopened)
+        server=make_server("127.0.0.1",0,app,handler_class=QuietHandler)
+        self.addCleanup(server.server_close)
+        thread=Thread(target=server.serve_forever,kwargs={"poll_interval":0.01})
+        thread.start()
+        self.addCleanup(thread.join,2)
+        self.addCleanup(server.shutdown)
+        def get(token):
+            conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=3)
+            try:
+                conn.request("GET","/v1/plans/req/reports/run-1",
+                             headers={"Authorization":"Bearer "+token} if token else {})
+                response=conn.getresponse()
+                self.assertEqual(response.getheader("Cache-Control"),"no-store")
+                return response.status,json.loads(response.read())
+            finally:conn.close()
+        self.assertEqual(get(None)[0],401)
+        self.assertEqual(get("b"*32)[0],404)
+        status,report=get("a"*32)
+        self.assertEqual(status,200)
+        self.assertEqual(report,self.f.report(reopened))
+        self.assertEqual(report["counts"]["fixture_pass"],2)
+        self.assertEqual(report["counts"]["target_not_tested"],3)
+        self.assertEqual(report["decision"],"NO_GO")
+        self.assertIs(report["release_authorized"],False)
+        proof=os.environ.get("EOS_MIXED_REPORT_PROOF")
+        if proof:
+            Path(proof).write_text(json.dumps(report,sort_keys=True,indent=2)+"\n",encoding="utf-8")
 
 if __name__=="__main__":unittest.main()
