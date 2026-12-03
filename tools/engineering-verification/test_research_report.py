@@ -2,6 +2,7 @@
 import hashlib
 import http.client
 import json
+import os
 import sqlite3
 import selectors
 import subprocess
@@ -214,7 +215,17 @@ class ReportTest(unittest.TestCase):
                                  headers={"Authorization":"Bearer "+token})
                     response=conn.getresponse()
                     self.assertEqual(response.status,200)
-                    self.assertEqual(json.loads(response.read()),self.report())
+                    observed=json.loads(response.read())
+                    self.assertEqual(observed,self.report())
+                    proof=os.environ.get("EOS_REPORT_PROOF_PATH")
+                    if proof:
+                        data=json.dumps(observed,sort_keys=True,indent=2).encode()+b"\n"
+                        path=Path(proof)
+                        if path.exists():
+                            self.assertEqual(path.read_bytes(),data)
+                        else:
+                            with path.open("xb") as target:
+                                target.write(data)
                 finally:
                     conn.close()
             finally:
