@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 25,
+  "scope": "Historical native fixture evidence imported under fresh test-only receipt signatures; actual compile fixture and signed plan; authenticated loopback API. Not a fresh browser execution or target admission.",
+  "red": {
+    "mixed": {
+      "run_id": 47083075872,
+      "job_id": 144171811660,
+      "revision": "69ae86dd52d66b11a177e9cdda046c2600e67b4a",
+      "tests": 5,
+      "errors": 12,
+      "reason": "unsupported browser adapter produced PLAN_BINDING_MISMATCH"
+    },
+    "admission": {
+      "run_id": 47083428364,
+      "job_id": 144173115733,
+      "revision": "e76d5e25646101cf96827641ddbb7771a776bcf1",
+      "tests": 5,
+      "failures": 10,
+      "reason": "stub did not reject absent, modified or expired admission"
+    }
+  },
+  "green": {
+    "mixed": {
+      "run_id": 47083242069,
+      "job_id": 144172463625,
+      "revision": "5115cd9201edba965f9f77cdf47e923821c22f05",
+      "tests": 5,
+      "regression": 42
+    },
+    "admission": {
+      "run_id": 47083583044,
+      "job_id": 144173603422,
+      "revision": "68ee5ac41e85b216a29f371faebcb97893faf0d5",
+      "mixed_tests": 5,
+      "admission_tests": 5,
+      "regression": 42
+    },
+    "final": {
+      "run_id": 47083749461,
+      "job_id": 144174301812,
+      "revision": "16ffe0695311c82199accf550f8e7126b8f55bad",
+      "mixed_tests": 5,
+      "admission_tests": 6,
+      "regression": 42,
+      "conclusion": "success"
+    },
+    "separate_report_regression": {
+      "run_id": 47083242074,
+      "job_id": 144172540495,
+      "revision": "5115cd9201edba965f9f77cdf47e923821c22f05",
+      "report_tests": 10,
+      "regression": 67,
+      "conclusion": "success",
+      "overlap": true
+    }
+  },
+  "observed": {
+    "adapters": [
+      "python-syntax",
+      "browser-axe-db"
+    ],
+    "native_browser_report_sha256": "f21db508f9d44fed555db49e9ec8aad91090e8c1fa5b14fa5efb71accaeedbf1",
+    "fixture_pass": 2,
+    "target_not_tested": 3,
+    "decision": "NO_GO",
+    "release_authorized": false,
+    "authenticated_http_status": 200,
+    "anonymous_status": 401,
+    "other_tenant_status": 404
+  },
+  "artifact": {
+    "id": 15707012881,
+    "run_id": 47083749461,
+    "archive_bytes": 1512,
+    "archive_sha256": "fd3d8b78c5e40591c8cc9123ee7235be8d4d9919f80209a7c4c7d49f638ffc4f",
+    "member": "eos-mixed-report.json",
+    "member_bytes": 3804,
+    "member_sha256": "89d0df629a724334ef22aca7c879cd80deeff30a96a149cb61f70a4bc58fd775",
+    "downloaded_and_hashed": true
+  },
+  "limitations": [
+    "Trusted internal registration is not an exposed or mandatory intake path for all callers; legacy internal accept_fixture remains.",
+    "Registration pins already-acquired bytes; new receipt signatures are fixture-import attestations, not fresh browser execution observations. Test keys and environment bindings are not production custody.",
+    "SQLite admission and evidence ledgers are operator-owned; no protected deployed multi-host store or independent signer provisioned.",
+    "No live n8n dispatch or new workflow, no runtime LLM, no arbitrary target execution, no main merge or production approval.",
+    "Original browser runner qualification, broader accessibility and PostgreSQL/Supabase target journeys remain open."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
