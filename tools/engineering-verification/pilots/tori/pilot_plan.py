@@ -12,7 +12,8 @@ TOOLS={
  "E":["Playwright"],"S":["Playwright journeys","independent scenario oracle"],
  "F":["bounded fault injection","independent state observer"],
  "X":["Gitleaks","Semgrep","OSV-Scanner","Trivy","OWASP ZAP passive","tenant access controls"],
- "A":["axe-core","UI quality","visual regression","k6","manual accessibility review"]
+ "A":["axe-core","UI quality","visual regression","k6","manual accessibility review"],
+ "R":["independent scope review","approved manual or native evidence"]
 }
 BLOCKERS={
  "source_tree":"Resolve and independently verify full Git tree and exact lock bytes in protected mirror.",
@@ -31,8 +32,8 @@ def compile_plan(inventory):
     for row in inventory["scenarios"]:
         if row["scope"]!="REQUIRED":
             excluded.append(row["id"]);continue
-        for layer in row["layers"]:
-            obligations.append({"id":row["id"]+":"+layer,"scenario":row["id"],"layer":layer,"priority":row["priority"],"required_tools":TOOLS[layer].copy(),"target_status":"NOT_TESTED","evidence_required":"fresh target-bound evidence plus independent expected outcome; named tools are candidates, not completed adapter qualification"})
+        for layer in row["layers"] or ["R"]:
+            obligations.append({"id":row["id"]+":"+layer,"scenario":row["id"],"layer":layer,"priority":row["priority"],"required_tools":TOOLS[layer].copy(),"target_status":"NOT_TESTED","resolution":"SCOPE_OR_LAYER_REVIEW_REQUIRED" if layer=="R" else "TARGET_EVIDENCE_REQUIRED","evidence_required":"fresh target-bound evidence plus independent expected outcome; named tools are candidates, not completed adapter qualification"})
     counts={"scenarios":len(inventory["scenarios"]),"required":len(inventory["scenarios"])-len(excluded),"critical":sum(r["priority"]=="P0" for r in inventory["scenarios"]),"layer_obligations":len(obligations),"excluded_review":len(excluded)}
     return {"schema_version":1,"target":{"repository":inventory["repository"],"commit":inventory["commit"],"tree":inventory["tree"]},"inventory_sha256":EXPECTED,"scope":"PILOT_DRAFT_ONLY","counts":counts,"obligations":obligations,"excluded_review":excluded,"blockers":BLOCKERS.copy(),"readiness":"BLOCKED","decision":"NO_GO","execution_authorized":False,"release_authorized":False,"runtime_ai":False}
 if __name__=="__main__":
