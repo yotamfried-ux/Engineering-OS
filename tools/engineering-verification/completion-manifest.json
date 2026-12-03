@@ -71,7 +71,8 @@
     "M09-NATIVE-FIXED-DISPATCH-01": "evidence/v1.0-continuation-31.json",
     "TORI-PILOT-PREFLIGHT-01": "evidence/v1.0-continuation-32.json",
     "TORI-PILOT-ACQUISITION-TRACE-01": "evidence/v1.0-continuation-33.json",
-    "TORI-PILOT-RUNTIME-DB-01": "evidence/v1.0-continuation-34.json"
+    "TORI-PILOT-RUNTIME-DB-01": "evidence/v1.0-continuation-34.json",
+    "TORI-PILOT-INFRASTRUCTURE-BLOCKER-01": "evidence/v1.0-continuation-35.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -111,7 +112,7 @@
     "evidence/v1.0-ui-quality-native-report.json": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
     "evidence/v1.0-syft-native-summary.json": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
     "evidence/v1.0-unified-native-intake-n8n-snapshot.json": "85aa4221335978ae00cd2b59bd98dd917c4a72e13962e79cb7cefb3fddd79ce4",
-    "tool-coverage-v1.json": "7657fe0e650507eac605d9d04fc5e14e569b50446edbd2da356ad5ed8fbf8d51",
+    "tool-coverage-v1.json": "8f183f817e4dc4cf73ea1e281dd7d37620ba8dae5fc4921ace545d79562f1fc2",
     "evidence/v1.0-continuation-28.json": "19e0fec9115df4d781aeb89c05dd0e2b78b9a2113c601f1840be351e3472590e",
     "evidence/v1.0-python-quality-native-report.json": "12df5404eb764dd472ec83cfaec18545a6a2a70d500320a37d13f0dd0c126139",
     "evidence/v1.0-python-quality-pinned-report.json": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
@@ -132,7 +133,7 @@
     "pilots/tori/source-inventory.json": "743d758f1113b66137bdf4943872809675468d578fcf3b7e0da91751cd816c56",
     "pilots/tori/source-proof.json": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
     "pilots/tori/n8n-preflight-snapshot.json": "041c6b06aaecdcb5d6044964375c7ab504b09ca7419d9f78afbfd1e9d0cccde4",
-    "pilots/tori/pilot-readiness.md": "fb2c48c889dabf8ff2b5a5dfbf10904ef9adf1e4ad8efe02177704a18b6cad67",
+    "pilots/tori/pilot-readiness.md": "08781befb691ae701b90dbe797c8800e2dd790e2387e7c88e18ae6872d3daa3d",
     "evidence/v1.0-continuation-33.json": "36db534452f646eb36aeb590fcc330ce5aca271d15f0e5d7b05466767226b870",
     "pilots/tori/dependency-policy-proof.json": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
     "pilots/tori/dependency-acquisition-proof.json": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
@@ -141,7 +142,9 @@
     "pilots/tori/database-runtime-proof.json": "82f7553e08999989f0340f4e84cc05591d3aff517414dccd122e76505904b23b",
     "pilots/tori/js-runtime-proof.json": "a2fe8c80e604bcbbfb802baf6f4b51ee5260ffd9e2d56d97199d51f1ed4a4cdb",
     "pilots/tori/next-build-proof.json": "ec44a0e773c07339df66f5ef184fe26e30ded730450432fce233a1569b21397f",
-    "pilots/tori/database-inventory-summary.json": "3f264340a807594f0811f4c43463d9d7d815be47328d953cc8f1c4c7415532e9"
+    "pilots/tori/database-inventory-summary.json": "3f264340a807594f0811f4c43463d9d7d815be47328d953cc8f1c4c7415532e9",
+    "evidence/v1.0-continuation-35.json": "97e20b0ba8186da81596945cdd8fc86b124d474e024f03aada65437df5368867",
+    "pilots/tori/codex-execution-handoff.md": "8d7e4b2ba67e2a5c3313a3bcde481b5637dfe4d83b39c7b1f455698f49961f80"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -199,7 +202,8 @@
     "M09-NATIVE-FIXED-DISPATCH-01": "6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport.",
     "TORI-PILOT-PREFLIGHT-01": "Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
     "TORI-PILOT-ACQUISITION-TRACE-01": "Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
-    "TORI-PILOT-RUNTIME-DB-01": "Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution."
+    "TORI-PILOT-RUNTIME-DB-01": "Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
+    "TORI-PILOT-INFRASTRUCTURE-BLOCKER-01": "Read-only capability and service registry inspection; missing registration scope and registration action. Not implementation or execution tests."
   },
   "milestones": [
     {
@@ -1081,6 +1085,17 @@
       "state": "OPEN",
       "owner": "Study owner and independent reviewer",
       "condition": "Approved representative project revisions, independent oracle/custody, registered evaluators and paired task availability after a runnable candidate."
+    },
+    {
+      "id": "B04",
+      "milestones": [
+        "M03",
+        "M09",
+        "M10"
+      ],
+      "state": "OPEN",
+      "owner": "Host operator and security owner",
+      "condition": "Dedicated engineering-verification-research-runner absent from registered services. Missing service:register; owner_security_admin_deploy requires owner approval, no auto grant, no registration operation exposed. Provision via supported operator route, narrow authorization, private transport and qualification. Evidence checkpoint 35."
     }
   ],
   "execution_trace": [
@@ -1117,6 +1132,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Tori pilot only: provision/register dedicated research runner with owner/operator authorization and private scoped n8n endpoint; qualify live fixed dispatch and all G1–G8, independent signed admission and evidence, reviewed synthetic seed and migration/role/extension prerequisites, full local Supabase Auth/REST/mail, actual target adapters and scenario oracles. JS/Next and PostgreSQL/pgTAP fixed fixtures verified; no target tests. Maintain NO_GO.",
+  "next_action": "Execute pilots/tori/codex-execution-handoff.md: resolve operator-supported dedicated runner registration and actual owner authorization; qualify isolated runner G1–G8 and live n8n dispatch; implement remaining Tori runtime/adapters and independent evidence/oracle; execute full isolated baseline/defect/repeat pilot only after admission. All 196 obligations NOT_TESTED. Continuous improvement deferred. Maintain NO_GO until evidence supports pilot admission; no production release authority.",
   "source_catalog": "source-catalog.json"
 }
