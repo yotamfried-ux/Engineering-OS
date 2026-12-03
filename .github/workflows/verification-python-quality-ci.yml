@@ -1,0 +1,58 @@
+name: Verification Python quality fixture
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-python-quality-ci.yml'
+      - 'tools/engineering-verification/python-quality/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire fixed wheel versions without scripts
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-python-quality"
+          mkdir -p "$out/wheels"
+          python3 -m pip download --index-url https://pypi.org/simple --only-binary=:all: --no-deps --dest "$out/wheels" pytest==8.3.5 coverage==7.8.2 ruff==0.11.13 pluggy==1.5.0 packaging==24.2 iniconfig==2.0.0
+          (cd "$out/wheels" && sha256sum *.whl) | tee "$out/wheels.sha256"
+          python3 -m pip install --no-index --no-deps --target "$out/deps" "$out/wheels/"*.whl
+          sudo install -d -m 0755 /opt/eos-python-quality
+          sudo cp -a "$out/deps" /opt/eos-python-quality/deps
+          sudo install -m 0444 tools/engineering-verification/python-quality/qualify.py /opt/eos-python-quality/
+          sudo chown -R root:root /opt/eos-python-quality
+          sudo chmod -R a-w /opt/eos-python-quality
+      - name: Run native quality controls isolated
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-python-quality"
+          unit="eos-python-quality-$GITHUB_RUN_ID"
+          trap 'sudo systemctl stop "$unit" >/dev/null 2>&1 || true; sudo rm -rf /opt/eos-python-quality' EXIT
+          (ulimit -f 2048; timeout --kill-after=5s 120s sudo systemd-run --unit="$unit" --wait --pipe --collect --quiet \
+            --property=DynamicUser=yes --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
+            --property=PrivateNetwork=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+            --property=PrivateDevices=yes --property=PrivateTmp=yes --property=ProtectKernelTunables=yes \
+            --property=ProtectKernelModules=yes --property=ProtectControlGroups=yes --property=RestrictSUIDSGID=yes \
+            --property=InaccessiblePaths=-/run/docker.sock --property=MemoryMax=1G --property=MemorySwapMax=0 \
+            --property=CPUQuota=200% --property=TasksMax=128 --property=RuntimeMaxSec=110 \
+            --property=KillMode=control-group --property=TimeoutStopSec=5 \
+            --setenv=PYTHONPATH=/opt/eos-python-quality/deps --setenv=HOME=/tmp \
+            /usr/bin/python3 -B /opt/eos-python-quality/qualify.py) >"$out/result.json"
+          cat "$out/result.json"
+          test "$(sudo systemctl is-active "$unit" || true)" != active
+      - name: Preserve native evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-python-quality
+          path: |
+            ${{ runner.temp }}/eos-python-quality/result.json
+            ${{ runner.temp }}/eos-python-quality/wheels.sha256
+          if-no-files-found: warn
+          retention-days: 1
