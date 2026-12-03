@@ -69,6 +69,58 @@ def _still_observed(identities: dict[str, tuple[int, int]]) -> set[str]:
     return {role for role, (pid, start) in identities.items() if _identity(pid) == start}
 
 
+def start_tree(docker, name, stage):
+    stage.chmod(0o755)
+    path = stage / _WORKER.name
+    path.write_bytes(_WORKER.read_bytes())
+    path.chmod(0o644)
+    _command([*docker, "container", "create", "--name", name, *_OPTIONS,
+              "--mount", f"type=bind,source={stage},target=/fixture,readonly",
+              _IMAGE, "python", "-IB", _MOUNTED_WORKER, "parent"], timeout=60)
+    _command([*docker, "container", "start", name])
+    return time.monotonic()
+
+
+def snapshot_tree(docker, name, deadline):
+    while time.monotonic() < deadline:
+        logs = _command([*docker, "container", "logs", "--tail", "5", name], timeout=2)
+        if _READY in logs.splitlines():
+            break
+        time.sleep(0.1)
+    else:
+        raise ObservationBlocked("FIXTURE_START_UNOBSERVED")
+    pid = int(_command([*docker, "container", "inspect", "--format", "{{.State.Pid}}", name]))
+    top = _command([*docker, "container", "top", name, "-eo", "pid,ppid,args"], timeout=2)
+    identities = {}
+    for role, process in parse_tree(top.decode(), pid).items():
+        start = _identity(process)
+        if start is None:
+            raise ObservationBlocked("PROCESS_IDENTITY_UNVERIFIED")
+        identities[role] = (process, start)
+    if time.monotonic() >= deadline:
+        raise ObservationBlocked("PROCESS_SNAPSHOT_MISSED_DEADLINE")
+    return identities
+
+
+def terminate_tree(docker, name, identities):
+    if _still_observed(identities) != identities.keys():
+        raise ObservationBlocked("PRE_STOP_PROCESS_IDENTITY_CHANGED")
+    _command([*docker, "container", "kill", "--signal", "SIGKILL", name])
+    state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", name]))
+    if state["Running"] or state["OOMKilled"] or state["ExitCode"] != 137:
+        raise ObservationBlocked("STOP_EXIT_UNVERIFIED")
+    _command([*docker, "container", "rm", name])
+    cleanup_deadline = time.monotonic() + 3
+    while _still_observed(identities):
+        if time.monotonic() >= cleanup_deadline:
+            raise ObservationBlocked("DESCENDANTS_STILL_OBSERVED")
+        time.sleep(0.05)
+    if _command([*docker, "container", "ls", "-aq", "--filter", f"name=^/?{name}$"]).strip():
+        raise ObservationBlocked("CONTAINER_CLEANUP_FAILED")
+    return {"roles_observed_before_stop": list(identities), "verified_absent_after_stop": list(identities),
+            "signal_requested": "SIGKILL", "exit_code": state["ExitCode"], "container_removed": True}
+
+
 def observe() -> dict:
     client = shutil.which("docker")
     if client is None:
@@ -83,57 +135,16 @@ def observe() -> dict:
     name = "eos-descendant-" + uuid.uuid4().hex
     with tempfile.TemporaryDirectory(prefix="eos-descendant-input-") as directory:
         stage = Path(directory).resolve()
-        stage.chmod(0o755)
-        path = stage / _WORKER.name
-        path.write_bytes(_WORKER.read_bytes())
-        path.chmod(0o644)
         try:
-            _command([*docker, "container", "create", "--name", name, *_OPTIONS,
-                      "--mount", f"type=bind,source={stage},target=/fixture,readonly",
-                      _IMAGE, "python", "-IB", _MOUNTED_WORKER, "parent"], timeout=60)
-            _command([*docker, "container", "start", name])
-            started = time.monotonic()
+            started = start_tree(docker, name, stage)
             deadline = started + _DEADLINE_SECONDS
-            while time.monotonic() < deadline:
-                logs = _command([*docker, "container", "logs", "--tail", "5", name], timeout=2)
-                if _READY in logs.splitlines():
-                    break
-                time.sleep(0.1)
-            else:
-                raise ObservationBlocked("FIXTURE_START_UNOBSERVED")
-            pid = int(_command([*docker, "container", "inspect", "--format", "{{.State.Pid}}", name]))
-            top = _command([*docker, "container", "top", name, "-eo", "pid,ppid,args"], timeout=2)
-            roles = parse_tree(top.decode(), pid)
-            identities = {}
-            for role, process in roles.items():
-                start = _identity(process)
-                if start is None:
-                    raise ObservationBlocked("PROCESS_IDENTITY_UNVERIFIED")
-                identities[role] = (process, start)
-            if time.monotonic() >= deadline:
-                raise ObservationBlocked("PROCESS_SNAPSHOT_MISSED_DEADLINE")
+            identities = snapshot_tree(docker, name, deadline)
             time.sleep(max(0, deadline - time.monotonic()))
-            if _still_observed(identities) != roles.keys():
-                raise ObservationBlocked("PRE_STOP_PROCESS_IDENTITY_CHANGED")
             stop_at = time.monotonic()
-            _command([*docker, "container", "kill", "--signal", "SIGKILL", name])
-            state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", name]))
-            if state["Running"] or state["OOMKilled"] or state["ExitCode"] != 137:
-                raise ObservationBlocked("STOP_EXIT_UNVERIFIED")
-            _command([*docker, "container", "rm", name])
-            cleanup_deadline = time.monotonic() + 3
-            while _still_observed(identities):
-                if time.monotonic() >= cleanup_deadline:
-                    raise ObservationBlocked("DESCENDANTS_STILL_OBSERVED")
-                time.sleep(0.05)
-            if _command([*docker, "container", "ls", "-aq", "--filter", f"name=^/?{name}$"]).strip():
-                raise ObservationBlocked("CONTAINER_CLEANUP_FAILED")
+            observations = terminate_tree(docker, name, identities)
             return {**report, "status": "FIXTURE_DESCENDANTS_REMOVED", "workload_started": True,
-                    "roles_observed_before_stop": list(roles), "verified_absent_after_stop": list(roles),
                     "deadline_ms": _DEADLINE_SECONDS * 1000,
-                    "stop_requested_at_ms": int((stop_at - started) * 1000),
-                    "signal_requested": "SIGKILL",
-                    "exit_code": state["ExitCode"], "container_removed": True}
+                    "stop_requested_at_ms": int((stop_at - started) * 1000), **observations}
         finally:
             _command([*docker, "container", "rm", "-f", name], allow_failure=True)
 

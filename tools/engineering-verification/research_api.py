@@ -81,6 +81,21 @@ def _reply(start_response, status: HTTPStatus, body: dict, headers: tuple = ()):
     return [payload]
 
 
+def _configured_credentials(tenants):
+    credentials = tuple(tenants.items())
+    if any(not isinstance(key, str) or not _DIGEST.fullmatch(key) for key, _ in credentials):
+        raise ValueError("Invalid token fingerprint")
+    return credentials
+
+
+def _authenticated_tenant(environ, credentials):
+    authorization = _TOKEN.fullmatch(environ.get("HTTP_AUTHORIZATION", ""))
+    if authorization is None:
+        return None
+    fingerprint = hashlib.sha256(authorization[1].encode("ascii")).hexdigest()
+    return next((tenant for key, tenant in credentials if hmac.compare_digest(key, fingerprint)), None)
+
+
 def research_api(store: PlanStore, tenants: Mapping[str, Tenant], *,
                  clock: Callable[[], float] = time.time) -> Callable:
     """Create a WSGI app using fingerprints for independently provisioned tokens.
@@ -88,17 +103,10 @@ def research_api(store: PlanStore, tenants: Mapping[str, Tenant], *,
     The host owns credential issuance, TLS, request timeouts and concurrency.
     The interface accepts only research approvals and reads historical drafts.
     """
-    credentials = tuple(tenants.items())
-    if any(not isinstance(key, str) or not _DIGEST.fullmatch(key) for key, _ in credentials):
-        raise ValueError("Invalid token fingerprint")
+    credentials = _configured_credentials(tenants)
 
     def application(environ: dict, start_response):
-        authorization = _TOKEN.fullmatch(environ.get("HTTP_AUTHORIZATION", ""))
-        if authorization is None:
-            return _reply(start_response, HTTPStatus.UNAUTHORIZED, {"error": "UNAUTHORIZED"},
-                          (("WWW-Authenticate", "Bearer"),))
-        fingerprint = hashlib.sha256(authorization[1].encode("ascii")).hexdigest()
-        tenant = next((tenant for key, tenant in credentials if hmac.compare_digest(key, fingerprint)), None)
+        tenant = _authenticated_tenant(environ, credentials)
         if tenant is None:
             return _reply(start_response, HTTPStatus.UNAUTHORIZED, {"error": "UNAUTHORIZED"},
                           (("WWW-Authenticate", "Bearer"),))
