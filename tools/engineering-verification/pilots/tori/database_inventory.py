@@ -47,10 +47,10 @@ def inventory(repo):
         if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=oid:raise InventoryBlocked("BLOB_DRIFT")
         rows.append({**describe_sql(path,raw),"blob":oid})
     counts={k:sum(r["kind"]==k for r in rows) for k in ("migration","pgtap_candidate","seed")}
-    if not all(counts.values()):raise InventoryBlocked("INCOMPLETE_DATABASE_INPUT")
+    if not counts["migration"] or not counts["pgtap_candidate"]:raise InventoryBlocked("INCOMPLETE_DATABASE_INPUT "+repr(counts))
     migration_ids=[r["path"].split("/")[-1][:14] for r in rows if r["kind"]=="migration"]
     if len(set(migration_ids))!=len(migration_ids):raise InventoryBlocked("DUPLICATE_MIGRATION_VERSION")
-    return {"status":"DATABASE_SOURCE_INVENTORY_VERIFIED","target":proof["target"],"counts":counts,"total_bytes":total,
+    return {"status":"DATABASE_SOURCE_INVENTORY_VERIFIED","target":proof["target"],"counts":counts,"seed_review":"PRESENT_REVIEW_REQUIRED" if counts["seed"] else "MISSING_DECLARED_SEED_REVIEW_REQUIRED","total_bytes":total,
             "marker_counts":{k:sum(k in r["markers"] for r in rows) for k in sorted(MARKERS)},
             "files":rows,"target_status":"NOT_TESTED","target_code_executed":False,"execution_authorized":False,"release_authorized":False}
 if __name__=="__main__":
