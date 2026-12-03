@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
+from contextlib import closing
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright, expect
@@ -34,6 +35,7 @@ def axe_case(browser,mode):
         expected=sorted(AXE_EXPECTED[mode])
         return {"scenario":mode,"expected_violations":expected,"result":verdict,
                 "matched":actual==expected and verdict["status"]==("FAIL" if expected else "PASS"),
+                "raw_report":raw,
                 "raw_sha256":hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(",",":")).encode()).hexdigest()}
     finally: page.close()
 
@@ -42,7 +44,7 @@ HTML=b'''<!doctype html><html lang="en"><title>Booking fixture</title><label for
 def database_case(browser,mode):
     with tempfile.TemporaryDirectory(prefix="eos-db-") as directory:
         path=Path(directory)/"booking.sqlite3"
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE booking (id INTEGER PRIMARY KEY, request_key TEXT NOT NULL, name TEXT NOT NULL)")
             if mode!="duplicate_write":
                 db.execute("CREATE UNIQUE INDEX request_once ON booking(request_key)")
@@ -60,7 +62,7 @@ def database_case(browser,mode):
                 name=self.rfile.read(7).decode()
                 if mode=="submit_error":
                     self.reply(500,b"","text/plain");return
-                with sqlite3.connect(path) as db:
+                with closing(sqlite3.connect(path)) as db, db:
                     db.execute("INSERT OR IGNORE INTO booking(request_key,name) VALUES (?,?)",("fixed-request",name))
                     if mode=="lost_commit": db.rollback()
                 self.reply(201,b"","text/plain")
@@ -96,7 +98,7 @@ def database_case(browser,mode):
         status="PASS" if all(ui) and persisted else "FAIL"
         return {"scenario":mode,"status":status,"expected":DB_EXPECTED[mode],
                 "matched":status==DB_EXPECTED[mode],"ui_successes":sum(ui),
-                "independent_db_row_count":len(rows),"integrity":integrity,
+                "independent_db_row_count":len(rows),"observed_rows":rows,"integrity":integrity,
                 "persisted_exactly_once":persisted,"database":"sqlite-file-reopened-readonly",
                 "server_stopped":True}
 
