@@ -8,7 +8,7 @@ import json
 import re
 from collections.abc import Collection, Mapping
 
-from evidence_attestation import EvidenceLedger, verify_syntax_evidence
+from evidence_attestation import EvidenceLedger, verify_fixture_evidence
 from plan_store import PlanStore
 
 _ID = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
@@ -59,7 +59,7 @@ def _bound(plan, document, checks, tenant, expected):
                 "commit_sha":target["commit"],"tree_sha":target["tree"]}
     if (any(expected.get(k) != v for k,v in bindings.items())
             or check is None or check["mode"] != "native"
-            or check.get("adapter") != "python-syntax"
+            or check.get("adapter") not in ("python-syntax", "browser-axe-db")
             or expected.get("adapter_id") != check.get("adapter")
             or expected.get("adapter_sha256") != check.get("adapter_sha256")):
         raise ReportBlocked("PLAN_BINDING_MISMATCH")
@@ -73,7 +73,7 @@ def accept_fixture(store: PlanStore, ledger: EvidenceLedger, tenant: str, reques
     """Verify fixture evidence against stored plan and trusted caller bindings."""
     plan, document, checks = _plan(store, tenant, request_id)
     _bound(plan, document, checks, tenant, expected)
-    return verify_syntax_evidence(payload, signature, artifact, expected, public_keys,
+    return verify_fixture_evidence(payload, signature, artifact, expected, public_keys,
                                   revoked, ledger, now=now)
 
 
@@ -90,6 +90,7 @@ def build_report(store: PlanStore, ledger: EvidenceLedger, tenant: str,
         _bound(plan, document, checks, tenant, binding)
         by_check[binding["check_id"]].append({
             "status":observation["status"],"attempt_id":binding["attempt_id"],
+            "adapter_id":binding["adapter_id"],
             "job_id":binding["job_id"],"issuer":binding["issuer"],
             "tool_version":binding["tool_version"],"tool_sha256":binding["tool_sha256"],
             "source_sha256":binding["source_sha256"],"environment_sha256":binding["environment_sha256"],
@@ -97,7 +98,9 @@ def build_report(store: PlanStore, ledger: EvidenceLedger, tenant: str,
             "artifact_sha256":observation["artifact_sha256"],"finished_at":observation["finished_at"],
             "exit_code":observation["exit_code"],
             "scope":"FIXTURE_ONLY",
-            "action":("Inspect the syntax fixture and reproduce the compiler failure; target not tested."
+            "action":("Historical browser, accessibility and database fixture controls matched; qualify target execution separately."
+                      if binding["adapter_id"]=="browser-axe-db" else
+                      "Inspect the syntax fixture and reproduce the compiler failure; target not tested."
                       if observation["status"]=="FIXTURE_FAIL" else
                       "Fixture compilation succeeded; qualify target execution separately.")})
     rows = [{"check_id":key,"mode":check["mode"],"critical":check["critical"],
