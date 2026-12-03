@@ -58,7 +58,7 @@ class DispatchTest(unittest.TestCase):
         self.assertEqual(sum(c is not None for c in claims),1)
     def test_failure_is_terminal_without_retry(self):
         self.call()
-        def fail():raise RuntimeError("private diagnostic")
+        def fail(job):raise RuntimeError("private diagnostic")
         self.assertTrue(run_one(self.store,runner=fail,clock=lambda:2001))
         status,job=self.call("GET")
         self.assertEqual(status,200);self.assertEqual(job["state"],"BLOCKED")
@@ -74,7 +74,7 @@ class DispatchTest(unittest.TestCase):
         self.assertEqual(self.call("GET",job="job-2")[1]["state"],"BLOCKED")
     def test_invalid_runner_output_cannot_pass(self):
         self.call()
-        self.assertTrue(run_one(self.store,runner=lambda:{"release_authorized":True},clock=lambda:2001))
+        self.assertTrue(run_one(self.store,runner=lambda job:{"release_authorized":True},clock=lambda:2001))
         self.assertEqual(self.call("GET")[1]["state"],"BLOCKED")
 
 if __name__=="__main__":unittest.main()
