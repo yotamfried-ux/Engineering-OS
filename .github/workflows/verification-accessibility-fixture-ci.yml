@@ -1,0 +1,23 @@
+name: Verification accessibility and database fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-accessibility-fixture-ci.yml'
+      - 'tools/engineering-verification/browser-accessibility/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-accessibility-fixture-ci
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Accessibility report contract
+        working-directory: tools/engineering-verification/browser-accessibility
+        run: python3 -B -m unittest -v test_axe_contract
