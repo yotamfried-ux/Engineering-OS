@@ -29,25 +29,28 @@ jobs:
           cd "$out"
           case "$TOOL" in
             trivy)
-              url=https://github.com/aquasecurity/trivy/releases/download/v0.58.2
-              archive=trivy_0.58.2_Linux-64bit.tar.gz
-              checks=trivy_0.58.2_checksums.txt
-              member=trivy ;;
+              # Official image acquisition, never start this container.
+              docker pull aquasec/trivy:0.58.2
+              docker image inspect aquasec/trivy:0.58.2 --format '{{index .RepoDigests 0}}' | tee image.txt
+              grep -E '^aquasec/trivy@sha256:[a-f0-9]{64}$' image.txt
+              cid="$(docker create --network none "$(cat image.txt)")"
+              trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+              docker cp "$cid:/usr/local/bin/trivy" trivy
+              docker rm "$cid"
+              trap - EXIT
+              ;;
             promtool)
               url=https://github.com/prometheus/prometheus/releases/download/v2.55.1
               archive=prometheus-2.55.1.linux-amd64.tar.gz
-              checks=sha256sums.txt
-              member=prometheus-2.55.1.linux-amd64/promtool ;;
+              curl -fsSL --proto '=https' --max-time 90 "$url/$archive" -o "$archive"
+              curl -fsSL --proto '=https' --max-time 30 "$url/sha256sums.txt" -o checksums.txt
+              grep -E "^[a-f0-9]{64} +\\*?$archive$" checksums.txt > selected.sha256
+              test "$(wc -l < selected.sha256)" = 1
+              sha256sum -c selected.sha256
+              echo "19700bdd42ec31ee162e4079ebda4cd0a44432df4daa637141bdbea4b1cd8927  $archive" | sha256sum -c -
+              tar -xOzf "$archive" prometheus-2.55.1.linux-amd64/promtool > "$TOOL" ;;
             *) exit 2 ;;
           esac
-          curl -fsSL --proto '=https' --max-time 90 "$url/$archive" -o "$archive"
-          curl -fsSL --proto '=https' --max-time 30 "$url/$checks" -o checksums.txt
-          grep -E "^[a-f0-9]{64} +\*?$archive$" checksums.txt > selected.sha256
-          test "$(wc -l < selected.sha256)" = 1
-          sha256sum -c selected.sha256
-          cat selected.sha256
-          if [ "$TOOL" = promtool ]; then echo "19700bdd42ec31ee162e4079ebda4cd0a44432df4daa637141bdbea4b1cd8927  prometheus-2.55.1.linux-amd64.tar.gz" | sha256sum -c -; fi
-          tar -xOzf "$archive" "$member" > "$TOOL"
           chmod 0755 "$TOOL"
           sha256sum "$TOOL" | tee binary.sha256
           if [ "$TOOL" = promtool ]; then echo "09da9c2ab7b1aa7ab30d70a83669a0aa243eeeb19396b90a014ed9778c26848c  promtool" | sha256sum -c -; fi
@@ -80,6 +83,7 @@ jobs:
           name: eos-ops-${{ matrix.tool }}
           path: |
             ${{ runner.temp }}/eos-ops-quality/result.json
+            ${{ runner.temp }}/eos-ops-quality/image.txt
             ${{ runner.temp }}/eos-ops-quality/selected.sha256
             ${{ runner.temp }}/eos-ops-quality/binary.sha256
           if-no-files-found: warn
