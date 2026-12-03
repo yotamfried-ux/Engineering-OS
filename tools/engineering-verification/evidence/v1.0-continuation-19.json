@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "aceb87394caf0d7780cd9441e112ac377c828032",
+  "scope": {
+    "method": "After confirming the image and container configuration, independently resolve both known process identities to the exact host cgroup. Verify active memory, swap, CPU and PID limits before opening the allocator gate. The first phase verifies the kernel's cgroup-local OOM kill counters while the parent is alive. The second phase verifies a distinct Docker OOM event after reopening the allocation gate, exit 137 and both original host process identities absent. Verify container removal.",
+    "environment": "GitHub-hosted Ubuntu runner with Docker systemd cgroup v2, pinned Playwright Python image, no network, no swap, 64 MiB memory, 0.5 CPU, eight PIDs, non-root user and read-only filesystem plus fixture-only mount.",
+    "limitation": "One native run of a fixed trusted workload. Generalized cancellation, storage limits, external egress and credentials, real authorized targets and browser sandbox qualification remain open."
+  },
+  "input_sha256": {
+    "memory_limit_observation.py": "69af1305b950454a334ffc2b3329d8be5baf2e26c2145b827cee1d525b907005",
+    "test_memory_limit_observation.py": "7091f9d3969ac15f387a9dfd58b659309621fd783029daa6f9e506037d93298c",
+    "runner-boundary/memory_limit_worker.py": "e26b3cfc03cedf565abec6f4621dabdbf907bc90768cc6bec6dff775922ec2ea"
+  },
+  "cloud_regression": {
+    "python_cases": 210,
+    "javascript_cases": 13,
+    "total_checks": 223,
+    "new_host_attribution_cases": 5,
+    "profile_probe": {
+      "status": "UNQUALIFIED_HOST_OBSERVER",
+      "host_cgroup": "none/2",
+      "exit_code": 2,
+      "workload_started": false,
+      "fixture_container_absent": true
+    }
+  },
+  "ci": {
+    "run_id": 47070882085,
+    "job_id": 144129688858,
+    "conclusion": "success",
+    "artifact_id": 15700183853,
+    "new_host_attribution_cases": 5,
+    "member_sha256": {
+      "cleanup.json": "189012a59a914ccdc19fa09926a6703ee0de1dfda83954c53656b67cf3c0ad57",
+      "descendant-observer.json": "78f28f85d42e8d79b4456d445fc2feca107e06b6a6f0bbff14424d98ab274e08",
+      "host-config.json": "c18a699e0735a0b69d3d22a747caef816f8ebeaa8683fb27094feef0f59470e4",
+      "memory-limit-observer.json": "e7559ad1e4758e95257e1a4dd0ff16ff6ed9c45f8d8e423c111de8a4d429ed26",
+      "resource-host-cgroup.txt": "9d14e8766966392354541d925a5c84631e1d9a73602c002d2fa7a4a8c4981429",
+      "resource-observer.json": "26c19614e6d057507184891254ede3b36430d42ed313c1f8acf57428ccaa8da5",
+      "resource-probe.json": "bdb1d72491701c05ee754bb39915e6788e2865933d0f5882e93cf1b67b277002",
+      "resource-requested-limits.txt": "a02d9a9e7a9392ce982bf6fe0182364a5c064ce3e1f48aef4e8d8c1eac569688",
+      "runtime.json": "f3020dd9d98bde8a808c5a4685be159fdc262146aee7a5c98adb17eceb5d8754",
+      "signed-compile-fixtures.json": "19561f2bed7ea1f311817fb6432742e25978ac789005c566a64997e3dee960eb",
+      "timeout.txt": "c9071d3e99398931bd0f4fc0aac6bba3a3deeb6df37a8fada2c38f1afb40a731"
+    },
+    "memory_report": {
+      "baseline_kernel_events": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "baseline_memory_bytes": 12369920,
+      "child_kernel_events": {
+        "max": 37,
+        "oom": 1,
+        "oom_kill": 1
+      },
+      "child_signal": "SIGKILL",
+      "container_exit": 137,
+      "container_oom_killed": true,
+      "container_removed": true,
+      "daemon_oom_events": 2,
+      "host_cgroup": "systemd/2",
+      "host_limits": {
+        "cpu.max": "50000 100000",
+        "memory.max": "67108864",
+        "memory.swap.max": "0",
+        "pids.max": "8"
+      },
+      "original_processes_absent": true,
+      "release_authorized": false,
+      "revision": "aceb87394caf0d7780cd9441e112ac377c828032",
+      "scope": "bounded unprivileged memory termination fixture",
+      "status": "FIXTURE_MEMORY_TERMINATION_OBSERVED",
+      "workload_started": true
+    },
+    "zip_sha256": "561fdf18ac09c83652848a70415f069c9e68034c4464f31c72f4702fc05f846b",
+    "zip_size": 6950
+  },
+  "release_authorized": false
+}

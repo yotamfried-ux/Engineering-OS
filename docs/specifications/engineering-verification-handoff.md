@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 19
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `aceb87394caf0d7780cd9441e112ac377c828032`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-19.json)
+
+- GitHub CI verified the exact container cgroup at 64 MiB with zero swap. The kernel recorded one child OOM kill while the parent survived. A separate Docker event recorded a second OOM, and the container exited with code 137. The host verified both original process identities and the container were gone. The archived observations passed independent digest checks. [Runner CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47070882085)
+- Passed 223 Cloud regression checks. Managed Cloud declined the pressure test before starting a workload because its rootless daemon had no cgroup driver. General cancellation, representative project execution, browser coverage and live self-hosted n8n remain open.
+
 ## V1.0 continuation checkpoint 18
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `aad6c80ba1268a2f92ee76faa1d36d14c2c11d8c`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-18.json)
