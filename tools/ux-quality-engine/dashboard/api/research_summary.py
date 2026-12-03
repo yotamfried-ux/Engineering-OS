@@ -20,10 +20,13 @@ def authorize_bearer(auth_header: str) -> bool:
 
 
 def build_summary_payload() -> dict:
+    snap_path = Path(__file__).resolve().parent.parent / "data" / "summary_snapshot.json"
+    if snap_path.exists():
+        return json.loads(snap_path.read_text(encoding="utf-8"))
     inv = json.loads((RESEARCH_DIR / "storage-inventory-v1.0.json").read_text(encoding="utf-8"))
     acq = json.loads((RESEARCH_DIR / "results_v10/autonomous_acquisition_pilot_v10.json").read_text(encoding="utf-8"))
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.0.1",
         "datasets_count": len(inv.get("top_datasets_summary", {})),
         "total_gb": inv.get("total_gb", 0.0),
         "acquired_samples": acq.get("original_html_interfaces_acquired", acq.get("acquired_samples_count", 0)),
