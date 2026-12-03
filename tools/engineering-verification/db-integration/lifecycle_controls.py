@@ -125,10 +125,14 @@ def require_fixture_container(name):
     _require(observed.strip() == "postgres none true", "UNQUALIFIED_FIXTURE_CONTAINER")
 
 
+def admin_psql(name):
+    return [*_DOCKER, "exec", "-i", name, "psql", "-X", "-A", "-t", "-q", "-v", "ON_ERROR_STOP=1",
+            "-h", "/var/run/postgresql", "-U", "postgres", "-d", "postgres", "-f", "-"]
+
+
 def run(name):
     require_fixture_container(name)
-    psql = [*_DOCKER, "exec", "-i", name, "psql", "-X", "-A", "-t", "-q", "-v", "ON_ERROR_STOP=1",
-            "-h", "/var/run/postgresql", "-U", "postgres", "-d", "postgres", "-f", "-"]
+    psql = admin_psql(name)
     _read(psql, (_ROOT / "migration_up.sql").read_text())
     forward = json.loads(_read(psql, _FORWARD_QUERY))
     _require(forward == {"column_type": "text", "old_insert": [1, None], "new_note": "fixture-v2"},

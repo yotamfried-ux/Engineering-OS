@@ -72,6 +72,15 @@ def _query(name, role, statement, password=None, variables=None):
     return result.stdout.strip()
 
 
+def load_fixture_hba(name, policy):
+    subprocess.run(
+        [*_DOCKER, "exec", "-i", name, "sh", "-ec",
+         'umask 077; cat > "$PGDATA/pg_hba.fixture"; mv "$PGDATA/pg_hba.fixture" "$PGDATA/pg_hba.conf"'],
+        input=policy, capture_output=True, check=True, timeout=5,
+    )
+    _require(_query(name, "postgres", "SELECT pg_reload_conf();") == "t", "HBA_RELOAD_FAILED")
+
+
 def _setup(name, passwords):
     # The generated credential values contain only lowercase hexadecimal characters.
     scripts = ["SET password_encryption = 'scram-sha-256';"]
@@ -90,12 +99,7 @@ def _setup(name, passwords):
     GRANT SELECT ON verification_fixture.session_bookings TO fixture_login_a, fixture_login_b;
     """)
     _query(name, "postgres", "\n".join(scripts))
-    subprocess.run(
-        [*_DOCKER, "exec", "-i", name, "sh", "-ec",
-         'umask 077; cat > "$PGDATA/pg_hba.fixture"; mv "$PGDATA/pg_hba.fixture" "$PGDATA/pg_hba.conf"'],
-        input=_HBA, capture_output=True, check=True, timeout=5,
-    )
-    _require(_query(name, "postgres", "SELECT pg_reload_conf();") == "t", "HBA_RELOAD_FAILED")
+    load_fixture_hba(name, _HBA)
 
 
 def fixture_passwords():
