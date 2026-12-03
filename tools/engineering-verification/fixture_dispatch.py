@@ -1,10 +1,126 @@
-from research_api import _reply
+"""Research-only fixed fixture job queue. HTTP has no command/target execution input.
+
+A separate operator worker claims jobs; never automatically retry an ambiguous
+RUNNING job. This queue grants no project execution or release authority.
+"""
+from contextlib import closing
 from http import HTTPStatus
+import json,re,sqlite3
+from research_api import _reply,_configured_credentials,_authenticated_tenant,_unique_fields
+
+_ROUTE=re.compile(r"/v1/fixture-jobs/([A-Za-z0-9][A-Za-z0-9_.-]{0,127})(/cancel)?")
+_FIXTURE="compile-controls-v1"
+_WINDOW=300
+_MAX_JOBS=100
+_SCHEMA="""CREATE TABLE IF NOT EXISTS fixture_jobs(
+ tenant TEXT NOT NULL, job_id TEXT NOT NULL, created INTEGER NOT NULL,
+ state TEXT NOT NULL, claimed INTEGER, finished INTEGER, result BLOB,
+ PRIMARY KEY(tenant,job_id))"""
+
+class DispatchBlocked(ValueError):pass
+
+def _row(row):
+    if row is None:return None
+    tenant,job,created,state,claimed,finished,result=row
+    return {"tenant":tenant,"job_id":job,"fixture":_FIXTURE,"created_at":created,
+            "state":state,"claimed_at":claimed,"finished_at":finished,
+            "result":json.loads(result) if result is not None else None,
+            "scope":"FIXED_RESEARCH_FIXTURE_ONLY","target_status":"NOT_TESTED",
+            "execution_authorized":False,"release_authorized":False,"decision":"NO_GO"}
+
 class DispatchStore:
-    def __init__(self,path):pass
-    def claim(self,*,now):return None
+    def __init__(self,path):
+        self.path=path
+        with closing(self.connect()) as c,c:c.execute(_SCHEMA)
+    def connect(self):return sqlite3.connect(self.path,timeout=5)
+    def get(self,tenant,job):
+        with closing(self.connect()) as c:return _row(c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone())
+    def submit(self,tenant,job,*,now):
+        with closing(self.connect()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            row=c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone()
+            if row is not None:return _row(row)
+            if c.execute("SELECT COUNT(*) FROM fixture_jobs WHERE tenant=?",(tenant,)).fetchone()[0]>=_MAX_JOBS:raise DispatchBlocked("QUEUE_LIMIT")
+            c.execute("INSERT INTO fixture_jobs VALUES(?,?,?,'QUEUED',NULL,NULL,NULL)",(tenant,job,now))
+            return _row(c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone())
+    def claim(self,*,now):
+        with closing(self.connect()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            c.execute("UPDATE fixture_jobs SET state='BLOCKED',finished=? WHERE state='QUEUED' AND created<=?",(now,now-_WINDOW))
+            # At most one globally outstanding worker claim; ambiguous jobs require operator review.
+            if c.execute("SELECT 1 FROM fixture_jobs WHERE state='RUNNING' LIMIT 1").fetchone():return None
+            row=c.execute("SELECT * FROM fixture_jobs WHERE state='QUEUED' AND created<=? ORDER BY created,tenant,job_id LIMIT 1",(now,)).fetchone()
+            if row is None:return None
+            c.execute("UPDATE fixture_jobs SET state='RUNNING',claimed=? WHERE tenant=? AND job_id=?",(now,row[0],row[1]))
+            return _row(c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",row[:2]).fetchone())
+    def cancel(self,tenant,job,*,now):
+        with closing(self.connect()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            row=c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone()
+            if row is None:return None
+            if row[3]=="RUNNING":raise DispatchBlocked("RUNNING_REQUIRES_OPERATOR")
+            if row[3]=="QUEUED":c.execute("UPDATE fixture_jobs SET state='CANCELLED',finished=? WHERE tenant=? AND job_id=?",(now,tenant,job))
+            return _row(c.execute("SELECT * FROM fixture_jobs WHERE tenant=? AND job_id=?",(tenant,job)).fetchone())
+    def finish(self,job,state,result,*,now):
+        if state not in ("BLOCKED","FIXTURE_VERIFIED"):raise DispatchBlocked("INVALID_STATE")
+        raw=json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False) if result is not None else None
+        if raw is not None and len(raw.encode())>128*1024:raise DispatchBlocked("RESULT_LIMIT")
+        with closing(self.connect()) as c,c:
+            changed=c.execute("UPDATE fixture_jobs SET state=?,finished=?,result=? WHERE tenant=? AND job_id=? AND state='RUNNING' AND claimed=?",
+                              (state,now,raw,job["tenant"],job["job_id"],job["claimed_at"])).rowcount
+            if changed!=1:raise DispatchBlocked("STALE_CLAIM")
+
+def _validate_result(result):
+    # Only the existing native isolated compile fixture can be selected by the operator worker.
+    if type(result) is not dict or result.get("scope")!="self-authored isolated compile fixture" or result.get("release_authorized") is not False:return False
+    cases=result.get("cases")
+    return (type(cases) is list and len(cases)==2 and
+        all(type(c) is dict and c.get("case")==case and c.get("status")==status
+            and c.get("exit_code")==exit_code and c.get("container_removed") is True
+            and c.get("release_authorized") is False and c.get("execution_authorized") is False
+            and type(c.get("host")) is dict and len(c["host"])==9 and all(v is True for v in c["host"].values())
+            and type(c.get("worker")) is dict and len(c["worker"])==5 and all(v is True for v in c["worker"].values())
+            for c,(case,status,exit_code) in zip(cases,[("clean","FIXTURE_PASS",0),("syntax-error","FIXTURE_FAIL",1)])))
+
+def run_one(store,*,runner,clock):
+    job=store.claim(now=int(clock()))
+    if job is None:return False
+    try:
+        result=runner()
+        if not _validate_result(result):raise DispatchBlocked("INVALID_FIXTURE_RESULT")
+        store.finish(job,"FIXTURE_VERIFIED",result,now=int(clock()))
+    except Exception:
+        # No retry: a crash or failed finalization is not proof that nothing ran.
+        store.finish(job,"BLOCKED",None,now=int(clock()))
+    return True
+
 def dispatch_api(store,credentials,*,clock):
-    def app(environ,start_response):
-        return _reply(start_response,HTTPStatus.NOT_FOUND,{"error":"NOT_IMPLEMENTED"})
+    credentials=_configured_credentials(credentials)
+    if any(type(t) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}",t) for _,t in credentials):raise ValueError("INVALID_DISPATCH_IDENTITY")
+    def app(env,start):
+        def reply(status,data,headers=()):return _reply(start,HTTPStatus(status),data,headers)
+        tenant=_authenticated_tenant(env,credentials)
+        if tenant is None:return reply(401,{"error":"UNAUTHORIZED"},(("WWW-Authenticate","Bearer"),))
+        m=_ROUTE.fullmatch(env.get("PATH_INFO",""))
+        if m is None:return reply(404,{"error":"NOT_FOUND"})
+        if env.get("QUERY_STRING"):return reply(400,{"error":"INVALID_REQUEST"})
+        method=env.get("REQUEST_METHOD")
+        if method not in (("POST",) if m[2] else ("POST","GET")):return reply(405,{"error":"METHOD_NOT_ALLOWED"})
+        try:
+            if method=="GET":job=store.get(tenant,m[1])
+            else:
+                if env.get("CONTENT_TYPE","").split(";")[0].strip().lower()!="application/json":return reply(415,{"error":"JSON_REQUIRED"})
+                size=env.get("CONTENT_LENGTH","")
+                if not re.fullmatch(r"[0-9]{1,9}",size) or env.get("HTTP_TRANSFER_ENCODING"):return reply(411,{"error":"CONTENT_LENGTH_REQUIRED"})
+                if int(size)>1024:return reply(413,{"error":"REQUEST_TOO_LARGE"})
+                raw=env["wsgi.input"].read(int(size))
+                try:
+                    body=json.loads(raw.decode(),object_pairs_hook=_unique_fields)
+                    if len(raw)!=int(size) or body!=({} if m[2] else {"fixture":_FIXTURE}):raise ValueError()
+                except (ValueError,RecursionError):return reply(400,{"error":"INVALID_REQUEST"})
+                job=store.cancel(tenant,m[1],now=int(clock())) if m[2] else store.submit(tenant,m[1],now=int(clock()))
+            if job is None:return reply(404,{"error":"NOT_FOUND"})
+            return reply(202 if method=="POST" and job["state"]=="QUEUED" else 200,job)
+        except DispatchBlocked as exc:return reply(409,{"error":str(exc)})
+        except (sqlite3.Error,ValueError):return reply(503,{"error":"DISPATCH_UNAVAILABLE"})
     return app
-def run_one(store,*,runner,clock):return False
