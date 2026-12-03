@@ -116,7 +116,7 @@ def observe() -> dict:
             if _still_observed(identities) != roles.keys():
                 raise ObservationBlocked("PRE_STOP_PROCESS_IDENTITY_CHANGED")
             stop_at = time.monotonic()
-            _command([*docker, "container", "stop", "--time", "0", name])
+            _command([*docker, "container", "kill", "--signal", "SIGKILL", name])
             state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", name]))
             if state["Running"] or state["OOMKilled"] or state["ExitCode"] != 137:
                 raise ObservationBlocked("STOP_EXIT_UNVERIFIED")
@@ -132,12 +132,18 @@ def observe() -> dict:
                     "roles_observed_before_stop": list(roles), "verified_absent_after_stop": list(roles),
                     "deadline_ms": _DEADLINE_SECONDS * 1000,
                     "stop_requested_at_ms": int((stop_at - started) * 1000),
+                    "signal_requested": "SIGKILL",
                     "exit_code": state["ExitCode"], "container_removed": True}
         finally:
             _command([*docker, "container", "rm", "-f", name], allow_failure=True)
 
 
 if __name__ == "__main__":
-    result = observe()
+    try:
+        result = observe()
+    except ObservationBlocked as exc:
+        print(json.dumps({"status": "BLOCKED", "reason": str(exc), "release_authorized": False},
+                         sort_keys=True))
+        sys.exit(1)
     print(json.dumps(result, sort_keys=True))
     sys.exit(0 if result["status"] == "FIXTURE_DESCENDANTS_REMOVED" else 2)
