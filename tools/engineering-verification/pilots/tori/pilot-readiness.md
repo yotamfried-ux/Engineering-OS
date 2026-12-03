@@ -34,6 +34,10 @@ T04–T08 remain blocked. Next engineering work must target safe actual runtime 
 - Downloaded and independently hashed native artifacts and source inventory. Short-retention raw database inventory archive, durable summary and reproducible source scanner. See evidence/v1.0-continuation-34.json. No target execution, production access, deployment or credential change. 
 - **Critical path:** dedicated isolated runner registration/provisioning and private authenticated live n8n connection. Maintenance registry does not expose a new-service registration action. Do not reuse existing agent services or broad credentials; request operator provisioning of a dedicated research service, protected state, distinct HTTP/worker/observer identities, private endpoint and scoped credential. Then qualify live fixed fixture submit/poll/collect and all applicable G1–G8 before any Tori admission. T03–T08 remain BLOCKED.
 
+## Checkpoint 35 — handoff to Codex
+
+Read-only capability inspection verified missing service:register for engineering-verification-research-runner, category owner_security_admin_deploy, no active or auto-grant, OWNER_APPROVAL_REQUIRED_FOR_CATEGORY. Registry op-80cd78d20904 has seven existing services and six deployable IDs, no new-service registration operation. No request or deployment performed. Operator-approved provisioning route remains mandatory. Follow [Codex execution handoff](codex-execution-handoff.md) and [checkpoint evidence](../../evidence/v1.0-continuation-35.json). T03–T08 remain blocked; no additional target tests executed. Continue independent work where possible and execute actual pilot only after admission.
+
 ## Execution readiness — ordered gates
 
 | Gate | Current status | Required acceptance |
