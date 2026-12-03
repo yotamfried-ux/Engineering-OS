@@ -1,5 +1,5 @@
 """Run fixed self-authored fixtures with Tori's pinned JS tools; never target code."""
-import hashlib,json,os,socket,subprocess,tempfile
+import errno,hashlib,json,os,socket,subprocess,tempfile
 from pathlib import Path
 from runtime_contract import summarize
 ROOT=Path("/opt/eos-tori-runtime")
@@ -9,9 +9,20 @@ def command(args,work):
     p=subprocess.run([str(NODE),*map(str,args)],cwd=work,timeout=45,capture_output=True,env={"PATH":str(ROOT)+":/usr/bin:/bin","HOME":str(work),"CI":"true","NO_COLOR":"1","FORCE_COLOR":"0","NEXT_TELEMETRY_DISABLED":"1","XDG_CACHE_HOME":str(work/"cache")})
     if len(p.stdout)+len(p.stderr)>262144:raise RuntimeError("OUTPUT_LIMIT")
     return p
+def docker_socket_denied():
+    # InaccessiblePaths may expose an inaccessible placeholder inode.
+    # A connection that merely sees a stopped daemon is NOT isolation.
+    for path in ("/run/docker.sock","/var/run/docker.sock"):
+        with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as client:
+            client.settimeout(1)
+            try:client.connect(path)
+            except OSError as exc:
+                if exc.errno not in (errno.ENOENT,errno.EACCES,errno.EPERM,errno.ENOTSOCK):return False
+            else:return False
+    return True
 def qualify():
     status=dict(l.split(":",1) for l in Path("/proc/self/status").read_text().splitlines() if ":" in l)
-    boundary={"nonroot":os.geteuid()!=0,"no_new_privileges":status["NoNewPrivs"].strip()=="1","no_caps":int(status["CapEff"].strip(),16)==0,"loopback_only":{n for _,n in socket.if_nameindex()}=={"lo"},"tool_readonly":not os.access(ROOT,os.W_OK) and not os.access(DEPS,os.W_OK),"docker_socket_absent":not Path("/run/docker.sock").exists(),"host_token_absent":all(k not in os.environ for k in ("GITHUB_TOKEN","GH_TOKEN","SUPABASE_SECRET_KEY","VERCEL_TOKEN"))}
+    boundary={"nonroot":os.geteuid()!=0,"no_new_privileges":status["NoNewPrivs"].strip()=="1","no_caps":int(status["CapEff"].strip(),16)==0,"loopback_only":{n for _,n in socket.if_nameindex()}=={"lo"},"tool_readonly":not os.access(ROOT,os.W_OK) and not os.access(DEPS,os.W_OK),"docker_socket_denied":docker_socket_denied(),"host_token_absent":all(k not in os.environ for k in ("GITHUB_TOKEN","GH_TOKEN","SUPABASE_SECRET_KEY","VERCEL_TOKEN"))}
     if not all(boundary.values()):raise RuntimeError("BOUNDARY "+repr(boundary))
     rows=[];observations=[]
     for family in ("types","lint","unit"):
