@@ -3,6 +3,10 @@ Version 0.9 | Updated: 2026-12-03 (V0.14 partial) | PARTIAL FIXTURE CONTRACT, RU
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
+## V1.0 checkpoint 35 — Codex handoff and precise infrastructure blocker
+
+**BLOCKED / NO_GO.** [Codex execution handoff](../../tools/engineering-verification/pilots/tori/codex-execution-handoff.md) · [Capability evidence](../../tools/engineering-verification/evidence/v1.0-continuation-35.json) · [Pilot gates](../../tools/engineering-verification/pilots/tori/pilot-readiness.md). Read-only maintenance registry operation op-80cd78d20904 confirmed seven registered services and six deployable service IDs; dedicated engineering-verification-research-runner absent. Capability detection: owner_security_admin_deploy / service:register missing, no grant, no auto grant, OWNER_APPROVAL_REQUIRED_FOR_CATEGORY. Exposed maintenance contracts have no new-service registration action. No capability request, deployment or permission changes performed; operator-supported provisioning path and separate narrow authorization needed. Codex should resolve that route, qualify G1–G8, live authenticated n8n submit/poll/collect, signed target admission, full isolated Tori local runtime, independent scenario oracles and evidence, and execute actual baseline/fault/repeat pilot after gates. All 196 obligations remain NOT_TESTED; checkpoint 35 is documentation and capability inspection only, not new code or tests. No main merge, production access, or runtime AI; defer continuous improvement and commercialization.
+
 ## V1.0 continuation checkpoint 33 — Tori acquisition and candidate test traceability
 
 **Status: BLOCKED / NO_GO.** [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-33.json).
