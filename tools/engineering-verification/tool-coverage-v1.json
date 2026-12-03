@@ -13,26 +13,30 @@
     {
       "id": "build",
       "tools": "native build, TypeScript tsc, ESLint, Ruff",
-      "status": "PENDING",
-      "remaining": "pinned build/type/lint adapters and actual project fixtures"
+      "status": "PARTIAL",
+      "remaining": "JS/TS tsc, ESLint, actual framework build and broader Python lint/type rules; target fixtures",
+      "verified_scope": "CPython py_compile and Ruff F821 native controls, pinned tool wheels"
     },
     {
       "id": "unit",
       "tools": "Vitest, pytest, CPython",
       "status": "PARTIAL",
-      "remaining": "Vitest and compile fixture verified; pytest native suite and target coverage"
+      "remaining": "general project-specific test discovery and requirements coverage",
+      "verified_scope": "Vitest and native pytest 8.3.5 clean and faulty tests; CPython compile"
     },
     {
       "id": "coverage",
       "tools": "coverage.py, V8/Istanbul",
-      "status": "PENDING",
-      "remaining": "branch coverage, requirement traceability, known missed paths"
+      "status": "PARTIAL",
+      "remaining": "V8/Istanbul, per-project requirements coverage, thresholds and exclusions",
+      "verified_scope": "coverage.py 7.8.2 native branch reports distinguish all tests passing from incomplete branch coverage"
     },
     {
       "id": "mutation",
       "tools": "Stryker, mutmut",
-      "status": "PENDING",
-      "remaining": "bounded mutants, equivalent-mutant adjudication"
+      "status": "PARTIAL",
+      "remaining": "Stryker/mutmut full generated mutant sets, equivalent-mutant adjudication and mutation score",
+      "verified_scope": "one deliberately seeded arithmetic mutant killed by actual pytest"
     },
     {
       "id": "secrets",
@@ -61,8 +65,9 @@
     {
       "id": "container",
       "tools": "Trivy",
-      "status": "PENDING",
-      "remaining": "offline pinned DB, known image/config faults, license and IaC"
+      "status": "PARTIAL",
+      "remaining": "image filesystem vulnerability/advisory DB pin, IaC, license and broader configuration checks; no global clean verdict",
+      "verified_scope": "Trivy 0.58.2 pinned image/binary, native Dockerfile rule AVD-DS-0002 PASS/FAIL"
     },
     {
       "id": "api",
@@ -103,8 +108,9 @@
     {
       "id": "visual",
       "tools": "Playwright screenshots/pixel comparison",
-      "status": "PENDING",
-      "remaining": "approved baseline, masks, fonts, stable animation and thresholds"
+      "status": "PARTIAL",
+      "remaining": "independently approved persisted baseline, masks, thresholds, cross-browser, DPR and cold-repeat validation",
+      "verified_scope": "actual Chromium screenshot pixel comparison at 320x568,768x1024,1440x900; clean 0 pixels, injected change 18000"
     },
     {
       "id": "copy",
@@ -121,14 +127,16 @@
     {
       "id": "web_vitals",
       "tools": "Lighthouse or web-vitals",
-      "status": "PENDING",
-      "remaining": "controlled browser timings and budgets"
+      "status": "PARTIAL",
+      "remaining": "full CLS session-window calculation, LCP/INP and controlled Lighthouse/web-vitals budgets",
+      "verified_scope": "native Chromium PerformanceObserver isolated layout-shift control; clean 0, shifted 0.0289246681"
     },
     {
       "id": "dast",
       "tools": "OWASP ZAP",
-      "status": "PENDING",
-      "remaining": "authorized loopback only, pinned passive/active profile and known defects"
+      "status": "PARTIAL",
+      "remaining": "broader passive and bounded authorized active/API checks, independently labelled controls; no public/production targets",
+      "verified_scope": "digest-pinned ZAP 2.16.1 passive loopback X-Content-Type-Options rule 10021, expected faulty URL only"
     },
     {
       "id": "resilience",
@@ -139,14 +147,16 @@
     {
       "id": "observability",
       "tools": "OpenTelemetry/Prometheus contract checks",
-      "status": "PENDING",
-      "remaining": "synthetic telemetry, alert and redaction controls"
+      "status": "PARTIAL",
+      "remaining": "real telemetry/OTLP, labels/redaction, metrics/log correlation, delivery and recovery drills",
+      "verified_scope": "pinned Prometheus promtool 2.55.1 native clean/inverted/invalid alert-rule tests"
     },
     {
       "id": "orchestration",
       "tools": "self-hosted n8n",
       "status": "PARTIAL",
-      "remaining": "inactive historical workflows; authenticated dynamic dispatch/collector transport"
+      "remaining": "authenticated live dispatch, artifact collection, protected admitted identity, replay, cancellations and complete target execution",
+      "verified_scope": "nine historical native report adapters accepted in shared self-hosted n8n workflow, 27/27 controls"
     },
     {
       "id": "interfaces",
@@ -230,6 +240,38 @@
       "Accessibility: full applicable axe rules plus contrast on supported states, accessible names and roles, live regions, keyboard and focus, reduced motion, text zoom, target size, language; manual assistive-tech checks where automation insufficient.",
       "Rendering/performance: layout shift, loading regressions, INP/LCP budgets where measurable, console errors, broken images/fonts, network request failures, browser compatibility.",
       "Subjective/ambiguous: user testing and human review of beauty, trust, comprehension, information architecture suitability and visual intent. Keep separate from autonomous pass; no runtime LLM or integration with separate ML project."
-    ]
+    ],
+    "native_visual_fixture": {
+      "viewports": [
+        [
+          320,
+          568
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "changed_pixels_clean": 0,
+      "changed_pixels_mutant": 18000,
+      "isolated_layout_shift": {
+        "clean": 0,
+        "shift": 0.02892466810073224
+      },
+      "scope": "same-run self-authored fixture; not approved target baseline or full web-vitals"
+    }
+  },
+  "research_checkpoint": 28,
+  "n8n_unified": {
+    "workflow_id": "L3DJsQVdnPKhTwXg",
+    "execution_id": "66051",
+    "verified_report_sources": 9,
+    "controls": 27,
+    "scope": "historical pinned report intake only",
+    "dynamic_dispatch": false
   }
 }
