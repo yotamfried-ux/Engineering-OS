@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 31,
+  "scope": "Fixed self-authored compile-only native dispatch on disposable hosted CI, separate local HTTP process and operator worker; synthetic n8n lifecycle only.",
+  "red": {
+    "run_id": 47096194823,
+    "job_id": 144217686545,
+    "revision": "c3262f9a94a3898ae883c1dd752e26a925767fb2",
+    "tests": 6,
+    "failures": 5,
+    "errors": 1,
+    "reason": "placeholder did not implement lifecycle; cancellation test indexed missing state"
+  },
+  "green": {
+    "run_id": 47096328351,
+    "job_id": 144218155193,
+    "revision": "e5fc413cbebfb46d725f4267a31ae84d0d8d95ef",
+    "tests": 6
+  },
+  "final": {
+    "run_id": 47096663016,
+    "revision": "b9ff2f35be2fcf2c4c88bef5f44663a7d7319b0f",
+    "contracts_job": 144219322199,
+    "native_job": 144219491890,
+    "contracts": 6,
+    "regression": 21,
+    "conclusion": "success",
+    "native_controls": 2,
+    "receipt_rechecks": 2,
+    "replays_blocked": 2,
+    "http_queued": 202,
+    "http_terminal": 200,
+    "durable_reopen": true,
+    "duplicate_worker_blocked": true,
+    "artifact": {
+      "id": 15713328153,
+      "archive_bytes": 4337,
+      "archive_sha256": "5f70f6f2bbbc4e512e62c2508fbeddb7345a025e7305e3f3226945b17aefd036",
+      "report_bytes": 9349,
+      "report_sha256": "c7c5cb9a3ad922ce9c1c0c09edd2626fbe55ac9402d4744d7fc96ff1c9e3cd06",
+      "downloaded_and_hashed": true,
+      "mirror": "evidence/v1.0-dispatch-native-report.json"
+    }
+  },
+  "n8n": {
+    "workflow_id": "swzupJIZzUaRP7AX",
+    "version_id": "cf5854aa-f0c4-4974-8558-9922b06a7d64",
+    "red_execution": "66087",
+    "green_execution": "66088",
+    "summary": {
+      "suite": "dispatch-client-lifecycle-contract-v1",
+      "passed": 18,
+      "failed": 0,
+      "rows": [
+        {
+          "id": "queued",
+          "expected": "POLL",
+          "actual": "POLL",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "running",
+          "expected": "POLL",
+          "actual": "POLL",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "terminal",
+          "expected": "FIXTURE_REVIEW",
+          "actual": "FIXTURE_REVIEW",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "failed",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "cancelled",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "wrong_job",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "wrong_tenant",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "stale",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "backwards",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "release",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "missing_result",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "timeout",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "unknown",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "bad_control",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "missing_response",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "bad_scope",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "changed_creation",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        },
+        {
+          "id": "terminal_reversal",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "release_authorized": false,
+          "decision": "NO_GO"
+        }
+      ],
+      "transport": "SYNTHETIC_ONLY",
+      "release_authorized": false,
+      "decision": "NO_GO"
+    },
+    "active": false,
+    "workflow_count": 14,
+    "active_count": 0,
+    "snapshot": "evidence/v1.0-dispatch-lifecycle-n8n-snapshot.json"
+  },
+  "limitations": [
+    "HTTP process loopback-only, no Docker invocation from request. Operator worker fixed compile control only; no externally selectable command, project or tool. No dynamic signed project plan admission.",
+    "Fresh receipts generated under per-run test-only observer key; separate recheck ledger verifies receipt cryptography, not independently provisioned production custody. New binding derives run ID from tenant/job/claim; no general adapter or target authority.",
+    "No live n8n HTTP connection to runner; synthetic client lifecycle only. Requires approved dedicated protected private endpoint, credentials, host service isolation, independent signer and storage, and further G1–G8 qualification.",
+    "Single-host SQLite with 100 retained jobs/tenant and one outstanding global claim. Queue expiry, queued cancellation and terminal idempotency checked; running cancellation, ambiguous worker recovery and retention not implemented. Separate process is not proof of separate OS privilege or trust domain. No production or main merge."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
