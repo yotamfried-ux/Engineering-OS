@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "5ee0057bfe4945499ca3387689b6aaccf3783cfa",
+  "latest_verified_implementation_revision": "ecc323994122af1015eb1f83b100e2de8711dfe0",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -70,7 +70,8 @@
     "M09-SEVENTEEN-ADAPTER-N8N-01": "evidence/v1.0-continuation-30.json",
     "M09-NATIVE-FIXED-DISPATCH-01": "evidence/v1.0-continuation-31.json",
     "TORI-PILOT-PREFLIGHT-01": "evidence/v1.0-continuation-32.json",
-    "TORI-PILOT-ACQUISITION-TRACE-01": "evidence/v1.0-continuation-33.json"
+    "TORI-PILOT-ACQUISITION-TRACE-01": "evidence/v1.0-continuation-33.json",
+    "TORI-PILOT-RUNTIME-DB-01": "evidence/v1.0-continuation-34.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -131,11 +132,16 @@
     "pilots/tori/source-inventory.json": "743d758f1113b66137bdf4943872809675468d578fcf3b7e0da91751cd816c56",
     "pilots/tori/source-proof.json": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
     "pilots/tori/n8n-preflight-snapshot.json": "041c6b06aaecdcb5d6044964375c7ab504b09ca7419d9f78afbfd1e9d0cccde4",
-    "pilots/tori/pilot-readiness.md": "d647acc18a6b00a2500c36fd70a8d6251607ab437caceb3eb48b2f3e41e4ad71",
+    "pilots/tori/pilot-readiness.md": "fb2c48c889dabf8ff2b5a5dfbf10904ef9adf1e4ad8efe02177704a18b6cad67",
     "evidence/v1.0-continuation-33.json": "36db534452f646eb36aeb590fcc330ce5aca271d15f0e5d7b05466767226b870",
     "pilots/tori/dependency-policy-proof.json": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
     "pilots/tori/dependency-acquisition-proof.json": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
-    "pilots/tori/traceability-summary.json": "4c84050989b7440710c78ef820afa7230bae5cb6c8c2699a74dce14f73bdc28c"
+    "pilots/tori/traceability-summary.json": "4c84050989b7440710c78ef820afa7230bae5cb6c8c2699a74dce14f73bdc28c",
+    "evidence/v1.0-continuation-34.json": "8251a8272a60038e2f5f9cf1bafa5bbf31d2b1061bf2cf266e3f004c0142bb07",
+    "pilots/tori/database-runtime-proof.json": "82f7553e08999989f0340f4e84cc05591d3aff517414dccd122e76505904b23b",
+    "pilots/tori/js-runtime-proof.json": "a2fe8c80e604bcbbfb802baf6f4b51ee5260ffd9e2d56d97199d51f1ed4a4cdb",
+    "pilots/tori/next-build-proof.json": "ec44a0e773c07339df66f5ef184fe26e30ded730450432fce233a1569b21397f",
+    "pilots/tori/database-inventory-summary.json": "3f264340a807594f0811f4c43463d9d7d815be47328d953cc8f1c4c7415532e9"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -192,7 +198,8 @@
     "M09-SEVENTEEN-ADAPTER-N8N-01": "Inactive self-hosted n8n historical intake of 17 pinned sources through one immutable bundle; 51/51 original, byte mutation and semantic negative controls. Three scanner sources are historical log summaries, original raw archives unverified.",
     "M09-NATIVE-FIXED-DISPATCH-01": "6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport.",
     "TORI-PILOT-PREFLIGHT-01": "Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization.",
-    "TORI-PILOT-ACQUISITION-TRACE-01": "Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim."
+    "TORI-PILOT-ACQUISITION-TRACE-01": "Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
+    "TORI-PILOT-RUNTIME-DB-01": "Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution."
   },
   "milestones": [
     {
@@ -240,15 +247,17 @@
         "M01-NPM-01",
         "M01-COMPONENT-PLAN-01",
         "TORI-PILOT-PREFLIGHT-01",
-        "TORI-PILOT-ACQUISITION-TRACE-01"
+        "TORI-PILOT-ACQUISITION-TRACE-01",
+        "TORI-PILOT-RUNTIME-DB-01"
       ],
-      "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count. Verified Git metadata connects to component-scoped planning. The pinned historical Tori calibration produced a deterministic six-check NO_GO draft, with every check NOT_TESTED. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
+      "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count. Verified Git metadata connects to component-scoped planning. The pinned historical Tori calibration produced a deterministic six-check NO_GO draft, with every check NOT_TESTED. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-03.json",
         "evidence/v1.0-continuation-04.json",
         "evidence/v1.0-continuation-32.json",
-        "evidence/v1.0-continuation-33.json"
+        "evidence/v1.0-continuation-33.json",
+        "evidence/v1.0-continuation-34.json"
       ],
       "remaining": "Deploy a protected and authenticated operator mirror mapping. Complete workspace links, transitive dependency and ecosystem coverage, build identity, and labelled discovery benchmark.",
       "blocker_owner": "Engineering and scope authority"
@@ -324,9 +333,10 @@
         "M03-M09-INTERRUPTED-CANCELLATION-01",
         "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
         "M06-M07-AXE-DB-JOURNEY-01",
-        "M09-NATIVE-FIXED-DISPATCH-01"
+        "M09-NATIVE-FIXED-DISPATCH-01",
+        "TORI-PILOT-RUNTIME-DB-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown. Checkpoint 21 refused altered container and process identities without stopping the workload. Two separate memory containers independently recorded one Docker OOM each, correcting intermittent event attribution when both stages shared one container. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 31: 6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown. Checkpoint 21 refused altered container and process identities without stopping the workload. Two separate memory containers independently recorded one Docker OOM each, correcting intermittent event attribution when both stages shared one container. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 31: 6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -339,7 +349,8 @@
         "evidence/v1.0-continuation-21.json",
         "evidence/v1.0-continuation-23.json",
         "evidence/v1.0-continuation-24.json",
-        "evidence/v1.0-continuation-31.json"
+        "evidence/v1.0-continuation-31.json",
+        "evidence/v1.0-continuation-34.json"
       ],
       "remaining": "Hosted browser fixture path demonstrated; original Docker profile remains incompatible. Independently qualify G1–G8 per execution profile, cold repeatability, external resource and process teardown, egress, immutable browser toolchain and admitted target runner before real target execution. Managed Cloud rootless remains unqualified.",
       "blocker_owner": "Runner owner and independent reviewer"
@@ -417,14 +428,16 @@
         "M05-SYFT-FIXTURE-01",
         "M05-PYTHON-QUALITY-01",
         "M05-TRIVY-CONFIG-01",
-        "TORI-PILOT-ACQUISITION-TRACE-01"
+        "TORI-PILOT-ACQUISITION-TRACE-01",
+        "TORI-PILOT-RUNTIME-DB-01"
       ],
-      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
+      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-27.json",
         "evidence/v1.0-continuation-28.json",
-        "evidence/v1.0-continuation-33.json"
+        "evidence/v1.0-continuation-33.json",
+        "evidence/v1.0-continuation-34.json"
       ],
       "remaining": "JS/TS native build/type/lint, broader Python lint, full generated mutation/coverage and requirements, SBOM/license/image vulnerability and IaC rules, pinned advisory databases and representative target tests.",
       "blocker_owner": "Engineering"
@@ -452,9 +465,10 @@
         "M06-HTTP-DATA-FIXTURE-01",
         "M06-OPENAPI-CONFORMANCE-01",
         "M06-SIGNED-WEBHOOK-01",
-        "M06-M07-AXE-DB-JOURNEY-01"
+        "M06-M07-AXE-DB-JOURNEY-01",
+        "TORI-PILOT-RUNTIME-DB-01"
       ],
-      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes. Native SCRAM Unix-socket sessions directly verified login identity and RLS row separation. A separate catalog and row observer, along with a hash-verified CI archive matching the local report, confirmed the planned scope. In checkpoint 16, 18 loopback HTTP requests exercised scoped reads, writes, bad credentials and payloads against the same PostgreSQL policies. Separate database observations confirmed denied requests caused no changes and the successful write changed exactly one row. Sanitized Cloud and CI report bytes matched. In checkpoint 17, all 21 live fixture responses conformed to OpenAPI 3.1; nine request controls and five altered response controls were correctly rejected by OpenAPI Core 0.23.1. Independent database state and the sanitized reports matched across hosts. In checkpoint 18, 13 sequential and two concurrent webhook HTTP deliveries exercised HMAC authentication, event replay and atomic credit posting. PostgreSQL independently confirmed both writers waited, only one race credit was applied, and a credit constraint failure left no event claim. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance.",
+      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes. Native SCRAM Unix-socket sessions directly verified login identity and RLS row separation. A separate catalog and row observer, along with a hash-verified CI archive matching the local report, confirmed the planned scope. In checkpoint 16, 18 loopback HTTP requests exercised scoped reads, writes, bad credentials and payloads against the same PostgreSQL policies. Separate database observations confirmed denied requests caused no changes and the successful write changed exactly one row. Sanitized Cloud and CI report bytes matched. In checkpoint 17, all 21 live fixture responses conformed to OpenAPI 3.1; nine request controls and five altered response controls were correctly rejected by OpenAPI Core 0.23.1. Independent database state and the sanitized reports matched across hosts. In checkpoint 18, 13 sequential and two concurrent webhook HTTP deliveries exercised HMAC authentication, event replay and atomic credit posting. PostgreSQL independently confirmed both writers waited, only one race credit was applied, and a credit constraint failure left no event claim. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
         "evidence/v1.0-continuation-13.json",
         "evidence/v1.0-continuation-14.json",
@@ -462,7 +476,8 @@
         "evidence/v1.0-continuation-16.json",
         "evidence/v1.0-continuation-17.json",
         "evidence/v1.0-continuation-18.json",
-        "evidence/v1.0-continuation-24.json"
+        "evidence/v1.0-continuation-24.json",
+        "evidence/v1.0-continuation-34.json"
       ],
       "remaining": "Qualify provider-backed HTTP sessions and reusable OpenAPI adapters on authorized projects, broaden migration/concurrency coverage, and test Supabase and payment-provider behavior with authorized test-only integrations.",
       "blocker_owner": "Engineering and project owner"
@@ -620,13 +635,15 @@
         "M10-BENCHMARK",
         "M10-VALUE",
         "TORI-PILOT-PREFLIGHT-01",
-        "TORI-PILOT-ACQUISITION-TRACE-01"
+        "TORI-PILOT-ACQUISITION-TRACE-01",
+        "TORI-PILOT-RUNTIME-DB-01"
       ],
-      "actual_result": "Study preregistration draft only. No study run, measurements or acceptance verdict. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim.",
+      "actual_result": "Study preregistration draft only. No study run, measurements or acceptance verdict. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
         "../../docs/specifications/engineering-verification-study-protocol.md",
         "evidence/v1.0-continuation-32.json",
-        "evidence/v1.0-continuation-33.json"
+        "evidence/v1.0-continuation-33.json",
+        "evidence/v1.0-continuation-34.json"
       ],
       "remaining": "Approved project snapshots, protected labels, independent reviewer/custodian, calibrated telemetry and frozen runnable candidate.",
       "blocker_owner": "Study owner and independent reviewer"
@@ -1100,6 +1117,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Only Tori pilot readiness: qualify dedicated isolated research runner and protected n8n live transport, signed exact target scope, native Next.js/TypeScript/Vitest and local Supabase/Playwright execution under G1–G8, independent scenario oracles (prioritize 18 P0 without lexical references), cleanup, evidence custody and T01–T08 signoff. Dependency acquisition verified but no target execution. Continuous research/improvement deferred. Maintain NO_GO.",
+  "next_action": "Tori pilot only: provision/register dedicated research runner with owner/operator authorization and private scoped n8n endpoint; qualify live fixed dispatch and all G1–G8, independent signed admission and evidence, reviewed synthetic seed and migration/role/extension prerequisites, full local Supabase Auth/REST/mail, actual target adapters and scenario oracles. JS/Next and PostgreSQL/pgTAP fixed fixtures verified; no target tests. Maintain NO_GO.",
   "source_catalog": "source-catalog.json"
 }
