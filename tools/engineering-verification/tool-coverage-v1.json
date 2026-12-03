@@ -155,8 +155,8 @@
       "id": "orchestration",
       "tools": "self-hosted n8n",
       "status": "PARTIAL",
-      "remaining": "Authenticated live dispatch, artifact collection, protected admitted identity, replay, cancellations and complete target execution. No registered protected verification runner service or approved dedicated credentials. Three scanner raw archives need independent qualification.",
-      "verified_scope": "17 historical native reports/checkpoint records accepted in shared self-hosted n8n workflow, 51/51 controls"
+      "remaining": "Dedicated private service deployment/registration, scoped auth, independent signer, live n8n submit/poll/collect, signed plan and broader tool dispatch, running cancellation/recovery/retention, raw scanner provenance, complete target execution.",
+      "verified_scope": "17 historical native reports/checkpoint records accepted in shared self-hosted n8n workflow, 51/51 controls; fresh fixed compile fixture HTTP queue and separate isolated worker verified on hosted CI; n8n client lifecycle 18/18 synthetic controls."
     },
     {
       "id": "interfaces",
@@ -265,7 +265,7 @@
       "scope": "same-run self-authored fixture; not approved target baseline or full web-vitals"
     }
   },
-  "research_checkpoint": 30,
+  "research_checkpoint": 31,
   "n8n_unified": {
     "workflow_id": "L3DJsQVdnPKhTwXg",
     "execution_id": "66076",
@@ -277,6 +277,16 @@
     "pending_scanner_sources": [],
     "scanner_raw_archive_qualification": "OPEN: three historical scanner summaries, original archives not independently verified",
     "transport": "single immutable GitHub raw content bundle, per-report native SHA256 validation",
-    "bundle": "evidence/v1.0-historical-seventeen-source-bundle.json"
+    "bundle": "evidence/v1.0-historical-seventeen-source-bundle.json",
+    "live_dispatch_candidate": {
+      "service": "dispatch_service.py",
+      "native_ci_run": 47096663016,
+      "native_controls": 2,
+      "http_loopback_verified": true,
+      "client_workflow": "swzupJIZzUaRP7AX",
+      "client_execution": "66088",
+      "synthetic_controls": 18,
+      "live_transport_verified": false
+    }
   }
 }
