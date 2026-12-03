@@ -13,6 +13,10 @@ on:
       - 'tools/engineering-verification/pilots/tori/test_runner_provisioning.py'
       - 'tools/engineering-verification/pilots/tori/draft-critical-oracles.json'
       - 'tools/engineering-verification/pilots/tori/test_draft_critical_oracles.py'
+      - 'tools/engineering-verification/pilots/tori/sql_review.py'
+      - 'tools/engineering-verification/pilots/tori/test_sql_review.py'
+      - 'tools/engineering-verification/pilots/tori/sql-review-requirements.txt'
+      - 'tools/engineering-verification/pilots/tori/sql-review-proof.json'
 permissions:
   contents: read
 jobs:
@@ -41,11 +45,22 @@ jobs:
           set -euo pipefail
           python3 -B seed_preflight.py "$RUNNER_TEMP/eos-tori-db-objects" > "$RUNNER_TEMP/tori-seed-preflight.json"
           cmp seed-preflight-proof.json "$RUNNER_TEMP/tori-seed-preflight.json"
+      - name: Review top-level AST with pinned PostgreSQL 17 parser
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/eos-sql-parser"
+          parser_python="$RUNNER_TEMP/eos-sql-parser/bin/python"
+          "$parser_python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r sql-review-requirements.txt
+          "$parser_python" -B -m unittest -v test_sql_review
+          "$parser_python" -B sql_review.py "$RUNNER_TEMP/eos-tori-db-objects" > "$RUNNER_TEMP/tori-sql-review.json"
+          cmp sql-review-proof.json "$RUNNER_TEMP/tori-sql-review.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: eos-tori-database-inventory
           path: |
             ${{ runner.temp }}/tori-database-inventory.json
             ${{ runner.temp }}/tori-seed-preflight.json
+            ${{ runner.temp }}/tori-sql-review.json
           retention-days: 1
           if-no-files-found: error
