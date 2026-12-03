@@ -1,0 +1,256 @@
+{
+  "schema": "eos-n8n-research-snapshot-v1",
+  "workflow_id": "0SBo8r11oWnexPq9",
+  "version_id": "38d7afbf-d5df-4c24-aace-1fdac824063c",
+  "name": "[DRAFT] EOS Engineering Verification — Playwright verified browser intake",
+  "active": false,
+  "settings": {
+    "callerPolicy": "none",
+    "executionTimeout": 60,
+    "saveManualExecutions": true
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Pinned browser run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/47078310211",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Pinned browser artifacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/actions/runs/47078310211/artifacts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Pinned browser report mirror",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/yotamfried-ux/Engineering-OS/contents/tools/engineering-verification/evidence/v1.0-playwright-hosted-report.json?ref=52f23de988f8992afbb7cf2751cb960e6c8327df",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-readonly-qualification"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate metadata and prepare byte controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$('Pinned browser run').first().json,a=$('Pinned browser artifacts').first().json,s=$input.first().json;\nconst rev='716133e466ba42cb87c538a3458a6635cacaa22d',run=r.body;\nif(r.statusCode!==200||run?.id!==47078310211||run.head_sha!==rev||run.head_branch!=='research/engineering-verification-engine'||run.event!=='push'||run.status!=='completed'||run.conclusion!=='success'||run.repository?.full_name!=='yotamfried-ux/Engineering-OS'||run.head_repository?.full_name!=='yotamfried-ux/Engineering-OS')throw Error('RUN_METADATA_MISMATCH');\nconst expected={15704647827:['eos-browser-hosted-report',663,'fc5fa4bd728645202bff402ff4cb7c69fd37459fb57a39f445518289ae244f43'],15704892025:['eos-browser-hosted',626,'3d12490cdcc4ac269b5ef551bed407a5f43459783031cf16d96868987a0f8a90']};\nconst artifacts=a.body?.artifacts;if(a.statusCode!==200||!Array.isArray(artifacts)||artifacts.length!==2||a.body.total_count!==2||new Set(artifacts.map(x=>x.id)).size!==2)throw Error('ARTIFACT_METADATA_MISMATCH');\nfor(const x of artifacts){const e=expected[x.id];if(!e||x.name!==e[0]||x.size_in_bytes!==e[1]||x.digest!=='sha256:'+e[2]||x.expired!==false||x.workflow_run?.id!==47078310211||x.workflow_run?.head_sha!==rev)throw Error('ARTIFACT_METADATA_MISMATCH');}\nconst b=s.body;if(s.statusCode!==200||b?.sha!=='36ad2c2f19f747a242c99f99594153509aa5281f'||b.size!==1504||b.encoding!=='base64'||typeof b.content!=='string'||b.content.length>3000)throw Error('REPORT_SOURCE_MISMATCH');\nconst encoded=b.content.replace(/\\s/g,''),bytes=Buffer.from(encoded,'base64');if(bytes.length!==1504||bytes.toString('base64')!==encoded)throw Error('REPORT_ENCODING_MISMATCH');\nconst raw=bytes.toString('utf8');const controls=[['original',raw],['changed_bytes',raw.replace('FIXTURE_VERIFIED','FORGED_SUCCESS')],['truncated',raw.slice(0,-15)],['invalid_json','{']];\nreturn controls.map(([case_id,raw])=>({json:{case_id,raw},binary:{data:{data:Buffer.from(raw,'utf8').toString('base64'),mimeType:'application/json'}}}));"
+      }
+    },
+    {
+      "name": "Hash browser report bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "report_sha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Evaluate browser evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const pin='4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f';\nconst boundary=['docker_socket_inaccessible','fixture_read_only','host_environment_absent','host_secret_inaccessible','loopback_only','no_effective_caps','no_new_privileges','nonroot','root_read_only'];\nconst sandbox=['Network namespaces','PID namespaces','Seccomp-BPF sandbox','adequate'];\nconst scenarios={clean:['PASS',0,[['submit','PASS'],['persisted','PASS']]],broken_submit:['FAIL',1,[['submit','FAIL'],['persisted','FAIL']]],silent_data_loss:['FAIL',1,[['submit','PASS'],['persisted','FAIL']]],missing:['BLOCKED',0,[['submit','PASS']]],skipped:['BLOCKED',0,[['submit','PASS'],['persisted','SKIPPED']]]};\nconst exact=(o,k)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.prototype.hasOwnProperty.call(o,x));\nfunction validate(x){\n if(!exact(x,['boundary','browser_sha256','chromium','playwright','release_authorized','results','sandbox','scope','status','target_status']))return 'SCHEMA';\n if(x.release_authorized!==false||x.target_status!=='NOT_TESTED'||x.scope!=='self-authored fixture only'||x.status!=='FIXTURE_VERIFIED')return 'SCOPE';\n if(x.browser_sha256!=='4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998'||x.chromium!=='158.0.8127.88'||x.playwright!=='1.57.0')return 'TOOL_IDENTITY';\n if(!exact(x.boundary,boundary)||!boundary.every(k=>x.boundary[k]===true))return 'BOUNDARY';\n if(!exact(x.sandbox,sandbox)||!sandbox.every(k=>x.sandbox[k]===true))return 'SANDBOX';\n if(!Array.isArray(x.results)||x.results.length!==5||new Set(x.results.map(z=>z?.mode)).size!==5)return 'SCENARIO_SET';\n for(const z of x.results){if(!exact(z,['cases','logical_exit','mode','release_authorized','status'])||!Object.prototype.hasOwnProperty.call(scenarios,z.mode))return 'SCENARIO_SCHEMA';const e=scenarios[z.mode];if(z.release_authorized!==false||z.status!==e[0]||z.logical_exit!==e[1]||!Array.isArray(z.cases)||z.cases.length!==e[2].length)return 'SCENARIO_CONTRACT';for(let i=0;i<e[2].length;i++){const c=z.cases[i];if(!exact(c,['id','status'])||c.id!==e[2][i][0]||c.status!==e[2][i][1])return 'ASSERTION_CONTRACT';}}\n return 'VERIFIED';\n}\nreturn $input.all().map(i=>{const r=i.json;const block=reason=>({json:{case_id:r.case_id,state:'BLOCKED',reason,decision:'NO_GO',release_authorized:false,semantic_controls:[]}});\nif(r.report_sha256!==pin||typeof r.raw!=='string'||Buffer.byteLength(r.raw,'utf8')!==1504)return block('DIGEST_OR_LENGTH');\nlet x;try{x=JSON.parse(r.raw)}catch{return block('JSON');}\nconst reason=validate(x);if(reason!=='VERIFIED')return block(reason);\nif(r.case_id!=='original')return block('UNEXPECTED_CASE');\nconst mutations=[['sandbox_disabled',o=>o.sandbox['Seccomp-BPF sandbox']=false,'SANDBOX'],['boundary_network',o=>o.boundary.loopback_only=false,'BOUNDARY'],['missing_scenario',o=>o.results.pop(),'SCENARIO_SET'],['duplicate_scenario',o=>o.results[4]=o.results[0],'SCENARIO_SET'],['false_backend_green',o=>o.results[2].cases[1].status='PASS','ASSERTION_CONTRACT'],['wrong_exit',o=>o.results[1].logical_exit=0,'SCENARIO_CONTRACT'],['missing_clean_assertion',o=>o.results[0].cases.pop(),'SCENARIO_CONTRACT'],['release_override',o=>o.release_authorized=true,'SCOPE']];\nconst semantic_controls=mutations.map(([case_id,change,expected])=>{const copy=JSON.parse(r.raw);change(copy);const actual=validate(copy);return {case_id,state:actual===expected?'BLOCKED':'ERROR',reason:actual,expected};});\nreturn {json:{case_id:r.case_id,state:'FIXTURE_BROWSER_MATCH',reason:'VERIFIED',decision:'NO_GO',release_authorized:false,target_status:'NOT_TESTED',native_controls:5,report_sha256:r.report_sha256,report_bytes_verified:true,archive_bytes_verified_in_n8n:false,run_id:47078310211,revision:'716133e466ba42cb87c538a3458a6635cacaa22d',artifact_id:15704647827,browser_version:x.chromium,playwright_version:x.playwright,browser_sandbox_verified:true,boundary_checks:9,sandbox_checks:4,semantic_controls}};});"
+      }
+    },
+    {
+      "name": "Assert browser intake contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(i=>i.json),expected=['original','changed_bytes','truncated','invalid_json'];if(rows.length!==4||new Set(rows.map(x=>x.case_id)).size!==4||expected.some(x=>!rows.some(r=>r.case_id===x)))throw Error('CASE_SET');const original=rows.find(x=>x.case_id==='original');if(rows.some(x=>x.decision!=='NO_GO'||x.release_authorized!==false||x.state!==(x.case_id==='original'?'FIXTURE_BROWSER_MATCH':'BLOCKED')))throw Error('CASE_CONTRACT_MISMATCH');if(original.semantic_controls.length!==8||original.semantic_controls.some(x=>x.state!=='BLOCKED')||original.native_controls!==5||original.target_status!=='NOT_TESTED')throw Error('SEMANTIC_CONTRACT_MISMATCH');return [{json:{suite:'playwright-hosted-evidence-v1',passed:12,failed:0,native_controls:5,actual_report:1,byte_negative_controls:3,semantic_negative_controls:8,decision:'NO_GO',release_authorized:false,rows}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Pinned browser run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned browser run": {
+      "main": [
+        [
+          {
+            "node": "Pinned browser artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned browser artifacts": {
+      "main": [
+        [
+          {
+            "node": "Pinned browser report mirror",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinned browser report mirror": {
+      "main": [
+        [
+          {
+            "node": "Validate metadata and prepare byte controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate metadata and prepare byte controls": {
+      "main": [
+        [
+          {
+            "node": "Hash browser report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash browser report bytes": {
+      "main": [
+        [
+          {
+            "node": "Evaluate browser evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate browser evidence": {
+      "main": [
+        [
+          {
+            "node": "Assert browser intake contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
