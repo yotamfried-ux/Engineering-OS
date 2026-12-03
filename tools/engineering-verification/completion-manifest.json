@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "020815a23fd4667c5cf243a818b30d92abd9d832",
+  "latest_verified_implementation_revision": "92b84a1b49dd037ec547a36e6fe3070cc9eddc0b",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -43,7 +43,8 @@
     "M03-CGROUP-RESOURCE-01": "evidence/v1.0-continuation-11.json",
     "M03-DESCENDANT-DEADLINE-01": "evidence/v1.0-continuation-12.json",
     "M06-POSTGRES-RLS-01": "evidence/v1.0-continuation-13.json",
-    "M06-POSTGRES-LIFECYCLE-01": "evidence/v1.0-continuation-14.json"
+    "M06-POSTGRES-LIFECYCLE-01": "evidence/v1.0-continuation-14.json",
+    "M06-POSTGRES-SCRAM-SCOPE-01": "evidence/v1.0-continuation-15.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -60,7 +61,8 @@
     "evidence/v1.0-continuation-11.json": "e6e9fe4c17e2416d104ec21c4b17cdc9e6ccd6eb3363e0ead0a87b864efa5f0a",
     "evidence/v1.0-continuation-12.json": "f5a213b5d3d4dce7defc7288ae044347d1b3158acb3a0af4b0d883a8aeff964a",
     "evidence/v1.0-continuation-13.json": "6afb744acd12de4220e7f2d43cc52cd9cb5cb04fb7d564c84c9948c5a9d08492",
-    "evidence/v1.0-continuation-14.json": "e0370bdb2f2dfae59087155c8cebc88354f2cb688b9d63c7bf4a31fe274e5092"
+    "evidence/v1.0-continuation-14.json": "e0370bdb2f2dfae59087155c8cebc88354f2cb688b9d63c7bf4a31fe274e5092",
+    "evidence/v1.0-continuation-15.json": "ddbfbf4e39495c53fc1dc6f437244f862c61568f371ea526de8a3bc2e5e51e01"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -90,7 +92,8 @@
     "M03-CGROUP-RESOURCE-01": "Verify active Docker cgroup v2 limits, a bounded CPU/PID pressure sample, memory charging, observer exit and cleanup. Refuse pressure when any requested limit is absent.",
     "M03-DESCENDANT-DEADLINE-01": "Independently identify all four known host processes before the Docker fixture deadline and verify exact identities disappear after explicit forced termination and container removal.",
     "M06-POSTGRES-RLS-01": "Use native PostgreSQL and psql to check scoped RLS, mutations, data constraints, rollback and final database rows from a separate connection.",
-    "M06-POSTGRES-LIFECYCLE-01": "Apply and roll back an additive PostgreSQL migration, verify old/new writes, witness genuinely blocked competing writes in two sessions and independently inspect the authoritative committed rows."
+    "M06-POSTGRES-LIFECYCLE-01": "Apply and roll back an additive PostgreSQL migration, verify old/new writes, witness genuinely blocked competing writes in two sessions and independently inspect the authoritative committed rows.",
+    "M06-POSTGRES-SCRAM-SCOPE-01": "Use real local PostgreSQL SCRAM sessions for two scoped synthetic roles, reject wrong, crossed and absent credentials and cross-role switch, and check exact row and authorization catalog observations."
   },
   "milestones": [
     {
@@ -110,7 +113,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -298,14 +301,16 @@
       "test_ids": [
         "M06-ACCEPTANCE",
         "M06-POSTGRES-RLS-01",
-        "M06-POSTGRES-LIFECYCLE-01"
+        "M06-POSTGRES-LIFECYCLE-01",
+        "M06-POSTGRES-SCRAM-SCOPE-01"
       ],
-      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes.",
+      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes. Native SCRAM Unix-socket sessions directly verified login identity and RLS row separation. A separate catalog and row observer, along with a hash-verified CI archive matching the local report, confirmed the planned scope.",
       "evidence": [
         "evidence/v1.0-continuation-13.json",
-        "evidence/v1.0-continuation-14.json"
+        "evidence/v1.0-continuation-14.json",
+        "evidence/v1.0-continuation-15.json"
       ],
-      "remaining": "Qualify authenticated application/session semantics, broader migration and concurrency cases, Supabase and OpenAPI integration, idempotency and required external behavior on authorized projects.",
+      "remaining": "Qualify application HTTP session and authorization semantics over the real database, broader migrations/concurrency, Supabase and OpenAPI integration, idempotency and external behavior on authorized projects.",
       "blocker_owner": "Engineering and project owner"
     },
     {
@@ -895,6 +900,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Add authenticated application/API fixture validation over actual PostgreSQL or independently verify more runner boundaries. The live self-hosted n8n endpoint and browser runner remain authorization-dependent.",
+  "next_action": "Exercise a bounded authenticated HTTP application fixture against native PostgreSQL and record independent backend effects. Continue browser and live n8n work when approved runtime and connectivity exist.",
   "source_catalog": "source-catalog.json"
 }

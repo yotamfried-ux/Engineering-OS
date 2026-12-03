@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "92b84a1b49dd037ec547a36e6fe3070cc9eddc0b",
+  "scope": {
+    "environment": "Disposable digest-pinned PostgreSQL 17.12 container, Unix socket only, network none, no published ports, temporary data directory.",
+    "method": "A fixed fixture creates two temporary login roles and reloads an exact pg_hba policy. Native psql sessions observe successful password authentication and RLS row visibility. Controlled inputs test absent, wrong and crossed credentials and denial of switching to the other role. A separate administrative connection checks pg_hba_file_rules, SCRAM verifier format booleans, role flags and exact rows.",
+    "secrets": "Cryptographically generated fixture passwords were ephemeral. The report contains status values and no password or stored verifier bytes.",
+    "limitations": "One native PostgreSQL socket authentication fixture. No project, external service, Supabase or application HTTP session was used."
+  },
+  "local": {
+    "python_cases": 205,
+    "javascript_cases": 13,
+    "total_checks": 218,
+    "login_positive": 2,
+    "login_and_role_denial": 4,
+    "tested_sha256": {
+      "db-integration/login_controls.py": "38ceb99fd3e7d4632f98cb43e82624095422424751fef683cceeaf6a194d8c3e",
+      "db-integration/lifecycle_controls.py": "0f0fa9b90ae935baac81d5e801121fe40295955e1e6e878a726e137594227368",
+      "db-integration/run_postgres_fixture.sh": "6c21f13b36d327ba0df091d96cc11b4396579400056e443eb88af2786c33a9d3"
+    }
+  },
+  "ci": {
+    "run_id": 47067332242,
+    "job_id": 144117584607,
+    "conclusion": "success",
+    "artifact_id": 15699389456,
+    "normalizer_contracts": 4,
+    "baseline_native_controls": 12,
+    "ci_backend": "systemd/2",
+    "ci_login_report": {
+      "catalog": {
+        "roles": [
+          [
+            "fixture_login_a",
+            true,
+            false,
+            false,
+            true
+          ],
+          [
+            "fixture_login_b",
+            true,
+            false,
+            false,
+            true
+          ]
+        ],
+        "row_security_forced": true,
+        "rows": [
+          [
+            "fixture_login_a",
+            1
+          ],
+          [
+            "fixture_login_b",
+            2
+          ]
+        ],
+        "rules": [
+          [
+            "local",
+            [
+              "all"
+            ],
+            [
+              "postgres"
+            ],
+            "peer",
+            null
+          ],
+          [
+            "local",
+            [
+              "postgres"
+            ],
+            [
+              "fixture_login_a",
+              "fixture_login_b"
+            ],
+            "scram-sha-256",
+            null
+          ],
+          [
+            "local",
+            [
+              "all"
+            ],
+            [
+              "all"
+            ],
+            "reject",
+            null
+          ]
+        ]
+      },
+      "cross_role_switch_denied": true,
+      "crossed_password_denied": true,
+      "missing_password_denied": true,
+      "release_authorized": false,
+      "status": "FIXTURE_SCRAM_SCOPE_OBSERVED",
+      "subjects": {
+        "fixture_login_a": {
+          "current_user": "fixture_login_a",
+          "session_user": "fixture_login_a",
+          "visible_rows": [
+            1
+          ]
+        },
+        "fixture_login_b": {
+          "current_user": "fixture_login_b",
+          "session_user": "fixture_login_b",
+          "visible_rows": [
+            2
+          ]
+        }
+      },
+      "wrong_password_denied": true
+    },
+    "local_backend": "none/2",
+    "member_sha256": {
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "28070277b0df8f4dc8bd73139078a831980c59b324fe7191c8b9d97c76e9ec8a",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "login.json": "2eb8f5c64f68a6f3fa4a3cba468833f17db9206c68355872d546e13a377cd624",
+      "revision.txt": "c2ae8e374e4e4a50694b88c563bcfffd3264b441d98960e5188c6082b809722b",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "same_as_local_report": true,
+    "zip_sha256": "54324e8edae298d40f2824ea82658e08c6aadfd70b4964ea06c63e4461474f8e",
+    "zip_size": 2581
+  },
+  "release_authorized": false
+}

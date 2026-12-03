@@ -89,8 +89,8 @@
       "version": "17.12",
       "license": "PostgreSQL License for PostgreSQL. Container packages retain their own licenses.",
       "license_source": "https://github.com/postgres/postgres/blob/REL_17_12/COPYRIGHT",
-      "method": "Pinned the linux/amd64 manifest of the Docker Official postgres image. Ran native SQL fixture and independently compared authoritative catalog and row state. Repeated the additive forward/rollback migration and observed a PostgreSQL write blocker with pg_blocking_pids in the fixture.",
-      "limitation": "Synthetic RLS, migration and transaction fixtures using test roles. No provider session, real-project acceptance, generalized migration/concurrency or binary attestation."
+      "method": "Pinned the linux/amd64 manifest of the Docker Official postgres image. Ran native SQL fixture and independently compared authoritative catalog and row state. Repeated the additive forward/rollback migration and observed a PostgreSQL write blocker with pg_blocking_pids in the fixture. Native SCRAM logins over the Unix socket verify authentication and RLS with independent pg_hba and role metadata.",
+      "limitation": "Synthetic PostgreSQL RLS, migration, transaction and Unix-socket SCRAM fixtures. No external provider authentication, production application session or real-project acceptance."
     }
   ],
   "consulted_eos": [

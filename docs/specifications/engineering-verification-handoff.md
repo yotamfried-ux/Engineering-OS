@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 15
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `92b84a1b49dd037ec547a36e6fe3070cc9eddc0b`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-15.json)
+
+- The native PostgreSQL fixture now authenticates two temporary roles using SCRAM-SHA-256 over a Unix socket. Both sessions confirmed their identities and saw only their own row. Missing, wrong and crossed passwords and cross-role switching were denied. The separate administrator observation confirmed the loaded authentication rules, SCRAM verifier format, restricted roles and exact table contents without recording credentials. The archived CI observations matched the local reports byte for byte. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47067332242)
+- Passed 218 local checks and the dedicated CI fixture suite. Application-layer sessions and HTTP contracts, Supabase, actual authorized project targets and full product readiness remain open.
+
 ## V1.0 continuation checkpoint 14
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `020815a23fd4667c5cf243a818b30d92abd9d832`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-14.json)
