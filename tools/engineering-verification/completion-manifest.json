@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "1b779cd4a8ff72634439f4111fb3f66606b6001d",
+  "latest_verified_implementation_revision": "7f6287cdd892047e710ec7ccbcf7d6a2230b0f49",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -39,7 +39,8 @@
     "M11-RESEARCH-LAUNCH-01": "evidence/v1.0-continuation-07.json",
     "M09-N8N-PLANNING-01": "evidence/v1.0-continuation-08.json",
     "M04-DETACHED-CPYTHON-EVIDENCE-01": "evidence/v1.0-continuation-09.json",
-    "M03-M04-ISOLATED-COMPILE-01": "evidence/v1.0-continuation-10.json"
+    "M03-M04-ISOLATED-COMPILE-01": "evidence/v1.0-continuation-10.json",
+    "M03-CGROUP-RESOURCE-01": "evidence/v1.0-continuation-11.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -52,7 +53,8 @@
     "evidence/v1.0-continuation-08.json": "43357207775900c5b8b92068681fa73bd093e620c5a7688cfadd260c823d029a",
     "evidence/v1.0-continuation-09.json": "a3e8b87d4d1efad41e36b490ff0192a6dd2d1662e580ec6e5825bb755b4dc1e1",
     "evidence/v1.0-continuation-10.json": "5275128db9cc92ae5ee40582880637b14e527033bcbc7acf5fdb49c93d768ef4",
-    "evidence/v1.0-isolated-compile-ci-proof.json": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517"
+    "evidence/v1.0-isolated-compile-ci-proof.json": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517",
+    "evidence/v1.0-continuation-11.json": "e6e9fe4c17e2416d104ec21c4b17cdc9e6ccd6eb3363e0ead0a87b864efa5f0a"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -78,7 +80,8 @@
     "M11-RESEARCH-LAUNCH-01": "Run protected loopback startup, dry-run, permission checks and signed HTTP submission across service restart from an exact clean source export.",
     "M09-N8N-PLANNING-01": "Run the generated manual n8n planning contract with native SHA-256 replay of a real local planning response and reject digest-valid target, authorization and check mutations.",
     "M04-DETACHED-CPYTHON-EVIDENCE-01": "Verify Ed25519 compile fixture observations, artifact and exit consistency, freshness and atomic replay denial from a real CPython child.",
-    "M03-M04-ISOLATED-COMPILE-01": "Execute two self-authored compile-only controls in a digest-pinned nonroot Docker profile, measure exit/output/cleanup externally, and replay both detached evidence signatures from archived bytes."
+    "M03-M04-ISOLATED-COMPILE-01": "Execute two self-authored compile-only controls in a digest-pinned nonroot Docker profile, measure exit/output/cleanup externally, and replay both detached evidence signatures from archived bytes.",
+    "M03-CGROUP-RESOURCE-01": "Verify active Docker cgroup v2 limits, a bounded CPU/PID pressure sample, memory charging, observer exit and cleanup. Refuse pressure when any requested limit is absent."
   },
   "milestones": [
     {
@@ -98,7 +101,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -192,16 +195,18 @@
         "BASELINE-N8N",
         "BROWSER-CLOUD-01",
         "M03-BOUNDARY-CLOUD-01",
-        "M03-M04-ISOLATED-COMPILE-01"
+        "M03-M04-ISOLATED-COMPILE-01",
+        "M03-CGROUP-RESOURCE-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
         "evidence/v1.0-continuation-10.json",
-        "evidence/v1.0-isolated-compile-ci-proof.json"
+        "evidence/v1.0-isolated-compile-ci-proof.json",
+        "evidence/v1.0-continuation-11.json"
       ],
-      "remaining": "Qualify actual resource enforcement, descendant termination, default-deny egress and lifecycle controls across authorized runner profiles. A compatible approved Chromium sandbox is still required.",
+      "remaining": "Managed Cloud rootless is unqualified for job quotas. Qualify an approved delegated runtime, memory-limit and timeout descendant controls, network denial, lifecycle and a compatible browser sandbox before real project execution.",
       "blocker_owner": "Runner owner and independent reviewer"
     },
     {
@@ -874,6 +879,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Extend measured runner boundaries with harmless quota and descendant-cleanup controls and connect the native evidence verifier to an independent service. Continue n8n transport and browser work only with approved configurations.",
+  "next_action": "Continue with independently witnessed descendant cleanup on the authorized CI fixture runner, then verify evidence acceptance through a protected service. Keep managed Cloud rootless and browser execution gated on their identified prerequisites.",
   "source_catalog": "source-catalog.json"
 }

@@ -2,6 +2,14 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 11
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `7f6287cdd892047e710ec7ccbcf7d6a2230b0f49`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-11.json)
+
+- The resource probe compared requested Docker settings to the active cgroup v2 controllers. Managed Cloud rootless reported cgroup driver `none` and exposed two CPUs, 8 GiB and unlimited PIDs. The experiment refused pressure and verified container removal. This environment cannot qualify per-job resource limits on the observed profile.
+- GitHub runner-boundary CI showed the requested quarter CPU, 128 MiB and eight task slots. The bounded fixture recorded seven throttle events, charged 8 MiB, and observed PID denial and a positive kernel event delta. It reaped the six children and the Docker observer confirmed removal. Memory-limit termination, deadline descendant termination and real workload isolation remain open. [Runner CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46995928461)
+- Passed 211 local checks, 132 CI contracts and four native Gitleaks fixture controls. Both CI artifact ZIP hashes and scoped observations were independently verified. [Fixture CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/46995928489)
+
 ## V1.0 continuation checkpoint 10
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `1b779cd4a8ff72634439f4111fb3f66606b6001d`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-10.json)

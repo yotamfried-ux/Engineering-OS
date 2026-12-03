@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "7f6287cdd892047e710ec7ccbcf7d6a2230b0f49",
+  "experiment": {
+    "scope": "Fixed benign cgroup v2 fixture only. Requested 0.25 CPU, 128 MiB and eight task slots. Pressure runs only when the guest controllers match all three values.",
+    "controls": "Subsecond CPU loop, 8 MiB resident memory allocation and at most eight short-lived local children. The Docker observer independently matches attached exit status to container state and confirms removal.",
+    "limitation": "Memory charging is not a memory-limit/OOM test. Normal child reaping is not independent timeout descendant termination. No real-project, browser or production qualification."
+  },
+  "local": {
+    "local_cleanup": {
+      "attached_exit": 2,
+      "container_exit": 2,
+      "container_removed": true,
+      "release_authorized": false
+    },
+    "local_driver": "\"none\" \"2\"",
+    "local_limits_requested": "250000000 134217728 8",
+    "local_quota": {
+      "limits": {
+        "cpu": "200000 100000",
+        "memory": "8589934592",
+        "pids": "max"
+      },
+      "matches": {
+        "cpu": false,
+        "memory": false,
+        "pids": false
+      },
+      "pressure_executed": false,
+      "release_authorized": false,
+      "scope": "bounded research fixture cgroup v2 observation",
+      "status": "UNQUALIFIED_CONTROLLERS"
+    },
+    "expected_status": "UNQUALIFIED_CONTROLLERS",
+    "python_cases": 198,
+    "javascript_cases": 13,
+    "total": 211,
+    "red": "Three resource parser cases could not import the new probe before implementation.",
+    "tested_sha256": {
+      "runner-boundary/resource_probe.py": "5b3269951f60e114aeb33996fdae532d77dda250a1a2ab5f97a2c9692daf60b2",
+      "runner-boundary/test_resource_probe.py": "e06301b10384526697f1257622089aacf13f6b3d090027275ffecdb4fe27ad5f",
+      "runner-boundary/run_resource_probe.sh": "232d39e9ecd3132a865fc761523f3e6f76836f63e5dc3ae3678fe4cb9d655090"
+    }
+  },
+  "github_actions": {
+    "runner_boundary": {
+      "run_id": 46995928461,
+      "job_id": 143875209984,
+      "conclusion": "success",
+      "artifact_id": 15666368014,
+      "archive_sha256": "131d3ed1850748d80c74cb22fb3cfb83587cac30a51d9e3f81d63416a924e722",
+      "archive_bytes": 5950,
+      "ci_cleanup": {
+        "attached_exit": 0,
+        "container_exit": 0,
+        "container_removed": true,
+        "release_authorized": false
+      },
+      "ci_driver": "\"systemd\" \"2\"",
+      "ci_limits_requested": "250000000 134217728 8",
+      "ci_member_sha256": {
+        "resource-host-cgroup.txt": "9d14e8766966392354541d925a5c84631e1d9a73602c002d2fa7a4a8c4981429",
+        "resource-observer.json": "26c19614e6d057507184891254ede3b36430d42ed313c1f8acf57428ccaa8da5",
+        "resource-probe.json": "bdb1d72491701c05ee754bb39915e6788e2865933d0f5882e93cf1b67b277002",
+        "resource-requested-limits.txt": "a02d9a9e7a9392ce982bf6fe0182364a5c064ce3e1f48aef4e8d8c1eac569688"
+      },
+      "ci_quota": {
+        "children_reaped": true,
+        "children_started": 6,
+        "cpu_throttle_delta": 7,
+        "fork_denied": true,
+        "limits": {
+          "cpu": "25000 100000",
+          "memory": "134217728",
+          "pids": "8"
+        },
+        "matches": {
+          "cpu": true,
+          "memory": true,
+          "pids": true
+        },
+        "memory_current_delta": 8388608,
+        "pids_events_delta": 2,
+        "pressure_executed": true,
+        "release_authorized": false,
+        "scope": "bounded research fixture cgroup v2 observation",
+        "status": "FIXTURE_RESOURCE_OBSERVED"
+      },
+      "scanner_member_bytes": 2349,
+      "scanner_member_sha256": "bada0946b755f95b698ff7cab675e065985e74193d2b0ac4c93d3b9f37a6a8b3",
+      "independent_verification": "Downloaded ZIP, recomputed archive and member digests, and verified the guest/host declarations and CPU, memory, PID and cleanup observations."
+    },
+    "fixture": {
+      "run_id": 46995928489,
+      "job_id": 143875209525,
+      "conclusion": "success",
+      "python_contracts": 119,
+      "javascript_contracts": 13,
+      "total_contracts": 132,
+      "native_gitleaks_fixture_controls": 4,
+      "artifact_id": 15666163073,
+      "archive_sha256": "718f2f7e76ef5f902058d92e8e81cba386464ae8523e69a63eabee59d4916f7c",
+      "archive_bytes": 929
+    }
+  },
+  "release_authorized": false
+}
