@@ -41,14 +41,16 @@ jobs:
           test "$(npm --version)" = 10.9.9
           before=$(sha256sum package.json package-lock.json)
           mkdir -m 700 "$dest/home"
+          touch "$dest/home/user.npmrc" "$dest/home/global.npmrc"
+          chmod 600 "$dest/home/"*.npmrc
           env -i PATH="$PATH" HOME="$dest/home" CI=true \
-            npm_config_userconfig=/dev/null npm_config_globalconfig=/dev/null \
+            npm_config_userconfig="$dest/home/user.npmrc" npm_config_globalconfig="$dest/home/global.npmrc" \
             npm_config_registry=https://registry.npmjs.org/ npm_config_ignore_scripts=true \
             npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false \
             npm_config_cache="$dest/cache" \
             npm ci --ignore-scripts --no-audit --no-fund --include=dev --fetch-retries=1 --fetch-timeout=60000
           test "$(sha256sum package.json package-lock.json)" = "$before"
-          python3 - <<'PY'
+          python3 - <<'PY' | tee "$RUNNER_TEMP/tori-acquisition-result.json"
           import json, pathlib
           root=pathlib.Path(".")
           lock=json.loads((root/"package-lock.json").read_text())
@@ -61,11 +63,13 @@ jobs:
           print(json.dumps({"status":"LOCKED_ACQUISITION_VERIFIED","installed_versions":installed,"target_code_executed":False,"lifecycle_scripts_enabled":False,"execution_authorized":False,"release_authorized":False},sort_keys=True))
           PY
       - name: Preserve read-only source evidence
+        if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: eos-tori-source-proof
           path: |
             ${{ runner.temp }}/tori-source-report.json
             ${{ runner.temp }}/tori-dependency-policy.json
+            ${{ runner.temp }}/tori-acquisition-result.json
           if-no-files-found: error
           retention-days: 1
