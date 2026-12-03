@@ -37,6 +37,13 @@ CREATE TABLE IF NOT EXISTS consumed_runner_evidence (
     UNIQUE (tenant, run_id, check_id, attempt_id)
 )
 """
+_RESULT_SCHEMA = """
+CREATE TABLE IF NOT EXISTS verified_fixture_observations (
+    receipt_sha256 TEXT PRIMARY KEY, tenant TEXT NOT NULL, run_id TEXT NOT NULL,
+    plan_sha256 TEXT NOT NULL, payload BLOB NOT NULL, payload_sha256 TEXT NOT NULL
+)
+"""
+_MAX_OBSERVATIONS = 256
 
 
 class EvidenceBlocked(ValueError):
@@ -51,6 +58,8 @@ class EvidenceLedger:
         try:
             with closing(self._connect()) as conn, conn:
                 conn.execute(_SCHEMA)
+                conn.execute(_RESULT_SCHEMA)
+                conn.execute('CREATE INDEX IF NOT EXISTS fixture_observations_scope ON verified_fixture_observations (tenant, run_id, plan_sha256)')
         except sqlite3.Error as exc:
             raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
 
@@ -58,15 +67,65 @@ class EvidenceLedger:
         return sqlite3.connect(self._path, timeout=5)
 
     def consume(self, issuer: str, receipt_id: str, tenant: str, run_id: str,
-                check_id: str, attempt_id: str, receipt_sha256: str) -> None:
+                check_id: str, attempt_id: str, receipt_sha256: str, *,
+                observation: dict | None = None) -> None:
         try:
             with closing(self._connect()) as conn, conn:
                 conn.execute("INSERT INTO consumed_runner_evidence VALUES (?,?,?,?,?,?,?)",
                              (issuer, receipt_id, tenant, run_id, check_id, attempt_id, receipt_sha256))
+                if observation is not None:
+                    raw = json.dumps(observation, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                    conn.execute("INSERT INTO verified_fixture_observations VALUES (?,?,?,?,?,?)",
+                                 (receipt_sha256, tenant, run_id, observation["binding"]["plan_sha256"],
+                                  raw, hashlib.sha256(raw).hexdigest()))
         except sqlite3.IntegrityError as exc:
             raise EvidenceBlocked("EVIDENCE_REPLAY") from exc
         except sqlite3.Error as exc:
             raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
+
+    def observations(self, tenant: str, run_id: str, plan_sha256: str) -> list[dict]:
+        """Read bounded historical, locally verified fixture observations.
+
+        Storage is operator-owned; checksums detect accidental corruption,
+        not a malicious database administrator. Older consumed receipts have
+        no observation and cannot be reconstructed as verified results.
+        """
+        try:
+            with closing(self._connect()) as conn:
+                rows = conn.execute(
+                    "SELECT o.payload,o.payload_sha256,o.receipt_sha256,c.issuer,c.receipt_id,"
+                    "c.check_id,c.attempt_id,c.tenant,c.run_id "
+                    "FROM verified_fixture_observations o LEFT JOIN consumed_runner_evidence c "
+                    "ON o.receipt_sha256=c.receipt_sha256 "
+                    "WHERE o.tenant=? AND o.run_id=? AND o.plan_sha256=? "
+                    "ORDER BY o.rowid LIMIT ?",
+                    (tenant, run_id, plan_sha256, _MAX_OBSERVATIONS + 1)).fetchall()
+        except sqlite3.Error as exc:
+            raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
+        if len(rows) > _MAX_OBSERVATIONS:
+            raise EvidenceBlocked("OBSERVATION_LIMIT")
+        results = []
+        fields = {"binding","receipt_id","receipt_sha256","artifact_sha256","status",
+                  "finished_at","exit_code","execution_authorized","release_authorized"}
+        for raw, digest, receipt_hash, issuer, receipt_id, check_id, attempt_id, owner, run in rows:
+            if (type(raw) is not bytes or not 1 <= len(raw) <= _MAX_BYTES
+                    or hashlib.sha256(raw).hexdigest() != digest):
+                raise EvidenceBlocked("STORED_OBSERVATION_INVALID")
+            value = _decode(raw, fields, "STORED_OBSERVATION_INVALID")
+            binding = value["binding"]
+            if (not _valid_binding(binding) or binding["tenant"] != tenant
+                    or binding["run_id"] != run_id or binding["plan_sha256"] != plan_sha256
+                    or owner != tenant or run != run_id or binding["issuer"] != issuer
+                    or binding["check_id"] != check_id or binding["attempt_id"] != attempt_id
+                    or value["receipt_id"] != receipt_id or value["receipt_sha256"] != receipt_hash
+                    or not _matches(_SHA256, receipt_hash)
+                    or not _matches(_SHA256, value["artifact_sha256"])
+                    or value["execution_authorized"] is not False or value["release_authorized"] is not False
+                    or type(value["finished_at"]) is not int or type(value["exit_code"]) is not int
+                    or (value["status"], value["exit_code"]) not in (("FIXTURE_PASS",0),("FIXTURE_FAIL",1))):
+                raise EvidenceBlocked("STORED_OBSERVATION_INVALID")
+            results.append(value)
+        return results
 
 
 def _matches(pattern: re.Pattern, value: object) -> bool:
@@ -158,7 +217,11 @@ def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
         raise EvidenceBlocked("ARTIFACT_DIGEST_MISMATCH")
     status = _syntax_status(artifact, binding, receipt["exit_code"])
     receipt_sha256 = hashlib.sha256(payload).hexdigest()
+    verdict = {"status": status, "receipt_sha256": receipt_sha256, "artifact_sha256": artifact_sha256,
+               "execution_authorized": False, "release_authorized": False}
+    observation = {**verdict, "binding": binding, "receipt_id": receipt["receipt_id"],
+                   "finished_at": end, "exit_code": receipt["exit_code"]}
     ledger.consume(issuer, receipt["receipt_id"], binding["tenant"], binding["run_id"],
-                   binding["check_id"], binding["attempt_id"], receipt_sha256)
-    return {"status": status, "receipt_sha256": receipt_sha256, "artifact_sha256": artifact_sha256,
-            "execution_authorized": False, "release_authorized": False}
+                   binding["check_id"], binding["attempt_id"], receipt_sha256,
+                   observation=observation)
+    return verdict
