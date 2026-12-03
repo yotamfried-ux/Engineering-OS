@@ -30,6 +30,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B verify_source.py "$RUNNER_TEMP/eos-tori-objects" | tee "$RUNNER_TEMP/tori-source-report.json"
+      - name: Index explicit scenario references without running target tests
+        working-directory: tools/engineering-verification/pilots/tori
+        run: python3 -B traceability.py "$RUNNER_TEMP/eos-tori-objects" "$RUNNER_TEMP/tori-traceability.json"
       - name: Verify dependency policy and acquire locked packages without scripts
         working-directory: tools/engineering-verification/pilots/tori
         run: |
@@ -71,5 +74,6 @@ jobs:
             ${{ runner.temp }}/tori-source-report.json
             ${{ runner.temp }}/tori-dependency-policy.json
             ${{ runner.temp }}/tori-acquisition-result.json
+            ${{ runner.temp }}/tori-traceability.json
           if-no-files-found: error
           retention-days: 1
