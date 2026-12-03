@@ -1,0 +1,66 @@
+name: Verification k6 performance fixture
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-performance-fixture-ci.yml'
+      - 'tools/engineering-verification/performance-fixture/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire fixed k6 release and verify publisher checksum
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-k6"
+          mkdir -p "$out"
+          cd "$out"
+          v=v0.57.0
+          archive="k6-$v-linux-amd64.tar.gz"
+          curl -fsSL --proto '=https' --max-time 60 "https://github.com/grafana/k6/releases/download/$v/$archive" -o "$archive"
+          curl -fsSL --proto '=https' --max-time 30 "https://github.com/grafana/k6/releases/download/$v/k6-$v-checksums.txt" -o checksums.txt
+          grep -E "^[a-f0-9]{64} +\*?$archive$" checksums.txt > selected.sha256
+          test "$(wc -l < selected.sha256)" = 1
+          sha256sum -c selected.sha256
+          cat selected.sha256
+          tar -xOzf "$archive" "k6-$v-linux-amd64/k6" > k6
+          chmod 0755 k6
+          sha256sum k6 | tee binary.sha256
+          ./k6 version
+          sudo install -d -m 0755 /opt/eos-performance
+          sudo install -m 0555 k6 /opt/eos-performance/k6
+          sudo install -m 0444 "$GITHUB_WORKSPACE"/tools/engineering-verification/performance-fixture/{workload.js,qualify_performance.py} /opt/eos-performance/
+      - name: Execute fixed local workloads in private service
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-k6"
+          unit="eos-k6-$GITHUB_RUN_ID"
+          trap 'sudo systemctl stop "$unit" >/dev/null 2>&1 || true; sudo rm -rf /opt/eos-performance' EXIT
+          (ulimit -f 1024; timeout --kill-after=5s 90s sudo systemd-run --unit="$unit" --wait --pipe --collect --quiet \
+            --property=DynamicUser=yes --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
+            --property=PrivateNetwork=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+            --property=PrivateDevices=yes --property=PrivateTmp=yes --property=ProtectKernelTunables=yes \
+            --property=ProtectKernelModules=yes --property=ProtectControlGroups=yes --property=RestrictSUIDSGID=yes \
+            --property=InaccessiblePaths=-/run/docker.sock --property=MemoryMax=512M --property=MemorySwapMax=0 \
+            --property=CPUQuota=200% --property=TasksMax=128 --property=RuntimeMaxSec=80 \
+            --property=KillMode=control-group --property=TimeoutStopSec=5 \
+            /usr/bin/python3 -B /opt/eos-performance/qualify_performance.py) >"$out/result.json"
+          cat "$out/result.json"
+          test "$(sudo systemctl is-active "$unit" || true)" != active
+      - name: Preserve native report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-k6-fixture
+          path: |
+            ${{ runner.temp }}/eos-k6/result.json
+            ${{ runner.temp }}/eos-k6/selected.sha256
+            ${{ runner.temp }}/eos-k6/binary.sha256
+          if-no-files-found: warn
+          retention-days: 1
