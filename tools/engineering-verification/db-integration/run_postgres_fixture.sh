@@ -44,9 +44,10 @@ psql=("${docker[@]}" exec -i "$name" psql -X -A -t -q -v ON_ERROR_STOP=1 -h /var
 (ulimit -f 32; timeout --kill-after=2s 15s "${psql[@]}" < "$here/backend_snapshot.sql") > "$report/backend-snapshot.json"
 python3 -B "$here/verify_snapshot.py" "$report" > "$report/verdict.json"
 python3 -B "$here/lifecycle_controls.py" "$name" > "$report/lifecycle.json"
+python3 -B "$here/login_controls.py" "$name" > "$report/login.json"
 "${docker[@]}" container stop --time 10 "$name" >/dev/null
 "${docker[@]}" container rm "$name" >/dev/null
 remaining=$("${docker[@]}" container ls -aq --filter "name=^/?$name$")
 test -z "$remaining"
 printf '{"container_removed":true,"release_authorized":false}\n' > "$report/cleanup.json"
-cat "$report/verdict.json" "$report/lifecycle.json"
+cat "$report/verdict.json" "$report/lifecycle.json" "$report/login.json"

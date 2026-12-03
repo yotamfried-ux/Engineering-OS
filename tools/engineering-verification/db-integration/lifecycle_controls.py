@@ -115,7 +115,7 @@ def concurrent_update(psql):
     return {"blocker_wait_observed": True, "winning_remaining_seats": 1, "second_update_rows": 0}
 
 
-def run(name):
+def require_fixture_container(name):
     _require(re.fullmatch(r"eos-pg-fixture-[a-f0-9]{32}", name), "INVALID_FIXTURE_CONTAINER")
     observed = subprocess.check_output([
         *_DOCKER, "container", "inspect", "--format",
@@ -123,6 +123,10 @@ def run(name):
         name,
     ], text=True, timeout=5)
     _require(observed.strip() == "postgres none true", "UNQUALIFIED_FIXTURE_CONTAINER")
+
+
+def run(name):
+    require_fixture_container(name)
     psql = [*_DOCKER, "exec", "-i", name, "psql", "-X", "-A", "-t", "-q", "-v", "ON_ERROR_STOP=1",
             "-h", "/var/run/postgresql", "-U", "postgres", "-d", "postgres", "-f", "-"]
     _read(psql, (_ROOT / "migration_up.sql").read_text())
