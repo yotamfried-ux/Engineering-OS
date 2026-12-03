@@ -3,6 +3,14 @@ Version 0.9 | Updated: 2026-12-03 (V0.14 partial) | PARTIAL FIXTURE CONTRACT, RU
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
+## V1.0 continuation checkpoint 30 — seventeen-source historical intake
+
+**Status: RESEARCH / NO_GO.** [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-30.json) · [Workflow snapshot](../../tools/engineering-verification/evidence/v1.0-unified-seventeen-adapter-n8n-snapshot.json).
+
+- Completed the remaining three historical scanner adapters (Gitleaks, OSV-Scanner, Semgrep), with exact expected findings, case outcomes, tool identities and semantic negative controls. The three source records explicitly retain log-summary/metadata provenance and lack independently verified original archives for these runs; no fresh native scanner execution claimed.
+- Replaced per-report REST contents retrieval with one immutable public GitHub raw-content bundle, committed at 2dbd9e264f3c1bf5a78f6973af6d51938e7b1a3b. All seventeen pinned source identities and byte lengths checked, with native SHA-256 verification of each original and rejection of modified bytes. No additional credentials or permission changes. RED 66075 failed at assertion before scanner semantics; GREEN 66076 passed 51/51 (17 originals, 17 byte negatives, 17 semantic negatives).
+- Shared n8n draft L3DJsQVdnPKhTwXg version 1b2ef3e2-ed34-46f2-8096-aafbee8c4693, seven nodes, zero credential nodes, inactive. All thirteen project workflows remain inactive. No live runner dispatch or fresh target checks. Existing research API exposes plan/report and historical fixture collector, not live dispatch. Read-only maintenance capability registry has no dedicated Engineering Verification runner service; no deployment or broader credential reuse. Authenticated dispatch, independent observer/signer, raw scanner qualification, complete target evidence, broader partial-family coverage and release acceptance remain open. Maintain NO_GO.
+
 ## V1.0 continuation checkpoint 29 — fourteen-source historical intake
 
 **Status: RESEARCH / NO_GO.** [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-29.json) · [Workflow snapshot](../../tools/engineering-verification/evidence/v1.0-unified-fourteen-adapter-n8n-snapshot.json).
