@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 21
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `57802b189b99ab94b75cca0c766a43b9d0924b33`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-21.json)
+
+- GitHub CI killed and restarted the coordinator at three points. The new process verified teardown of the still-running workload, accepted an existing witness when it independently verified absence, and recorded `CANCEL_BLOCKED` when the workload was absent without a witness. A competing coordinator and altered workload identities were rejected. Repeated recovery preserved the terminal decisions. [Successful CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47073678449)
+- Two earlier runs stopped on missing Docker event attribution and a Python worker import failure. Separate containers now verify one OOM event each. A subprocess regression verifies the corrected worker startup. Passed 236 Cloud regression checks. Cross-host recovery, integration with dispatch and live n8n, browser coverage and independent acceptance remain open. [Memory observation failure](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47073006391) · [Worker startup failure](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47073371446)
+
 ## V1.0 continuation checkpoint 20
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `2465adf3a8842dd8cbebcb8a9cbe7d1c68bfd59a`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-20.json)

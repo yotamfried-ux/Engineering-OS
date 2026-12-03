@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "2465adf3a8842dd8cbebcb8a9cbe7d1c68bfd59a",
+  "latest_verified_implementation_revision": "57802b189b99ab94b75cca0c766a43b9d0924b33",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -49,7 +49,8 @@
     "M06-OPENAPI-CONFORMANCE-01": "evidence/v1.0-continuation-17.json",
     "M06-SIGNED-WEBHOOK-01": "evidence/v1.0-continuation-18.json",
     "M03-MEMORY-LIMIT-TERMINATION-01": "evidence/v1.0-continuation-19.json",
-    "M03-M09-AUTHENTICATED-CANCELLATION-01": "evidence/v1.0-continuation-20.json"
+    "M03-M09-AUTHENTICATED-CANCELLATION-01": "evidence/v1.0-continuation-20.json",
+    "M03-M09-INTERRUPTED-CANCELLATION-01": "evidence/v1.0-continuation-21.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -72,7 +73,8 @@
     "evidence/v1.0-continuation-17.json": "57eab314a5a79b1c993651c7e42d765ea0b6472bd4c41483aff29db05138b373",
     "evidence/v1.0-continuation-18.json": "c76a6eccce311895a603cbb68b2a5de6dc97927e1f07b73c8f18c6632d5491a1",
     "evidence/v1.0-continuation-19.json": "11204e8edcd499eec39761406cbe90930ae69cc6e7aa6c35a5b76b4fd59696e2",
-    "evidence/v1.0-continuation-20.json": "3d6095715f0526469066422c6cd33433e849956608f11eadb8deb2b3311e3bf0"
+    "evidence/v1.0-continuation-20.json": "3d6095715f0526469066422c6cd33433e849956608f11eadb8deb2b3311e3bf0",
+    "evidence/v1.0-continuation-21.json": "518b41180f233b3a516ca8ffb48c2bd4c050e76bf01e55aba09fb61c6246e787"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -108,7 +110,8 @@
     "M06-OPENAPI-CONFORMANCE-01": "Validate a versioned OpenAPI document and exact live PostgreSQL HTTP fixture exchanges using pinned OpenAPI Core, check expected invalid requests and independently inject response contract drift.",
     "M06-SIGNED-WEBHOOK-01": "Exercise signed synthetic webhook deliveries, stale and modified inputs, exact and conflicting retries, rollback and real concurrent replay with independently verified atomic PostgreSQL effects.",
     "M03-MEMORY-LIMIT-TERMINATION-01": "Independently verify exact container cgroup membership, 64 MiB with zero swap, local kernel OOM accounting, a second container OOM termination, exact process disappearance and container removal.",
-    "M03-M09-AUTHENTICATED-CANCELLATION-01": "Verify tenant-scoped authenticated cancellation, a single durable claim under overlap, external process and container teardown, safe status on observer refusal and unchanged terminal status after reopening."
+    "M03-M09-AUTHENTICATED-CANCELLATION-01": "Verify tenant-scoped authenticated cancellation, a single durable claim under overlap, external process and container teardown, safe status on observer refusal and unchanged terminal status after reopening.",
+    "M03-M09-INTERRUPTED-CANCELLATION-01": "Interrupt and restart an exclusive coordinator before teardown, after a durable teardown witness and before witness persistence. Reconcile only the exact workload or verified witness, and keep unverified absence blocked."
   },
   "milestones": [
     {
@@ -128,7 +131,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI. Checkpoint 16 passed 218 Cloud regression checks and 18 HTTP controls in temporary Cloud and GitHub CI runs. Checkpoint 17 passed 218 Cloud regression checks and matched reviewed OpenAPI reports across Cloud and GitHub CI. Checkpoint 18 passed 218 Cloud regression checks, and three cold Cloud fixture reports matched dedicated GitHub CI output. Checkpoint 19 passed 223 Cloud regression checks and dedicated runner CI verified two memory termination phases. Checkpoint 20 passed 229 Cloud regression checks and 18 native HTTP cancellation fixture controls in dedicated runner CI.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI. Checkpoint 16 passed 218 Cloud regression checks and 18 HTTP controls in temporary Cloud and GitHub CI runs. Checkpoint 17 passed 218 Cloud regression checks and matched reviewed OpenAPI reports across Cloud and GitHub CI. Checkpoint 18 passed 218 Cloud regression checks, and three cold Cloud fixture reports matched dedicated GitHub CI output. Checkpoint 19 passed 223 Cloud regression checks and dedicated runner CI verified two memory termination phases. Checkpoint 20 passed 229 Cloud regression checks and 18 native HTTP cancellation fixture controls in dedicated runner CI. Checkpoint 21 passed 236 Cloud regression checks and three native interrupted-cancellation trials after correcting two recorded fixture failures.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -226,9 +229,10 @@
         "M03-CGROUP-RESOURCE-01",
         "M03-DESCENDANT-DEADLINE-01",
         "M03-MEMORY-LIMIT-TERMINATION-01",
-        "M03-M09-AUTHENTICATED-CANCELLATION-01"
+        "M03-M09-AUTHENTICATED-CANCELLATION-01",
+        "M03-M09-INTERRUPTED-CANCELLATION-01"
       ],
-      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown.",
+      "actual_result": "28 synthetic broker controls passed. New Cloud observations: 9 host settings, 11 guest checks and 3 normal/timeout observations. Independent descendant closure unavailable. Chromium blocked before all five controls. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. GitHub CI confirmed active cgroup v2 CPU/PID limits and an 8 MiB charge. The managed Cloud rootless daemon has no cgroup driver and none of the requested per-container limits matched. The local pressure step refused and the container was removed. Systemd-backed CI observed Docker init, parent, child and grandchild before a five-second deadline and independently confirmed all four identities absent after an explicit kill with exit 137. In checkpoint 19, systemd-backed GitHub CI observed the exact non-root fixture cgroup at 64 MiB and zero swap. The kernel recorded one child OOM kill while the parent survived. A second Docker OOM event preceded exit 137, both original process identities disappeared, and the container was removed. The managed Cloud profile declined before creating or starting the pressure fixture. In checkpoint 20, an authorized HTTP cancellation alone invoked native teardown. The observer verified exact host identities for init, parent, child and grandchild before the stop and confirmed all gone afterwards, with exit 137 and container removal. Other-tenant and repeated calls did not trigger additional teardown. Checkpoint 21 refused altered container and process identities without stopping the workload. Two separate memory containers independently recorded one Docker OOM each, correcting intermittent event attribution when both stages shared one container.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -237,9 +241,10 @@
         "evidence/v1.0-continuation-11.json",
         "evidence/v1.0-continuation-12.json",
         "evidence/v1.0-continuation-19.json",
-        "evidence/v1.0-continuation-20.json"
+        "evidence/v1.0-continuation-20.json",
+        "evidence/v1.0-continuation-21.json"
       ],
-      "remaining": "Repeat resource and cancellation probes across qualified cold hosts, qualify external default-deny egress, remaining limits, job recovery and a compatible Chromium sandbox before real project execution. Managed Cloud rootless remains unqualified for job quotas or independent process observation.",
+      "remaining": "Repeat resource and cancellation probes across qualified cold hosts, qualify external default-deny egress, remaining limits, cross-host job recovery and a compatible Chromium sandbox before real project execution. Managed Cloud rootless remains unqualified for job quotas or independent process observation.",
       "blocker_owner": "Runner owner and independent reviewer"
     },
     {
@@ -419,16 +424,18 @@
         "M09-RESEARCH-API-01",
         "M11-RESEARCH-LAUNCH-01",
         "M09-N8N-PLANNING-01",
-        "M03-M09-AUTHENTICATED-CANCELLATION-01"
+        "M03-M09-AUTHENTICATED-CANCELLATION-01",
+        "M03-M09-INTERRUPTED-CANCELLATION-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
         "evidence/v1.0-continuation-07.json",
         "evidence/v1.0-continuation-08.json",
-        "evidence/v1.0-continuation-20.json"
+        "evidence/v1.0-continuation-20.json",
+        "evidence/v1.0-continuation-21.json"
       ],
-      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation with dispatch, recover interrupted cancellation claims, and complete trusted evidence collection, runtime-AI audit and full acceptance.",
+      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance.",
       "blocker_owner": "Engineering"
     },
     {
@@ -927,6 +934,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Verify recovery from an interrupted cancellation claim using trusted workload identity and independent process observations after coordinator restart. Continue browser and live n8n work when approved runtime and connectivity exist.",
+  "next_action": "Connect immutable plan and verified evidence to an actionable deterministic research report through a reproducible service entry point. Continue browser and live n8n work when approved runtime and connectivity exist.",
   "source_catalog": "source-catalog.json"
 }
