@@ -138,3 +138,9 @@ See [continuous research](research/continuous-research-protocol.md), [frozen fir
 - **Multilingual OCR**: Added `Tesseract` `eng/heb/ara` on `D:\uxqe-cache\tessdata` (`heb` `86.6%` recall, `ara` `92.9%` recall vs `RapidOCR` `0.0%`; mixed BiDi `40.0%`).
 - **WCAG 2.2 Criterion Engine & Independent Diagnostics**: Per-Success-Criterion outputs (`MANUAL_REVIEW_REQUIRED` for focus), `P=1.0`, `R=1.0`, `F1=1.0`, `0/10` CleanFP on independent tricky controls; `10/10` Anti-Gaming (no artificial `alt`/`aria-label`/`h1` patches).
 - **Tests**: `pytest tools/ux-quality-engine -v` (V0.2–V0.9 + `engine` + `worker`).
+
+
+## V1.0 Centralized Infrastructure & Autonomous Acquisition (2026-12-03)
+- **Mandatory Infrastructure Policy**: Personal PC is a temporary Compute Worker only; central data belongs on Hetzner FS + PostgreSQL (`sql/uxqe_schema_v10.sql`, 25 tables in `uxqe` schema), n8n orchestration, Google GPU (via GCP when enabled), and Vercel protected Research Dashboard (`dashboard/`). No new Supabase DB or Cloudflare R2.
+- **Migration Manifest**: `7,587` local files (`5.0389 GB`) SHA-256 hashed in `research/migration-manifest-v1.0.json` (`COMMERCIAL_ELIGIBLE` `4.2066 GB`, `RESEARCH_ONLY` `0.1742 GB`, `LICENSE_UNRESOLVED` `0.6581 GB`). Live transfer `ACCESS_BLOCKED` pending Hetzner SSH authorization (`0 GB` deleted locally).
+- **Autonomous Acquisition Pilot**: `14` sources discovered (`OpenAlex`, `HuggingFace`, `DataCite`, `W3C ACT Rules`), `60` unique MIT `A11YBench` samples acquired & compressed to Snappy Parquet (`40,084 B`), zero LLM calls.

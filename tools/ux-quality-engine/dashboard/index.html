@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UXQE Research Dashboard (Protected)</title>
+<style>
+  body { margin:0; padding:24px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0f172a; color:#f1f5f9; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:12px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:16px; }
+  .badge { display:inline-block; padding:3px 8px; border-radius:6px; font-size:12px; font-weight:600; background:#334155; }
+  .ok { background:#065f46; color:#a7f3d0; }
+  .warn { background:#78350f; color:#fde68a; }
+  input, button { background:#0f172a; color:#f1f5f9; border:1px solid #475569; border-radius:6px; padding:8px 12px; }
+  button { cursor:pointer; background:#38bdf8; color:#0f172a; font-weight:600; border:none; }
+  a { color:#38bdf8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 style="margin:0;font-size:22px;">UX Quality Engine — Research Dashboard V1.0</h1>
+      <div style="color:#94a3b8;font-size:13px;">Protected Admin UI • Never exposes PostgreSQL directly • Zero LLM at evaluation</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input id="token" type="password" placeholder="Bearer Auth Token" />
+      <button onclick="loadDashboard()">Authenticate</button>
+    </div>
+  </header>
+
+  <div id="authNotice" class="card" style="margin-bottom:16px;">
+    <strong>Access Control:</strong> Enter your authorized research API token to load live PostgreSQL / Hetzner status.
+    Blind human annotation UI: <a href="../research/independent-benchmark/annotator.html">Open Blind Annotator</a>.
+  </div>
+
+  <div class="grid" id="cards">
+    <div class="card"><h3>Datasets & Licenses</h3><p class="badge warn">Auth Required</p></div>
+    <div class="card"><h3>Autonomous Acquisition</h3><p class="badge warn">Auth Required</p></div>
+    <div class="card"><h3>Compute Workers (CPU/GPU)</h3><p class="badge warn">Auth Required</p></div>
+    <div class="card"><h3>Storage & Migration</h3><p class="badge warn">Auth Required</p></div>
+  </div>
+</div>
+<script>
+async function loadDashboard() {
+  const tok = document.getElementById("token").value.trim();
+  if (!tok) return;
+  const res = await fetch("/api/research_summary", { headers: { "Authorization": "Bearer " + tok } });
+  if (!res.ok) { document.getElementById("authNotice").textContent = "Unauthorized (" + res.status + ")"; return; }
+  const d = await res.json();
+  document.getElementById("cards").innerHTML = `
+    <div class="card"><h3>Datasets</h3><p>${d.datasets_count} tracked</p></div>
+    <div class="card"><h3>Acquisition Pilot</h3><p>${d.acquired_samples} unique samples</p></div>
+    <div class="card"><h3>Compute</h3><p>Local CPU: OK | Hetzner/GPU: Check blockers</p></div>
+    <div class="card"><h3>Storage</h3><p>${d.total_gb} GB manifested</p></div>
+  `;
+}
+</script>
+</body>
+</html>
