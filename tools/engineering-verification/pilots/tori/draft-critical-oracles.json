@@ -1,0 +1,1139 @@
+{
+  "schema_version": 1,
+  "artifact_status": "DRAFT_REVIEW_REQUIRED",
+  "target": {
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "pilot_decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false,
+  "target_code_executed": false,
+  "oracle_approved": false,
+  "approval_ref": null,
+  "approval_policy": "Draft proposed cases do not alter the pinned pilot plan. An independent approver must freeze each permitted oracle and owner-approved scope before target execution. Lexical reference neither proves nor disproves coverage.",
+  "catalog_counts": {
+    "scenarios": 144,
+    "required": 143,
+    "critical": 63,
+    "explicit_layer_obligations": 188,
+    "unlayered_required_obligations": 8,
+    "total_obligations": 196,
+    "required_with_lexical_reference": 91,
+    "critical_with_lexical_reference": 45,
+    "critical_without_lexical_reference": 18
+  },
+  "draft_selection_counts": {
+    "critical_without_lexical_reference": 18,
+    "unlayered_required": 8,
+    "overlap_scenarios": [
+      "OPS-07"
+    ],
+    "distinct_required": 25,
+    "proposed_exclusions": 1,
+    "total_distinct": 26
+  },
+  "sources": {
+    "catalog_git_blob": "021f697e851660e13c80b3cf48a1ddae501fa77c",
+    "security_architecture_git_blob": "cf876457dceece7a87c2e8d307bb41f908651457",
+    "decision_log_git_blob": "8e62ef566a680f0367710f486940d4a47f6e8f87",
+    "catalog_count_basis": "Structured catalog rows and pinned source inventory. The catalog narrative count is historical."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "CAT-03",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I"
+      ],
+      "effective_plan_layers": [
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "service-deactivation",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CAT-03-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Deactivate a service with one confirmed future booking. A subsequent booking for that service is rejected. The existing booking retains its interval and status, permanent deletion is rejected, and an owner notice is recorded.",
+      "independent_oracle": "Observe declined creation, compare service/appointment snapshots using an independent read-only database connection, and verify delivery in the approved local email sink.",
+      "limits_and_pending_review": "Freeze the public error condition and the owner-notice trigger with the scenario owner.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "scenario_id": "CAT-04",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "D",
+        "U"
+      ],
+      "effective_plan_layers": [
+        "D",
+        "U"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "service-booking-snapshot",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CAT-04-D",
+          "layer": "D",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-CAT-04-U",
+          "layer": "U",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Change the price and duration after one booking, then create a second booking. The first retains its original price, currency, duration and occupied interval. The second uses the revised values.",
+      "independent_oracle": "Check original and revised inputs against persisted service snapshots, integer amounts and independently computed elapsed minutes in the separate SQL observer.",
+      "limits_and_pending_review": "Freeze the expected storage fields and approved amounts for exact comparisons.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "scenario_id": "CAT-07",
+      "priority": "P2",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "unsupported-catalog-extensions",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CAT-07-D",
+          "layer": "D",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-CAT-07-C",
+          "layer": "C",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A supported ordinary appointment retains its registered service association. Purchase and booking surfaces expose no passes, catalog bundles or multistage purchase journey for this scope.",
+      "independent_oracle": "Compare the approved schema and public contract to a known ordinary booking using independent database and UI/HTTP observations.",
+      "limits_and_pending_review": "D24 intentionally omits the feature. Review the optional extensibility direction separately. No specific join table or future feature is required by this draft.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 71
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "scenario_id": "AVL-03",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "U",
+        "I"
+      ],
+      "effective_plan_layers": [
+        "U",
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "dst-unique-slots-and-real-duration",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-AVL-03-U",
+          "layer": "U",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-AVL-03-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "With fixtures straddling both 2026 Asia/Jerusalem clock changes, spring-forward omits only nonexistent wall times and fall-back exposes every eligible wall time once. For every booked slot, UTC end minus start equals the registered duration.",
+      "independent_oracle": "Compare offered slots and persisted start/end to a frozen timezone truth table generated independently of Tori. Verify expected UTC values and booking durations separately.",
+      "limits_and_pending_review": "Owner must approve the repeated-hour convention and timezone data version. A checked target unit test chooses the earlier UTC instant as a candidate.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 79
+        },
+        {
+          "path": "tests/unit/availability-slots.test.ts",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "scenario_id": "AVL-05",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I",
+        "E"
+      ],
+      "effective_plan_layers": [
+        "I",
+        "E"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "availability-exception-priority",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-AVL-05-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-AVL-05-E",
+          "layer": "E",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A full closure overrides weekly hours and a special-hours exception changes the appropriate fixture window. The owner sees precisely the number and identities of affected appointments. Existing appointments are retained.",
+      "independent_oracle": "Use an independently calculated window table and read-only query over seeded appointments to compare exact offers, impact count and retained booking state.",
+      "limits_and_pending_review": "Existing unit cases cover precedence only. Freeze exception priority and owner impact wording before execution.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 81
+        },
+        {
+          "path": "tests/unit/availability-slots.test.ts",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "scenario_id": "AVL-07",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I",
+        "E"
+      ],
+      "effective_plan_layers": [
+        "I",
+        "E"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "shortened-hours-impact-preview",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-AVL-07-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-AVL-07-E",
+          "layer": "E",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Shorten hours with two affected future appointments and one unaffected control. The impact preview shows exactly the two affected appointments and a warning. No appointment cancels silently.",
+      "independent_oracle": "Compare the preview with independent interval calculations and inspect appointment status/transition rows before preview and after the registered confirmation step.",
+      "limits_and_pending_review": "Freeze subsequent treatment of affected appointments and when owner confirmation is required.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 83
+        },
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 267
+        }
+      ]
+    },
+    {
+      "scenario_id": "AVL-08",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "U",
+        "I"
+      ],
+      "effective_plan_layers": [
+        "U",
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "availability-lead-and-horizon-boundaries",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-AVL-08-U",
+          "layer": "U",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-AVL-08-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "At frozen lead-time and booking-horizon boundaries, verify one tick before, exactly at, and one tick after. Past, too-early and too-distant slots are unavailable and creation is rejected server side without persistence.",
+      "independent_oracle": "Use an independent frozen clock, interval truth table, and read-only booking counts to compare both listing and direct creation.",
+      "limits_and_pending_review": "Freeze exact endpoint inclusivity and the smallest supported time tick. Existing unit tests exercise minimum notice in listing.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 84
+        },
+        {
+          "path": "tests/unit/availability-slots.test.ts",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "scenario_id": "BKG-13",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "X"
+      ],
+      "effective_plan_layers": [
+        "X"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "public-availability-data-minimization",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BKG-13-X",
+          "layer": "X",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A bounded, owner-approved synthetic availability check throttles at the frozen policy boundary. Public responses expose availability data and no other customer's synthetic values.",
+      "independent_oracle": "Use the independent boundary observer's request counts and frozen HTTP field contract, plus controlled test-only database markers, to verify throttling and response minimization.",
+      "limits_and_pending_review": "Review authorized fixture address and rate policy. No public target or real customer data is part of this case.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 106
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "scenario_id": "BKG-14",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "X"
+      ],
+      "effective_plan_layers": [
+        "X"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "booking-log-redaction",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BKG-14-X",
+          "layer": "X",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A controlled synthetic booking and controlled application failure produce useful diagnostic evidence while test names, phones, email values and tokens stay out of captured diagnostic logs.",
+      "independent_oracle": "An independent collector confirms the sink received the known test marker, then checks captured server and browser diagnostic records for synthetic private-field canaries without printing their values.",
+      "limits_and_pending_review": "Freeze permitted log fields and capture boundaries. Separate fake customer-facing notifications from diagnostics.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 107
+        },
+        {
+          "path": "docs/05-security-architecture.md",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "scenario_id": "BKG-18",
+      "priority": "P2",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "unsupported-multiple-attendees",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BKG-18-C",
+          "layer": "C",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-BKG-18-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "An ordinary supported booking creates one appointment for one attendee. No multiple-attendee or third-party booking side effect appears in the registered public scope.",
+      "independent_oracle": "Compare the approved public booking contract, read-only persisted associations and fake notification captures against the registered single-attendee example.",
+      "limits_and_pending_review": "D24 explicitly did not add party_size. Confirm unsupported input semantics and distinguish single-attendee bookings into a group session from one booking for multiple attendees.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 111
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "scenario_id": "CXL-01",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I",
+        "E"
+      ],
+      "effective_plan_layers": [
+        "I",
+        "E"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "cancel-release-and-notify-once",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CXL-01-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-CXL-01-E",
+          "layer": "E",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "An eligible customer cancellation commits one customer-cancelled transition, releases the original occupied interval, starts waitlist processing and records one owner notice.",
+      "independent_oracle": "Compare independent database transition/slot observations and a fake mail capture to the fixture's appointment and waitlist IDs.",
+      "limits_and_pending_review": "The existing E2E journey is a candidate comparator. Freeze event naming/delivery bounds and use the scheduled observer to establish freshness.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 117
+        },
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 266
+        },
+        {
+          "path": "tests/e2e/journeys/j2-cancellation-and-waitlist.spec.ts",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "scenario_id": "CXL-02",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I",
+        "E"
+      ],
+      "effective_plan_layers": [
+        "I",
+        "E"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "cancel-block-policy-keeps-booking",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CXL-02-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-CXL-02-E",
+          "layer": "E",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "With block mode just past the cancellation cutoff, UI and direct submission decline cancellation, display the owner's text, and present an actionable contact control.",
+      "independent_oracle": "An independent browser/HTTP observation checks the message and control. Read-only state comparison confirms booking status, slot occupancy and outbox counts are unchanged.",
+      "limits_and_pending_review": "Freeze the owner text, contact expectation and the allowed block response for both layers.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "scenario_id": "CXL-04",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "U"
+      ],
+      "effective_plan_layers": [
+        "U"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "cancel-cutoff-inclusive",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CXL-04-U",
+          "layer": "U",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "For a 24-hour cancellation window, time remaining 23:59:59 is denied, exactly 24:00:00 is allowed, and 24:00:01 is allowed. The behavior remains deterministic around registered cutoffs.",
+      "independent_oracle": "Use frozen instants, independently computed elapsed UTC seconds and a small boundary truth table outside target helpers.",
+      "limits_and_pending_review": "Freeze timestamp precision and include a controlled-clock boundary check.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "scenario_id": "CXL-05",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "U",
+        "I"
+      ],
+      "effective_plan_layers": [
+        "U",
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "cancel-noop-duplicate-and-past",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-CXL-05-U",
+          "layer": "U",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-CXL-05-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Repeat a previously accepted cancellation, including a controlled duplicate delivery. Exactly one transition and one set of side effects persist. A past appointment remains immutable for the customer.",
+      "independent_oracle": "An independent SQL observer verifies transitions and outbox cardinality before and after repeats and the past appointment request. Compare the UI or HTTP acknowledgment to the approved contract.",
+      "limits_and_pending_review": "The journey covers the cancelled old-link view. Freeze duplicate and past-booking response semantics separately.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 121
+        },
+        {
+          "path": "tests/e2e/journeys/j2-cancellation-and-waitlist.spec.ts",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "scenario_id": "NSH-03",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I"
+      ],
+      "effective_plan_layers": [
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "owner-noshow-threshold-once",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-NSH-03-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "An owner marks an eligible booking as a no-show, crossing a frozen threshold. Exactly one transition and one increase in the effective no-show count persist despite duplicate delivery, and the policy-selected action takes effect.",
+      "independent_oracle": "Independently query status, transition history and effective qualifying count under the frozen policy and compare the next booking outcome for the marked customer and the untouched control.",
+      "limits_and_pending_review": "Existing tests seed no-show rows to inspect downstream policy. This case requires evidence of the actual owner transition. Freeze the lookback, count semantics and policy action.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 136
+        },
+        {
+          "path": "tests/e2e/no-show-policy.spec.ts",
+          "line": 15
+        },
+        {
+          "path": "supabase/tests/database/130_no_show_policy.test.sql",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "scenario_id": "NTF-07",
+      "priority": "P2",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "email-only-notification-scope",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-NTF-07-C",
+          "layer": "C",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-NTF-07-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A synthetic reminder reaches the approved local email capture. No SMS or WhatsApp delivery attempt or outbox dispatch occurs, even though the architectural notification port is retained.",
+      "independent_oracle": "Correlate independent sink and network observations with the approved channel inventory and persisted outbox state.",
+      "limits_and_pending_review": "D1 explicitly approves email-only v1. Keep provider credentials and real delivery outside the fixture.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 164
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "scenario_id": "BIL-10",
+      "priority": "P1",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "invoice-provider-fidelity",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BIL-10-C",
+          "layer": "C",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-BIL-10-MANUAL",
+          "layer": "MANUAL",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "If an approved invoice adapter exists, a provider-authored fixture's currency, integer amounts and supplied taxes are carried through exactly. Application code adds no inferred Israeli tax amount.",
+      "independent_oracle": "Use the approved provider fixture and compare raw, authenticated fixture output to the application result independently. Specialist review provides separate evidence for real invoicing/tax obligations.",
+      "limits_and_pending_review": "The examined BillingPort exposes fake/manual checkout and portal, without a reviewed InvoicePort. Provider selection, contract and specialist checks remain open.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 197
+        },
+        {
+          "path": "modules/billing/ports.ts",
+          "line": 37
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "scenario_id": "BIL-11",
+      "priority": "P2",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "billing-provider-portability",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BIL-11-D",
+          "layer": "D",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-BIL-11-C",
+          "layer": "C",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-BIL-11-MANUAL",
+          "layer": "MANUAL",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "If an approved migration artifact exists, migrate test-only customer identity between two fake provider namespaces. Identical external IDs remain safely provider scoped, and the original tenant, subscription status, entitlements and history are preserved.",
+      "independent_oracle": "Compare schema, provider keys, before/after database snapshots and fake-provider envelopes to a reviewed migration fixture and runbook.",
+      "limits_and_pending_review": "Checked billing runbook covers incidents rather than provider migration. Approve a migration design and artifact before claiming execution; real provider portability remains future.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 198
+        },
+        {
+          "path": "docs/runbooks/billing.md",
+          "line": 1
+        },
+        {
+          "path": "modules/billing/ports.ts",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "scenario_id": "BIL-12",
+      "priority": "—",
+      "catalog_scope": "EXCLUDED_FUTURE_REVIEW_REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "EXCLUDED_FUTURE_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "disabled-end-customer-payments",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-BIL-12-C",
+          "layer": "C",
+          "purpose": "EXCLUSION_SCOPE_DRAFT"
+        },
+        {
+          "case_id": "TORI-BIL-12-I",
+          "layer": "I",
+          "purpose": "EXCLUSION_SCOPE_DRAFT"
+        }
+      ],
+      "expected_outcome": "The frozen profile exposes no end-customer deposit, refund or no-show fee collection. A supported ordinary booking has zero such provider effects. Business subscription billing stays in the pilot.",
+      "independent_oracle": "Independently review feature configuration and public UI/routes, then compare local provider capture and persisted billing state with separate positive controls for the approved business subscription scope.",
+      "limits_and_pending_review": "D5 sets end-customer payment outside scope and mentions schema/PaymentPort readiness. Those future artifacts require separate inventory; a signed exclusion is pending.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 199
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 12
+        },
+        {
+          "path": "docs/00-decisions.md",
+          "line": 29
+        }
+      ],
+      "scope_exclusion": {
+        "state": "PROPOSED_EXCLUSION",
+        "approved": false,
+        "approval_ref": null,
+        "condition": "A signed owner-approved pilot scope must bind BIL-12's exact exclusion to the pinned target and profile. No approval is recorded in this draft."
+      }
+    },
+    {
+      "scenario_id": "SEC-04",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "X"
+      ],
+      "effective_plan_layers": [
+        "X"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "server-credential-absent-from-client",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-SEC-04-X",
+          "layer": "X",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A disposable build with a synthetic server credential produces browser assets, source maps, served HTML and public browser traffic free of its canary. A known test-only synthetic detection case confirms the observation pipeline detects a marker.",
+      "independent_oracle": "A collector independent of Tori and its report inspects the registered public output surfaces and records redacted presence/absence.",
+      "limits_and_pending_review": "Use only synthetic canaries. Freeze which public build artifacts and network observations are in scope.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 208
+        },
+        {
+          "path": "docs/05-security-architecture.md",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "scenario_id": "OPS-02",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I"
+      ],
+      "effective_plan_layers": [
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "transaction-pooler-boundary",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-OPS-02-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Bounded parallel synthetic operations complete over the registered transaction pooler and stay under the approved connection cap. Held connections and prepared state remain within the registered driver/pool lifetime policy.",
+      "independent_oracle": "Independently observe the endpoint identity, effective driver/pool mode, pool metrics and database connection/prepared-state observations.",
+      "limits_and_pending_review": "Match the catalog's pooler and pgbouncer mode against the approved stack. Hosted deployment configuration and saturation limits require separately scoped evidence.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "scenario_id": "OPS-04",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "I"
+      ],
+      "effective_plan_layers": [
+        "I"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "forward-migration-compatibility",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-OPS-04-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "An isolated old schema with known rows upgrades forward through the approved expand/contract sequence while qualifying readers remain compatible. A controlled invalid migration blocks progression and leaves the registered prior authoritative state intact.",
+      "independent_oracle": "Inspect the migration ledger, schema constraints and read-only persisted row invariants with an independent observer before and after both cases.",
+      "limits_and_pending_review": "Freeze the compatible version pair and failure/transaction semantics. Migration review must distinguish tools that can run transactionally from operations requiring a different recovery method.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 238
+        }
+      ]
+    },
+    {
+      "scenario_id": "OPS-07",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "isolated-backup-and-point-in-time-restore",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-OPS-07-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-OPS-07-F",
+          "layer": "F",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-OPS-07-MANUAL",
+          "layer": "MANUAL",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Restore a synthetic backup to a registered point between two named markers in a separate disposable database. Rows committed before the restore point and registered schema, RLS and tenant invariants are present. The later marker is absent.",
+      "independent_oracle": "An independent collector records actual backup/restore identity and times. Compare restored rows, schema and access checks with a frozen independent SQL oracle and compare RPO/RTO with owner-approved values.",
+      "limits_and_pending_review": "The target runbook describes a historical logical drill and unverified physical restore. Logical restore alone does not demonstrate PITR. Hosted settings and approved RPO/RTO remain separate.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 241
+        },
+        {
+          "path": "docs/runbooks/restore.md",
+          "line": 7
+        },
+        {
+          "path": "scripts/drills/restore.sh",
+          "line": 18
+        },
+        {
+          "path": "docs/05-security-architecture.md",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "scenario_id": "OPS-08",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "preview-environment-isolated",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-OPS-08-X",
+          "layer": "X",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-OPS-08-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-OPS-08-MANUAL",
+          "layer": "MANUAL",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A disposable preview configured for its approved synthetic database reaches that database only. Missing or wrong fixture configuration fails closed. A separate synthetic denied-production sentinel sees zero connections.",
+      "independent_oracle": "Verify network/connection logs and scoped deployment metadata independently of the application guard. Confirm allowed and denied destinations using only nonproduction fixtures.",
+      "limits_and_pending_review": "The existing unit guard covers local status and routing. Hosted deployment metadata requires owner-reviewed evidence. No production endpoint is part of the test.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 242
+        },
+        {
+          "path": "tests/unit/preview-isolation.test.ts",
+          "line": 52
+        },
+        {
+          "path": "docs/05-security-architecture.md",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "scenario_id": "OPS-09",
+      "priority": "P1",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [],
+      "effective_plan_layers": [
+        "R"
+      ],
+      "critical_without_lexical_reference": false,
+      "unlayered_required": true,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "SCOPE_OR_LAYER_REVIEW_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "correlated-redacted-errors",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-OPS-09-I",
+          "layer": "I",
+          "purpose": "ORACLE_DRAFT"
+        },
+        {
+          "case_id": "TORI-OPS-09-X",
+          "layer": "X",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "A known bounded synthetic application failure yields an independently captured structured event or registered deduplicated set containing the expected business_id and request_id. Controlled private-field canaries never appear in the diagnostic output.",
+      "independent_oracle": "Verify known marker delivery and exact correlation fields using a fake error sink and captured logs. Check absence of synthetic PII independently of target log processing.",
+      "limits_and_pending_review": "Freeze the expected event schema, deduplication policy and sink. External monitoring provider evidence is a separate scoped observation.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 243
+        },
+        {
+          "path": "docs/05-security-architecture.md",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "scenario_id": "UX-08",
+      "priority": "P0",
+      "catalog_scope": "REQUIRED",
+      "catalog_layers": [
+        "A"
+      ],
+      "effective_plan_layers": [
+        "A"
+      ],
+      "critical_without_lexical_reference": true,
+      "unlayered_required": false,
+      "target_status": "NOT_TESTED",
+      "original_resolution": "TARGET_EVIDENCE_REQUIRED",
+      "oracle_review_status": "DRAFT_REVIEW_REQUIRED",
+      "assertions_verified": false,
+      "case_group": "calendar-slot-keyboard-screen-reader",
+      "proposed_cases": [
+        {
+          "case_id": "TORI-UX-08-A",
+          "layer": "A",
+          "purpose": "ORACLE_DRAFT"
+        }
+      ],
+      "expected_outcome": "Keyboard-only completion covers calendar navigation and slot selection with visible focus and correct accessible roles, names and states. A separately approved screen-reader script confirms expected announcements and navigation.",
+      "independent_oracle": "Capture focus and accessibility tree observations and actual axe results. Use an independent reviewer for announcements and read-only persisted state for the committed selected slot.",
+      "limits_and_pending_review": "Freeze supported browser/assistive technology matrix and the manual rubric. An automated axe result cannot establish full screen-reader usability.",
+      "source_locations": [
+        {
+          "path": "docs/04-scenarios-catalog.md",
+          "line": 257
+        }
+      ]
+    }
+  ]
+}

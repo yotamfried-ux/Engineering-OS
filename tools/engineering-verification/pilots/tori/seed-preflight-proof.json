@@ -1,0 +1,123 @@
+{
+  "configuration": {
+    "blob": "36835dc610fe6811e0879a2971deddd399aa596b",
+    "bytes": 16984,
+    "configured_services": [
+      "api",
+      "auth",
+      "local_smtp"
+    ],
+    "declared_seed": "supabase/seed.sql",
+    "path": "supabase/config.toml",
+    "postgres_major": 17,
+    "sha256": "db8b084a071fd5c9842bba308a294a7791e33a67a259c7c5db40514e7ee2d81e"
+  },
+  "database_inventory": {
+    "counts": {
+      "migration": 48,
+      "pgtap_candidate": 32,
+      "seed": 0
+    },
+    "file_entries_sha256": "43ba1aef056c92b58a993ec8612bc015e92562f83088b67eb4bdba2b6e1bc1c3",
+    "total_bytes": 871222
+  },
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "lockfile": {
+    "blob": "abb8e119b28ca0590a669e5676cf0ca9531885b5",
+    "bytes": 421077,
+    "declared_cli_version": "2.120.0",
+    "path": "package-lock.json",
+    "sha256": "90937cfcdce3cf65ee02ffb08747fdf89a9a11ad5f2eed3f7067393c65b4d5ab"
+  },
+  "release_authorized": false,
+  "review_required": [
+    "ISOLATED_SUPABASE_RUNTIME",
+    "MIGRATION_AND_SQL_TEST_SAFETY",
+    "DETERMINISTIC_SYNTHETIC_SEED",
+    "INDEPENDENT_ADMISSION"
+  ],
+  "schema_version": 1,
+  "seed_status": "MISSING_CONFIGURED_FILE",
+  "source_anchors": {
+    "scripts/drills/scale-seed.sql": {
+      "blob": "ef3732006b2c199ba1a7f718b8c97db1be5bdf50",
+      "bytes": 5183,
+      "observation_lines": {
+        "documents_800k_appointments": 1,
+        "suppresses_normal_trigger_checks": 4
+      },
+      "sha256": "ae7e8b44992f7bbee796ea8c61d80740626d7ad63018efb8e517e0dd0464f71f"
+    },
+    "scripts/seed-demo.mjs": {
+      "blob": "8b95967bbe977c9e93151ab590e52b6def5c0f38",
+      "bytes": 5539,
+      "observation_lines": {
+        "documents_hosted_supabase_endpoint": 3,
+        "generates_random_password": 26
+      },
+      "sha256": "9ee35c8e7c32537bd48b435b6e6008abee27cfa3b14b74d09dc1919c778978dd"
+    },
+    "scripts/strix/seed.mjs": {
+      "blob": "1d4bee439852bdd08284bbcd50f0b225e1b15161",
+      "bytes": 2450,
+      "observation_lines": {
+        "writes_scanner_credentials": 30
+      },
+      "sha256": "8a97c9b6ac87045fee8d12f5ccd9f6d612d7d1f047dcb2f97068aca4c5786d74"
+    },
+    "supabase/migrations/20261011000000_foundation.sql": {
+      "blob": "c08ff90757f2989654f620bbd33363959b4263e9",
+      "bytes": 5007,
+      "observation_lines": {
+        "postgres_privilege_defaults": 12,
+        "supabase_roles": 7
+      },
+      "sha256": "5ceaad1ae3ba4a52c9f4742e6f26856d0e174add8a901eb4f996ebb7a46a22c3"
+    },
+    "supabase/migrations/20261012000000_tenancy_core.sql": {
+      "blob": "75eb59011306fcf16e4577a2662ecfae0ad08e0a",
+      "bytes": 22911,
+      "observation_lines": {
+        "auth_uid_function": 135,
+        "auth_users_foreign_key": 24,
+        "service_role": 352
+      },
+      "sha256": "716052c82d86fd771262437c466a9e541d1267245dad2c85f43b0840c75af10a"
+    },
+    "supabase/migrations/20261013000000_catalog_availability.sql": {
+      "blob": "c835ca05ad187dedebdba03e57b40f4c014a596b",
+      "bytes": 15419,
+      "observation_lines": {
+        "btree_gist_in_extensions_schema": 2
+      },
+      "sha256": "3cd6ecb1b5f2bab03ff8ed218de9ef6f7d688a9cdc722a79ed7a501bfca1e285"
+    },
+    "supabase/tests/database/000_schema_lint.test.sql": {
+      "blob": "063b7decead49e13a655b2dba307bd502ab9c299",
+      "bytes": 3673,
+      "observation_lines": {
+        "pgtap_plan": 5
+      },
+      "sha256": "b7ab4e7e3a52961d902e1e34d54282aabce9e141254ba24a3285be291ddd2911"
+    },
+    "supabase/tests/database/030_booking.test.sql": {
+      "blob": "dbc0303cd1ffe965b54e7b6d55dc4e87595dcf53",
+      "bytes": 23202,
+      "observation_lines": {
+        "transaction_rollback": 220,
+        "transactional_fixture_inserts_auth_users": 5
+      },
+      "sha256": "46d22b829cce751aa78f6b45dc7e1793d995ff9b4b36fcccef411d14b17bdb93"
+    }
+  },
+  "status": "SEED_PREFLIGHT_REVIEW_REQUIRED",
+  "target": {
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "target_code_executed": false,
+  "target_sql_executed": false,
+  "target_status": "NOT_TESTED"
+}
