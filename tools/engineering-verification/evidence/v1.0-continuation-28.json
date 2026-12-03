@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 28,
+  "scope": "Self-authored isolated native fixtures and fixed historical evidence intake; no real target or production execution.",
+  "python_quality": {
+    "initial_run": 47090452184,
+    "initial_revision": "2041651167c036fbd4f07854ac452aeae71a2f33",
+    "initial_artifact": {
+      "id": 15708669779,
+      "archive_sha256": "4b7dfac374c663eeffc7df4e2e74b959957bea2b44b657078dba8f5b44a19ac8",
+      "report_sha256": "12df5404eb764dd472ec83cfaec18545a6a2a70d500320a37d13f0dd0c126139"
+    },
+    "pinned_run": 47090640490,
+    "job_id": 144198339622,
+    "revision": "b76edc67acb850aa456b4093ffd6fdc7d47dcb00",
+    "scenarios": 6,
+    "expected_statuses": [
+      "PASS",
+      "FAIL",
+      "FAIL",
+      "PASS",
+      "FAIL",
+      "FAIL"
+    ],
+    "tools": {
+      "pytest": "8.3.5",
+      "coverage": "7.8.2",
+      "ruff": "0.11.13"
+    },
+    "artifact": {
+      "id": 15710479453,
+      "archive_bytes": 1647,
+      "archive_sha256": "93d41ec520f3e8dd50073fbf3e167bb35d62f993df743681db34aae10a95e0ca",
+      "report_bytes": 8017,
+      "report_sha256": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
+      "mirror": "evidence/v1.0-python-quality-pinned-report.json"
+    },
+    "wheels_sha256": "13417ec9038d9da2aaace05d842e7fa3186a5149c136bc4b6abc9188498d4f14"
+  },
+  "visual": {
+    "failed_run": 47090569852,
+    "reason": "layout-shift observer returned empty entries for injected defect on set_content; corrected real loopback navigation and first paint",
+    "green_run": 47090724948,
+    "job_id": 144198628311,
+    "revision": "d1778283b8a2a995f8112e329c18d467fd736683",
+    "scenarios": 5,
+    "pixels": {
+      "clean": 0,
+      "mutant": 18000
+    },
+    "layout_shift": {
+      "clean": 0,
+      "mutant": 0.02892466810073224
+    },
+    "artifact": {
+      "id": 15711025537,
+      "archive_bytes": 1865,
+      "archive_sha256": "da4cce0324d9982b49eb8d8c200a2f7ea36ce30431324ff0669005a9b254dcfc",
+      "report_bytes": 1906,
+      "report_sha256": "9ba216eea2d9b865a1c458bda1529bd9558d8368b53ea01629835e7667fc63ca",
+      "mirror": "evidence/v1.0-visual-native-report.json"
+    }
+  },
+  "promtool": {
+    "initial_run": 47091343757,
+    "pinned_run": 47091616156,
+    "job_id": 144201763134,
+    "revision": "8e6f2ba8399f943e94853797d7588eaf919b9d23",
+    "job_conclusion": "success",
+    "run_conclusion": "failure (separate Trivy acquisition job)",
+    "later_full_green_run": 47092019091,
+    "scenarios": 3,
+    "archive_pin": "19700bdd42ec31ee162e4079ebda4cd0a44432df4daa637141bdbea4b1cd8927",
+    "binary_pin": "09da9c2ab7b1aa7ab30d70a83669a0aa243eeeb19396b90a014ed9778c26848c",
+    "artifact": {
+      "id": 15710849263,
+      "archive_bytes": 1091,
+      "archive_sha256": "0e1996e1776efedb595e52a42785081f990db562df8e42716acc033b9769b195",
+      "report_bytes": 1327,
+      "report_sha256": "6fc7ec21845ed2aa9f4c88604ab455a81de8ecd55a5b688d8ef21505ac0d1998",
+      "mirror": "evidence/v1.0-promtool-native-report.json"
+    }
+  },
+  "trivy": {
+    "failed_runs": [
+      47091343757,
+      47091616156,
+      47091835584
+    ],
+    "causes": [
+      "release asset acquisition returned 404",
+      "fallback official image extraction succeeded but unsupported --skip-version-check flag failed"
+    ],
+    "green_run": 47092019091,
+    "job_id": 144203152256,
+    "revision": "ac90e87503930b8fa03bb1f43c4b0b4c5b5ae9c6",
+    "scenarios": 2,
+    "rule": "AVD-DS-0002",
+    "image": "aquasec/trivy@sha256:665030f4d33a82c1e8d9d5e0453365842236723c1ee5cc3becca698268e66a56",
+    "binary_pin": "f9d23b40e7a15294e7d3664fb7bdd9e6940cf982b6d8d647e1b1ab9d795e2235",
+    "artifact": {
+      "id": 15709509829,
+      "archive_bytes": 4795,
+      "archive_sha256": "cccef2495fc04107871df0570963c62d131b788ff4a74b111168457ef3396d92",
+      "report_bytes": 43828,
+      "report_sha256": "7fee51e7d4ac62e5b2913ac91d031903ed02a4a0bb1552116e56d2de0d78a6bc",
+      "mirror": "evidence/v1.0-trivy-native-report.json"
+    }
+  },
+  "zap": {
+    "failed_run": 47091490373,
+    "reason": "automation plan write to read-only /home/zap; replaced with bounded tmpfs home without weakening other limits",
+    "green_run": 47091731976,
+    "job_id": 144202146768,
+    "revision": "6128327a2b084b8e5284206707f7d6e85f8af325",
+    "scenarios": 2,
+    "rule": "10021",
+    "image": "ghcr.io/zaproxy/zaproxy@sha256:7840969c7c9fead565bf9734b12f49f6886db90b1d35b1f74d79710bbd081dab",
+    "artifact": {
+      "id": 15712550598,
+      "archive_bytes": 2845,
+      "archive_sha256": "099120059246858f290da4180ff2876f5c3c9b235ad46fe7b3c5fb95e414c110",
+      "report_bytes": 8577,
+      "report_sha256": "bc2ddfbe755c6ac758c6ff4a72aa802b07f5fdd7688af2a2b11f6bc86bc32c25",
+      "summary_bytes": 413,
+      "summary_sha256": "662987eaf60c9a1f4efc647211cec97779047b7d3b90551279355652e91ba3bf",
+      "mirror": "evidence/v1.0-zap-native-summary.json"
+    }
+  },
+  "n8n": {
+    "workflow_id": "L3DJsQVdnPKhTwXg",
+    "version_id": "4ffdc180-6161-4af0-8a4e-89b60485043a",
+    "red_executions": [
+      "66043",
+      "66050"
+    ],
+    "green_executions": [
+      "66044",
+      "66051"
+    ],
+    "summary": {
+      "suite": "unified-historical-native-evidence-v1",
+      "passed": 27,
+      "failed": 0,
+      "original_reports": 9,
+      "byte_negative_controls": 9,
+      "semantic_negative_controls": 9,
+      "rows": [
+        {
+          "id": "k6",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "6ac75a3445355d8fd6c21a4c65666db759c80140ea23b2bb5d3129234ba5ed35",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "k6",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "ui-quality",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
+          "native_cases": 34,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "ui-quality",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "syft",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "syft",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "playwright",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+          "native_cases": 5,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "playwright",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "python-quality",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
+          "native_cases": 6,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "python-quality",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "visual",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "9ba216eea2d9b865a1c458bda1529bd9558d8368b53ea01629835e7667fc63ca",
+          "native_cases": 5,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "visual",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "promtool",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "6fc7ec21845ed2aa9f4c88604ab455a81de8ecd55a5b688d8ef21505ac0d1998",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "promtool",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "trivy",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "7fee51e7d4ac62e5b2913ac91d031903ed02a4a0bb1552116e56d2de0d78a6bc",
+          "native_cases": 2,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "trivy",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "zap",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "662987eaf60c9a1f4efc647211cec97779047b7d3b90551279355652e91ba3bf",
+          "native_cases": 2,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "zap",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        }
+      ],
+      "decision": "NO_GO",
+      "target_status": "NOT_TESTED",
+      "release_authorized": false,
+      "dispatch_authorized": false,
+      "limitations": "Fixed historical evidence only; no dynamic execution or protected target evidence."
+    },
+    "active": false,
+    "credentials": 0,
+    "workflow_count": 13,
+    "active_count": 0,
+    "snapshot": "evidence/v1.0-unified-nine-adapter-n8n-snapshot.json"
+  },
+  "coverage": {
+    "families": 25,
+    "fixture_verified": 8,
+    "partial": 17,
+    "pending": 0,
+    "meaning": "Each family has at least an initial implementation or fixture evidence; not all family tools or scopes verified."
+  },
+  "limitations": [
+    "New tests are native fixture positive/negative controls, not a separately observed TDD RED/GREEN for every adapter; actual failed diagnostic runs retained. n8n RED/GREEN observed.",
+    "Python py_compile/Ruff/pytest/coverage and one seeded mutant only, not JS build/type/lint or generic mutation engine. Visual same-run pixels and one isolated layout shift, not full approved baseline or all web vitals.",
+    "Trivy selected configuration rule only; additional healthcheck finding present in clean-rule fixture. No image vulnerability database or full IaC/license certification. ZAP passive fixed loopback only, not active or general DAST. Promtool native rule tests, no live telemetry.",
+    "Nine report sources, not all tool families independently connected; n8n verifies exact historical mirror bytes and bounded semantics. No protected dynamic runner dispatch, no real project or independent production issuer. GitHub Actions workflow absent on main, no merge or permissions expansion. No private transport credential scoped to verification runner.",
+    "All downloaded artifacts checked independently; Trivy and ZAP raw observations confirmed in downloaded ZIP; ZAP summary reproduced from raw. No target readiness, no runtime AI."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
