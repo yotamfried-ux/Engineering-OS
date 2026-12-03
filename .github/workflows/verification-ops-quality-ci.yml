@@ -1,0 +1,84 @@
+name: Verification configuration and observability fixture
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-ops-quality-ci.yml'
+      - 'tools/engineering-verification/ops-quality/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [trivy, promtool]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire fixed native tool and publisher checksum
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-ops-quality"
+          mkdir -p "$out"
+          cd "$out"
+          case "$TOOL" in
+            trivy)
+              url=https://github.com/aquasecurity/trivy/releases/download/v0.57.1
+              archive=trivy_0.57.1_Linux-64bit.tar.gz
+              checks=trivy_0.57.1_checksums.txt
+              member=trivy ;;
+            promtool)
+              url=https://github.com/prometheus/prometheus/releases/download/v2.55.1
+              archive=prometheus-2.55.1.linux-amd64.tar.gz
+              checks=sha256sums.txt
+              member=prometheus-2.55.1.linux-amd64/promtool ;;
+            *) exit 2 ;;
+          esac
+          curl -fsSL --proto '=https' --max-time 90 "$url/$archive" -o "$archive"
+          curl -fsSL --proto '=https' --max-time 30 "$url/$checks" -o checksums.txt
+          grep -E "^[a-f0-9]{64} +\*?$archive$" checksums.txt > selected.sha256
+          test "$(wc -l < selected.sha256)" = 1
+          sha256sum -c selected.sha256
+          cat selected.sha256
+          tar -xOzf "$archive" "$member" > "$TOOL"
+          chmod 0755 "$TOOL"
+          sha256sum "$TOOL" | tee binary.sha256
+          sudo install -d -m 0755 /opt/eos-ops-quality
+          sudo install -m 0555 "$TOOL" /opt/eos-ops-quality/
+          sudo install -m 0444 "$GITHUB_WORKSPACE"/tools/engineering-verification/ops-quality/qualify_ops.py /opt/eos-ops-quality/
+      - name: Execute fixed offline native fixture
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-ops-quality"
+          unit="eos-ops-$GITHUB_RUN_ID"
+          trap 'sudo systemctl stop "$unit" >/dev/null 2>&1 || true; sudo rm -rf /opt/eos-ops-quality' EXIT
+          (ulimit -f 2048; timeout --kill-after=5s 150s sudo systemd-run --unit="$unit" --wait --pipe --collect --quiet \
+            --property=DynamicUser=yes --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
+            --property=PrivateNetwork=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+            --property=PrivateDevices=yes --property=PrivateTmp=yes --property=ProtectKernelTunables=yes \
+            --property=ProtectKernelModules=yes --property=ProtectControlGroups=yes --property=RestrictSUIDSGID=yes \
+            --property=InaccessiblePaths=-/run/docker.sock --property=MemoryMax=2G --property=MemorySwapMax=0 \
+            --property=CPUQuota=200% --property=TasksMax=128 --property=RuntimeMaxSec=140 \
+            --property=KillMode=control-group --property=TimeoutStopSec=5 \
+            /usr/bin/python3 -B /opt/eos-ops-quality/qualify_ops.py "$TOOL") >"$out/result.json"
+          cat "$out/result.json"
+          test "$(sudo systemctl is-active "$unit" || true)" != active
+      - name: Preserve evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-ops-${{ matrix.tool }}
+          path: |
+            ${{ runner.temp }}/eos-ops-quality/result.json
+            ${{ runner.temp }}/eos-ops-quality/selected.sha256
+            ${{ runner.temp }}/eos-ops-quality/binary.sha256
+          if-no-files-found: warn
+          retention-days: 1
