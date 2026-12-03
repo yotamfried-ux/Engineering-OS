@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 27,
+  "scope": "Fixed self-authored fixture tests and read-only historical evidence intake, no project execution or release authorization.",
+  "collector": {
+    "tested_revision": "c681152921b70d54ed09082a2cbe6cdfd8c322d3",
+    "red_run": 47084775815,
+    "green_run": 47085138927,
+    "tests": 6,
+    "related_regression": 53,
+    "other_green_runs": [
+      47085138947,
+      47085139121,
+      47085139164
+    ],
+    "scope": "Protected loopback launcher with distinct collector and reader credentials, separate SQLite stores; not deployed."
+  },
+  "k6": {
+    "initial_run": 47085351421,
+    "pinned_run": 47085470797,
+    "revision": "f9eca9f5ace0421c42d99a34fe974d280208e3f1",
+    "native_scenarios": 3,
+    "requests_per_scenario": 20,
+    "archive_id": 15707633572,
+    "archive_bytes": 2515,
+    "archive_sha256": "acf9b17f8ce738b4ad4b834777b06d5f935786f4816258e6ab0740c998491d3c",
+    "report_bytes": 9924,
+    "report_sha256": "6ac75a3445355d8fd6c21a4c65666db759c80140ea23b2bb5d3129234ba5ed35",
+    "mirror": "evidence/v1.0-k6-native-report.json",
+    "tool_archive_sha256": "49b1072c29d3682a1ea2ec98df9d17f2bd1cfabb27c1c5e01050766848925c74",
+    "tool_sha256": "e1ce9275e9f0a012d1224ef7d87f031fb1640ec5ea72de647cd9278e39764abe",
+    "p95_ms": {
+      "clean": 0.93513995,
+      "slow": 351.03460045,
+      "errors": 0.8482764000000002
+    },
+    "error_rates": {
+      "clean": 0,
+      "slow": 0,
+      "errors": 1
+    },
+    "threshold_p95_ms": 200
+  },
+  "syft": {
+    "initial_run": 47086259214,
+    "initial_revision": "e5f61e308fbe027420619c059d06f535c9591069",
+    "pinned_run": 47086718115,
+    "pinned_revision": "abaa5763499aa03201e3122e24596120618b16c3",
+    "native_scenarios": 3,
+    "archive_id": 15709371533,
+    "archive_bytes": 3760,
+    "archive_sha256": "3b0166d7425be884efb4a16bba63820b47e472df43b2390f7413afa7378b3ca1",
+    "report_bytes": 23716,
+    "report_sha256": "fec28cfde62775dd635c999eda96afe1282cd6cc1b354d6e769509337ee6011c",
+    "summary_bytes": 1332,
+    "summary_sha256": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
+    "summary_mirror": "evidence/v1.0-syft-native-summary.json",
+    "tool_archive_sha256": "066c251652221e4d44fcc4d115ce3df33a91769da38c830a8533199db2f65aab",
+    "tool_sha256": "3aa0fd1c2479f8976122802422480e45dd6c814a693da4f550b4d39af14f8cae"
+  },
+  "ui": {
+    "red_runs": [
+      47085626515,
+      47085778000
+    ],
+    "green_contract_run": 47085849691,
+    "contract_tests": 8,
+    "native_run": 47086137704,
+    "revision": "d7da8ea0e599a35e35498153b8037d612217d442",
+    "native_cases": 34,
+    "clean_viewports": 10,
+    "defect_families": 20,
+    "additional_overflow_cases": 4,
+    "boundary_checks": 9,
+    "sandbox_checks": 4,
+    "archive_id": 15707364870,
+    "archive_bytes": 2379,
+    "archive_sha256": "3f7bcaf048d9e8deeb3d3294c9ba2f44021bdf217ce3d5a106d563b11b5909f3",
+    "report_bytes": 23995,
+    "report_sha256": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
+    "mirror": "evidence/v1.0-ui-quality-native-report.json"
+  },
+  "n8n": {
+    "workflow_id": "L3DJsQVdnPKhTwXg",
+    "version_id": "54fa9b43-48c6-482c-a6d9-43b8da947a68",
+    "red_execution": "66016",
+    "green_execution": "66017",
+    "passed": 12,
+    "real_pinned_reports": 4,
+    "byte_negatives": 4,
+    "semantic_negatives": 4,
+    "active": false,
+    "workflow_count": 13,
+    "active_count": 0,
+    "snapshot": "evidence/v1.0-unified-native-intake-n8n-snapshot.json",
+    "callerPolicy": "none",
+    "availableInMCP": true
+  },
+  "coverage": "tool-coverage-v1.json",
+  "limitations": [
+    "k6 three tiny local HTTP workloads, not real target SLO/load certification; native Syft scans synthetic npm lock metadata only, no target execution; Syft summary mirror is independently derived from archived raw results.",
+    "UI checks are fixed fixture-specific design policy, not generic project analyzer; ten viewport sizes on Chromium do not prove all screens, browsers, zoom or devices. No subjective beauty/grammar guarantee. Broader deterministic UI coverage listed as pending.",
+    "n8n reads exact historical public GitHub file bytes, not full archive bytes or new runs. No dynamic dispatch, production signer, protected transport, new credentials or production release. Workflow remains inactive; MCP availability flag remains default true and callerPolicy none; no new permission change.",
+    "Native performance/SBOM fixture tests were added without a separate observed RED cycle; UI contract RED/GREEN observed. UI raw and k6 archive independently downloaded and checked, Syft archive independently checked and summary derived.",
+    "No arbitrary project execution; no full tool coverage or V1.0 acceptance."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
