@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 34 — Tori toolchain and database runtime
+
+**BLOCKED / NO_GO.** [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-34.json). Locked JS/Next toolchain eight native controls and 13 contracts verified; pinned Supabase PostgreSQL 17/pgTAP native two-tenant clean/leak controls verified twice (two contracts, four TAP assertions, ten boundary observations). Exact 48 migrations and 32 SQL test blobs inventoried, missing declared seed explicitly flagged. No actual target execution. Dedicated protected runner registration and live n8n transport remain blocked; do not broaden privileges or reuse production services. Complete T03–T08 before pilot admission; no continuous research implementation now.
+
 ## V1.0 continuation checkpoint 33 — Tori acquisition and candidate test traceability
 
 **Status: BLOCKED / NO_GO.** [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-33.json).
