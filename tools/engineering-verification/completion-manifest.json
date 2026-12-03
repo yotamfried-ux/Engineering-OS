@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "abaa5763499aa03201e3122e24596120618b16c3",
+  "latest_verified_implementation_revision": "ac90e87503930b8fa03bb1f43c4b0b4c5b5ae9c6",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -59,7 +59,13 @@
     "M08-K6-FIXTURE-01": "evidence/v1.0-continuation-27.json",
     "M05-SYFT-FIXTURE-01": "evidence/v1.0-continuation-27.json",
     "M07-UI-RESPONSIVE-01": "evidence/v1.0-continuation-27.json",
-    "M09-UNIFIED-N8N-01": "evidence/v1.0-continuation-27.json"
+    "M09-UNIFIED-N8N-01": "evidence/v1.0-continuation-27.json",
+    "M05-PYTHON-QUALITY-01": "evidence/v1.0-continuation-28.json",
+    "M07-VISUAL-SHIFT-01": "evidence/v1.0-continuation-28.json",
+    "M05-TRIVY-CONFIG-01": "evidence/v1.0-continuation-28.json",
+    "M08-PROMTOOL-01": "evidence/v1.0-continuation-28.json",
+    "M08-ZAP-PASSIVE-01": "evidence/v1.0-continuation-28.json",
+    "M09-NINE-ADAPTER-N8N-01": "evidence/v1.0-continuation-28.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -99,7 +105,15 @@
     "evidence/v1.0-ui-quality-native-report.json": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
     "evidence/v1.0-syft-native-summary.json": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
     "evidence/v1.0-unified-native-intake-n8n-snapshot.json": "85aa4221335978ae00cd2b59bd98dd917c4a72e13962e79cb7cefb3fddd79ce4",
-    "tool-coverage-v1.json": "a77e67c61f7284ab7dea9f28082113ccce683e63cbf8a50472d29b983a8f8e24"
+    "tool-coverage-v1.json": "df576c92c5d946aa5cd4abcf142ff58bf8a115f5948802f576a4200f62327fa4",
+    "evidence/v1.0-continuation-28.json": "19e0fec9115df4d781aeb89c05dd0e2b78b9a2113c601f1840be351e3472590e",
+    "evidence/v1.0-python-quality-native-report.json": "12df5404eb764dd472ec83cfaec18545a6a2a70d500320a37d13f0dd0c126139",
+    "evidence/v1.0-python-quality-pinned-report.json": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
+    "evidence/v1.0-visual-native-report.json": "9ba216eea2d9b865a1c458bda1529bd9558d8368b53ea01629835e7667fc63ca",
+    "evidence/v1.0-promtool-native-report.json": "6fc7ec21845ed2aa9f4c88604ab455a81de8ecd55a5b688d8ef21505ac0d1998",
+    "evidence/v1.0-trivy-native-report.json": "7fee51e7d4ac62e5b2913ac91d031903ed02a4a0bb1552116e56d2de0d78a6bc",
+    "evidence/v1.0-zap-native-summary.json": "662987eaf60c9a1f4efc647211cec97779047b7d3b90551279355652e91ba3bf",
+    "evidence/v1.0-unified-nine-adapter-n8n-snapshot.json": "eb9605bd20d7498172accf0d8f7520c125af436823c3c25c315245f415c0af23"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -145,7 +159,13 @@
     "M08-K6-FIXTURE-01": "Native bounded k6 fixture: 3 scenarios, 20 requests each, observed thresholds and exit codes, fixed publisher archive and executable digests, two successful runs.",
     "M05-SYFT-FIXTURE-01": "Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat.",
     "M07-UI-RESPONSIVE-01": "8 contract tests, 34 real browser scenarios: 10 clean viewport profiles, 20 deliberate defects and 4 additional overflow controls; retain raw observations and manual-review requirement.",
-    "M09-UNIFIED-N8N-01": "Inactive manual self-hosted n8n fixed historical evidence intake: 4 original reports, 4 tampered-byte and 4 semantic negative controls; no dispatch or release authority."
+    "M09-UNIFIED-N8N-01": "Inactive manual self-hosted n8n fixed historical evidence intake: 4 original reports, 4 tampered-byte and 4 semantic negative controls; no dispatch or release authority.",
+    "M05-PYTHON-QUALITY-01": "Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs.",
+    "M07-VISUAL-SHIFT-01": "Native same-run screenshot pixel comparisons at three viewports and two actual browser layout shift controls; initial empty observation failed, corrected loopback navigation succeeded.",
+    "M05-TRIVY-CONFIG-01": "Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass.",
+    "M08-PROMTOOL-01": "Pinned native Prometheus test rules and rule parser, three controls healthy/down, inverted rule, invalid expression.",
+    "M08-ZAP-PASSIVE-01": "Pinned native ZAP passive-only isolated loopback two-route security header rule 10021, negative control identified, actual raw report archived.",
+    "M09-NINE-ADAPTER-N8N-01": "Live self-hosted inactive n8n manual nine-source historical report intake, 27/27 controls: 9 original report matches, 9 changed-byte and 9 semantic negatives; no dynamic dispatch."
   },
   "milestones": [
     {
@@ -312,9 +332,10 @@
         "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
         "M06-M07-AXE-DB-JOURNEY-01",
         "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01",
-        "M04-M09-COLLECTOR-LAUNCH-01"
+        "M04-M09-COLLECTOR-LAUNCH-01",
+        "M09-NINE-ADAPTER-N8N-01"
       ],
-      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoints 26–27: Six collector HTTP and standard launcher tests and 53 overlapping scoped regression checks, with separately configured reader and collector credentials and separate operator-owned admission and evidence stores. Fixture scope only; no target acceptance.",
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoints 26–27: Six collector HTTP and standard launcher tests and 53 overlapping scoped regression checks, with separately configured reader and collector credentials and separate operator-owned admission and evidence stores. Fixture scope only; no target acceptance. Checkpoint 28: Live self-hosted inactive n8n manual nine-source historical report intake, 27/27 controls: 9 original report matches, 9 changed-byte and 9 semantic negatives; no dynamic dispatch. Fixture scope only; no target qualification.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-09.json",
@@ -324,7 +345,8 @@
         "evidence/v1.0-continuation-23.json",
         "evidence/v1.0-continuation-24.json",
         "evidence/v1.0-continuation-25.json",
-        "evidence/v1.0-continuation-27.json"
+        "evidence/v1.0-continuation-27.json",
+        "evidence/v1.0-continuation-28.json"
       ],
       "remaining": "Protect and deploy independently controlled issuer, collector and admissions/ledger; connect actual run-bound exit/identity and authenticated artifact retrieval. Historical local import is not fresh target proof; require admitted context for external service intake and qualify multi-host recovery, retention and revocations.",
       "blocker_owner": "Engineering and evidence custodian"
@@ -349,14 +371,17 @@
       "test_ids": [
         "BASELINE-LOCAL",
         "BASELINE-CI",
-        "M05-SYFT-FIXTURE-01"
+        "M05-SYFT-FIXTURE-01",
+        "M05-PYTHON-QUALITY-01",
+        "M05-TRIVY-CONFIG-01"
       ],
-      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance.",
+      "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
-        "evidence/v1.0-continuation-27.json"
+        "evidence/v1.0-continuation-27.json",
+        "evidence/v1.0-continuation-28.json"
       ],
-      "remaining": "Project build/type/lint/unit/coverage, history, full advisory/rules, SBOM/license/container and current end-to-end checks. Syft npm inventory fixture now verified; expand SBOM formats/ecosystems/images, license rules and Trivy; do not treat SBOM as vulnerability proof.",
+      "remaining": "JS/TS native build/type/lint, broader Python lint, full generated mutation/coverage and requirements, SBOM/license/image vulnerability and IaC rules, pinned advisory databases and representative target tests.",
       "blocker_owner": "Engineering"
     },
     {
@@ -419,16 +444,18 @@
         "M07-ACCEPTANCE",
         "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
         "M06-M07-AXE-DB-JOURNEY-01",
-        "M07-UI-RESPONSIVE-01"
+        "M07-UI-RESPONSIVE-01",
+        "M07-VISUAL-SHIFT-01"
       ],
-      "actual_result": "11 local parser contract tests passed; current Cloud run stopped at Chromium sandbox startup, 0/5 controls executed. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoints 26–27: 8 contract tests, 34 real browser scenarios: 10 clean viewport profiles, 20 deliberate defects and 4 additional overflow controls; retain raw observations and manual-review requirement. Fixture scope only; no target acceptance.",
+      "actual_result": "11 local parser contract tests passed; current Cloud run stopped at Chromium sandbox startup, 0/5 controls executed. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 24: 12/12 axe normalization contracts, two successful native cold runs each with 5/5 accessibility and 4/4 real file-backed SQLite journey controls plus 9 boundary and 4 sandbox observations. Final raw axe results and reopened read-only SQLite observations compared outside service; archives independently hashed. Scope remains three accessibility rules and synthetic SQLite app; not full WCAG or PostgreSQL/Supabase target acceptance. Checkpoints 26–27: 8 contract tests, 34 real browser scenarios: 10 clean viewport profiles, 20 deliberate defects and 4 additional overflow controls; retain raw observations and manual-review requirement. Fixture scope only; no target acceptance. Checkpoint 28: Native same-run screenshot pixel comparisons at three viewports and two actual browser layout shift controls; initial empty observation failed, corrected loopback navigation succeeded. Fixture scope only; no target qualification.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-23.json",
         "evidence/v1.0-continuation-24.json",
-        "evidence/v1.0-continuation-27.json"
+        "evidence/v1.0-continuation-27.json",
+        "evidence/v1.0-continuation-28.json"
       ],
-      "remaining": "Expand axe rule profiles, manual accessibility, keyboard and responsive/visual checks; actual PostgreSQL/Supabase-backed authorized target journeys. Qualify immutable browser supply chain, runner limits and external teardown, and dynamic n8n dispatch/plan-bound evidence. Expand beyond fixed Hebrew fixture policy: breakpoint boundaries, live resize, reflow/text zoom, DPR, touch, browser/device matrix, approved visual baselines and all deterministic UI families in tool-coverage-v1.json.",
+      "remaining": "Expand axe rule profiles, manual accessibility, keyboard and responsive/visual checks; actual PostgreSQL/Supabase-backed authorized target journeys. Qualify immutable browser supply chain, runner limits and external teardown, and dynamic n8n dispatch/plan-bound evidence. Expand beyond fixed Hebrew fixture policy: breakpoint boundaries, live resize, reflow/text zoom, DPR, touch, browser/device matrix, approved visual baselines and all deterministic UI families in tool-coverage-v1.json. Same-run native screenshot/isolated layout shift now tested; approved persisted baselines, full responsive/device/accessibility coverage, real target journeys and dynamic runner integration remain.",
       "blocker_owner": "Runner owner and engineering"
     },
     {
@@ -449,13 +476,17 @@
       "acceptance": "Role and API access controls, approved workloads and SLOs, recovery, alerts, limits and cleanup with independent observations.",
       "test_ids": [
         "M08-ACCEPTANCE",
-        "M08-K6-FIXTURE-01"
+        "M08-K6-FIXTURE-01",
+        "M08-PROMTOOL-01",
+        "M08-ZAP-PASSIVE-01",
+        "M07-VISUAL-SHIFT-01"
       ],
-      "actual_result": "No qualifying experiment recorded. Checkpoints 26–27: Native bounded k6 fixture: 3 scenarios, 20 requests each, observed thresholds and exit codes, fixed publisher archive and executable digests, two successful runs. Fixture scope only; no target acceptance.",
+      "actual_result": "No qualifying experiment recorded. Checkpoints 26–27: Native bounded k6 fixture: 3 scenarios, 20 requests each, observed thresholds and exit codes, fixed publisher archive and executable digests, two successful runs. Fixture scope only; no target acceptance. Checkpoint 28: Pinned native Prometheus test rules and rule parser, three controls healthy/down, inverted rule, invalid expression. Pinned native ZAP passive-only isolated loopback two-route security header rule 10021, negative control identified, actual raw report archived. Native same-run screenshot pixel comparisons at three viewports and two actual browser layout shift controls; initial empty observation failed, corrected loopback navigation succeeded. Fixture scope only; no target qualification.",
       "evidence": [
-        "evidence/v1.0-continuation-27.json"
+        "evidence/v1.0-continuation-27.json",
+        "evidence/v1.0-continuation-28.json"
       ],
-      "remaining": "Qualify representative SLO/load/stress/soak profiles, resilience, app failure and recovery/backup/restore on authorized targets.",
+      "remaining": "Broader bounded authorized DAST/API controls, real telemetry/OTLP delivery and redaction, full LCP/INP/CLS budgets, representative load/stress/soak, app resilience/backup/restore and recovery SLOs.",
       "blocker_owner": "Engineering and service owner"
     },
     {
@@ -493,9 +524,10 @@
         "M03-M07-M09-HOSTED-PLAYWRIGHT-01",
         "M02-M04-M09-MIXED-ADMITTED-FIXTURE-01",
         "M04-M09-COLLECTOR-LAUNCH-01",
-        "M09-UNIFIED-N8N-01"
+        "M09-UNIFIED-N8N-01",
+        "M09-NINE-ADAPTER-N8N-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoints 26–27: Six collector HTTP and standard launcher tests and 53 overlapping scoped regression checks, with separately configured reader and collector credentials and separate operator-owned admission and evidence stores. Inactive manual self-hosted n8n fixed historical evidence intake: 4 original reports, 4 tampered-byte and 4 semantic negative controls; no dispatch or release authority. Fixture scope only; no target acceptance.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoints 26–27: Six collector HTTP and standard launcher tests and 53 overlapping scoped regression checks, with separately configured reader and collector credentials and separate operator-owned admission and evidence stores. Inactive manual self-hosted n8n fixed historical evidence intake: 4 original reports, 4 tampered-byte and 4 semantic negative controls; no dispatch or release authority. Fixture scope only; no target acceptance. Checkpoint 28: Live self-hosted inactive n8n manual nine-source historical report intake, 27/27 controls: 9 original report matches, 9 changed-byte and 9 semantic negatives; no dynamic dispatch. Fixture scope only; no target qualification.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
         "evidence/v1.0-continuation-07.json",
@@ -505,9 +537,10 @@
         "evidence/v1.0-continuation-22.json",
         "evidence/v1.0-continuation-23.json",
         "evidence/v1.0-continuation-25.json",
-        "evidence/v1.0-continuation-27.json"
+        "evidence/v1.0-continuation-27.json",
+        "evidence/v1.0-continuation-28.json"
       ],
-      "remaining": "Connect protected runner admission, authenticated dynamic dispatch and artifact collection over approved private n8n transport; integrate cancellation/recovery and complete real target end-to-end acceptance. No authenticated external intake service or live n8n integration yet. Collector launcher and fixed historical four-adapter intake verified; still require private authenticated dynamic dispatch, fresh admitted receipts and full adapter routing.",
+      "remaining": "Nine historical native reports validated in shared n8n; remaining tool-specific report adapters and protected authenticated dynamic dispatch, independently signed current receipts, lifecycle recovery, and target end-to-end acceptance still open.",
       "blocker_owner": "Engineering"
     },
     {
@@ -1010,6 +1043,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Use tool-coverage-v1.json to close 8 pending and 9 partial tool families; prioritize safe dynamic dispatch and authenticated n8n transport, protected admission and independent issuer, then Trivy/ZAP/build/coverage/mutation/visual/web-vitals/observability. Extend deterministic UI responsive, hierarchy, copy and usability checks against approved policy. Maintain NO_GO until target and product acceptance.",
+  "next_action": "Prioritize private authorized dynamic n8n-to-runner dispatch, independent signer and protected evidence store; GitHub fixture workflows absent from main and no verification-runner credential found. Do not merge or broaden permissions without owner approval. Expand all 17 PARTIAL families with tool-coverage-v1.json as ledger, connect remaining native receipt formats, qualify G1–G8, and run representative projects and paired value study. All 25 families have initial coverage only; maintain NO_GO.",
   "source_catalog": "source-catalog.json"
 }
