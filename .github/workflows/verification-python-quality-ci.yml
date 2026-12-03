@@ -22,6 +22,7 @@ jobs:
           mkdir -p "$out/wheels"
           python3 -m pip download --index-url https://pypi.org/simple --only-binary=:all: --no-deps --dest "$out/wheels" pytest==8.3.5 coverage==7.8.2 ruff==0.11.13 pluggy==1.5.0 packaging==24.2 iniconfig==2.0.0
           (cd "$out/wheels" && sha256sum *.whl) | tee "$out/wheels.sha256"
+          cmp tools/engineering-verification/python-quality/wheels.sha256 "$out/wheels.sha256"
           python3 -m pip install --no-index --no-deps --target "$out/deps" "$out/wheels/"*.whl
           sudo install -d -m 0755 /opt/eos-python-quality
           sudo cp -a "$out/deps" /opt/eos-python-quality/deps
