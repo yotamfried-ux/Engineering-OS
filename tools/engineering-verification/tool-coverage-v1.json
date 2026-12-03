@@ -265,7 +265,7 @@
       "scope": "same-run self-authored fixture; not approved target baseline or full web-vitals"
     }
   },
-  "research_checkpoint": 31,
+  "research_checkpoint": 35,
   "n8n_unified": {
     "workflow_id": "L3DJsQVdnPKhTwXg",
     "execution_id": "66076",
@@ -287,6 +287,23 @@
       "client_execution": "66088",
       "synthetic_controls": 18,
       "live_transport_verified": false
+    },
+    "infrastructure_blocker": {
+      "service": "engineering-verification-research-runner",
+      "registered": false,
+      "required_scope": "service:register",
+      "policy": "OWNER_APPROVAL_REQUIRED_FOR_CATEGORY",
+      "registration_action_available": false,
+      "live_transport_verified": false
     }
+  },
+  "tori_pilot": {
+    "status": "BLOCKED",
+    "target_execution": "NOT_TESTED",
+    "required_draft_scenarios": 143,
+    "critical": 63,
+    "obligations": 196,
+    "handoff": "pilots/tori/codex-execution-handoff.md",
+    "latest_evidence": "evidence/v1.0-continuation-35.json"
   }
 }
