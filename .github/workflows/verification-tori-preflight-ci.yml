@@ -18,3 +18,22 @@ jobs:
       - name: Test Tori pilot preflight
         working-directory: tools/engineering-verification/pilots/tori
         run: python3 -B -m unittest -v test_pilot_plan
+      - name: Acquire pinned target Git objects only
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/eos-tori-objects"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git init --bare "$repo"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c core.hooksPath=/dev/null -C "$repo" fetch --depth=1 --no-tags --no-recurse-submodules https://github.com/yotamfried-ux/Appointment-scheduling-system.git 57f30cb64411bb5c473c5973d1d19871743cd49b
+          test ! -d "$repo/.git"
+      - name: Verify immutable source without execution
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          python3 -B verify_source.py "$RUNNER_TEMP/eos-tori-objects" | tee "$RUNNER_TEMP/tori-source-report.json"
+      - name: Preserve read-only source evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-tori-source-proof
+          path: ${{ runner.temp }}/tori-source-report.json
+          if-no-files-found: error
+          retention-days: 1
