@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 30,
+  "scope": "Fixed historical report intake only, no fresh native scanner execution or target dispatch.",
+  "bundle": {
+    "path": "evidence/v1.0-historical-seventeen-source-bundle.json",
+    "commit": "2dbd9e264f3c1bf5a78f6973af6d51938e7b1a3b",
+    "blob": "2d249de6560a8030a44d452a11016f7d38bacfb9",
+    "source_count": 17,
+    "transport": "one immutable GitHub raw content GET; individual report SHA-256 checked by native n8n crypto",
+    "prior_transport_failure": 66066
+  },
+  "n8n": {
+    "workflow_id": "L3DJsQVdnPKhTwXg",
+    "version_id": "1b2ef3e2-ed34-46f2-8096-aafbee8c4693",
+    "red_execution": "66075",
+    "green_execution": "66076",
+    "summary": {
+      "suite": "unified-historical-native-evidence-v1",
+      "passed": 51,
+      "failed": 0,
+      "original_reports": 17,
+      "byte_negative_controls": 17,
+      "semantic_negative_controls": 17,
+      "rows": [
+        {
+          "id": "k6",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "6ac75a3445355d8fd6c21a4c65666db759c80140ea23b2bb5d3129234ba5ed35",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "k6",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "ui-quality",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 34,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "ui-quality",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "syft",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "syft",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "playwright",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 5,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "playwright",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "python-quality",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 6,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "python-quality",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "visual",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "9ba216eea2d9b865a1c458bda1529bd9558d8368b53ea01629835e7667fc63ca",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 5,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "visual",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "promtool",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "6fc7ec21845ed2aa9f4c88604ab455a81de8ecd55a5b688d8ef21505ac0d1998",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 3,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "promtool",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "trivy",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "7fee51e7d4ac62e5b2913ac91d031903ed02a4a0bb1552116e56d2de0d78a6bc",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 2,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "trivy",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "zap",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "662987eaf60c9a1f4efc647211cec97779047b7d3b90551279355652e91ba3bf",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 2,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "zap",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "vitest",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "e080cc76449f136c4862b80cc294eafac182b6873ed4905f3f6ffc83e1ad0307",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 5,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "vitest",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "axe-sqlite",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "f21db508f9d44fed555db49e9ec8aad91090e8c1fa5b14fa5efb71accaeedbf1",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 9,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "axe-sqlite",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "postgres",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "6afb744acd12de4220e7f2d43cc52cd9cb5cb04fb7d564c84c9948c5a9d08492",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 12,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "postgres",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "openapi",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "57eab314a5a79b1c993651c7e42d765ea0b6472bd4c41483aff29db05138b373",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 26,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "openapi",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "webhook",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "c76a6eccce311895a603cbb68b2a5de6dc97927e1f07b73c8f18c6632d5491a1",
+          "provenance": "HISTORICAL_REPORT_OR_CHECKPOINT",
+          "native_cases": 15,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "webhook",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "gitleaks",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "103c44e638069eae239dc5f2c93eaa89b5007a6756d8afa19984bd1574dfa967",
+          "provenance": "HISTORICAL_LOG_SUMMARY_ARCHIVE_NOT_INDEPENDENTLY_VERIFIED",
+          "native_cases": 4,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "gitleaks",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "osv",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "8147a6cfc346d019ee6b440f19d2a3126530a98b838f32d8cf445bb0c6f00a42",
+          "provenance": "HISTORICAL_LOG_SUMMARY_ARCHIVE_NOT_INDEPENDENTLY_VERIFIED",
+          "native_cases": 2,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "osv",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        },
+        {
+          "id": "semgrep",
+          "control": "original",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "FIXTURE_MATCH",
+          "semantic_negative": true,
+          "report_sha256": "73a6b5365f1880d0d590bf4f5d3cb877e13537752d3cb2c859f4086585d3f099",
+          "provenance": "HISTORICAL_LOG_SUMMARY_ARCHIVE_NOT_INDEPENDENTLY_VERIFIED",
+          "native_cases": 6,
+          "target_status": "NOT_TESTED",
+          "archive_bytes_verified_in_n8n": false
+        },
+        {
+          "id": "semgrep",
+          "control": "tampered",
+          "decision": "NO_GO",
+          "release_authorized": false,
+          "state": "BLOCKED",
+          "reason": "DIGEST_OR_LENGTH",
+          "semantic_negative": false
+        }
+      ],
+      "decision": "NO_GO",
+      "target_status": "NOT_TESTED",
+      "release_authorized": false,
+      "dispatch_authorized": false,
+      "limitations": "Fixed historical evidence only; no dynamic execution or protected target evidence."
+    },
+    "active": false,
+    "credentials": 0,
+    "workflow_count": 13,
+    "active_count": 0,
+    "snapshot": "evidence/v1.0-unified-seventeen-adapter-n8n-snapshot.json"
+  },
+  "new_sources": [
+    "gitleaks",
+    "osv",
+    "semgrep"
+  ],
+  "remaining": {
+    "scanner_raw_archive_qualification": "OPEN: original scanner records describe logs/metadata, not independently verified raw archive bytes for those runs",
+    "live_dispatch": "OPEN: existing research API has no dispatch endpoint; maintenance capability registry lists seven services, none registered as Engineering Verification runner; no protected verification runner endpoint and credential provisioned",
+    "general_coverage": "25 families, 8 fixture-verified and 17 partial; no target acceptance"
+  },
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "limitations": [
+    "Static public raw delivery of one fixed bundle instead of per-file contents API calls; no credentials or rate-limit bypass using identity changes. All 17 original digests matched.",
+    "51 controls are n8n historical intake checks, not new native tool runs. Three scanner summaries explicitly retain unverified-archive provenance.",
+    "No permission expansion, main merge, deployment, arbitrary project execution or runtime AI."
+  ]
+}
