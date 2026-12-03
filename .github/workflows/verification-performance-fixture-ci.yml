@@ -28,10 +28,12 @@ jobs:
           grep -E "^[a-f0-9]{64} +\*?$archive$" checksums.txt > selected.sha256
           test "$(wc -l < selected.sha256)" = 1
           sha256sum -c selected.sha256
+          echo "49b1072c29d3682a1ea2ec98df9d17f2bd1cfabb27c1c5e01050766848925c74  $archive" | sha256sum -c -
           cat selected.sha256
           tar -xOzf "$archive" "k6-$v-linux-amd64/k6" > k6
           chmod 0755 k6
           sha256sum k6 | tee binary.sha256
+          echo "e1ce9275e9f0a012d1224ef7d87f031fb1640ec5ea72de647cd9278e39764abe  k6" | sha256sum -c -
           ./k6 version
           sudo install -d -m 0755 /opt/eos-performance
           sudo install -m 0555 k6 /opt/eos-performance/k6
