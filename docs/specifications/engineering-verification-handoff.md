@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 14
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `020815a23fd4667c5cf243a818b30d92abd9d832`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-14.json)
+
+- The PostgreSQL fixture now applies and reverts an additive column, checks compatibility with old-column writes, and verifies the committed snapshots. Two tenant-role sessions contend for the same row. A third connection independently witnesses the lock, then verifies that only the first session decrements the seats and all expected rows remain. Three exact-revision cold local runs and GitHub CI returned matching lifecycle and backend bytes. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47066679932)
+- Passed 218 local checks and the dedicated CI suite with four snapshot contracts, 12 baseline native controls and the lifecycle trial. The archive and scoped members were independently verified. Credential login, provider sessions, broader migration/concurrency coverage and application-level API integration remain open.
+
 ## V1.0 continuation checkpoint 13
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `493e60acce2d92ebb80a986ddb5ca02581cc555d`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-13.json)

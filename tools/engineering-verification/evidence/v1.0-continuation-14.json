@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "020815a23fd4667c5cf243a818b30d92abd9d832",
+  "scope": {
+    "fixture": "Digest-pinned PostgreSQL 17.12 nonroot disposable container. Synthetic bookings only, no network or published ports.",
+    "migration": "Add a nullable text column, insert using the old explicit column list, commit a new-field write, remove the column, and commit another old-shape write. Fresh observer connections check the committed states.",
+    "concurrency": "Two tenant-role psql sessions attempt a guarded decrement of the same synthetic booking. An independent session verifies pg_blocking_pids and wait_event_type before releasing the first transaction. The first leaves one seat, the second changes zero rows, and a fresh connection checks all four rows and forced RLS.",
+    "limits": "One additive migration and one reverse migration with designed synthetic data at the default isolation level, not general project or Supabase behavior. No actual credential login, API/session integration, production data or deployment authority."
+  },
+  "local": {
+    "python_cases": 205,
+    "javascript_cases": 13,
+    "total_checks": 218,
+    "exact_revision_cold_runs": 3,
+    "all_selected_report_bytes_same": true,
+    "backend": "none/2",
+    "tested_sha256": {
+      "db-integration/lifecycle_controls.py": "b8bb5a9ba5cc64684759cb57a3d9fd448f2e1c203c42148148a6f3793a22dcbc",
+      "db-integration/migration_up.sql": "de555fe34238b28b1593aef3748b94df48cd6ac7308ae90372c9bca1f7e32eaa",
+      "db-integration/migration_down.sql": "6250dcb9679a026c03013fc27bc733e191857ce139f552becac176d1dcf3203d",
+      "db-integration/run_postgres_fixture.sh": "ad45378eec176824a8a447e140c3937d4addaeaa39880eeb87a702e80d50a706"
+    }
+  },
+  "ci": {
+    "run_id": 47066679932,
+    "job_id": 144115353542,
+    "conclusion": "success",
+    "artifact_id": 15699248343,
+    "normalizer_contracts": 4,
+    "baseline_native_controls": 12,
+    "ci_backend": "systemd/2",
+    "ci_lifecycle_report": {
+      "backend": {
+        "rls_forced": true,
+        "rows": [
+          [
+            "fixture_tenant_a",
+            101,
+            2
+          ],
+          [
+            "fixture_tenant_a",
+            102,
+            1
+          ],
+          [
+            "fixture_tenant_a",
+            105,
+            2
+          ],
+          [
+            "fixture_tenant_b",
+            201,
+            3
+          ]
+        ]
+      },
+      "contention": {
+        "blocker_wait_observed": true,
+        "second_update_rows": 0,
+        "winning_remaining_seats": 1
+      },
+      "migration_forward": {
+        "column_type": "text",
+        "new_note": "fixture-v2",
+        "old_insert": [
+          1,
+          null
+        ]
+      },
+      "migration_rollback": {
+        "column_count": 0,
+        "old_update": 2
+      },
+      "release_authorized": false,
+      "status": "FIXTURE_LIFECYCLE_OBSERVED"
+    },
+    "member_sha256": {
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "28070277b0df8f4dc8bd73139078a831980c59b324fe7191c8b9d97c76e9ec8a",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "lifecycle.json": "37eefecd24e0b1b415feaabaeee06e8b6c79b4d6614eecdfb3714fdf0a879a98",
+      "revision.txt": "a004233348670296beaab2a169f38831588968e42ee2a50a8cffb330c72b3db1",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "same_as_three_local_runs": true,
+    "zip_sha256": "34067a29a36a963daa509119b753647a9e55d01af1070e5605e91d3996dd680c",
+    "zip_size": 2144
+  },
+  "release_authorized": false
+}
