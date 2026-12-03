@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 32,
+  "scope": "Tori pilot readiness, read-only source and draft planning only; no target code execution",
+  "target": {
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "inventory": "pilots/tori/source-inventory.json",
+  "inventory_canonical_sha256": "ccf1a14d0e28f142f8f813b52ec66b23e4570c88f6085918a629c05f0cc88213",
+  "counts": {
+    "scenarios": 144,
+    "required": 143,
+    "critical": 63,
+    "layer_obligations": 196,
+    "unlayered_review": 8
+  },
+  "excluded_review": [
+    "BIL-12"
+  ],
+  "unlayered": [
+    "CAT-07",
+    "BKG-18",
+    "NTF-07",
+    "BIL-10",
+    "BIL-11",
+    "OPS-07",
+    "OPS-08",
+    "OPS-09"
+  ],
+  "tests": {
+    "initial_stub": {
+      "run": 47098306771,
+      "tests": 4,
+      "errors": 3,
+      "reason": "compiler stub raised NOT_IMPLEMENTED; negative test passed stub"
+    },
+    "first_implementation": {
+      "run": 47098433491,
+      "tests": 4,
+      "failures": 1,
+      "reason": "two P0 scenarios without explicit layer missing from compiled obligations"
+    },
+    "review_regression": {
+      "run": 47098609094,
+      "status": "failure"
+    },
+    "green": {
+      "run": 47098618615,
+      "job": 144226155575,
+      "revision": "b26629c7c4cdea83308fa21df002a9f03ce4b7d3",
+      "passed": 4
+    }
+  },
+  "source": {
+    "run": 47099077909,
+    "job": 144227733464,
+    "revision": "90c46bc90bad1e75b2b9102ff35575f0a80a9e4d",
+    "status": "success",
+    "tracked_objects": 697,
+    "checked_blobs": 8,
+    "lock_entries": 738,
+    "artifact": {
+      "id": 15715096685,
+      "bytes": 1229,
+      "sha256": "62204758345228c9399025419f2a36c47d2c7e226f402974e2922ad4417e97e4",
+      "member_bytes": 1949,
+      "member_sha256": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
+      "independently_downloaded": true,
+      "mirror": "pilots/tori/source-proof.json"
+    }
+  },
+  "n8n": {
+    "workflow_id": "XgVxKDgFWFw2nGBp",
+    "version_id": "322145a0-7539-4347-b99f-58fc2054d67b",
+    "red_execution": "66099",
+    "green_execution": "66100",
+    "passed": 9,
+    "negative_controls": 8,
+    "active": false,
+    "workflow_count": 15,
+    "active_count": 0,
+    "snapshot": "pilots/tori/n8n-preflight-snapshot.json"
+  },
+  "limitations": [
+    "Historical Tori CI lookup returned runs with job logs showing different commit b8a594ea514ff44cadb5342986c68b1eac6e22ed; do not treat those results as evidence for selected revision.",
+    "Source proof is actual Git object acquisition on disposable hosted CI, not deployed protected mirror or execution authorization. No target code checkout or execution.",
+    "Catalog compiler uses broad candidate tools by layer; 8 unlayered requirements require independent scope/layer review, one future requirement BIL-12 requires approved exclusion; no owner-approved oracle, no scenario-specific executable mapping, no target evidence.",
+    "No dedicated verification runner registered in maintenance service registry; no permission change, new credentials, production access or main merge. Live n8n-to-runner dispatch remains unconnected."
+  ],
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false
+}
