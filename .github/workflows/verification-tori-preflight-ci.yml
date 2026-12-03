@@ -10,7 +10,7 @@ permissions:
 jobs:
   preflight:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -65,6 +65,28 @@ jobs:
               installed[name]=actual
           print(json.dumps({"status":"LOCKED_ACQUISITION_VERIFIED","installed_versions":installed,"target_code_executed":False,"lifecycle_scripts_enabled":False,"execution_authorized":False,"release_authorized":False},sort_keys=True))
           PY
+      - name: Stage immutable fixed runtime tools and execute isolated controls
+        run: |
+          set -euo pipefail
+          root=/opt/eos-tori-runtime
+          unit="eos-tori-tools-$GITHUB_RUN_ID"
+          trap 'sudo systemctl stop "$unit" >/dev/null 2>&1 || true; sudo rm -rf "$root"' EXIT
+          sudo install -d -m 0755 "$root"
+          sudo cp -a "$RUNNER_TEMP/tori-acquisition/node_modules" "$root/"
+          sudo install -m 0555 "$(command -v node)" "$root/node"
+          sudo install -m 0444 tools/engineering-verification/pilots/tori/{runtime_contract,qualify_runtime}.py "$root/"
+          sudo chown -hR root:root "$root"
+          sudo chmod -R a-w "$root"
+          (ulimit -f 4096; timeout --kill-after=5s 150s sudo systemd-run --unit="$unit" --wait --pipe --collect --quiet \
+            --property=DynamicUser=yes --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
+            --property=PrivateNetwork=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+            --property=PrivateDevices=yes --property=PrivateTmp=yes --property=ProtectKernelTunables=yes \
+            --property=ProtectKernelModules=yes --property=ProtectControlGroups=yes --property=RestrictSUIDSGID=yes \
+            --property=InaccessiblePaths=-/run/docker.sock --property=MemoryMax=2G --property=MemorySwapMax=0 \
+            --property=CPUQuota=200% --property=TasksMax=128 --property=RuntimeMaxSec=140 \
+            --property=KillMode=control-group --property=TimeoutStopSec=5 \
+            /usr/bin/python3 -B "$root/qualify_runtime.py") | tee "$RUNNER_TEMP/tori-runtime-result.json"
+          test "$(sudo systemctl is-active "$unit" || true)" != active
       - name: Preserve read-only source evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -75,5 +97,6 @@ jobs:
             ${{ runner.temp }}/tori-dependency-policy.json
             ${{ runner.temp }}/tori-acquisition-result.json
             ${{ runner.temp }}/tori-traceability.json
+            ${{ runner.temp }}/tori-runtime-result.json
           if-no-files-found: error
           retention-days: 1
