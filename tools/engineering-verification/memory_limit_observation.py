@@ -134,7 +134,7 @@ def _event_times(docker, identity, start):
     return [event["timeNano"] for event in events]
 
 
-def _observe_pressure(docker, identity):
+def _observe_child_pressure(docker, identity):
     start = int(time.time())
     _command([*docker, "container", "start", identity])
     _wait_for(lambda: _log(docker, identity, b"EOS_MEMORY_CHILD_READY"), "MEMORY_CHILD_READY_UNOBSERVED")
@@ -155,28 +155,55 @@ def _observe_pressure(docker, identity):
     child_events = _wait_for(lambda: _event_times(docker, identity, start), "MEMORY_DAEMON_OOM_UNOBSERVED")
     _require(len(child_events) == 1, "MEMORY_DAEMON_CHILD_COUNT_MISMATCH")
 
-    parent_gate = time.time_ns()
     _command([*docker, "container", "kill", "--signal", "SIGUSR2", identity])
     exit_code = _command([*docker, "container", "wait", identity], timeout=8).strip()
-    state = _inspect(docker, identity)["State"]
-    _require(exit_code == b"137" and state["ExitCode"] == 137 and state["OOMKilled"] is True
-             and state["Running"] is False and _log(docker, identity, b"EOS_MEMORY_PARENT_PRESSURE"),
-             "MEMORY_CONTAINER_OOM_UNVERIFIED")
-
-    def parent_events():
-        events = _event_times(docker, identity, start)
-        return events if len(events) > len(child_events) else []
-
-    both_events = _wait_for(parent_events, "MEMORY_DAEMON_PARENT_OOM_UNOBSERVED")
-    _require(len(both_events) == 2 and both_events[0] == child_events[0] and both_events[1] >= parent_gate,
-             "MEMORY_DAEMON_PARENT_COUNT_MISMATCH")
+    _require(exit_code == b"0", "MEMORY_SUPERVISOR_EXIT_UNVERIFIED")
     _wait_for(lambda: all(_identity(pid) != previous for pid, previous in starts.items()),
               "MEMORY_PROCESSES_STILL_OBSERVED")
     return {"host_limits": limits, "baseline_memory_bytes": current,
             "baseline_kernel_events": initial, "child_kernel_events": final,
-            "daemon_oom_events": len(both_events), "child_signal": "SIGKILL",
+            "child_container_oom_events": len(child_events), "child_signal": "SIGKILL",
+            "supervisor_exit": 0}
+
+
+def _observe_direct_pressure(docker, identity):
+    start = int(time.time())
+    _command([*docker, "container", "start", identity])
+    _wait_for(lambda: _log(docker, identity, b"EOS_MEMORY_DIRECT_READY"), "MEMORY_DIRECT_READY_UNOBSERVED")
+    pid = _inspect(docker, identity)["State"]["Pid"]
+    previous = _identity(pid)
+    _require(previous is not None, "MEMORY_HOST_PROCESS_UNVERIFIED")
+    group = cgroup_path(_host_file(Path(f"/proc/{pid}/cgroup")), identity)
+    limits = _host_limits(group)
+    _require(not any(memory_events(_host_file(group / "memory.events.local")).values()),
+             "MEMORY_BASELINE_ALREADY_PRESSURED")
+    gate = time.time_ns()
+    _command([*docker, "container", "kill", "--signal", "SIGUSR1", identity])
+    exit_code = _command([*docker, "container", "wait", identity], timeout=8).strip()
+    state = _inspect(docker, identity)["State"]
+    _require(exit_code == b"137" and state["ExitCode"] == 137 and state["OOMKilled"] is True
+             and state["Running"] is False and _log(docker, identity, b"EOS_MEMORY_DIRECT_PRESSURE"),
+             "MEMORY_CONTAINER_OOM_UNVERIFIED")
+    events = _wait_for(lambda: _event_times(docker, identity, start), "MEMORY_DAEMON_DIRECT_OOM_UNOBSERVED")
+    _require(len(events) == 1 and events[0] >= gate, "MEMORY_DAEMON_DIRECT_COUNT_MISMATCH")
+    _wait_for(lambda: _identity(pid) != previous, "MEMORY_PROCESSES_STILL_OBSERVED")
+    return {"direct_host_limits": limits, "direct_container_oom_events": len(events),
             "container_exit": state["ExitCode"], "container_oom_killed": state["OOMKilled"],
             "original_processes_absent": True}
+
+
+def _observe_trial(docker, stage, image_id, mode, observer):
+    name = "eos-memory-" + uuid.uuid4().hex
+    try:
+        identity = _command([*docker, "container", "create", "--name", name, *_OPTIONS,
+                             "--mount", f"type=bind,source={stage},target=/fixture,readonly",
+                             _IMAGE, "python", "-IB", _MOUNTED_WORKER, *mode], timeout=60).decode().strip()
+        _profile(docker, identity, stage, image_id)
+        return observer(docker, identity)
+    finally:
+        _command([*docker, "container", "rm", "-f", name], allow_failure=True)
+        lingering = _command([*docker, "container", "ls", "-aq", "--filter", f"name=^/?{name}$"])
+        _require(not lingering.strip(), "MEMORY_CONTAINER_CLEANUP_FAILED")
 
 
 def observe():
@@ -190,24 +217,16 @@ def observe():
     if driver not in ("systemd/2", "cgroupfs/2"):
         return {**report, "status": "UNQUALIFIED_HOST_OBSERVER", "workload_started": False}
     image_id = _command([*docker, "image", "inspect", "--format", "{{.Id}}", _IMAGE]).decode().strip()
-    name = "eos-memory-" + uuid.uuid4().hex
     with tempfile.TemporaryDirectory(prefix="eos-memory-input-") as directory:
         stage = Path(directory).resolve()
         stage.chmod(0o755)
         item = stage / _WORKER.name
         item.write_bytes(_WORKER.read_bytes())
         item.chmod(0o644)
-        try:
-            identity = _command([*docker, "container", "create", "--name", name, *_OPTIONS,
-                                 "--mount", f"type=bind,source={stage},target=/fixture,readonly",
-                                 _IMAGE, "python", "-IB", _MOUNTED_WORKER], timeout=60).decode().strip()
-            _profile(docker, identity, stage, image_id)
-            observations = _observe_pressure(docker, identity)
-        finally:
-            _command([*docker, "container", "rm", "-f", name], allow_failure=True)
-            lingering = _command([*docker, "container", "ls", "-aq", "--filter", f"name=^/?{name}$"])
-            _require(not lingering.strip(), "MEMORY_CONTAINER_CLEANUP_FAILED")
-    return {**report, **observations, "status": "FIXTURE_MEMORY_TERMINATION_OBSERVED",
+        child = _observe_trial(docker, stage, image_id, (), _observe_child_pressure)
+        direct = _observe_trial(docker, stage, image_id, ("direct",), _observe_direct_pressure)
+    return {**report, **child, **direct, "daemon_oom_events": 2,
+            "status": "FIXTURE_MEMORY_TERMINATION_OBSERVED",
             "workload_started": True, "container_removed": True}
 
 

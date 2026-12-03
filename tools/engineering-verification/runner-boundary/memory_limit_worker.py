@@ -48,12 +48,15 @@ def _allocate():
 def main():
     _verify()
     signal.signal(signal.SIGUSR1, _remember)
-    if sys.argv[1:] == ["child"]:
-        print("EOS_MEMORY_CHILD_READY", flush=True)
+    mode = sys.argv[1:]
+    if mode in (["child"], ["direct"]):
+        print("EOS_MEMORY_CHILD_READY" if mode == ["child"] else "EOS_MEMORY_DIRECT_READY", flush=True)
         _wait_for(signal.SIGUSR1)
+        if mode == ["direct"]:
+            print("EOS_MEMORY_DIRECT_PRESSURE", flush=True)
         _allocate()
 
-    if sys.argv[1:]:
+    if mode:
         raise SystemExit("MEMORY_FIXTURE_MODE_INVALID")
     signal.signal(signal.SIGUSR2, _remember)
     child = subprocess.Popen([sys.executable, "-IB", __file__, "child"], stdin=subprocess.DEVNULL)
@@ -68,8 +71,6 @@ def main():
         if child.poll() is None:
             child.kill()
             child.wait(timeout=2)
-    print("EOS_MEMORY_PARENT_PRESSURE", flush=True)
-    _allocate()
 
 
 if __name__ == "__main__":
