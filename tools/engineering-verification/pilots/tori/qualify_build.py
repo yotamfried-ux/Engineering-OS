@@ -13,7 +13,7 @@ def run():
             work=Path(tmp);(work/"node_modules").symlink_to(DEPS,target_is_directory=True)
             (work/"pages").mkdir()
             (work/"package.json").write_text(json.dumps({"name":"fixed-next-fixture","version":"1.0.0","private":True}))
-            (work/"next.config.cjs").write_text("module.exports={experimental:{cpus:1},outputFileTracingRoot:__dirname};\n")
+            (work/"next.config.js").write_text("module.exports={experimental:{cpus:1},outputFileTracingRoot:__dirname};\n")
             source="export default function Home(){return <main>EOS fixed build control</main>}\n" if mode=="clean" else "import missing from './eos-missing-module';\nexport default function Home(){return <main>{missing}</main>}\n"
             (work/"pages/index.js").write_text(source)
             env={"PATH":str(ROOT)+":/usr/bin:/bin","HOME":str(work),"CI":"true","NO_COLOR":"1","FORCE_COLOR":"0","NEXT_TELEMETRY_DISABLED":"1","XDG_CACHE_HOME":str(work/"cache")}
