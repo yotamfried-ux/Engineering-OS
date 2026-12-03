@@ -10,6 +10,7 @@ import sys
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from plan_store import PlanStore, PlanStoreBlocked
+from evidence_attestation import EvidenceBlocked, EvidenceLedger
 from policy.plan import PlanBlocked, validate_policy
 from research_api import Tenant, research_api
 
@@ -152,6 +153,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--database", type=Path, required=True)
+    parser.add_argument("--evidence-database", type=Path, help="optional operator-owned historical fixture ledger")
     parser.add_argument("--port", type=int, default=3000)
     parser.add_argument("--check", action="store_true", help="validate startup inputs without serving")
     args = parser.parse_args()
@@ -161,15 +163,19 @@ def main() -> int:
     try:
         tenants = load_configuration(args.config)
         database = _database(args.database)
+        evidence_database = _database(args.evidence_database) if args.evidence_database else None
+        if evidence_database == database:
+            raise ConfigurationError("SEPARATE_EVIDENCE_DATABASE_REQUIRED")
         if args.check:
             print(json.dumps({"status": "CONFIG_VALID"}))
             return 0
-        app = research_api(PlanStore(database), tenants)
+        ledger = EvidenceLedger(evidence_database) if evidence_database is not None else None
+        app = research_api(PlanStore(database), tenants, evidence_ledger=ledger)
         with make_server("127.0.0.1", args.port, app, handler_class=_QuietHandler) as server:
             print(json.dumps({"status": "SERVING", "host": "127.0.0.1", "port": server.server_port}),
                   flush=True)
             server.serve_forever()
-    except (ConfigurationError, PlanBlocked, PlanStoreBlocked) as exc:
+    except (ConfigurationError, PlanBlocked, PlanStoreBlocked, EvidenceBlocked) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     except (OSError, RuntimeError):
