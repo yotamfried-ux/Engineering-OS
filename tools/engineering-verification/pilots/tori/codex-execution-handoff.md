@@ -2,6 +2,8 @@
 
 Status: **BLOCKED / NO_GO**. Continue implementation and execute the actual pilot after independent admission; do not stop at a plan or merely historical evidence intake. This handoff is not itself execution approval, a security-policy change or a production release authorization.
 
+Checkpoint 36 update. Live MCP readback confirmed the missing operator registration path and recorded an [exact owner request](runner-owner-request.md). The source-based [seed preflight](seed-preflight-proof.json) and [priority oracle draft](draft-critical-oracles.json) are verified within their read-only scope. Start next with the supported operator route and independent database/oracle review. All 196 Tori obligations remain `NOT_TESTED`. [Checkpoint 36 evidence](../../evidence/v1.0-continuation-36.json)
+
 ## Reconcile first
 
 - Engineering-OS: `yotamfried-ux/Engineering-OS`, branch `research/engineering-verification-engine`. Prior documented head `eb6fc1c3abf3017cc6eb8bd2a4b4cc5dbad32cc2`; last verified implementation `ecc323994122af1015eb1f83b100e2de8711dfe0`. Fetch current HEAD and preserve any concurrent work; read canonical specs, threat model, completion manifest, tool coverage and pilot-readiness.md; verify evidence rather than accepting claims.

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 36,
+  "prior_head": "50430e5ac4aeed9c750343237403790c8c9277ea",
+  "tested_revision": "91e9d0a1bc9c258d69748ee2a54bb99f9e52c3ff",
+  "scope": "Read-only live provisioning checks and source-bound Tori prerequisites. No target program or SQL was executed.",
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "lock_sha256": "90937cfcdce3cf65ee02ffb08747fdf89a9a11ad5f2eed3f7067393c65b4d5ab"
+  },
+  "infrastructure": {
+    "active_grant": false,
+    "active_research_workflows": 0,
+    "auto_grant_eligible": false,
+    "blockers": [
+      "DEDICATED_RUNNER_NOT_REGISTERED",
+      "NO_MAINTENANCE_REGISTRATION_OPERATION",
+      "OWNER_REGISTRATION_AUTHORIZATION_REQUIRED",
+      "DEDICATED_RUNNER_NOT_DEPLOYABLE_VIA_MAINTENANCE"
+    ],
+    "capability_registry_operation_id": "op-0bbe5c25e88e",
+    "decision": "NO_GO",
+    "deployable_services": 6,
+    "eligible_for_maintenance_deployment": false,
+    "maintenance_registration_operations": [],
+    "observed_research_workflows": 15,
+    "owner_policy_reason": "OWNER_APPROVAL_REQUIRED_FOR_CATEGORY",
+    "pending_owner_approvals": 0,
+    "registered_services": 7,
+    "registration_scope": "service:register",
+    "registration_scope_missing": true,
+    "release_authorized": false,
+    "schema_version": 1,
+    "service": "engineering-verification-research-runner",
+    "service_registered": false,
+    "service_registry_operation_id": "op-cc4d96c7354b",
+    "status": "BLOCKED",
+    "target_execution_authorized": false,
+    "compose_read": {
+      "operation_id": "op-90635c9c061c",
+      "sha256": "55fb5f82d5dd7302b41ad3e104e4c3e001fbadd169df1cae1b1ca6246771e6f0",
+      "path": "maint/compose.yaml",
+      "read_only": true,
+      "dedicated_runner_present": false
+    },
+    "principal_permissions": {
+      "operation_id": "op-7c0117605a47",
+      "registered_target_deployment_scope_present": true,
+      "service_registration_scope_present": false
+    },
+    "approval_list_operation_id": "op-46e57c71a09a",
+    "approval_request_submitted": false,
+    "required_operator_action": "Register and provision the exact dedicated nonproduction service through a supported owner-authorized operator route; supply its authorization reference and scoped private n8n connectivity."
+  },
+  "n8n": {
+    "observed_matching_workflows": 15,
+    "active": 0,
+    "selected_readbacks": [
+      {
+        "id": "XgVxKDgFWFw2nGBp",
+        "active": false,
+        "version": "322145a0-7539-4347-b99f-58fc2054d67b",
+        "activeVersionId": null,
+        "node_types": [
+          "n8n-nodes-base.manualTrigger",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.code"
+        ],
+        "credential_nodes": 0
+      },
+      {
+        "id": "swzupJIZzUaRP7AX",
+        "active": false,
+        "version": "cf5854aa-f0c4-4974-8558-9922b06a7d64",
+        "activeVersionId": null,
+        "node_types": [
+          "n8n-nodes-base.manualTrigger",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.code"
+        ],
+        "credential_nodes": 0
+      },
+      {
+        "id": "L3DJsQVdnPKhTwXg",
+        "active": false,
+        "version": "1b2ef3e2-ed34-46f2-8096-aafbee8c4693",
+        "activeVersionId": null,
+        "node_types": [
+          "n8n-nodes-base.manualTrigger",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.httpRequest",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.crypto",
+          "n8n-nodes-base.code",
+          "n8n-nodes-base.code"
+        ],
+        "credential_nodes": 0
+      }
+    ],
+    "workflow_changed": false,
+    "fresh_dispatch_executed": false
+  },
+  "source_preflight": {
+    "seed_status": "MISSING_CONFIGURED_FILE",
+    "seed_proof_sha256": "354b2b880a0f51bcd88b060ed9f0b54fc4988ef08042e02084a564e94b8f9716",
+    "pinned_supabase_cli": "2.120.0",
+    "postgres_major": 17,
+    "seed_overlay_created": false,
+    "independent_cloud_readback_match": true
+  },
+  "draft_oracles": {
+    "required_scenarios": 143,
+    "critical": 63,
+    "critical_without_lexical_reference": 18,
+    "unlayered": 8,
+    "overlap": "OPS-07",
+    "distinct_required_review": 25,
+    "proposed_exclusion": "BIL-12",
+    "exclusion_approved": false,
+    "draft_cases": 46,
+    "oracle_approved": false,
+    "draft_sha256": "72c5a9fb670113ebf2df7b7483fe9f5cc8345bfe72bfc38b2041fc11f8f7e91f",
+    "obligations_not_tested": 196
+  },
+  "cloud_regression": {
+    "engine_python_cases": 287,
+    "n8n_contract_cases": 13,
+    "tori_preflight_cases": 31,
+    "total_cases": 331
+  },
+  "ci": {
+    "database": {
+      "run_id": 47116810899,
+      "job_id": 144289878933,
+      "artifact_id": 15726636809,
+      "contract_cases": 16,
+      "conclusion": "success",
+      "archive_bytes": 9445,
+      "archive_sha256": "e83ec5a90bffffccf9f13aca3f084815fea917fed0e172d5795c6d708b5b7534",
+      "artifact_members": {
+        "tori-database-inventory.json": "0fe197600d7c4d65783c2110278143540487c62fd847f33896c1c84303bb20fb",
+        "tori-seed-preflight.json": "354b2b880a0f51bcd88b060ed9f0b54fc4988ef08042e02084a564e94b8f9716"
+      },
+      "counts": {
+        "migration": 48,
+        "pgtap_candidate": 32,
+        "seed": 0
+      },
+      "inventory_bytes": 871222
+    },
+    "existing_tool_preflight": {
+      "run_id": 47116810966,
+      "job_id": 144289879562,
+      "artifact_id": 15727141602,
+      "contract_cases": 13,
+      "conclusion": "success",
+      "archive_bytes": 9815,
+      "archive_sha256": "ddf71267f80ff85ef9c9efa0d52cf081e550529f3e113e9059519857e1741caa",
+      "artifact_members": {
+        "tori-acquisition-result.json": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
+        "tori-build-result.json": "4c176c3d117d5dd91d58858bf8ab86a1a0ee08632a82fc3edbc87e04959bb52b",
+        "tori-dependency-policy.json": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
+        "tori-runtime-result.json": "d240efb9f2521f870eb9c8efe26125fcea3b5ad5b8b6d2e7c591d38a80bab253",
+        "tori-source-report.json": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
+        "tori-traceability.json": "474c7e085248972debd0bbb48f21e226da99b4122c4223c851179d7890b4a6fe"
+      },
+      "locked_tool_versions": {
+        "@playwright/test": "1.64.0",
+        "eslint": "10.12.0",
+        "next": "16.4.2",
+        "supabase": "2.120.0",
+        "typescript": "5.9.3",
+        "vitest": "5.0.3"
+      },
+      "statuses": {
+        "tori-acquisition-result.json": "LOCKED_ACQUISITION_VERIFIED",
+        "tori-build-result.json": "FIXTURE_VERIFIED",
+        "tori-dependency-policy.json": "ACQUISITION_POLICY_VERIFIED",
+        "tori-runtime-result.json": "FIXTURE_VERIFIED",
+        "tori-source-report.json": "SOURCE_OBJECTS_VERIFIED",
+        "tori-traceability.json": "CANDIDATE_TRACEABILITY_OBSERVED"
+      }
+    }
+  },
+  "actions": {
+    "target_code_executed": false,
+    "target_sql_executed": false,
+    "pilot_executed": false,
+    "service_deployed": false,
+    "production_changed": false
+  },
+  "decision": "NO_GO",
+  "release_authorized": false
+}
