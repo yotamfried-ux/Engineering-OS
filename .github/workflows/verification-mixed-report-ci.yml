@@ -26,6 +26,9 @@ jobs:
       - name: Mixed report contracts
         working-directory: tools/engineering-verification
         run: python3 -B -m unittest -v test_mixed_report
+      - name: Historical admission contracts
+        working-directory: tools/engineering-verification
+        run: python3 -B -m unittest -v test_admitted_fixture.AdmissionTest
       - name: Related regression
         working-directory: tools/engineering-verification
         run: python3 -B -m unittest -v test_research_report test_evidence_attestation test_plan_store test_scope_approval test_research_api test_research_server
