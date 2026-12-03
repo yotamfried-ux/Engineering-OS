@@ -12,6 +12,8 @@ import re
 import time
 
 from acquisition.inventory import InventoryError
+from evidence_attestation import EvidenceBlocked, EvidenceLedger
+from research_report import ReportBlocked, build_report
 from plan_store import PlanStore, PlanStoreBlocked
 from policy.plan import PlanBlocked
 from policy.scope_approval import ApprovalBlocked
@@ -20,6 +22,7 @@ from policy.scope_approval import ApprovalBlocked
 _TOKEN = re.compile(r"Bearer ([A-Za-z0-9_-]{32,256})", re.ASCII | re.IGNORECASE)
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _PLAN_ROUTE = re.compile(r"/v1/plans/([A-Za-z0-9][A-Za-z0-9_.-]{0,127})")
+_REPORT_ROUTE = re.compile(r"/v1/plans/([A-Za-z0-9][A-Za-z0-9_.-]{0,127})/reports/([A-Za-z0-9_.:-]{1,128})")
 _LENGTH = re.compile(r"[0-9]{1,9}", re.ASCII)
 _MAX_BODY = 180_000
 
@@ -97,11 +100,13 @@ def _authenticated_tenant(environ, credentials):
 
 
 def research_api(store: PlanStore, tenants: Mapping[str, Tenant], *,
-                 clock: Callable[[], float] = time.time) -> Callable:
+                 clock: Callable[[], float] = time.time,
+                 evidence_ledger: EvidenceLedger | None = None) -> Callable:
     """Create a WSGI app using fingerprints for independently provisioned tokens.
 
     The host owns credential issuance, TLS, request timeouts and concurrency.
-    The interface accepts only research approvals and reads historical drafts.
+    The interface accepts only research approvals and reads historical drafts
+    and fixture reports. Evidence intake is not exposed to clients.
     """
     credentials = _configured_credentials(tenants)
 
@@ -110,6 +115,26 @@ def research_api(store: PlanStore, tenants: Mapping[str, Tenant], *,
         if tenant is None:
             return _reply(start_response, HTTPStatus.UNAUTHORIZED, {"error": "UNAUTHORIZED"},
                           (("WWW-Authenticate", "Bearer"),))
+        report_route = _REPORT_ROUTE.fullmatch(environ.get("PATH_INFO", ""))
+        if report_route is not None:
+            if environ.get("QUERY_STRING"):
+                return _reply(start_response, HTTPStatus.BAD_REQUEST, {"error": "INVALID_REQUEST"})
+            if environ.get("REQUEST_METHOD") != "GET":
+                return _reply(start_response, HTTPStatus.METHOD_NOT_ALLOWED,
+                              {"error": "METHOD_NOT_ALLOWED"}, (("Allow", "GET"),))
+            if evidence_ledger is None:
+                return _reply(start_response, HTTPStatus.SERVICE_UNAVAILABLE, {"error": "REPORT_NOT_CONFIGURED"})
+            try:
+                report = build_report(store, evidence_ledger, tenant.identity,
+                                      report_route[1], report_route[2])
+            except ReportBlocked as exc:
+                status = (HTTPStatus.NOT_FOUND if str(exc) == "PLAN_NOT_FOUND"
+                          else HTTPStatus.SERVICE_UNAVAILABLE)
+                return _reply(start_response, status,
+                              {"error": "NOT_FOUND" if status == HTTPStatus.NOT_FOUND else str(exc)})
+            except (EvidenceBlocked, PlanStoreBlocked) as exc:
+                return _reply(start_response, HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return _reply(start_response, HTTPStatus.OK, report)
         route = _PLAN_ROUTE.fullmatch(environ.get("PATH_INFO", ""))
         if route is None:
             return _reply(start_response, HTTPStatus.NOT_FOUND, {"error": "NOT_FOUND"})
