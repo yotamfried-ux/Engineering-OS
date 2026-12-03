@@ -31,8 +31,9 @@ jobs:
       - name: Acquire fixed official image and record identity
         run: |
           set -euo pipefail
-          docker pull supabase/postgres:17.6.1.063
-          docker image inspect supabase/postgres:17.6.1.063 --format '{{index .RepoDigests 0}}' | tee "$RUNNER_TEMP/tori-db-image.txt"
+          docker pull supabase/postgres@sha256:178f0976b54a39237096bfa310c1a352dbc82fb1b08dda45cdb8acb5d40c1426
+          docker image inspect supabase/postgres@sha256:178f0976b54a39237096bfa310c1a352dbc82fb1b08dda45cdb8acb5d40c1426 --format '{{index .RepoDigests 0}}' | tee "$RUNNER_TEMP/tori-db-image.txt"
+          test "$(cat "$RUNNER_TEMP/tori-db-image.txt")" = "supabase/postgres@sha256:178f0976b54a39237096bfa310c1a352dbc82fb1b08dda45cdb8acb5d40c1426"
       - name: Run offline pgTAP controls
         working-directory: tools/engineering-verification/pilots/tori
         run: |
