@@ -3,6 +3,11 @@ import base64
 import hashlib
 import http.client
 import json
+from pathlib import Path
+import subprocess
+import selectors
+import sys
+import time
 from threading import Thread
 import unittest
 from wsgiref.simple_server import make_server
@@ -104,5 +109,60 @@ class CollectorTest(unittest.TestCase):
         self.a.now+=60
         self.assertEqual(self.call(self.writer)[0],422)
         self.assertEqual(self.f.report()["counts"]["fixture_observations"],0)
+
+    def test_launcher_protected_collector_configuration_and_real_intake(self):
+        self.a.register()
+        root=self.f.e.workspace
+        plan_db=self.f.s.repo/"plans.sqlite3"
+        for path in (plan_db,self.f.path,self.a.db):path.chmod(0o600)
+        (root/"policy.json").write_bytes(self.f.s.policy)
+        cfg=root/"reader.json"
+        cfg.write_text(json.dumps({"schema_version":1,"tenants":{"research":{
+            "token_sha256":[fingerprint(self.reader)],"policy":"policy.json",
+            "issuer_keys":{"owner-1":self.f.s.keyring["owner-1"].hex()},
+            "mirrors":[{"repository":self.f.s.approval["repository"],"issuer":"owner-1",
+                        "git_dir":str(self.f.s.repo/".git")}],"revoked":[]}}}))
+        ccfg=root/"collector.json"
+        data={"schema_version":1,"collectors":{"research":{"token_sha256":[fingerprint(self.writer)],
+              "issuer_keys":{k:v.hex() for k,v in self.f.e.keyring.items()},"revoked":[]}}}
+        ccfg.write_text(json.dumps(data))
+        command=[sys.executable,"-B",str(Path(__file__).with_name("research_server.py")),
+                 "--config",str(cfg),"--database",str(plan_db),"--evidence-database",str(self.f.path),
+                 "--collector-config",str(ccfg),"--admission-database",str(self.a.db),"--port","0"]
+        def check():
+            return subprocess.run(command+["--check"],capture_output=True,text=True,timeout=4)
+        good=check()
+        self.assertEqual(good.returncode,0,good.stderr)
+        data["collectors"]["research"]["token_sha256"]=[fingerprint(self.reader)]
+        ccfg.write_text(json.dumps(data))
+        bad=check()
+        self.assertEqual(bad.returncode,2)
+        self.assertIn("DUPLICATE_CREDENTIAL",bad.stderr)
+        data["collectors"]["research"]["token_sha256"]=[fingerprint(self.writer)]
+        ccfg.write_text(json.dumps(data))
+        proc=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            with selectors.DefaultSelector() as sel:
+                sel.register(proc.stdout,selectors.EVENT_READ)
+                self.assertTrue(sel.select(4),"launcher not ready")
+            ready=json.loads(proc.stdout.readline())
+            self.assertEqual(ready["host"],"127.0.0.1")
+            def send(method,path,token,body=None):
+                conn=http.client.HTTPConnection("127.0.0.1",ready["port"],timeout=4)
+                try:
+                    conn.request(method,path,body=body,headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+                    res=conn.getresponse()
+                    return res.status,json.loads(res.read())
+                finally:conn.close()
+            self.assertEqual(send("POST","/v1/fixture-evidence",self.writer,json.dumps(self.body))[0],200)
+            status,report=send("GET","/v1/plans/req/reports/run-1",self.reader)
+            self.assertEqual(status,200)
+            self.assertEqual(report["counts"]["fixture_observations"],1)
+            self.assertEqual(report["decision"],"NO_GO")
+        finally:
+            proc.terminate()
+            try:proc.communicate(timeout=3)
+            except subprocess.TimeoutExpired:
+                proc.kill();proc.communicate(timeout=3)
 
 if __name__=="__main__":unittest.main()
