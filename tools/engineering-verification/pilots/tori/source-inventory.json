@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "repository": "yotamfried-ux/Appointment-scheduling-system",
+  "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+  "tree": null,
+  "scope": "TORI_PILOT_READ_ONLY_SOURCE_INVENTORY",
+  "sources": {
+    "package.json": "29837af1ef0da6e9eeb0eb4efb3790213033bf89",
+    "package-lock.json": "abb8e119b28ca0590a669e5676cf0ca9531885b5",
+    "playwright.config.ts": "25ba35f6c7913ec6934ec8c5a5d74bfed9a2951f",
+    "supabase/config.toml": "36835dc610fe6811e0879a2971deddd399aa596b",
+    "scripts/local-env.sh": "8daf7a7c889742c23b35be51697244d41023f3da",
+    "docs/04-scenarios-catalog.md": "021f697e851660e13c80b3cf48a1ddae501fa77c",
+    "docs/05-security-architecture.md": "cf876457dceece7a87c2e8d307bb41f908651457",
+    ".github/workflows/ci.yml": "2d6f6b45d1ac223e4321bdc428f56adfc39130a0"
+  },
+  "stack": {
+    "node": ">=22",
+    "next": "^16.4.2",
+    "react": "^19.0.0",
+    "supabase": "^2.117.3",
+    "playwright": "^1.64.0",
+    "axe": "^4.13.0",
+    "vitest": "^5.0.3",
+    "typescript": "^5",
+    "eslint": "^10.12.0",
+    "lockfile_version": 3,
+    "lock_entries": 738
+  },
+  "declared_scripts": [
+    "build",
+    "check",
+    "check:bundle",
+    "check:env",
+    "db:lint",
+    "db:start",
+    "db:stop",
+    "db:test",
+    "dev",
+    "graph:build",
+    "lint",
+    "start",
+    "test",
+    "test:e2e",
+    "test:journeys",
+    "test:watch",
+    "typecheck"
+  ],
+  "scenarios": [
+    {
+      "id": "ACC-01",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-02",
+      "priority": "P0",
+      "layers": [
+        "U",
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-03",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-04",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-05",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-06",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "D"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-07",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-08",
+      "priority": "P2",
+      "layers": [
+        "E",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-09",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "ACC-10",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-01",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-02",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "D"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-03",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-04",
+      "priority": "P0",
+      "layers": [
+        "D",
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-05",
+      "priority": "P2",
+      "layers": [
+        "U",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-06",
+      "priority": "P2",
+      "layers": [
+        "D"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAT-07",
+      "priority": "P2",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-01",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-02",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-03",
+      "priority": "P0",
+      "layers": [
+        "U",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-04",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-05",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-06",
+      "priority": "P2",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-07",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-08",
+      "priority": "P0",
+      "layers": [
+        "U",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-09",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-10",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-11",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "AVL-12",
+      "priority": "P1",
+      "layers": [
+        "A",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-01",
+      "priority": "P0",
+      "layers": [
+        "E",
+        "S",
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-02",
+      "priority": "P0",
+      "layers": [
+        "D",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-03",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-04",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-05",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-06",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-07",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-08",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-09",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-10",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-11",
+      "priority": "P0",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-12",
+      "priority": "P0",
+      "layers": [
+        "X",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-13",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-14",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-15",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-16",
+      "priority": "P2",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-17",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BKG-18",
+      "priority": "P2",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-01",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-02",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-03",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-04",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-05",
+      "priority": "P0",
+      "layers": [
+        "U",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-06",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-07",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "E",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CXL-08",
+      "priority": "P2",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RSC-01",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RSC-02",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RSC-03",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RSC-04",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-01",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-02",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-03",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-04",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-05",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "D"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NSH-06",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-01",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-02",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-03",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-04",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-05",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-06",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-07",
+      "priority": "P1",
+      "layers": [
+        "E",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "WLT-08",
+      "priority": "P1",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-01",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-02",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-03",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-04",
+      "priority": "P0",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-05",
+      "priority": "P1",
+      "layers": [
+        "C",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-06",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-07",
+      "priority": "P2",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-08",
+      "priority": "P1",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-09",
+      "priority": "P2",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-10",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-11",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "NTF-12",
+      "priority": "P1",
+      "layers": [
+        "C"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-01",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-02",
+      "priority": "P1",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-03",
+      "priority": "P2",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-04",
+      "priority": "P1",
+      "layers": [
+        "I",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-05",
+      "priority": "P1",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CAL-06",
+      "priority": "P2",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-01",
+      "priority": "P0",
+      "layers": [
+        "I",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-02",
+      "priority": "P0",
+      "layers": [
+        "C",
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-03",
+      "priority": "P0",
+      "layers": [
+        "C",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-04",
+      "priority": "P0",
+      "layers": [
+        "E",
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-05",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-06",
+      "priority": "P1",
+      "layers": [
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-07",
+      "priority": "P2",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-08",
+      "priority": "P0",
+      "layers": [
+        "U",
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-09",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-10",
+      "priority": "P1",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-11",
+      "priority": "P2",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "BIL-12",
+      "priority": "—",
+      "layers": [],
+      "scope": "EXCLUDED_FUTURE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "SEC-01",
+      "priority": "P0",
+      "layers": [
+        "D",
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-02",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-03",
+      "priority": "P0",
+      "layers": [
+        "D"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-04",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-05",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-06",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-07",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-08",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-09",
+      "priority": "P0",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "SEC-10",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CMP-01",
+      "priority": "P0",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CMP-02",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CMP-03",
+      "priority": "P2",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "CMP-04",
+      "priority": "P1",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-01",
+      "priority": "P1",
+      "layers": [
+        "F",
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-02",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-03",
+      "priority": "P1",
+      "layers": [
+        "X"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-04",
+      "priority": "P0",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-05",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "RPT-06",
+      "priority": "P1",
+      "layers": [
+        "U"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-01",
+      "priority": "P1",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-02",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-03",
+      "priority": "P1",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-04",
+      "priority": "P0",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-05",
+      "priority": "P0",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-06",
+      "priority": "P1",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-07",
+      "priority": "P0",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-08",
+      "priority": "P0",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-09",
+      "priority": "P1",
+      "layers": [],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "OPS-10",
+      "priority": "P2",
+      "layers": [
+        "F"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-01",
+      "priority": "P0",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-02",
+      "priority": "P0",
+      "layers": [
+        "A",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-03",
+      "priority": "P1",
+      "layers": [
+        "F",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-04",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-05",
+      "priority": "P1",
+      "layers": [
+        "U",
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-06",
+      "priority": "P1",
+      "layers": [
+        "A",
+        "S"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-07",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-08",
+      "priority": "P0",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-09",
+      "priority": "P2",
+      "layers": [
+        "A"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-10",
+      "priority": "P1",
+      "layers": [
+        "E"
+      ],
+      "scope": "REQUIRED"
+    },
+    {
+      "id": "UX-11",
+      "priority": "P1",
+      "layers": [
+        "I"
+      ],
+      "scope": "REQUIRED"
+    }
+  ],
+  "source_observations": {
+    "local_database": true,
+    "provider_modes": [
+      "fake billing",
+      "fake email"
+    ],
+    "browser_projects": [
+      "mobile-360",
+      "desktop",
+      "journeys"
+    ],
+    "production_credentials_permitted": false
+  },
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false
+}
