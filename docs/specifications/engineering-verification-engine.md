@@ -93,6 +93,12 @@ The inactive manual workflow uses versioned request/response fixtures and native
 
 Generate the SDK source using the repository's `node tools/engineering-verification/n8n-planning/build-workflow.cjs` command. The local harness uses `node --test tools/engineering-verification/n8n-planning/test_contract.cjs`. The draft has no outbound request node or credential and remains unpublished. The real server connection requires an approved private route plus independent generation of the expected context. [Contract source](../../tools/engineering-verification/n8n-planning/contract.cjs)
 
+## PostgreSQL integration fixture
+
+The fixture uses a digest-pinned PostgreSQL 17 container with no network or published ports, a read-only root filesystem and temporary storage. Its schema creates two non-login database roles with row-level security enabled and forced. Native `psql` checks visibility, allowed writes, denied cross-tenant reads and mutations, uniqueness, positive seat counts and transaction rollback. A separate privileged fixture connection reads the committed rows and server/role state. The host compares that result with the exact expected rows and verifies container removal.
+
+The trial checks PostgreSQL RLS and transaction behavior using synthetic data and `SET ROLE`. Session authentication, migrations, concurrency, Supabase integration, real project coverage and readiness remain open. The Cloud rootless run uses a trusted fixture only because that runner lacks enforced job quotas. [Fixture source](../../tools/engineering-verification/db-integration/) · [PostgreSQL 17 row security](https://www.postgresql.org/docs/17/ddl-rowsecurity.html)
+
 ## Proposed interfaces (not finalized)
 Discovery input: {repository, revision, complete, paths[], packages[]}; pilot treats repository/metadata as claims, not authenticated facts. Output: {state: PLAN_DRAFT|REVIEW_REQUIRED|BLOCKED, identity, surfaces[], checks[{id,tools[],reasons[],status}], execution_authorized:false, limitations[]}. A real inventory must also include verified tree identity and component-level manifest provenance.
 Policy plan: {schema_version, policy_version, policy_hash, target_identity, capabilities[], checks[{id,capability_id,layer,adapter_id,criticality,applicability,evidence_requirements}], approval_ref}. IDs unique; no raw caller shell commands. 

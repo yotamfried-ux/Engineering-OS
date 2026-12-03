@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "493e60acce2d92ebb80a986ddb5ca02581cc555d",
+  "image": {
+    "source": "Docker Official Image postgres 17.12-bookworm",
+    "platform": "linux/amd64",
+    "manifest_sha256": "c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03",
+    "source_revision": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+    "license": "PostgreSQL License for the PostgreSQL software. Container base packages have distinct terms."
+  },
+  "scope": {
+    "data": "Self-authored synthetic bookings and two non-login PostgreSQL roles. No existing project, provider or production data.",
+    "boundary": "Nonroot 999:999, network none, no port bindings, empty PostgreSQL listen_addresses, read-only root, temporary DB storage, no Linux capabilities and explicit teardown observation.",
+    "method": "Native psql checked the expected role policies and transaction controls with ON_ERROR_STOP. A separate psql connection independently read the exact rows and database catalog, followed by a host-side exact comparison.",
+    "limitations": "SET ROLE exercises database authorization and RLS semantics. It does not qualify credential login, Supabase, schema migration, concurrent transactions, project readiness or rootless resource enforcement."
+  },
+  "local": {
+    "python_cases": 205,
+    "javascript_cases": 13,
+    "total_checks": 218,
+    "db_normalizer_cases": 4,
+    "backend": "none/2",
+    "checks": 12,
+    "member_sha256": {
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "1a5fadb4e1251a34b59e9bf6b085239feee328e966b9e278d26d9c9e6b827777",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "revision.txt": "ef93e3d436d59526bb9e86fc48f4456b16a5a01abb68ffb127a4196ef6c8a00e",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "separate_snapshot": {
+      "fixture_roles": [
+        [
+          "fixture_tenant_a",
+          false,
+          false,
+          false
+        ],
+        [
+          "fixture_tenant_b",
+          false,
+          false,
+          false
+        ]
+      ],
+      "listen_addresses": "",
+      "row_security_enabled": true,
+      "row_security_forced": true,
+      "rows": [
+        [
+          "fixture_tenant_a",
+          101,
+          2
+        ],
+        [
+          "fixture_tenant_a",
+          102,
+          4
+        ],
+        [
+          "fixture_tenant_b",
+          201,
+          3
+        ]
+      ],
+      "server_version_num": 170012
+    },
+    "tested_sha256": {
+      "db-integration/backend_snapshot.sql": "72b0e0ee21cb61111a6129558bf34ab16cb97e27745a0ea533f85ed3cfcdc709",
+      "db-integration/controls.sql": "cd21fa7ae919aca6217d3019cacdfc6f5c7faf3df9dedfd37856dc0ec88bdaca",
+      "db-integration/run_postgres_fixture.sh": "a55266ccda200cc12be9771363aab05fd489838af58da316825697ffe81d4a23",
+      "db-integration/setup.sql": "290ab729838d9d06ca3857ac0d170198f73ef6a7bff8b7abcb7b8540c2563ab5",
+      "db-integration/test_verify_snapshot.py": "6f08f62b19dd505b91bed4cb9ab96282c454d2134925ee27c3cdba24c6248741",
+      "db-integration/verify_snapshot.py": "ecac98a769f7e1318f18c21be4877f725ced04dd80657a360f3fc1cafd7029c7"
+    }
+  },
+  "ci": {
+    "run_id": 47066007887,
+    "job_id": 144113068914,
+    "conclusion": "success",
+    "artifact_id": 15699622860,
+    "db_normalizer_cases": 4,
+    "backend": "systemd/2",
+    "checkout_setup": "493e60acce2d92ebb80a986ddb5ca02581cc555d",
+    "fixture_checks": 12,
+    "member_sha256": {
+      "backend-snapshot.json": "0029855050a24b2d1359ac5c13c292293cc4746944393ba273481039e5b25d3a",
+      "backend.txt": "28070277b0df8f4dc8bd73139078a831980c59b324fe7191c8b9d97c76e9ec8a",
+      "cleanup.json": "f22e2eae71e93c5670c52f6132f3e910e2f7b3ac20465561290d354cfee7af6e",
+      "controls.json": "c28526952774947816dc958021d45ba93a6791478f5582c08bd5b017ba0e0c7c",
+      "host-profile.txt": "fc02864f7f857700cc3a03f4034a654180fe36ceb6e989cf10e6f3c72c101810",
+      "image.txt": "ee677eea3ac0e33958f361a690e4193cc9729b7ef2a276809e0c49e0036a52f4",
+      "revision.txt": "ef93e3d436d59526bb9e86fc48f4456b16a5a01abb68ffb127a4196ef6c8a00e",
+      "setup.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verdict.json": "30c122dedb8165b76580262903b08d2e6d1eccb5e6c64408402cad22f841910a"
+    },
+    "same_backend_bytes_as_local": true,
+    "separate_snapshot": {
+      "fixture_roles": [
+        [
+          "fixture_tenant_a",
+          false,
+          false,
+          false
+        ],
+        [
+          "fixture_tenant_b",
+          false,
+          false,
+          false
+        ]
+      ],
+      "listen_addresses": "",
+      "row_security_enabled": true,
+      "row_security_forced": true,
+      "rows": [
+        [
+          "fixture_tenant_a",
+          101,
+          2
+        ],
+        [
+          "fixture_tenant_a",
+          102,
+          4
+        ],
+        [
+          "fixture_tenant_b",
+          201,
+          3
+        ]
+      ],
+      "server_version_num": 170012
+    },
+    "zip_sha256": "59be3c605b54844df1976c0aac92114fa106201350128c92e4dead38d5ee620f",
+    "zip_size": 1737
+  },
+  "release_authorized": false
+}

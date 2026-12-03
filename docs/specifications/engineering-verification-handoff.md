@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 13
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `493e60acce2d92ebb80a986ddb5ca02581cc555d`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-13.json)
+
+- PostgreSQL 17.12 ran 12 native checks in a disposable, no-network fixture in Cloud Docker and GitHub CI. Tests covered row visibility for two database roles, authorized mutations, denied cross-tenant access and transfer, integrity constraints and transaction rollback. A separate backend connection independently read the role catalog and exact three rows. The local and CI control summaries and backend snapshots matched byte for byte. Container removal was verified. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47066007887)
+- Passed 218 local checks. The PostgreSQL CI job also passed all four snapshot contracts. Its archive and all member hashes were verified independently. User authentication, application API checks, Supabase, migration and concurrent data behavior remain open.
+
 ## V1.0 continuation checkpoint 12
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `f041728bc63d223e01cfeceff8de01322ef1c74c`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-12.json)

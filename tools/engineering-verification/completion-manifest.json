@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "f041728bc63d223e01cfeceff8de01322ef1c74c",
+  "latest_verified_implementation_revision": "493e60acce2d92ebb80a986ddb5ca02581cc555d",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -41,7 +41,8 @@
     "M04-DETACHED-CPYTHON-EVIDENCE-01": "evidence/v1.0-continuation-09.json",
     "M03-M04-ISOLATED-COMPILE-01": "evidence/v1.0-continuation-10.json",
     "M03-CGROUP-RESOURCE-01": "evidence/v1.0-continuation-11.json",
-    "M03-DESCENDANT-DEADLINE-01": "evidence/v1.0-continuation-12.json"
+    "M03-DESCENDANT-DEADLINE-01": "evidence/v1.0-continuation-12.json",
+    "M06-POSTGRES-RLS-01": "evidence/v1.0-continuation-13.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -56,7 +57,8 @@
     "evidence/v1.0-continuation-10.json": "5275128db9cc92ae5ee40582880637b14e527033bcbc7acf5fdb49c93d768ef4",
     "evidence/v1.0-isolated-compile-ci-proof.json": "c756fa65133de1b65a8644dbe56401a87d32ca716fe82f7989fed1b275f1f517",
     "evidence/v1.0-continuation-11.json": "e6e9fe4c17e2416d104ec21c4b17cdc9e6ccd6eb3363e0ead0a87b864efa5f0a",
-    "evidence/v1.0-continuation-12.json": "f5a213b5d3d4dce7defc7288ae044347d1b3158acb3a0af4b0d883a8aeff964a"
+    "evidence/v1.0-continuation-12.json": "f5a213b5d3d4dce7defc7288ae044347d1b3158acb3a0af4b0d883a8aeff964a",
+    "evidence/v1.0-continuation-13.json": "6afb744acd12de4220e7f2d43cc52cd9cb5cb04fb7d564c84c9948c5a9d08492"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -84,7 +86,8 @@
     "M04-DETACHED-CPYTHON-EVIDENCE-01": "Verify Ed25519 compile fixture observations, artifact and exit consistency, freshness and atomic replay denial from a real CPython child.",
     "M03-M04-ISOLATED-COMPILE-01": "Execute two self-authored compile-only controls in a digest-pinned nonroot Docker profile, measure exit/output/cleanup externally, and replay both detached evidence signatures from archived bytes.",
     "M03-CGROUP-RESOURCE-01": "Verify active Docker cgroup v2 limits, a bounded CPU/PID pressure sample, memory charging, observer exit and cleanup. Refuse pressure when any requested limit is absent.",
-    "M03-DESCENDANT-DEADLINE-01": "Independently identify all four known host processes before the Docker fixture deadline and verify exact identities disappear after explicit forced termination and container removal."
+    "M03-DESCENDANT-DEADLINE-01": "Independently identify all four known host processes before the Docker fixture deadline and verify exact identities disappear after explicit forced termination and container removal.",
+    "M06-POSTGRES-RLS-01": "Use native PostgreSQL and psql to check scoped RLS, mutations, data constraints, rollback and final database rows from a separate connection."
   },
   "milestones": [
     {
@@ -104,7 +107,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -276,7 +279,7 @@
     },
     {
       "id": "M06",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "M03",
         "M04",
@@ -290,11 +293,14 @@
       "deliverable": "Run integration, API, database and business semantics checks.",
       "acceptance": "Disposable live PostgreSQL/Supabase and services; contracts, auth/RLS, migrations, concurrency, persistence and applicable test-only payment/webhook checks.",
       "test_ids": [
-        "M06-ACCEPTANCE"
+        "M06-ACCEPTANCE",
+        "M06-POSTGRES-RLS-01"
       ],
-      "actual_result": "No qualifying experiment recorded.",
-      "evidence": [],
-      "remaining": "Qualified runner and approved business invariants, disposable dependencies and independent backend oracle.",
+      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state.",
+      "evidence": [
+        "evidence/v1.0-continuation-13.json"
+      ],
+      "remaining": "Qualify authenticated application/session semantics, API contracts, migrations and concurrency, Supabase integration, idempotency, and approved real-project backend assertions.",
       "blocker_owner": "Engineering and project owner"
     },
     {
@@ -884,6 +890,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Qualify the fixed integration fixture and remaining resource limits on approved disposable CI. Preserve runner and evidence custody boundaries, and use self-hosted n8n transport only after the private route is established.",
+  "next_action": "Expand the native PostgreSQL fixture to bounded concurrency and schema migration compatibility or authenticate integration requests through a protected local service. Continue independent runner and live n8n prerequisites in parallel.",
   "source_catalog": "source-catalog.json"
 }
