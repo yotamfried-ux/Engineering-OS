@@ -1,11 +1,16 @@
 """Real signed Git plan, native compiler and durable fixture-report controls."""
 import hashlib
+import http.client
 import json
 import sqlite3
 from pathlib import Path
 import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from threading import Thread
+from wsgiref.simple_server import make_server
+from research_api import Tenant, research_api
+from test_research_api import QuietHandler
 
 from evidence_attestation import EvidenceBlocked, EvidenceLedger
 from plan_store import PlanStore
@@ -121,6 +126,61 @@ class ReportTest(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=4) as pool:
             self.assertEqual(sorted(pool.map(attempt,range(4))),["EVIDENCE_REPLAY"]*3+["FIXTURE_PASS"])
         self.assertEqual(self.report()["counts"]["fixture_observations"],1)
+
+
+    def test_report_http_tenant_boundary_and_read_only(self):
+        self.accept()
+        tenants = {hashlib.sha256(token.encode()).hexdigest(): Tenant(
+            tenant, self.s.mirrors,self.s.policy,self.s.keyring,frozenset())
+            for tenant,token in (("research","a"*32),("other","b"*32))}
+        # Both API variants must be callable while this new route is developed.
+        import inspect
+        kwargs = ({"evidence_ledger":self.ledger}
+                  if "evidence_ledger" in inspect.signature(research_api).parameters else {})
+        app = research_api(self.store,tenants,**kwargs)
+        server = make_server("127.0.0.1",0,app,handler_class=QuietHandler)
+        self.addCleanup(server.server_close)
+        worker=Thread(target=server.serve_forever,kwargs={"poll_interval":0.01})
+        worker.start()
+        self.addCleanup(worker.join,2)
+        self.addCleanup(server.shutdown)
+        route="/v1/plans/req/reports/run-1"
+        def call(method,path,token=None):
+            conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=3)
+            try:
+                conn.request(method,path,headers={"Authorization":"Bearer "+token} if token else {})
+                res=conn.getresponse()
+                self.assertEqual(res.getheader("Cache-Control"),"no-store")
+                return res.status,json.loads(res.read())
+            finally:
+                conn.close()
+        self.assertEqual(call("GET",route)[0],401)
+        self.assertEqual(call("GET",route,"b"*32)[0],404)
+        self.assertEqual(call("GET",route,"a"*32),(200,self.report()))
+        self.assertEqual(call("POST",route,"a"*32)[0],405)
+        self.assertEqual(call("GET",route+"?tenant=other","a"*32)[0],400)
+        status, empty = call("GET","/v1/plans/req/reports/other-run","a"*32)
+        self.assertEqual(status,200)
+        self.assertEqual(empty["counts"]["fixture_observations"],0)
+
+    def test_storage_failure_rolls_back_replay_consumption(self):
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("""CREATE TRIGGER refuse_fixture_result BEFORE INSERT
+            ON verified_fixture_observations BEGIN SELECT RAISE(ABORT,'test'); END""")
+        with self.assertRaises(EvidenceBlocked):
+            self.accept()
+        self.assertEqual(self.report()["counts"]["fixture_observations"],0)
+        with sqlite3.connect(self.db) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM consumed_runner_evidence").fetchone()[0],0)
+            conn.execute("DROP TRIGGER refuse_fixture_result")
+        self.assertEqual(self.accept()["status"],"FIXTURE_PASS")
+
+    def test_corrupted_observation_fails_closed(self):
+        self.accept()
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("UPDATE verified_fixture_observations SET payload=?", (b'{}',))
+        with self.assertRaisesRegex(EvidenceBlocked,"STORED_OBSERVATION_INVALID"):
+            self.report()
 
 
 if __name__ == "__main__":
