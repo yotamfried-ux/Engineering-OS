@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "415f74d77d8040d94c40bb4d9cb8df17c98685ed",
+  "latest_verified_implementation_revision": "aad6c80ba1268a2f92ee76faa1d36d14c2c11d8c",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -46,7 +46,8 @@
     "M06-POSTGRES-LIFECYCLE-01": "evidence/v1.0-continuation-14.json",
     "M06-POSTGRES-SCRAM-SCOPE-01": "evidence/v1.0-continuation-15.json",
     "M06-HTTP-DATA-FIXTURE-01": "evidence/v1.0-continuation-16.json",
-    "M06-OPENAPI-CONFORMANCE-01": "evidence/v1.0-continuation-17.json"
+    "M06-OPENAPI-CONFORMANCE-01": "evidence/v1.0-continuation-17.json",
+    "M06-SIGNED-WEBHOOK-01": "evidence/v1.0-continuation-18.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -66,7 +67,8 @@
     "evidence/v1.0-continuation-14.json": "e0370bdb2f2dfae59087155c8cebc88354f2cb688b9d63c7bf4a31fe274e5092",
     "evidence/v1.0-continuation-15.json": "ddbfbf4e39495c53fc1dc6f437244f862c61568f371ea526de8a3bc2e5e51e01",
     "evidence/v1.0-continuation-16.json": "c3a685422b99241e75a8c9d0b392213ff3655ac058824f20abe726fe57dfc4ef",
-    "evidence/v1.0-continuation-17.json": "57eab314a5a79b1c993651c7e42d765ea0b6472bd4c41483aff29db05138b373"
+    "evidence/v1.0-continuation-17.json": "57eab314a5a79b1c993651c7e42d765ea0b6472bd4c41483aff29db05138b373",
+    "evidence/v1.0-continuation-18.json": "c76a6eccce311895a603cbb68b2a5de6dc97927e1f07b73c8f18c6632d5491a1"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -99,7 +101,8 @@
     "M06-POSTGRES-LIFECYCLE-01": "Apply and roll back an additive PostgreSQL migration, verify old/new writes, witness genuinely blocked competing writes in two sessions and independently inspect the authoritative committed rows.",
     "M06-POSTGRES-SCRAM-SCOPE-01": "Use real local PostgreSQL SCRAM sessions for two scoped synthetic roles, reject wrong, crossed and absent credentials and cross-role switch, and check exact row and authorization catalog observations.",
     "M06-HTTP-DATA-FIXTURE-01": "Drive authenticated loopback HTTP reads and writes through native PostgreSQL SCRAM and forced RLS and independently inspect the database before and after the authorized write.",
-    "M06-OPENAPI-CONFORMANCE-01": "Validate a versioned OpenAPI document and exact live PostgreSQL HTTP fixture exchanges using pinned OpenAPI Core, check expected invalid requests and independently inject response contract drift."
+    "M06-OPENAPI-CONFORMANCE-01": "Validate a versioned OpenAPI document and exact live PostgreSQL HTTP fixture exchanges using pinned OpenAPI Core, check expected invalid requests and independently inject response contract drift.",
+    "M06-SIGNED-WEBHOOK-01": "Exercise signed synthetic webhook deliveries, stale and modified inputs, exact and conflicting retries, rollback and real concurrent replay with independently verified atomic PostgreSQL effects."
   },
   "milestones": [
     {
@@ -119,7 +122,7 @@
         "CHECKPOINT-02-LOCAL-CI",
         "M01-NPM-01"
       ],
-      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI. Checkpoint 16 passed 218 Cloud regression checks and 18 HTTP controls in temporary Cloud and GitHub CI runs. Checkpoint 17 passed 218 Cloud regression checks and matched reviewed OpenAPI reports across Cloud and GitHub CI.",
+      "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI. Checkpoint 16 passed 218 Cloud regression checks and 18 HTTP controls in temporary Cloud and GitHub CI runs. Checkpoint 17 passed 218 Cloud regression checks and matched reviewed OpenAPI reports across Cloud and GitHub CI. Checkpoint 18 passed 218 Cloud regression checks, and three cold Cloud fixture reports matched dedicated GitHub CI output.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-02.json",
@@ -310,17 +313,19 @@
         "M06-POSTGRES-LIFECYCLE-01",
         "M06-POSTGRES-SCRAM-SCOPE-01",
         "M06-HTTP-DATA-FIXTURE-01",
-        "M06-OPENAPI-CONFORMANCE-01"
+        "M06-OPENAPI-CONFORMANCE-01",
+        "M06-SIGNED-WEBHOOK-01"
       ],
-      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes. Native SCRAM Unix-socket sessions directly verified login identity and RLS row separation. A separate catalog and row observer, along with a hash-verified CI archive matching the local report, confirmed the planned scope. In checkpoint 16, 18 loopback HTTP requests exercised scoped reads, writes, bad credentials and payloads against the same PostgreSQL policies. Separate database observations confirmed denied requests caused no changes and the successful write changed exactly one row. Sanitized Cloud and CI report bytes matched. In checkpoint 17, all 21 live fixture responses conformed to OpenAPI 3.1; nine request controls and five altered response controls were correctly rejected by OpenAPI Core 0.23.1. Independent database state and the sanitized reports matched across hosts.",
+      "actual_result": "Native PostgreSQL 17.12 with fixture RLS and transaction controls passed in local Docker and dedicated CI. Separate backend connections returned the same exact three rows and expected authorization catalog state. Added a native migration compatibility/rollback fixture and an independently witnessed two-session conflict under real PostgreSQL. Three cold local runs and CI yielded exactly the same selected backend/report bytes. Native SCRAM Unix-socket sessions directly verified login identity and RLS row separation. A separate catalog and row observer, along with a hash-verified CI archive matching the local report, confirmed the planned scope. In checkpoint 16, 18 loopback HTTP requests exercised scoped reads, writes, bad credentials and payloads against the same PostgreSQL policies. Separate database observations confirmed denied requests caused no changes and the successful write changed exactly one row. Sanitized Cloud and CI report bytes matched. In checkpoint 17, all 21 live fixture responses conformed to OpenAPI 3.1; nine request controls and five altered response controls were correctly rejected by OpenAPI Core 0.23.1. Independent database state and the sanitized reports matched across hosts. In checkpoint 18, 13 sequential and two concurrent webhook HTTP deliveries exercised HMAC authentication, event replay and atomic credit posting. PostgreSQL independently confirmed both writers waited, only one race credit was applied, and a credit constraint failure left no event claim.",
       "evidence": [
         "evidence/v1.0-continuation-13.json",
         "evidence/v1.0-continuation-14.json",
         "evidence/v1.0-continuation-15.json",
         "evidence/v1.0-continuation-16.json",
-        "evidence/v1.0-continuation-17.json"
+        "evidence/v1.0-continuation-17.json",
+        "evidence/v1.0-continuation-18.json"
       ],
-      "remaining": "Qualify provider-backed HTTP sessions and reusable OpenAPI adapters on authorized projects, broaden migration/concurrency coverage, and test Supabase, idempotency and test-only external behavior.",
+      "remaining": "Qualify provider-backed HTTP sessions and reusable OpenAPI adapters on authorized projects, broaden migration/concurrency coverage, and test Supabase and payment-provider behavior with authorized test-only integrations.",
       "blocker_owner": "Engineering and project owner"
     },
     {
@@ -910,6 +915,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Run a bounded signed synthetic webhook and idempotency fixture with a real database uniqueness constraint and independent verification of durable effects. Continue browser and live n8n work when approved runtime and connectivity exist.",
+  "next_action": "Qualify memory-limit termination in the existing runner CI using a fixed unprivileged fixture and independent host-side evidence. Continue browser and live n8n work when approved runtime and connectivity exist.",
   "source_catalog": "source-catalog.json"
 }

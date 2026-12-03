@@ -2,6 +2,13 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 continuation checkpoint 18
+
+**Status: RESEARCH / NO_GO.** Latest tested implementation `aad6c80ba1268a2f92ee76faa1d36d14c2c11d8c`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-18.json)
+
+- Thirteen sequential and two concurrent requests exercised a signed synthetic webhook against native PostgreSQL. An independent connection observed both writers waiting before one created a credit and the other reported a duplicate. Database snapshots confirmed that invalid requests and the failed credit transaction created no delivery or credit. The final three synthetic credits matched exactly in three cold Cloud runs and dedicated GitHub CI. [PostgreSQL CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47069982893)
+- Passed 218 Cloud regression checks. The fixture used synthetic values and a fixed clock. Payment-provider testing, real project acceptance, browser coverage and live self-hosted n8n transport remain open.
+
 ## V1.0 continuation checkpoint 17
 
 **Status: RESEARCH / NO_GO.** Latest tested implementation `415f74d77d8040d94c40bb4d9cb8df17c98685ed`. [Completion manifest](../../tools/engineering-verification/completion-manifest.json) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-17.json)
