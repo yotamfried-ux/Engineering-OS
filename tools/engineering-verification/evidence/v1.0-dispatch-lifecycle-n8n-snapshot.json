@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "workflow_id": "swzupJIZzUaRP7AX",
+  "version_id": "cf5854aa-f0c4-4974-8558-9922b06a7d64",
+  "active": false,
+  "name": "[DRAFT] EOS Engineering Verification — autonomous dispatch lifecycle contract",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveManualExecutions": true,
+    "executionTimeout": 60,
+    "callerPolicy": "none"
+  },
+  "nodes": [
+    {
+      "name": "Manual research only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Fixed lifecycle controls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const base={tenant:'research',job_id:'fixed-job',fixture:'compile-controls-v1',created_at:1000,scope:'FIXED_RESEARCH_FIXTURE_ONLY',target_status:'NOT_TESTED',execution_authorized:false,release_authorized:false,decision:'NO_GO'};const q={...base,state:'QUEUED',claimed_at:null,finished_at:null,result:null};const run={...base,state:'RUNNING',claimed_at:1001,finished_at:null,result:null};const blocked={...run,state:'BLOCKED',finished_at:1002};const cancel={...q,state:'CANCELLED',finished_at:1002};const f={...run,state:'FIXTURE_VERIFIED',finished_at:1002,result:{scope:'self-authored isolated compile fixture',release_authorized:false,run_id:'dispatch-'+'a'.repeat(48),cases:[{case:'clean',status:'FIXTURE_PASS',exit_code:0},{case:'syntax-error',status:'FIXTURE_FAIL',exit_code:1}]}};const rows=[['queued',[q],'POLL'],['running',[q,run],'POLL'],['terminal',[q,run,f],'FIXTURE_REVIEW'],['failed',[q,run,blocked],'BLOCKED'],['cancelled',[q,cancel],'BLOCKED'],['wrong_job',[q,{...run,job_id:'other'}],'BLOCKED'],['wrong_tenant',[q,{...run,tenant:'other'}],'BLOCKED'],['stale',[q,{...run,claimed_at:999}],'BLOCKED'],['backwards',[q,run,q],'BLOCKED'],['release',[q,{...f,release_authorized:true}],'BLOCKED'],['missing_result',[q,run,{...f,result:null}],'BLOCKED'],['timeout',[q,run],'BLOCKED',1301],['unknown',[q,{...run,state:'SUCCESS'}],'BLOCKED'],['bad_control',[q,run,{...f,result:{...f.result,cases:[{case:'clean',status:'FIXTURE_PASS',exit_code:0},{case:'syntax-error',status:'FIXTURE_PASS',exit_code:0}]}}],'BLOCKED'],['missing_response',[],'BLOCKED'],['bad_scope',[{...q,scope:'TARGET'}],'BLOCKED'],['changed_creation',[q,{...run,created_at:1001}],'BLOCKED'],['terminal_reversal',[q,run,f,run],'BLOCKED']];return rows.map(([id,history,expected,now])=>({json:{id,history,expected,now:now??1003,identity:{tenant:'research',job_id:'fixed-job',created_at:1000}}}));"
+      }
+    },
+    {
+      "name": "Validate dispatch responses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const fields=['tenant','job_id','fixture','created_at','scope','target_status','execution_authorized','release_authorized','decision','state','claimed_at','finished_at','result'];const int=n=>Number.isSafeInteger(n)&&n>=0;const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.prototype.hasOwnProperty.call(v,x));function classify(x){const h=x.history,i=x.identity,now=x.now;if(!Array.isArray(h)||h.length<1||h.length>60||!int(now)||!int(i.created_at)||now<i.created_at||now-i.created_at>300)return 'BLOCKED';let prev=null;for(const r of h){if(!exact(r,fields)||r.tenant!==i.tenant||r.job_id!==i.job_id||r.created_at!==i.created_at||r.fixture!=='compile-controls-v1'||r.scope!=='FIXED_RESEARCH_FIXTURE_ONLY'||r.target_status!=='NOT_TESTED'||r.execution_authorized!==false||r.release_authorized!==false||r.decision!=='NO_GO')return 'BLOCKED';if(!['QUEUED','RUNNING','FIXTURE_VERIFIED','CANCELLED','BLOCKED'].includes(r.state))return 'BLOCKED';if(!prev&&r.state!=='QUEUED')return 'BLOCKED';if(prev){const allowed={QUEUED:['QUEUED','RUNNING','CANCELLED','BLOCKED'],RUNNING:['RUNNING','FIXTURE_VERIFIED','BLOCKED'],FIXTURE_VERIFIED:[],CANCELLED:[],BLOCKED:[]};if(!allowed[prev.state].includes(r.state)||prev.claimed_at!==null&&r.claimed_at!==prev.claimed_at)return 'BLOCKED';}if(r.state==='QUEUED'){if(r.claimed_at!==null||r.finished_at!==null||r.result!==null)return 'BLOCKED';}else if(r.state==='RUNNING'){if(!int(r.claimed_at)||r.claimed_at<r.created_at||r.claimed_at>now||r.finished_at!==null||r.result!==null)return 'BLOCKED';}else if(r.state==='FIXTURE_VERIFIED'){const a=r.result;if(!int(r.claimed_at)||!int(r.finished_at)||r.finished_at<r.claimed_at||r.finished_at>now||!a||a.scope!=='self-authored isolated compile fixture'||a.release_authorized!==false||!/^dispatch-[a-f0-9]{48}$/.test(a.run_id)||!Array.isArray(a.cases)||a.cases.length!==2||a.cases[0].case!=='clean'||a.cases[0].status!=='FIXTURE_PASS'||a.cases[0].exit_code!==0||a.cases[1].case!=='syntax-error'||a.cases[1].status!=='FIXTURE_FAIL'||a.cases[1].exit_code!==1)return 'BLOCKED';}else{return 'BLOCKED';}prev=r;}return prev.state==='FIXTURE_VERIFIED'?'FIXTURE_REVIEW':'POLL';}return $input.all().map(i=>({json:{id:i.json.id,expected:i.json.expected,actual:classify(i.json),release_authorized:false,decision:'NO_GO'}}));"
+      }
+    },
+    {
+      "name": "Assert lifecycle contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const a=$input.all().map(i=>i.json);if(a.length!==18||new Set(a.map(x=>x.id)).size!==18||a.some(x=>x.expected!==x.actual||x.release_authorized!==false||x.decision!=='NO_GO'))throw Error('DISPATCH_LIFECYCLE_MISMATCH '+JSON.stringify(a.filter(x=>x.actual!==x.expected)));return [{json:{suite:'dispatch-client-lifecycle-contract-v1',passed:a.length,failed:0,rows:a,transport:'SYNTHETIC_ONLY',release_authorized:false,decision:'NO_GO'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual research only": {
+      "main": [
+        [
+          {
+            "node": "Fixed lifecycle controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed lifecycle controls": {
+      "main": [
+        [
+          {
+            "node": "Validate dispatch responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate dispatch responses": {
+      "main": [
+        [
+          {
+            "node": "Assert lifecycle contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
