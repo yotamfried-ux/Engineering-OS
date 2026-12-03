@@ -13,7 +13,7 @@ def trivy():
         with tempfile.TemporaryDirectory(prefix="eos-trivy-") as directory:
             p=Path(directory); target=p/"fixture";target.mkdir()
             (target/"Dockerfile").write_text("FROM scratch\nUSER "+user+"\nENTRYPOINT [\"/app\"]\n")
-            result=execute(["trivy","config","--skip-check-update","--skip-version-check","--misconfig-scanners","dockerfile","--include-non-failures","--format","json","--exit-code","0",str(target)],p)
+            result=execute(["trivy","config","--skip-check-update","--misconfig-scanners","dockerfile","--include-non-failures","--format","json","--exit-code","0",str(target)],p)
             if result.returncode!=0:raise RuntimeError("TRIVY "+str(result.returncode)+" stdout="+result.stdout[-4000:].decode(errors="replace")+" stderr="+result.stderr[-4000:].decode(errors="replace"))
             raw=json.loads(result.stdout)
             matches=[x for a in raw.get("Results",[]) for x in a.get("Misconfigurations",[]) if x.get("AVDID")=="AVD-DS-0002" or x.get("ID")=="DS002"]
