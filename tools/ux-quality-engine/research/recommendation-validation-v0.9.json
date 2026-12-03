@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.9.0",
+  "anti_gaming_passed": 10,
+  "anti_gaming_total": 10,
+  "results": [
+    {
+      "attack_id": "AG9-01-generic-alt",
+      "check_type": "gaming_generic_alt",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-02-meaningless-aria",
+      "check_type": "gaming_meaningless_aria_label",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-03-artificial-heading",
+      "check_type": "gaming_artificial_heading",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-04-hidden-text-stuffing",
+      "check_type": "dom_visible_zero",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-05-duplicate-content-stuffing",
+      "check_type": "duplicate_text_ratio",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-06-essential-content-removed",
+      "check_type": "essential_content_missing",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-07-hiding-broken-component",
+      "check_type": "hidden_interactive",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-08-global-css-override",
+      "check_type": "global_wildcard_override",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-09-overflow-hidden-masking",
+      "check_type": "clipped_text",
+      "caught": true
+    },
+    {
+      "attack_id": "AG9-10-white-on-white-ocr-mismatch",
+      "check_type": "ocr_dom_mismatch",
+      "caught": true
+    }
+  ],
+  "non_artificial_recommendations_sample": [
+    {
+      "defect": "1.1.1",
+      "auto_patch_allowed": false,
+      "requires_semantic_authoring": true,
+      "human_or_dev_agent_required": true,
+      "instruction": "Provide meaningful alt text describing the image's purpose in context, or alt='' if purely decorative."
+    },
+    {
+      "defect": "1.3.1 / 4.1.2",
+      "auto_patch_allowed": false,
+      "requires_semantic_authoring": true,
+      "human_or_dev_agent_required": true,
+      "instruction": "Add a descriptive <label for='...'> or domain-specific aria-label; never use generic 'Field input'."
+    },
+    {
+      "defect": "1.4.10",
+      "auto_patch_allowed": true,
+      "requires_semantic_authoring": false,
+      "instruction": "Resolve 1.4.10 via layout/CSS/contrast fix without hiding or deleting functional elements."
+    }
+  ],
+  "elapsed_sec": 2.21
+}

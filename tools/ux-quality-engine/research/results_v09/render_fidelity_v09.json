@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.9.0",
+  "apple_rldf_sample_size": 25,
+  "external_dependency_counts": {
+    "tailwind_cdn": 0,
+    "external_script": 25,
+    "external_css": 25,
+    "external_img": 0,
+    "google_fonts": 1
+  },
+  "apple_rldf_matched_width_ssim_mean": 0.4682,
+  "apple_rldf_matched_width_mae_mean": 0.1614,
+  "apple_rldf_status_counts": {
+    "RENDER_INVALID": 25
+  },
+  "calibration_known_good_self_contained": {
+    "ssim": 1.0,
+    "pixel_mae": 0.0,
+    "status": "RENDER_VERIFIED"
+  },
+  "calibration_known_broken_css_stripped": {
+    "ssim": 0.8487,
+    "pixel_mae": 0.0322,
+    "status": "RENDER_PARTIAL"
+  },
+  "policy_decision": "Apple RLDF HTML offline renders are classified RENDER_INVALID/RENDER_PARTIAL due to blocked external CDN Tailwind/JS/images; do NOT treat offline-rendered Apple RLDF visual metrics as ground-truth renders. Use original Arrow screenshots + static HTML/OCR instead.",
+  "elapsed_sec": 4.28
+}

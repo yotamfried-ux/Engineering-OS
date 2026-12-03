@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.9.0",
+  "protocol": "Nested Grouped CV (5-fold outer, 3-fold inner by screenid) + Grouped Bootstrap (n=1000 by screenid)",
+  "models": {
+    "cv_43_logreg": {
+      "n_pairs": 1098,
+      "selected_C_per_fold": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.05
+      ],
+      "auc": 0.5191,
+      "balanced_acc": 0.531,
+      "pair_order_acc": 0.531,
+      "log_loss": 0.7069,
+      "brier": 0.2562,
+      "grouped_bootstrap": {
+        "n_clusters": 186,
+        "n_boot": 1000,
+        "auc_ci95": [
+          0.4882,
+          0.551
+        ],
+        "bacc_ci95": [
+          0.5062,
+          0.5561
+        ],
+        "pair_acc_ci95": [
+          0.5062,
+          0.5561
+        ]
+      },
+      "antisymmetry_raw": {
+        "mean_p_a_gt_b": 0.5033,
+        "mean_p_b_gt_a": 0.4967,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.1849,
+        "swap_consistency": 1.0
+      },
+      "antisymmetry_symmetrized_wrapper": {
+        "mean_p_a_gt_b": 0.5033,
+        "mean_p_b_gt_a": 0.4967,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.1849,
+        "swap_consistency": 1.0
+      }
+    },
+    "clip_b32_svd32_logreg": {
+      "n_pairs": 1098,
+      "selected_C_per_fold": [
+        0.05,
+        0.05,
+        0.5,
+        0.05,
+        0.5
+      ],
+      "auc": 0.4885,
+      "balanced_acc": 0.4945,
+      "pair_order_acc": 0.4945,
+      "log_loss": 0.7116,
+      "brier": 0.2589,
+      "grouped_bootstrap": {
+        "n_clusters": 186,
+        "n_boot": 1000,
+        "auc_ci95": [
+          0.4527,
+          0.5255
+        ],
+        "bacc_ci95": [
+          0.4636,
+          0.5286
+        ],
+        "pair_acc_ci95": [
+          0.4636,
+          0.5286
+        ]
+      },
+      "antisymmetry_raw": {
+        "mean_p_a_gt_b": 0.4978,
+        "mean_p_b_gt_a": 0.5022,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.214,
+        "swap_consistency": 1.0
+      },
+      "antisymmetry_symmetrized_wrapper": {
+        "mean_p_a_gt_b": 0.4978,
+        "mean_p_b_gt_a": 0.5022,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.214,
+        "swap_consistency": 1.0
+      }
+    },
+    "dinov2_s_svd32_logreg": {
+      "n_pairs": 1098,
+      "selected_C_per_fold": [
+        0.05,
+        0.5,
+        0.5,
+        0.05,
+        0.5
+      ],
+      "auc": 0.5271,
+      "balanced_acc": 0.5228,
+      "pair_order_acc": 0.5228,
+      "log_loss": 0.7019,
+      "brier": 0.2541,
+      "grouped_bootstrap": {
+        "n_clusters": 186,
+        "n_boot": 1000,
+        "auc_ci95": [
+          0.4917,
+          0.5615
+        ],
+        "bacc_ci95": [
+          0.4924,
+          0.5541
+        ],
+        "pair_acc_ci95": [
+          0.4924,
+          0.5541
+        ]
+      },
+      "antisymmetry_raw": {
+        "mean_p_a_gt_b": 0.5041,
+        "mean_p_b_gt_a": 0.4959,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.1885,
+        "swap_consistency": 1.0
+      },
+      "antisymmetry_symmetrized_wrapper": {
+        "mean_p_a_gt_b": 0.5041,
+        "mean_p_b_gt_a": 0.4959,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.1885,
+        "swap_consistency": 1.0
+      }
+    },
+    "dom_css_49_logreg": {
+      "n_pairs": 1098,
+      "selected_C_per_fold": [
+        0.5,
+        0.05,
+        0.5,
+        0.05,
+        0.05
+      ],
+      "auc": 0.5059,
+      "balanced_acc": 0.4909,
+      "pair_order_acc": 0.4909,
+      "log_loss": 0.7065,
+      "brier": 0.2553,
+      "grouped_bootstrap": {
+        "n_clusters": 186,
+        "n_boot": 1000,
+        "auc_ci95": [
+          0.4735,
+          0.5354
+        ],
+        "bacc_ci95": [
+          0.4593,
+          0.5188
+        ],
+        "pair_acc_ci95": [
+          0.4593,
+          0.5188
+        ]
+      },
+      "antisymmetry_raw": {
+        "mean_p_a_gt_b": 0.5026,
+        "mean_p_b_gt_a": 0.4974,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.2222,
+        "swap_consistency": 1.0
+      },
+      "antisymmetry_symmetrized_wrapper": {
+        "mean_p_a_gt_b": 0.5026,
+        "mean_p_b_gt_a": 0.4974,
+        "swap_error_mean": 0.0,
+        "swap_error_max": 0.0,
+        "order_bias_mean": -0.0,
+        "tie_rate_within_0_02": 0.2222,
+        "swap_consistency": 1.0
+      }
+    }
+  }
+}

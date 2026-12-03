@@ -130,3 +130,11 @@ See [continuous research](research/continuous-research-protocol.md), [frozen fir
 - **Diagnostic Engine & WCAG 2.2 Calibration**: `108` controlled cases (`36` clean, `72` interventions) -> `micro_precision = 1.0`, `micro_recall = 1.0`, `micro_f1 = 1.0`, `0` clean-control false positives (`results_v08/diagnostic_wcag22_benchmark_v08.json`).
 - **Autonomous Loop Pilot & Anti-Gaming**: UXQE-guided Agent A passed `3/3` tasks (`<=4` iters) vs Blind Agent B `0/3` (`results_v08/autonomous_loop_pilot_v08.json`); `8/8` anti-gaming attacks caught (`results_v08/anti_gaming_v08.json`).
 - **Tests**: `pytest tools/ux-quality-engine -v` -> `27 passed, 1 skipped` (`test_vsgui10k_checksum_if_present` skipped as `VSGUI10K.zip` was removed after extraction).
+
+
+## V0.9 Independent Verification & Semantic Milestone (2026-12-03)
+- **P0 Audit Fixed**: Explicit `pair_id`/MD5 alignment (`perm_invariance=True`), `screenid`-clustered Grouped Bootstrap (`n_boot=1000`), Nested Grouped CV, real forward/reverse antisymmetry measurement, and clean in-fold V0.7 Risk-Coverage (`100%` `MAE=0.4149` -> `40%` `0.3882`).
+- **Render Fidelity**: `25/25` `Apple RLDF` offline renders classified `RENDER_INVALID` (blocked external `<script>`/`<link>`, `SSIM=0.4682`); self-contained HTML verified at `SSIM=1.0000`.
+- **Multilingual OCR**: Added `Tesseract` `eng/heb/ara` on `D:\uxqe-cache\tessdata` (`heb` `86.6%` recall, `ara` `92.9%` recall vs `RapidOCR` `0.0%`; mixed BiDi `40.0%`).
+- **WCAG 2.2 Criterion Engine & Independent Diagnostics**: Per-Success-Criterion outputs (`MANUAL_REVIEW_REQUIRED` for focus), `P=1.0`, `R=1.0`, `F1=1.0`, `0/10` CleanFP on independent tricky controls; `10/10` Anti-Gaming (no artificial `alt`/`aria-label`/`h1` patches).
+- **Tests**: `pytest tools/ux-quality-engine -v` (V0.2–V0.9 + `engine` + `worker`).

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.9.0",
+  "ranking_rows": 1098,
+  "unique_userids": 21,
+  "unique_screenids": 186,
+  "unique_brief_ids": 215,
+  "explicit_id_joins": {
+    "cv_43_match": true,
+    "dom_49_match": true,
+    "ocr_220_match": true,
+    "cardinality_1_to_1_cv_dom": true
+  },
+  "duplicates_and_integrity": {
+    "dup_html_pairs": 61,
+    "dup_img_pairs": 61,
+    "identical_chosen_rejected_html": 0,
+    "identical_chosen_rejected_img": 0
+  },
+  "cross_subdataset_overlap": {
+    "comment_improved_dataset_hf": {
+      "rows": 152,
+      "screenid_overlap_with_ranking": 20,
+      "brief_overlap_with_ranking": 113
+    },
+    "sketch_improved_dataset_hf": {
+      "rows": 181,
+      "screenid_overlap_with_ranking": 19,
+      "brief_overlap_with_ranking": 118
+    },
+    "revision_training_dataset_hf": {
+      "rows": 68,
+      "screenid_overlap_with_ranking": null,
+      "brief_overlap_with_ranking": 58
+    }
+  },
+  "permutation_invariance_test": {
+    "passed": true,
+    "original_auc": 0.5059,
+    "shuffled_rejoined_auc": 0.5059
+  }
+}

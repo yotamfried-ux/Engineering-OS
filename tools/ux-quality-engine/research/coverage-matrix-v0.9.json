@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.9.0",
+  "updated_at": "2026-12-03",
+  "dimensions": {
+    "web_desktop_aesthetics": {"status": "COMMERCIAL_ELIGIBLE", "sources": ["innsbruck_3domain", "calista_aesthetics"]},
+    "mobile_ui_critique_structural": {"status": "COMMERCIAL_ELIGIBLE_WEAK_SIGNAL", "sources": ["uicrit_rico"], "note": "RICO structural boxes alone yield R2 < 0 on aesthetics/usability; visual/pixel features needed."},
+    "wcag22_criterion_diagnostics": {"status": "VERIFIED_DETERMINISTIC", "sources": ["wcag_criterion_engine_v09", "independent_diagnostic_v09"], "f1": 1.0},
+    "multilingual_ocr_en_he_ar": {"status": "VERIFIED_LOCAL_CPU", "sources": ["rapidocr_onnxruntime", "tesseract_tessdata_fast"], "note": "Tesseract heb+eng 86.6%, ara+eng 92.9%, RapidOCR eng 98.1%; mixed BiDi 40%."},
+    "semantic_brief_to_ui": {"status": "RESEARCH_ONLY_TESTED", "sources": ["apple_rldf"], "note": "Text TF-IDF AUC=0.5517 [0.5128, 0.5921]; brief cosine AUC=0.5176."},
+    "human_ratings_uxqe_benchmark": {"status": "AWAITING_HUMAN_RATERS", "note": "60 renders ready; shared skeleton diversity limitation documented."}
+  }
+}
