@@ -6,7 +6,7 @@
   "release_authorized": false,
   "date": "2026-12-03",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
-  "latest_verified_implementation_revision": "57802b189b99ab94b75cca0c766a43b9d0924b33",
+  "latest_verified_implementation_revision": "38558335e293cfc3b5bf56fecfb1e84c30e75168",
   "normative_sources": [
     "../../docs/specifications/engineering-verification-product-roadmap.md",
     "../../docs/specifications/engineering-verification-engine.md",
@@ -50,7 +50,8 @@
     "M06-SIGNED-WEBHOOK-01": "evidence/v1.0-continuation-18.json",
     "M03-MEMORY-LIMIT-TERMINATION-01": "evidence/v1.0-continuation-19.json",
     "M03-M09-AUTHENTICATED-CANCELLATION-01": "evidence/v1.0-continuation-20.json",
-    "M03-M09-INTERRUPTED-CANCELLATION-01": "evidence/v1.0-continuation-21.json"
+    "M03-M09-INTERRUPTED-CANCELLATION-01": "evidence/v1.0-continuation-21.json",
+    "M04-M09-PLAN-BOUND-REPORT-01": "evidence/v1.0-continuation-22.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -74,7 +75,9 @@
     "evidence/v1.0-continuation-18.json": "c76a6eccce311895a603cbb68b2a5de6dc97927e1f07b73c8f18c6632d5491a1",
     "evidence/v1.0-continuation-19.json": "11204e8edcd499eec39761406cbe90930ae69cc6e7aa6c35a5b76b4fd59696e2",
     "evidence/v1.0-continuation-20.json": "3d6095715f0526469066422c6cd33433e849956608f11eadb8deb2b3311e3bf0",
-    "evidence/v1.0-continuation-21.json": "518b41180f233b3a516ca8ffb48c2bd4c050e76bf01e55aba09fb61c6246e787"
+    "evidence/v1.0-continuation-21.json": "518b41180f233b3a516ca8ffb48c2bd4c050e76bf01e55aba09fb61c6246e787",
+    "evidence/v1.0-continuation-22.json": "409005ad0eccb2669b58d8e93c590e9d022e0c62bbb6a1f0f27a5683bbff9e46",
+    "evidence/v1.0-research-report-sample.json": "3df52942c204a7abe6b977530a07c61854579dbf504f2a7ccacf9ba35829d785"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -111,7 +114,8 @@
     "M06-SIGNED-WEBHOOK-01": "Exercise signed synthetic webhook deliveries, stale and modified inputs, exact and conflicting retries, rollback and real concurrent replay with independently verified atomic PostgreSQL effects.",
     "M03-MEMORY-LIMIT-TERMINATION-01": "Independently verify exact container cgroup membership, 64 MiB with zero swap, local kernel OOM accounting, a second container OOM termination, exact process disappearance and container removal.",
     "M03-M09-AUTHENTICATED-CANCELLATION-01": "Verify tenant-scoped authenticated cancellation, a single durable claim under overlap, external process and container teardown, safe status on observer refusal and unchanged terminal status after reopening.",
-    "M03-M09-INTERRUPTED-CANCELLATION-01": "Interrupt and restart an exclusive coordinator before teardown, after a durable teardown witness and before witness persistence. Reconcile only the exact workload or verified witness, and keep unverified absence blocked."
+    "M03-M09-INTERRUPTED-CANCELLATION-01": "Interrupt and restart an exclusive coordinator before teardown, after a durable teardown witness and before witness persistence. Reconcile only the exact workload or verified witness, and keep unverified absence blocked.",
+    "M04-M09-PLAN-BOUND-REPORT-01": "Verify a signed-plan-bound compile-only observation, atomic persistence with replay consumption, retained failure and retries, rejection of invalid binding/corrupt storage, tenant-scoped read-only HTTP report and identical report across two clean service processes. Independently hash the resulting archive and member."
   },
   "milestones": [
     {
@@ -267,16 +271,18 @@
         "BASELINE-N8N",
         "BASELINE-CI",
         "M04-DETACHED-CPYTHON-EVIDENCE-01",
-        "M03-M04-ISOLATED-COMPILE-01"
+        "M03-M04-ISOLATED-COMPILE-01",
+        "M04-M09-PLAN-BOUND-REPORT-01"
       ],
-      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend.",
+      "actual_result": "25 local fixture receipt and 11 compiler tests; 35 n8n synthetic normalized receipt assertions. Fixture artifact downloaded and independently hashed. Domain-separated Ed25519 evidence from a real compile-only child verified under a fixture observer. Atomic local replay denied three of four concurrent deliveries, restart replay and a new receipt ID for an already consumed attempt. The digest-pinned compile-only fixture ran with allowed controls on Cloud rootless Docker and the GitHub CI runner. Both detached fixture signatures and matching raw outputs were independently verified in each backend. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO.",
       "evidence": [
         "evidence/v1.0-continuation-01.json",
         "evidence/v1.0-continuation-09.json",
         "evidence/v1.0-continuation-10.json",
-        "evidence/v1.0-isolated-compile-ci-proof.json"
+        "evidence/v1.0-isolated-compile-ci-proof.json",
+        "evidence/v1.0-continuation-22.json"
       ],
-      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use.",
+      "remaining": "Deploy independent issuer custody, trusted environment observation and authenticated evidence routing. Qualify protected ledger durability, retention and cross-process recovery beyond fixture use. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance.",
       "blocker_owner": "Engineering and evidence custodian"
     },
     {
@@ -425,17 +431,19 @@
         "M11-RESEARCH-LAUNCH-01",
         "M09-N8N-PLANNING-01",
         "M03-M09-AUTHENTICATED-CANCELLATION-01",
-        "M03-M09-INTERRUPTED-CANCELLATION-01"
+        "M03-M09-INTERRUPTED-CANCELLATION-01",
+        "M04-M09-PLAN-BOUND-REPORT-01"
       ],
-      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged.",
+      "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO.",
       "evidence": [
         "evidence/v1.0-continuation-06.json",
         "evidence/v1.0-continuation-07.json",
         "evidence/v1.0-continuation-08.json",
         "evidence/v1.0-continuation-20.json",
-        "evidence/v1.0-continuation-21.json"
+        "evidence/v1.0-continuation-21.json",
+        "evidence/v1.0-continuation-22.json"
       ],
-      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance.",
+      "remaining": "An approved private HTTPS route and independently derived trusted expected context are needed for the real authenticated n8n trial. Integrate cancellation and recovery with dispatch, qualify cross-host recovery, and complete trusted evidence collection, runtime-AI audit and full acceptance. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance.",
       "blocker_owner": "Engineering"
     },
     {
@@ -489,13 +497,15 @@
       "acceptance": "Clean install/upgrade/backup/restore/uninstall, stable CLI/API/MCP, tenant safety, quotas, cost/license checks and final independent acceptance.",
       "test_ids": [
         "M11-ACCEPTANCE",
-        "M11-RESEARCH-LAUNCH-01"
+        "M11-RESEARCH-LAUNCH-01",
+        "M04-M09-PLAN-BOUND-REPORT-01"
       ],
-      "actual_result": "Research launcher with protected config and no-write dry run verified from an exact source export. Product install and independent acceptance remain open.",
+      "actual_result": "Research launcher with protected config and no-write dry run verified from an exact source export. Product install and independent acceptance remain open. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO.",
       "evidence": [
-        "evidence/v1.0-continuation-07.json"
+        "evidence/v1.0-continuation-07.json",
+        "evidence/v1.0-continuation-22.json"
       ],
-      "remaining": "Product services, tenant controls, documentation, license review and external reproduction.",
+      "remaining": "Product services, tenant controls, documentation, license review and external reproduction. Connect production-grade expected context and independent issuer to generalized verified evidence, real runner dispatch and self-hosted n8n; add actual target results and complete acceptance.",
       "blocker_owner": "Engineering and independent acceptance reviewer"
     }
   ],
@@ -934,6 +944,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Connect immutable plan and verified evidence to an actionable deterministic research report through a reproducible service entry point. Continue browser and live n8n work when approved runtime and connectivity exist.",
+  "next_action": "Integrate the new report endpoint and immutable plan with a trusted admitted-run context and independently authorized receipt intake; qualify the private n8n transport and actual dispatch. Continue browser sandbox and remaining native adapters without relaxing permissions. Verify report read access using the existing generated n8n planning contract once approved connectivity exists.",
   "source_catalog": "source-catalog.json"
 }
