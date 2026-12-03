@@ -1,6 +1,14 @@
 # Engineering Verification Engine — research map
 Updated: 2026-12-03 | V0.14 partial | Companion: [specification](engineering-verification-engine.md)
 
+## V1.0 continuation checkpoint 33 — Tori acquisition and candidate test traceability
+
+**Status: BLOCKED / NO_GO.** [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-33.json).
+
+- Actual Tori lock policy: 737 non-root entries, 731 npm-registry entries with SHA-512 integrity, six bundled entries bound to the integrity-pinned parent, four lifecycle-script entries. First dependency installation stopped because npm refuses identical user/global config paths; corrected with distinct empty configs. Successful acquisitions 47102031324 and 47102349809 installed 611 packages with lifecycle scripts disabled, exact manifest/lock unchanged, Node 22.23.5/npm 10.9.9, six exact tool package versions confirmed. Not an offline protected cache or native tool/target execution proof.
+- Actual pinned source scan: 167 test-source files, 378 exact scenario references across 64 blobs, 91/143 required and 45/63 P0 have lexical references; 52 required and 18 P0 without explicit reference need review. Matches may be comments; absence does not prove no tests. No semantic test coverage or target readiness claim. Final CI 47102349809 at 5ee0057bfe4945499ca3387689b6aaccf3783cfa passed 9/9 contract tests. Downloaded artifact 15716062004, archive 8031 bytes SHA-256 cc775c6c86d436d424b0fa5816f9795ee17889c416546a55c61df29f7e03dbb7; all four member bytes independently hashed.
+- Tori pilot still requires dedicated isolated research runner registration, signed target scope, live authenticated n8n transport, actual native execution of all applicable target checks, independent oracle/evidence and cleanup. No target checkout/run, production access, deployment, main merge or permission changes. Continuous research/improvement requirement recorded but deferred until pilot readiness; not implemented.
+
 ## V1.0 continuation checkpoint 32 — controlled Tori pilot readiness
 
 **Status: BLOCKED / NO_GO.** [Pilot gates](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-32.json) · [Source proof](../../tools/engineering-verification/pilots/tori/source-proof.json).
