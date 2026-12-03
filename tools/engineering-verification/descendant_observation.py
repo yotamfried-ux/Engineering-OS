@@ -1,0 +1,143 @@
+"""Observe fixed Docker fixture descendants before and after a host deadline."""
+
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import time
+import uuid
+
+from isolated_fixture import ObservationBlocked, _IMAGE, _OPTIONS, _ROOT, _command
+
+
+_WORKER = _ROOT / "runner-boundary" / "descendant_worker.py"
+_MOUNTED_WORKER = "/fixture/descendant_worker.py"
+_READY = b"EOS_DESCENDANT_TREE_READY"
+_ROLES = ("parent", "child", "grandchild")
+_DEADLINE_SECONDS = 5
+
+
+def parse_tree(text: str, init_pid: int) -> dict[str, int]:
+    """Require the complete known Docker init, parent, child, grandchild chain."""
+    candidates = {}
+    parents = {}
+    for row in text.splitlines()[1:]:
+        fields = row.split(None, 2)
+        if len(fields) != 3 or not fields[0].isdecimal() or not fields[1].isdecimal():
+            raise ObservationBlocked("PROCESS_TREE_UNVERIFIED")
+        pid, parent = map(int, fields[:2])
+        if pid in parents:
+            raise ObservationBlocked("PROCESS_TREE_UNVERIFIED")
+        parents[pid] = parent
+        argv = fields[2].split()
+        if (pid != init_pid and len(argv) >= 3 and Path(argv[0]).name.startswith("python")
+                and argv[-2] == _MOUNTED_WORKER and argv[-1] in _ROLES):
+            if argv[-1] in candidates:
+                raise ObservationBlocked("PROCESS_TREE_UNVERIFIED")
+            candidates[argv[-1]] = pid
+    if (len(parents) != 4 or init_pid not in parents or set(candidates) != set(_ROLES)):
+        raise ObservationBlocked("PROCESS_TREE_UNVERIFIED")
+    ancestor = init_pid
+    for role in _ROLES:
+        pid = candidates[role]
+        if parents[pid] != ancestor:
+            raise ObservationBlocked("PROCESS_TREE_UNVERIFIED")
+        ancestor = pid
+    return {"init": init_pid, **candidates}
+
+
+def process_start(stat_line: str) -> int:
+    """Read field 22 of Linux /proc/PID/stat after the parenthesized comm."""
+    _, separator, tail = stat_line.rpartition(")")
+    fields = tail.split()
+    if not separator or len(fields) < 20 or not fields[19].isdecimal():
+        raise ObservationBlocked("PROCESS_IDENTITY_UNVERIFIED")
+    return int(fields[19])
+
+
+def _identity(pid: int) -> int | None:
+    try:
+        return process_start(Path(f"/proc/{pid}/stat").read_text())
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    except OSError as exc:
+        raise ObservationBlocked("HOST_PROCESS_OBSERVER_UNAVAILABLE") from exc
+
+
+def _still_observed(identities: dict[str, tuple[int, int]]) -> set[str]:
+    return {role for role, (pid, start) in identities.items() if _identity(pid) == start}
+
+
+def observe() -> dict:
+    client = shutil.which("docker")
+    if client is None:
+        raise ObservationBlocked("DOCKER_CLIENT_UNAVAILABLE")
+    docker = [client, "--host", "unix:///var/run/docker.sock"]
+    driver = _command([*docker, "info", "--format", "{{.CgroupDriver}}/{{.CgroupVersion}}"]).decode().strip()
+    report = {"scope": "bounded self-authored timeout fixture", "host_cgroup": driver,
+              "revision": _command(["git", "-C", _ROOT, "rev-parse", "HEAD"]).decode().strip(),
+              "release_authorized": False}
+    if driver not in ("systemd/2", "cgroupfs/2"):
+        return {**report, "status": "UNQUALIFIED_HOST_OBSERVER", "workload_started": False}
+    name = "eos-descendant-" + uuid.uuid4().hex
+    with tempfile.TemporaryDirectory(prefix="eos-descendant-input-") as directory:
+        stage = Path(directory).resolve()
+        stage.chmod(0o755)
+        path = stage / _WORKER.name
+        path.write_bytes(_WORKER.read_bytes())
+        path.chmod(0o644)
+        try:
+            _command([*docker, "container", "create", "--name", name, *_OPTIONS,
+                      "--mount", f"type=bind,source={stage},target=/fixture,readonly",
+                      _IMAGE, "python", "-IB", _MOUNTED_WORKER, "parent"], timeout=60)
+            _command([*docker, "container", "start", name])
+            started = time.monotonic()
+            deadline = started + _DEADLINE_SECONDS
+            while time.monotonic() < deadline:
+                logs = _command([*docker, "container", "logs", "--tail", "5", name], timeout=2)
+                if _READY in logs.splitlines():
+                    break
+                time.sleep(0.1)
+            else:
+                raise ObservationBlocked("FIXTURE_START_UNOBSERVED")
+            pid = int(_command([*docker, "container", "inspect", "--format", "{{.State.Pid}}", name]))
+            top = _command([*docker, "container", "top", name, "-eo", "pid,ppid,args"], timeout=2)
+            roles = parse_tree(top.decode(), pid)
+            identities = {}
+            for role, process in roles.items():
+                start = _identity(process)
+                if start is None:
+                    raise ObservationBlocked("PROCESS_IDENTITY_UNVERIFIED")
+                identities[role] = (process, start)
+            if time.monotonic() >= deadline:
+                raise ObservationBlocked("PROCESS_SNAPSHOT_MISSED_DEADLINE")
+            time.sleep(max(0, deadline - time.monotonic()))
+            if _still_observed(identities) != roles.keys():
+                raise ObservationBlocked("PRE_STOP_PROCESS_IDENTITY_CHANGED")
+            stop_at = time.monotonic()
+            _command([*docker, "container", "stop", "--time", "0", name])
+            state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", name]))
+            if state["Running"] or state["OOMKilled"] or state["ExitCode"] != 137:
+                raise ObservationBlocked("STOP_EXIT_UNVERIFIED")
+            _command([*docker, "container", "rm", name])
+            cleanup_deadline = time.monotonic() + 3
+            while _still_observed(identities):
+                if time.monotonic() >= cleanup_deadline:
+                    raise ObservationBlocked("DESCENDANTS_STILL_OBSERVED")
+                time.sleep(0.05)
+            if _command([*docker, "container", "ls", "-aq", "--filter", f"name=^/?{name}$"]).strip():
+                raise ObservationBlocked("CONTAINER_CLEANUP_FAILED")
+            return {**report, "status": "FIXTURE_DESCENDANTS_REMOVED", "workload_started": True,
+                    "roles_observed_before_stop": list(roles), "verified_absent_after_stop": list(roles),
+                    "deadline_ms": _DEADLINE_SECONDS * 1000,
+                    "stop_requested_at_ms": int((stop_at - started) * 1000),
+                    "exit_code": state["ExitCode"], "container_removed": True}
+        finally:
+            _command([*docker, "container", "rm", "-f", name], allow_failure=True)
+
+
+if __name__ == "__main__":
+    result = observe()
+    print(json.dumps(result, sort_keys=True))
+    sys.exit(0 if result["status"] == "FIXTURE_DESCENDANTS_REMOVED" else 2)

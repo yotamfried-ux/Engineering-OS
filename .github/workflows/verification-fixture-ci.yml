@@ -13,12 +13,14 @@ on:
       - 'tools/engineering-verification/research_server.py'
       - 'tools/engineering-verification/evidence_attestation.py'
       - 'tools/engineering-verification/isolated_fixture.py'
+      - 'tools/engineering-verification/descendant_observation.py'
       - 'tools/engineering-verification/test_planning.py'
       - 'tools/engineering-verification/test_plan_store.py'
       - 'tools/engineering-verification/test_research_api.py'
       - 'tools/engineering-verification/test_research_server.py'
       - 'tools/engineering-verification/test_evidence_attestation.py'
       - 'tools/engineering-verification/test_isolated_fixture.py'
+      - 'tools/engineering-verification/test_descendant_observation.py'
       - 'tools/engineering-verification/test_scope_approval.py'
       - 'tools/engineering-verification/n8n-planning/**'
       - 'tools/engineering-verification/runner-boundary/resource_probe.py'
@@ -48,7 +50,7 @@ jobs:
           (cd tools/engineering-verification/acquisition && python3 -m unittest -v test_inventory)
           (cd tools/engineering-verification/fixture-syntax && python3 -m unittest -v test_receipt test_syntax_adapter)
           (cd tools/engineering-verification/policy && python3 -m unittest -v test_plan)
-          (cd tools/engineering-verification && python3 -m unittest -v test_planning test_scope_approval test_plan_store test_research_api test_research_server test_evidence_attestation test_isolated_fixture)
+          (cd tools/engineering-verification && python3 -m unittest -v test_planning test_scope_approval test_plan_store test_research_api test_research_server test_evidence_attestation test_isolated_fixture test_descendant_observation)
           node --test tools/engineering-verification/n8n-planning/test_contract.cjs
           (cd tools/engineering-verification/runner-boundary && python3 -m unittest -v test_resource_probe)
           (cd tools/engineering-verification/static-scanner && python3 -m unittest -v test_gitleaks_adapter)
