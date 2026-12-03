@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "tested_revision": "38558335e293cfc3b5bf56fecfb1e84c30e75168",
+  "scope": "Self-authored research fixture only, separate from production or project qualification",
+  "input_sha256": {
+    "evidence_attestation.py": "cf3bed67ee1fcb344454daa2872a7bb7d92a41960a922cebdbede9ac5f7c2f75",
+    "research_report.py": "5f332963daaea72e2b3580c49018614e9bca23b15be8230127a41a61fda99428",
+    "research_api.py": "d6725a63b031f6457b279ea4e57b08e2fcdc9d105f4d0f78c4748e2c42326639",
+    "research_server.py": "8e7a673e731dce599d6e94fe9ede268cfc11360d2877bca52c9825592f693cbf",
+    "test_research_report.py": "a525aaa8547f4b81b2965c806f04bf6218370ea09811d7dda031d18d32182900"
+  },
+  "red": [
+    {
+      "run_id": 47076197834,
+      "revision": "0011ec513b1e50ef85f651fbf39ad1547a751124",
+      "tests": 6,
+      "assertion_failures": 11,
+      "reason": "unimplemented reporting and binding behavior"
+    },
+    {
+      "run_id": 47076555178,
+      "revision": "0acf5c25196f81032e360a3c58670b55afe2e825",
+      "tests": 9,
+      "assertion_failures": 1,
+      "reason": "authenticated report route returned 404 instead of 200; storage rollback and corruption tests passed"
+    }
+  ],
+  "green": [
+    {
+      "run_id": 47076442798,
+      "revision": "397f6440984438e93247fd50297563a8ec4f8bfd",
+      "report_tests": 6,
+      "regression_tests": 67,
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47076705590,
+      "revision": "6a155991e46f0fd6b86a459ff67ba38fa3ae4082",
+      "report_tests": 9,
+      "regression_tests": 67,
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47076816770,
+      "revision": "4f3f6073b0f9111fae8b3e8460f6edd89c3d4621",
+      "report_tests": 10,
+      "regression_tests": 67,
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47077024143,
+      "job_id": 144150918466,
+      "revision": "38558335e293cfc3b5bf56fecfb1e84c30e75168",
+      "report_tests": 10,
+      "regression_tests": 67,
+      "conclusion": "success"
+    }
+  ],
+  "separate_regression": {
+    "run_id": 47076705481,
+    "revision": "6a155991e46f0fd6b86a459ff67ba38fa3ae4082",
+    "python_contracts": 122,
+    "javascript_contracts": 13,
+    "native_gitleaks_cases": 4,
+    "conclusion": "success",
+    "overlap_with_report_regression": true
+  },
+  "runner_regression": {
+    "run_id": 47076705472,
+    "revision": "6a155991e46f0fd6b86a459ff67ba38fa3ae4082",
+    "conclusion": "success",
+    "detail": "Existing runner fixture CI job completed successfully; not new runner qualification."
+  },
+  "artifact": {
+    "run_id": 47077024143,
+    "artifact_id": 15704132638,
+    "zip_bytes": 1234,
+    "zip_sha256": "0967e9d245e87ef7c722c462408309afa42ecf8740c7dc138839cf07379fa613",
+    "member": "eos-report.json",
+    "member_bytes": 2463,
+    "member_sha256": "3df52942c204a7abe6b977530a07c61854579dbf504f2a7ccacf9ba35829d785",
+    "mirror": "evidence/v1.0-research-report-sample.json",
+    "independently_downloaded_and_checked": true
+  },
+  "observed": {
+    "signed_plan": true,
+    "native_compile_observation": true,
+    "fixture_pass": 1,
+    "target_not_tested": 2,
+    "report_decision": "NO_GO",
+    "two_service_processes_equal": true,
+    "concurrent_duplicate_single_observation": true,
+    "atomic_replay_rollback": true,
+    "corrupted_record_blocked": true,
+    "http_tenant_isolation": true
+  },
+  "limitations": [
+    "Fixture source is self-authored and not verified as a Git target blob; execution binding is trusted fixture context with synthetic environment identity.",
+    "Stored normalized observation checksum is not proof against a malicious database operator; production issuer custody, revocation/freshness for target qualification and protected storage remain open.",
+    "The report is a historical read-only endpoint; no HTTP evidence submission, dispatch or live self-hosted n8n integration.",
+    "Existing pre-migration consumed receipts have no new observation record and remain nonreportable.",
+    "No representative target or browser testing; V1.0 acceptance remains NO_GO."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
