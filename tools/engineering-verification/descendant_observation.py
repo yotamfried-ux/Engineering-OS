@@ -102,14 +102,15 @@ def snapshot_tree(docker, name, deadline):
     return identities
 
 
-def terminate_tree(docker, name, identities):
+def terminate_tree(docker, name, identities, *, container_id=None):
     if _still_observed(identities) != identities.keys():
         raise ObservationBlocked("PRE_STOP_PROCESS_IDENTITY_CHANGED")
-    _command([*docker, "container", "kill", "--signal", "SIGKILL", name])
-    state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", name]))
+    target = name if container_id is None else container_id
+    _command([*docker, "container", "kill", "--signal", "SIGKILL", target])
+    state = json.loads(_command([*docker, "container", "inspect", "--format", "{{json .State}}", target]))
     if state["Running"] or state["OOMKilled"] or state["ExitCode"] != 137:
         raise ObservationBlocked("STOP_EXIT_UNVERIFIED")
-    _command([*docker, "container", "rm", name])
+    _command([*docker, "container", "rm", target])
     cleanup_deadline = time.monotonic() + 3
     while _still_observed(identities):
         if time.monotonic() >= cleanup_deadline:

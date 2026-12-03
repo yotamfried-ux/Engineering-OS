@@ -13,6 +13,9 @@ on:
       - 'tools/engineering-verification/job_cancellation.py'
       - 'tools/engineering-verification/cancellation_observation.py'
       - 'tools/engineering-verification/test_job_cancellation.py'
+      - 'tools/engineering-verification/cancellation_recovery.py'
+      - 'tools/engineering-verification/cancellation_recovery_observation.py'
+      - 'tools/engineering-verification/test_cancellation_recovery.py'
       - 'tools/engineering-verification/research_api.py'
       - 'tools/engineering-verification/research_server.py'
 permissions:
@@ -88,6 +91,13 @@ jobs:
           python3 -B -m unittest discover -s tools/engineering-verification -p test_job_cancellation.py
           python3 -B tools/engineering-verification/cancellation_observation.py |
             tee "$RUNNER_TEMP/eos-boundary/cancellation-observer.json"
+      - name: Verify recovery after process interruption
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tools/engineering-verification -p test_cancellation_recovery.py
+          python3 -B tools/engineering-verification/cancellation_recovery_observation.py |
+            tee "$RUNNER_TEMP/eos-boundary/cancellation-recovery-observer.json"
       - name: Preserve observed fixture evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
