@@ -19,3 +19,18 @@ jobs:
       - name: Inventory contract
         working-directory: tools/engineering-verification/pilots/tori
         run: python3 -B -m unittest -v test_database_inventory
+      - name: Read pinned target Git objects only
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/eos-tori-db-objects"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git init --bare "$repo"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c core.hooksPath=/dev/null -C "$repo" fetch --depth=1 --no-tags --no-recurse-submodules https://github.com/yotamfried-ux/Appointment-scheduling-system.git 57f30cb64411bb5c473c5973d1d19871743cd49b
+      - name: Inventory exact SQL blobs without execution
+        working-directory: tools/engineering-verification/pilots/tori
+        run: python3 -B database_inventory.py "$RUNNER_TEMP/eos-tori-db-objects" "$RUNNER_TEMP/tori-database-inventory.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-tori-database-inventory
+          path: ${{ runner.temp }}/tori-database-inventory.json
+          retention-days: 1
+          if-no-files-found: error
