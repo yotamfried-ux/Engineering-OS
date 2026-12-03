@@ -1,0 +1,35 @@
+name: Verification PostgreSQL fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-postgres-fixture-ci.yml'
+      - 'tools/engineering-verification/db-integration/**'
+permissions:
+  contents: read
+concurrency:
+  group: verification-postgres-fixture-ci
+  cancel-in-progress: false
+jobs:
+  postgres-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the backend snapshot contract
+        working-directory: tools/engineering-verification/db-integration
+        run: python3 -B -m unittest -v test_verify_snapshot
+      - name: Acquire the fixed PostgreSQL image
+        run: docker pull docker.io/library/postgres@sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+      - name: Exercise real PostgreSQL row policies and transactions
+        run: bash tools/engineering-verification/db-integration/run_postgres_fixture.sh "$RUNNER_TEMP/eos-postgres"
+      - name: Preserve sanitized native fixture evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: eos-postgres-fixture
+          path: ${{ runner.temp }}/eos-postgres/
+          if-no-files-found: warn
+          retention-days: 1
