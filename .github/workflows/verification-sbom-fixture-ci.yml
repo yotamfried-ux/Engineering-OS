@@ -28,9 +28,11 @@ jobs:
           grep -E "^[a-f0-9]{64} +\*?$archive$" checksums.txt > selected.sha256
           test "$(wc -l < selected.sha256)" = 1
           sha256sum -c selected.sha256
+          echo "066c251652221e4d44fcc4d115ce3df33a91769da38c830a8533199db2f65aab  $archive" | sha256sum -c -
           tar -xOzf "$archive" syft > syft
           chmod 0755 syft
           sha256sum syft | tee binary.sha256
+          echo "3aa0fd1c2479f8976122802422480e45dd6c814a693da4f550b4d39af14f8cae  syft" | sha256sum -c -
           ./syft version
           sudo install -d -m 0755 /opt/eos-sbom
           sudo install -m 0555 syft /opt/eos-sbom/syft
