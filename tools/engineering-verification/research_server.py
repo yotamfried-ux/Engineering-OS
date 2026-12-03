@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 import stat
 import sys
+import time
+from admitted_fixture import FixtureAdmissions, AdmissionBlocked
+from collector_api import Collector, collector_api
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from plan_store import PlanStore, PlanStoreBlocked
@@ -128,6 +131,38 @@ def load_configuration(path: Path) -> dict[str, Tenant]:
     return tenants
 
 
+def load_collectors(path: Path, tenants: dict) -> dict:
+    directory = _directory(path.parent)
+    try:
+        data = json.loads(_read(directory / path.name).decode("utf-8"), object_pairs_hook=_pairs)
+    except (ValueError, RecursionError) as exc:
+        raise ConfigurationError("INVALID_COLLECTOR_CONFIGURATION") from exc
+    _object(data, {"schema_version","collectors"})
+    if type(data["schema_version"]) is not int or data["schema_version"] != 1 or type(data["collectors"]) is not dict or not data["collectors"]:
+        raise ConfigurationError("INVALID_COLLECTOR_CONFIGURATION")
+    result = {}
+    allowed = {t.identity for t in tenants.values()}
+    for identity, entry in data["collectors"].items():
+        _object(entry, {"token_sha256","issuer_keys","revoked"})
+        tokens, keys, revoked = (entry[k] for k in ("token_sha256","issuer_keys","revoked"))
+        if (identity not in allowed or type(tokens) is not list or not tokens
+                or any(not _matches(_DIGEST,t) for t in tokens)
+                or type(keys) is not dict or not keys
+                or any(not _matches(_ISSUER,k) or not _matches(_DIGEST,v) for k,v in keys.items())
+                or type(revoked) is not list):
+            raise ConfigurationError("INVALID_COLLECTOR_CONFIGURATION")
+        if any(type(row) is not list or len(row)!=2 or not _matches(_ISSUER,row[0])
+               or not isinstance(row[1],str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}",row[1])
+               for row in revoked):
+            raise ConfigurationError("INVALID_COLLECTOR_CONFIGURATION")
+        collector=Collector(identity,{k:bytes.fromhex(v) for k,v in keys.items()},frozenset(tuple(row) for row in revoked))
+        for token in tokens:
+            if token in tenants or token in result:
+                raise ConfigurationError("DUPLICATE_CREDENTIAL")
+            result[token]=collector
+    return result
+
+
 def _database(path: Path) -> Path:
     target = _directory(path.parent) / path.name
     try:
@@ -154,6 +189,8 @@ def main() -> int:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--database", type=Path, required=True)
     parser.add_argument("--evidence-database", type=Path, help="optional operator-owned historical fixture ledger")
+    parser.add_argument("--collector-config", type=Path)
+    parser.add_argument("--admission-database", type=Path)
     parser.add_argument("--port", type=int, default=3000)
     parser.add_argument("--check", action="store_true", help="validate startup inputs without serving")
     args = parser.parse_args()
@@ -166,16 +203,26 @@ def main() -> int:
         evidence_database = _database(args.evidence_database) if args.evidence_database else None
         if evidence_database == database:
             raise ConfigurationError("SEPARATE_EVIDENCE_DATABASE_REQUIRED")
+        if bool(args.collector_config) != bool(args.admission_database) or (args.collector_config and evidence_database is None):
+            raise ConfigurationError("COLLECTOR_REQUIRES_ADMISSION_AND_EVIDENCE")
+        collectors=load_collectors(args.collector_config,tenants) if args.collector_config else None
+        admission_database=_database(args.admission_database) if args.admission_database else None
+        paths=[p for p in (database,evidence_database,admission_database) if p is not None]
+        if len(set(paths))!=len(paths):
+            raise ConfigurationError("SEPARATE_DATABASES_REQUIRED")
         if args.check:
             print(json.dumps({"status": "CONFIG_VALID"}))
             return 0
         ledger = EvidenceLedger(evidence_database) if evidence_database is not None else None
-        app = research_api(PlanStore(database), tenants, evidence_ledger=ledger)
+        plans=PlanStore(database)
+        app = research_api(plans, tenants, evidence_ledger=ledger)
+        if collectors is not None:
+            app=collector_api(app,FixtureAdmissions(admission_database,plans),ledger,collectors,clock=time.time)
         with make_server("127.0.0.1", args.port, app, handler_class=_QuietHandler) as server:
             print(json.dumps({"status": "SERVING", "host": "127.0.0.1", "port": server.server_port}),
                   flush=True)
             server.serve_forever()
-    except (ConfigurationError, PlanBlocked, PlanStoreBlocked, EvidenceBlocked) as exc:
+    except (ConfigurationError, PlanBlocked, PlanStoreBlocked, EvidenceBlocked, AdmissionBlocked) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     except (OSError, RuntimeError):
