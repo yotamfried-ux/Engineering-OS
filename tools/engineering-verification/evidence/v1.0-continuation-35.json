@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 35,
+  "scope": "Handoff reconciliation and read-only infrastructure capability inspection; no new implementation or target execution",
+  "prior_documented_head": "eb6fc1c3abf3017cc6eb8bd2a4b4cc5dbad32cc2",
+  "latest_verified_implementation_revision": "ecc323994122af1015eb1f83b100e2de8711dfe0",
+  "infrastructure": {
+    "registry_operation_id": "op-80cd78d20904",
+    "registered_services": 7,
+    "deployable_services": 6,
+    "requested_service": "engineering-verification-research-runner",
+    "service_registered": false,
+    "registration_action_available": false,
+    "category": "owner_security_admin_deploy",
+    "required_scope": "service:register",
+    "missing_scopes": [
+      "service:register"
+    ],
+    "active_grant": false,
+    "auto_grant_eligible": false,
+    "policy_reason": "OWNER_APPROVAL_REQUIRED_FOR_CATEGORY",
+    "diagnosis": "UNKNOWN_OR_ENGINEERING",
+    "capability_request_submitted": false,
+    "reason_no_request": "No service registration operation exists in exposed maintenance contracts; operator must establish supported provisioning route and authorize narrowly scoped changes. Do not request broad credentials or alter security policy merely to avoid blocker."
+  },
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "target_execution": "NOT_TESTED",
+    "scenario_count": 144,
+    "provisionally_required": 143,
+    "critical": 63,
+    "obligations": 196
+  },
+  "handoff": {
+    "path": "pilots/tori/codex-execution-handoff.md",
+    "priority": "Tori full isolated n8n E2E pilot; defer continuous collection, self-improvement and commercialization"
+  },
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false
+}
