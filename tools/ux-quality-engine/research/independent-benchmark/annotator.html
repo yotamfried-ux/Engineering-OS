@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UXQE Independent Benchmark Annotator V0.8</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --fg:#f1f5f9; --muted:#94a3b8; --border:#334155; --accent:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  .wrap { max-width:1280px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; }
+  .controls, .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button, select, input, textarea { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:14px; }
+  button { cursor:pointer; font-weight:600; }
+  button.primary { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+  .grid2 { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .preview-box { background:#020617; border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center; min-height:360px; }
+  .preview-box img { max-width:100%; max-height:540px; border-radius:6px; }
+  .dim-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .defects { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .defects label { display:inline-flex; gap:5px; align-items:center; background:#0f172a; padding:4px 8px; border-radius:6px; border:1px solid var(--border); font-size:12px; cursor:pointer; }
+  .muted { color:var(--muted); font-size:13px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h2 id="title" style="margin:0;">כלי תיוג אנושי — UXQE Benchmark V0.8</h2>
+      <div class="muted" id="subtitle">תצוגה עיוורת ומעורבבת ללא חשיפת תגיות מודל</div>
+    </div>
+    <div class="controls">
+      <button id="langBtn" onclick="toggleLang()">EN / עב</button>
+      <select id="modeSel" onchange="renderCurrent()">
+        <option value="single">Single Screen Rating</option>
+        <option value="pairwise">Pairwise A / B / Tie</option>
+        <option value="before_after">Before / After Evaluation</option>
+      </select>
+      <input type="file" id="manifestInput" accept=".json" title="Load renders_manifest_v08.json" />
+      <button class="primary" onclick="exportJSON()">Export JSON</button>
+      <button onclick="exportCSV()">Export CSV</button>
+      <input type="file" id="irrInput" accept=".json" multiple title="Load 2+ rater JSON files for IRR check" />
+    </div>
+  </header>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <strong id="itemLabel">Sample 0 / 0</strong> — <span id="briefText" class="muted">טען את renders_manifest_v08.json כדי להתחיל</span>
+      </div>
+      <div class="row">
+        <label class="muted">Rater ID: <input id="raterId" value="rater_01" style="width:110px;" /></label>
+        <button onclick="prevItem()">◀ Prev</button>
+        <button onclick="nextItem()">Next ▶</button>
+      </div>
+    </div>
+    <div id="irrOut" class="muted" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div id="previewArea" class="preview-box">
+        <p class="muted">Screenshot preview will appear here (blind randomized order).</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;" id="rateHeading">דירוג איכות וליקויים (1–5)</h3>
+      <div id="pairPick" style="display:none; margin-bottom:10px;">
+        <label>Pairwise Choice:
+          <select id="pairChoice">
+            <option value="">-- Select --</option>
+            <option value="A">A is better</option>
+            <option value="B">B is better</option>
+            <option value="Tie">Tie / Equal</option>
+          </select>
+        </label>
+      </div>
+      <div id="dims"></div>
+      <div style="margin-top:10px;">
+        <div class="muted" id="defLabel">Component-level Defects:</div>
+        <div class="defects" id="defectList"></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <label>Confidence (1–5): <input type="number" id="confVal" min="1" max="5" value="4" style="width:64px;" /></label>
+        <label><input type="checkbox" id="abstainVal" /> Abstain / Unclear</label>
+      </div>
+      <textarea id="notesVal" rows="2" style="width:100%; margin-top:10px;" placeholder="Notes / rationale..."></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button class="primary" onclick="saveCurrent()">Save & Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let lang = "he";
+let records = [];
+let pairs = [];
+let idx = 0;
+const ratings = {};
+const DIMS = [
+  ["aesthetics", "Visual Aesthetics", "אסתטיקה חזותית"],
+  ["clarity", "Clarity & Hierarchy", "בהירות והיררכיה"],
+  ["usability", "Usability & Task Fit", "שימושיות והתאמה למשימה"],
+  ["accessibility", "Accessibility & Readability", "נגישות וקריאות"],
+  ["overall", "Overall Quality", "איכות כוללת"],
+];
+const DEFECTS = ["overflow", "overlap", "low_contrast", "small_target", "broken_rtl", "clipped_text", "clutter", "weak_hierarchy"];
+
+function toggleLang() {
+  lang = lang === "he" ? "en" : "he";
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.getElementById("title").textContent = lang === "he" ? "כלי תיוג אנושי — UXQE Benchmark V0.8" : "Human Rating Tool — UXQE Benchmark V0.8";
+  renderDims();
+}
+
+function renderDims() {
+  const c = document.getElementById("dims");
+  c.innerHTML = DIMS.map(([k, en, he]) => `
+    <div class="dim-row">
+      <span>${lang === "he" ? he : en}</span>
+      <select id="dim_${k}">
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3" selected>3</option><option value="4">4</option><option value="5">5</option>
+      </select>
+    </div>
+  `).join("");
+  document.getElementById("defectList").innerHTML = DEFECTS.map(d =>
+    `<label><input type="checkbox" value="${d}" class="defChk" /> ${d}</label>`
+  ).join("");
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+document.getElementById("manifestInput").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const data = JSON.parse(r.result);
+    records = shuffle(data.records || []);
+    // Build blind pairs by eval_id
+    const byEval = {};
+    records.forEach(rec => { (byEval[rec.eval_id] = byEval[rec.eval_id] || []).push(rec); });
+    pairs = [];
+    Object.values(byEval).forEach(list => {
+      if (list.length >= 2) pairs.push({ a: list[0], b: list[1], eval_id: list[0].eval_id, brief: list[0].design_brief, domain: list[0].domain });
+    });
+    idx = 0;
+    renderCurrent();
+  };
+  r.readAsText(f);
+});
+
+function renderCurrent() {
+  const mode = document.getElementById("modeSel").value;
+  const area = document.getElementById("previewArea");
+  document.getElementById("pairPick").style.display = (mode === "pairwise" || mode === "before_after") ? "block" : "none";
+  if (!records.length) return;
+  if (mode === "single") {
+    const rec = records[idx % records.length];
+    document.getElementById("itemLabel").textContent = `Blind Screen ${(idx % records.length) + 1} / ${records.length} (${rec.eval_id})`;
+    document.getElementById("briefText").textContent = `[${rec.domain} | ${rec.platform}] ${rec.design_brief}`;
+    area.innerHTML = `<img src="${rec.screenshot_relpath}" alt="Blind UI" />`;
+  } else {
+    const p = pairs[idx % pairs.length];
+    document.getElementById("itemLabel").textContent = `${mode === "before_after" ? "Before/After" : "Pair"} ${(idx % pairs.length) + 1} / ${pairs.length} (${p.eval_id})`;
+    document.getElementById("briefText").textContent = `[${p.domain}] ${p.brief}`;
+    area.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div><div class="muted">A</div><img src="${p.a.screenshot_relpath}" /></div>
+      <div><div class="muted">B</div><img src="${p.b.screenshot_relpath}" /></div>
+    </div>`;
+  }
+}
+
+function saveCurrent() {
+  if (!records.length) return;
+  const mode = document.getElementById("modeSel").value;
+  const rater = document.getElementById("raterId").value || "rater_01";
+  const scores = {};
+  DIMS.forEach(([k]) => { scores[k] = Number(document.getElementById("dim_" + k).value); });
+  const defects = Array.from(document.querySelectorAll(".defChk:checked")).map(x => x.value);
+  const key = mode === "single" ? records[idx % records.length].sample_id : `pair_${pairs[idx % pairs.length].eval_id}`;
+  ratings[key] = {
+    key, mode, rater_id: rater, scores, defects,
+    pairwise_choice: document.getElementById("pairChoice").value || null,
+    confidence: Number(document.getElementById("confVal").value),
+    abstain: document.getElementById("abstainVal").checked,
+    notes: document.getElementById("notesVal").value,
+    timestamp: new Date().toISOString(),
+  };
+  nextItem();
+}
+
+function prevItem() { if (idx > 0) idx--; renderCurrent(); }
+function nextItem() { idx++; renderCurrent(); }
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify({ schema_version: "0.8.0", ratings: Object.values(ratings) }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "uxqe_human_ratings_v08.json"; a.click();
+}
+
+function exportCSV() {
+  const rows = Object.values(ratings);
+  if (!rows.length) return;
+  const hdr = ["key", "mode", "rater_id", "aesthetics", "clarity", "usability", "accessibility", "overall", "pairwise_choice", "confidence", "abstain", "defects"];
+  const lines = [hdr.join(",")].concat(rows.map(r => [
+    r.key, r.mode, r.rater_id, r.scores.aesthetics, r.scores.clarity, r.scores.usability, r.scores.accessibility, r.scores.overall,
+    r.pairwise_choice || "", r.confidence, r.abstain, `"${(r.defects || []).join(";")}"`
+  ].join(",")));
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "uxqe_human_ratings_v08.csv"; a.click();
+}
+
+// Inter-rater consistency check (exact agreement + MAE on overall)
+document.getElementById("irrInput").addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length < 2) { document.getElementById("irrOut").textContent = "Select >=2 rater JSON files for IRR check."; return; }
+  const parsed = await Promise.all(files.map(f => f.text().then(t => JSON.parse(t).ratings || [])));
+  const m1 = Object.fromEntries(parsed[0].map(r => [r.key, r]));
+  const m2 = Object.fromEntries(parsed[1].map(r => [r.key, r]));
+  const common = Object.keys(m1).filter(k => k in m2);
+  if (!common.length) { document.getElementById("irrOut").textContent = "IRR: 0 overlapping keys."; return; }
+  const diffs = common.map(k => Math.abs(m1[k].scores.overall - m2[k].scores.overall));
+  const exact = common.filter(k => m1[k].scores.overall === m2[k].scores.overall).length / common.length;
+  const within1 = common.filter(k => Math.abs(m1[k].scores.overall - m2[k].scores.overall) <= 1).length / common.length;
+  const mae = diffs.reduce((a, b) => a + b, 0) / common.length;
+  document.getElementById("irrOut").textContent = `IRR (n=${common.length}): Exact=${(exact*100).toFixed(1)}% | Within±1=${(within1*100).toFixed(1)}% | MAE=${mae.toFixed(3)}`;
+});
+
+renderDims();
+</script>
+</body>
+</html>

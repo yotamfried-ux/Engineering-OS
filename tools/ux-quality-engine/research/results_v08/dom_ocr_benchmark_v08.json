@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.8.0",
+  "engine": "rapidocr_onnxruntime (CPU, no LLM)",
+  "apple_rldf_sample_pairs": 220,
+  "apple_rldf_sample_screens": 440,
+  "elapsed_sec": 1009.72,
+  "dom_vs_ocr_correlation": {
+    "word_count_spearman": 0.1929,
+    "char_count_spearman": 0.3947,
+    "x_align_clusters_spearman": 0.1573,
+    "mean_ocr_conf": 0.836
+  },
+  "multilingual_en_he_ar_probe": {
+    "en_ltr": {
+      "dom_word_count": 16,
+      "ocr_word_count": 16.0,
+      "ocr_char_count": 109.0,
+      "ocr_mean_conf": 0.9004,
+      "ocr_rtl_char_ratio": 0.0,
+      "dom_is_rtl": 0
+    },
+    "he_rtl": {
+      "dom_word_count": 13,
+      "ocr_word_count": 2.0,
+      "ocr_char_count": 7.0,
+      "ocr_mean_conf": 0.6238,
+      "ocr_rtl_char_ratio": 0.0,
+      "dom_is_rtl": 1
+    },
+    "ar_rtl": {
+      "dom_word_count": 15,
+      "ocr_word_count": 0.0,
+      "ocr_char_count": 0.0,
+      "ocr_mean_conf": 0.0,
+      "ocr_rtl_char_ratio": 0.0,
+      "dom_is_rtl": 1
+    }
+  },
+  "honest_limitation": "RapidOCR default PP-OCRv4 English/Chinese model detects Latin text accurately; Hebrew/Arabic scripts show lower recognition recall without dedicated RTL language packs."
+}

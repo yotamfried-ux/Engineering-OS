@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.1",
+  "zero_llm_calls": true,
+  "discovered_sources_count": 14,
+  "original_records_inspected": 124,
+  "original_html_interfaces_acquired": 82,
+  "synthetic_samples_created": 0,
+  "source_artifact_missing_count": 40,
+  "deduplicated_skipped": 2,
+  "errors_count": 0,
+  "errors": [],
+  "persistent_parquet_path": "C:\\Users\\Yotam\\Engineering-OS\\tools\\ux-quality-engine\\research\\results_v10\\acquired_weblinx_real_v101.parquet",
+  "persistent_parquet_bytes": 48653,
+  "discovered_sources_sample": [
+    {
+      "source_id": "1d5be42370fe6bec",
+      "provider": "openalex",
+      "title": "Widget Captioning: Generating Natural Language Description for Mobile User Interface Elements",
+      "doi_or_id": "https://doi.org/10.18653/v1/2020.emnlp-main.443",
+      "license": "cc-by",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.18653/v1/2020.emnlp-main.443"
+    },
+    {
+      "source_id": "73de0abe0d056324",
+      "provider": "openalex",
+      "title": "WiMANS: A Benchmark Dataset for WiFi-Based Multi-user Activity Sensing",
+      "doi_or_id": "https://doi.org/10.1007/978-3-031-72946-1_5",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.1007/978-3-031-72946-1_5"
+    },
+    {
+      "source_id": "b922854188409796",
+      "provider": "openalex",
+      "title": "TUDataset: A collection of benchmark datasets for learning with graphs",
+      "doi_or_id": "https://doi.org/10.48550/arxiv.2007.08663",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.48550/arxiv.2007.08663"
+    },
+    {
+      "source_id": "c0dd0d6e3a096349",
+      "provider": "openalex",
+      "title": "The Tabular Accessibility Dataset: A Benchmark for LLM-Based Web Accessibility Auditing",
+      "doi_or_id": "https://doi.org/10.3390/data10090149",
+      "license": "cc-by",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.3390/data10090149"
+    },
+    {
+      "source_id": "66a4bd7d5b5ce2b9",
+      "provider": "openalex",
+      "title": "MUIAnno: An Expert-Annotated Dataset and Evaluation Benchmark for Mobile UI Understanding",
+      "doi_or_id": "https://doi.org/10.48550/arxiv.2605.17656",
+      "license": "cc-by",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.48550/arxiv.2605.17656"
+    },
+    {
+      "source_id": "7b7252c080333fd1",
+      "provider": "openalex",
+      "title": "MobileAgentBench: An Efficient and User-Friendly Benchmark for Mobile LLM Agents",
+      "doi_or_id": "https://doi.org/10.48550/arxiv.2406.08184",
+      "license": "cc-by",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.48550/arxiv.2406.08184"
+    },
+    {
+      "source_id": "3732a2d85f9e77ad",
+      "provider": "openalex",
+      "title": "MeetingBank: A Benchmark Dataset for Meeting Summarization",
+      "doi_or_id": "https://doi.org/10.18653/v1/2023.acl-long.906",
+      "license": "cc-by",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.18653/v1/2023.acl-long.906"
+    },
+    {
+      "source_id": "b25faa9f8518d959",
+      "provider": "openalex",
+      "title": "AssistGUI: Task-Oriented PC Graphical User Interface Automation",
+      "doi_or_id": "https://doi.org/10.1109/cvpr52733.2024.01262",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "openalex:https://doi.org/10.1109/cvpr52733.2024.01262"
+    },
+    {
+      "source_id": "5b1d07120065a28b",
+      "provider": "datacite",
+      "title": "MYSTERIOUS EASTERN CULTURE NANO-NEURAL INTERFACES AND VOLITIONAL FEEDBACK FAMILY 26  \u00b7  F126\u2013F130  \u00b7  Scientific Technic",
+      "doi_or_id": "10.5281/zenodo.24322599",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "datacite:10.5281/zenodo.24322599"
+    },
+    {
+      "source_id": "d4e2f01434e60d6b",
+      "provider": "datacite",
+      "title": "geonetwork/geonetwork-ui: v2.11.0",
+      "doi_or_id": "10.5281/zenodo.8058570",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "datacite:10.5281/zenodo.8058570"
+    },
+    {
+      "source_id": "7e99384321676551",
+      "provider": "datacite",
+      "title": "geonetwork/geonetwork-ui: v2.11.0",
+      "doi_or_id": "10.5281/zenodo.24746699",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "datacite:10.5281/zenodo.24746699"
+    },
+    {
+      "source_id": "dd7b771dafb1a7c6",
+      "provider": "datacite",
+      "title": "Replication Package: Mining UI/UX and Accessibility Instructions in Agent Skills: A Taxonomy of SKILL.md Files",
+      "doi_or_id": "10.5281/zenodo.24288098",
+      "license": "UNSPECIFIED",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "dedup_key": "datacite:10.5281/zenodo.24288098"
+    }
+  ],
+  "elapsed_sec": 8.94
+}

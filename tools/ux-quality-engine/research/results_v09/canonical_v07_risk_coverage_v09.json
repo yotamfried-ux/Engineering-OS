@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.9.0",
+  "protocol": "Canonical V0.7 Innsbruck 3-Domain (img_md5 GroupShuffleSplit 80/20, in-fold StandardScaler & PCA-32)",
+  "n_total": 3155,
+  "n_train": 2524,
+  "n_test": 631,
+  "risk_coverage_sweep": [
+    {
+      "coverage": 1.0,
+      "n_samples": 631,
+      "mae": 0.4149,
+      "r2": 0.3468,
+      "spearman": 0.5673
+    },
+    {
+      "coverage": 0.8,
+      "n_samples": 505,
+      "mae": 0.4089,
+      "r2": 0.3424,
+      "spearman": 0.5589
+    },
+    {
+      "coverage": 0.6,
+      "n_samples": 379,
+      "mae": 0.4039,
+      "r2": 0.3303,
+      "spearman": 0.5403
+    },
+    {
+      "coverage": 0.4,
+      "n_samples": 252,
+      "mae": 0.3882,
+      "r2": 0.3421,
+      "spearman": 0.5478
+    }
+  ]
+}

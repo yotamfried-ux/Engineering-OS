@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.9.0",
+  "updated_at": "2026-12-03",
+  "commercial_eligible": [
+    {"id": "innsbruck_3domain", "rows": 3157, "license": "CC0-1.0", "status": "frozen_v07_baseline"},
+    {"id": "calista_aesthetics", "rows": 498, "license": "MIT", "status": "verified_zero_shot"},
+    {"id": "uicrit_rico", "rows": 1000, "license": "Apache-2.0 / CC-BY-4.0", "status": "evaluated_v09_separate_targets"},
+    {"id": "vsgui10k", "rows": 10282, "license": "Academic Open", "status": "verified_v02"},
+    {"id": "uiclip_paired", "rows": 892, "license": "MIT", "status": "verified_v03"},
+    {"id": "uxqe_independent_benchmark_v08", "rows": 60, "briefs": 20, "license": "Internal Engineering-OS", "status": "awaiting_human_ratings"}
+  ],
+  "research_only": [
+    {"id": "apple_rldf", "rows": 1499, "license": "CC BY-NC-ND 4.0", "render_status": "RENDER_INVALID_OFFLINE_USE_ORIG_IMAGES"},
+    {"id": "manchester_web_aesthetics", "rows": 1008, "license": "CC BY-NC 4.0", "status": "isolated_research_only"}
+  ],
+  "access_blocked_or_unresolved": [
+    {"id": "appsthetics", "status": "ACCESS_BLOCKED", "reason": "Repo contains appsthetics.ipynb only; no images or CSV labels on disk"},
+    {"id": "ueyes", "status": "ACCESS_BLOCKED", "reason": "Repo contains analysis scripts only; Zenodo images/logs not downloaded"},
+    {"id": "owleye", "status": "ACCESS_BLOCKED", "reason": "Incomplete mirror: Dataset/bug-aug.rar is 0 bytes"}
+  ]
+}

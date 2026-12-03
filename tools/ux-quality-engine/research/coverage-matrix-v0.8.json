@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.8.0",
+  "updated_at": "2026-12-03",
+  "coverage_by_dimension": {
+    "web_desktop_aesthetics": {"status": "covered_commercial", "sources": ["innsbruck_3domain", "calista_aesthetics", "uxqe_independent_benchmark_v08"]},
+    "mobile_ui_critique": {"status": "covered_commercial", "sources": ["uicrit_rico", "vsgui10k", "uxqe_independent_benchmark_v08"]},
+    "dom_css_layout_wcag22": {"status": "covered_deterministic", "sources": ["structural_extractor_v08", "diagnostic_wcag22_108_cases"]},
+    "hebrew_arabic_rtl": {"status": "covered_deterministic_and_benchmark", "sources": ["uxqe_independent_benchmark_v08", "diagnostic_wcag22_108_cases"]},
+    "ocr_visual_text_en": {"status": "covered_local_cpu", "sources": ["rapidocr_onnxruntime"]},
+    "ocr_visual_text_he_ar": {"status": "gap_documented", "note": "Default PP-OCRv4 EN/ZH model has low recall on HE/AR; DOM extraction covers RTL accurately."},
+    "pairwise_llm_html_preference": {"status": "research_only", "sources": ["apple_rldf"], "note": "Weak structural separability (AUC=0.5361); kept strictly RESEARCH_ONLY."},
+    "human_ratings_on_uxqe_benchmark": {"status": "awaiting_human_raters", "note": "60 renders + blind annotator.html ready; zero fabricated labels."}
+  }
+}

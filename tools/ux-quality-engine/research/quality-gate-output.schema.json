@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXQualityGateReport",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "gate_verdict",
+    "non_compensatory_pass",
+    "ood_status",
+    "dimensions",
+    "defects",
+    "anti_gaming_checks",
+    "before_after"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.4.0-research" },
+    "gate_verdict": { "type": "string", "enum": ["PASS", "FAIL", "ABSTAIN_OOD", "INCONCLUSIVE"] },
+    "non_compensatory_pass": { "type": "boolean" },
+    "ood_status": {
+      "type": "object",
+      "required": ["is_ood", "ood_mean_abs_z", "threshold_z", "abstained_dimensions"],
+      "properties": {
+        "is_ood": { "type": "boolean" },
+        "ood_mean_abs_z": { "type": "number" },
+        "threshold_z": { "type": "number" },
+        "abstained_dimensions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence_level", "reference_population", "confidence"],
+        "properties": {
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "ABSTAIN", "NOT_TESTED"] },
+          "score": { "type": ["number", "null"] },
+          "required_threshold": { "type": ["number", "null"] },
+          "evidence_level": { "type": "string", "enum": ["Deterministic", "Level A", "Level B", "Level C", "Level D"] },
+          "reference_population": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low", "abstained"] }
+        }
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_id",
+          "severity",
+          "current_value",
+          "required_value",
+          "location",
+          "affected_component",
+          "measured_features",
+          "evidence_source",
+          "diagnosis",
+          "recommended_change",
+          "predicted_impact",
+          "confidence",
+          "post_fix_verification"
+        ],
+        "properties": {
+          "metric_id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] },
+          "current_value": { "type": ["number", "string", "null"] },
+          "required_value": { "type": ["number", "string"] },
+          "location": { "type": "string" },
+          "affected_component": { "type": "string" },
+          "measured_features": { "type": "object" },
+          "evidence_source": { "type": "string" },
+          "diagnosis": { "type": "string" },
+          "recommended_change": { "type": "string" },
+          "predicted_impact": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "post_fix_verification": { "type": "string" }
+        }
+      }
+    },
+    "anti_gaming_checks": {
+      "type": "object",
+      "required": ["gaming_detected", "flags"],
+      "properties": {
+        "gaming_detected": { "type": "boolean" },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "before_after": {
+      "type": ["object", "null"],
+      "properties": {
+        "prob_after_better": { "type": "number" },
+        "regression_detected": { "type": "boolean" },
+        "delta_summary": { "type": "object" }
+      }
+    }
+  }
+}

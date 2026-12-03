@@ -1,0 +1,99 @@
+{
+  "p0_new": {
+    "accessguru": {
+      "source": "doi:10.18419/DARUS-5177",
+      "http_status": 0,
+      "accessible": false,
+      "license_tier": "ACCESS_BLOCKED"
+    },
+    "wiserui_bench": {
+      "source": "github:jeochris/wiserui-bench",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "NOASSERTION",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "size_kb": 271589,
+      "stars": 5,
+      "role": "P0 Before/After A/B conversion & UX separation"
+    },
+    "uijudge_bench_gh": {
+      "source": "github:gojiplus/uijudge-bench",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "NOASSERTION",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "size_kb": 43536,
+      "stars": 4,
+      "role": "P0 External evaluation benchmark only"
+    },
+    "uijudge_bench_hf": {
+      "source": "hf:gojiberries/uijudge-bench",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "other",
+      "license_tier": "LICENSE_UNRESOLVED",
+      "downloads": 358,
+      "role": "P0 External evaluation benchmark only"
+    },
+    "a11y_bench_hf": {
+      "source": "hf:LLM4APR/A11YBench",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "mit",
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "downloads": 91,
+      "role": "P0 Real framework accessibility bugs"
+    }
+  },
+  "p1_new": {
+    "mind2web_hf": {
+      "source": "hf:osunlp/Mind2Web",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "cc-by-4.0",
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "downloads": 8652,
+      "role": "P1 Task action sequences & structure (not quality score)"
+    },
+    "weblinx_hf": {
+      "source": "hf:McGill-NLP/WebLINX",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "cc-by-nc-sa-4.0",
+      "license_tier": "RESEARCH_ONLY",
+      "downloads": 3102,
+      "role": "P1 Human interaction & task completion"
+    }
+  },
+  "paused_rechecked": {
+    "appsthetics": {
+      "source": "github:lapix-ufsc/Appsthetics",
+      "http_status": 404,
+      "accessible": false,
+      "license_tier": "ACCESS_BLOCKED",
+      "role": "Paused mobile aesthetics"
+    },
+    "ueyes_zenodo": {
+      "source": "zenodo:8010312",
+      "http_status": 500,
+      "role": "Visual saliency (not quality rating)"
+    },
+    "webui_hf": {
+      "source": "hf:biglab/webui",
+      "http_status": 401,
+      "accessible": false,
+      "license_tier": "ACCESS_BLOCKED",
+      "role": "WebUI dataset"
+    },
+    "ui_vision_hf": {
+      "source": "hf:ServiceNow/ui-vision",
+      "http_status": 200,
+      "accessible": true,
+      "license_spdx": "mit",
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "downloads": 8275,
+      "role": "UI-Vision"
+    }
+  },
+  "elapsed_sec": 28.68
+}

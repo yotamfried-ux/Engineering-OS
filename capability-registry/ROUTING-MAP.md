@@ -112,3 +112,6 @@ For cross-project product measurement, acquisition/paid conversion and privacy-p
 
 ## Reuse measured product experience lessons
 For new product UI/UX, settings/report discovery, Figma handoff and objective task measurement, consult `lessons-learned/product-experience/or-ui-ux-2026-12-01.md` via `lessons-learned/product-experience/README.md`; evidence is scoped to prototype, not human or production proof.
+
+## Deterministic UI/UX measurement (conditional)
+For numeric frontend measurement without AI, see [UX Quality Engine](../tools/ux-quality-engine/README.md). Initial synthetic static HTML only; descriptive metrics are not calibrated aesthetics. Real journeys, data oracle and deployment require further qualification. Reuse Product Intelligence only with its privacy gates.

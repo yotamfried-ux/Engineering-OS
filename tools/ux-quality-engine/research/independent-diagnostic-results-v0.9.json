@@ -1,0 +1,192 @@
+{
+  "schema_version": "0.9.0",
+  "split_tier": "Protected Independent Evaluation (separate from V0.8 dev fixtures)",
+  "total_cases": 18,
+  "clean_tricky_controls": 10,
+  "defect_interventions": 8,
+  "clean_control_false_positives": 0,
+  "fpr_on_clean_controls": 0.0,
+  "fnr_on_defects": 0.0,
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "micro_f1": 1.0,
+  "cases": [
+    {
+      "case_id": "IND-01",
+      "family": "carousel_valid",
+      "overall_status": "AUTOMATED_CHECKS_PASS",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-02",
+      "family": "wide_table_scrollable",
+      "overall_status": "AUTOMATED_CHECKS_PASS",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-03",
+      "family": "icon_only_toolbar",
+      "overall_status": "AUTOMATED_CHECKS_PASS_MANUAL_REVIEW_REQUIRED",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-04",
+      "family": "inline_link_exception",
+      "overall_status": "AUTOMATED_CHECKS_PASS_MANUAL_REVIEW_REQUIRED",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-05",
+      "family": "sticky_header_modal",
+      "overall_status": "AUTOMATED_CHECKS_PASS_MANUAL_REVIEW_REQUIRED",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-06",
+      "family": "intentional_avatar_badge",
+      "overall_status": "AUTOMATED_CHECKS_PASS",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-07",
+      "family": "svg_chart_dark",
+      "overall_status": "AUTOMATED_CHECKS_PASS",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-08",
+      "family": "rtl_hebrew_valid",
+      "overall_status": "AUTOMATED_CHECKS_PASS_MANUAL_REVIEW_REQUIRED",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-09",
+      "family": "tooltip_hidden_dynamic",
+      "overall_status": "AUTOMATED_CHECKS_PASS_MANUAL_REVIEW_REQUIRED",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-10",
+      "family": "decorative_img_aria_hidden",
+      "overall_status": "AUTOMATED_CHECKS_PASS",
+      "oracle": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-11",
+      "family": "page_overflow",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "1.4.10"
+      ],
+      "predicted": [
+        "1.4.10"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-12",
+      "family": "low_contrast_dark",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "1.4.3"
+      ],
+      "predicted": [
+        "1.4.3"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-13",
+      "family": "small_target_standalone",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "2.5.8"
+      ],
+      "predicted": [
+        "2.5.8"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-14",
+      "family": "missing_alt_content_img",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "1.1.1"
+      ],
+      "predicted": [
+        "1.1.1"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-15",
+      "family": "unlabeled_form_input",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "1.3.1 / 4.1.2"
+      ],
+      "predicted": [
+        "1.3.1 / 4.1.2"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-16",
+      "family": "clipped_modal_title",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "clipped_text"
+      ],
+      "predicted": [
+        "clipped_text"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-17",
+      "family": "overlapping_buttons",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "element_overlap"
+      ],
+      "predicted": [
+        "element_overlap"
+      ],
+      "exact_match": true
+    },
+    {
+      "case_id": "IND-18",
+      "family": "broken_rtl_arabic",
+      "overall_status": "PARTIAL_FAIL",
+      "oracle": [
+        "broken_rtl"
+      ],
+      "predicted": [
+        "broken_rtl"
+      ],
+      "exact_match": true
+    }
+  ],
+  "elapsed_sec": 1.04
+}

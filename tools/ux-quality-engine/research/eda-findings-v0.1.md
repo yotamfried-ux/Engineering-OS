@@ -1,0 +1,32 @@
+# EDA v0.1 — UX Quality Engine (2026-12-02)
+Status: exploratory findings computed from actual pinned sources; NOT qualified model. No AI in numerical computations; no GPU required.
+
+## Methodology
+Adapts the owner's Technion churn project Part A and Part B: data inspection, missingness, target balance, distributions/outliers, correlation and business implications, separation of train/preprocessing/evaluation, consistent inference schema. Improvements: product-group disjoint holdout, no tuning based on old test, no silent fallback training at inference, keep different outcome types separate. No private student metadata or private project content copied.
+- UICrit public CSV (CC BY 4.0, https://github.com/google-research-datasets/uicrit, DOI 10.1145/3654777.3676381), blob a7abf4ff0cb9f3879c01d89b90d2473caba44117.
+- RICO Semantics train geometry (CC BY-SA 4.0, https://github.com/google-research-datasets/rico_semantics), blob 0f3ac3aa1c7b7142a6772d31610028a542b72276.
+- OR historical numerical research: or-baseline-v1.json, blob 010b17988920fd87be0d4bfe7c7d3041553553aa. No human labels for these numerical records; synthetic screens and heterogeneous public references, capture validity not consistently established.
+- Actual EDA functions executed against complete connector-returned text; JSON outputs saved. Standalone Node CLI and raw file checksum enforcement not independently run. Input connector blob identifiers verified; no raw datasets redistributed. 
+- Full UICrit label EDA is descriptive audit only; its corpus and the previous pilot's holdout have already been inspected. Do not reuse it as a fresh final test. Feature-target analysis restricted to old train partition. New model needs fresh app/site-disjoint holdout and frozen design.
+
+## Data inspection and cleaning
+2,981 annotation rows -> 2,980 valid complete numeric rows; 1 missing learnability rating removed by complete-case policy; no out-of-range values, malformed row shapes or exact duplicated valid rows. 1,000 distinct screen IDs. Annotation rows grouped by screen to avoid pseudoreplication. 1 screen has 1 rating, 26 have 2, 965 have 3, 8 have 4. No rater IDs; cannot verify independence or compute rater-specific reliability. Do not delete unusual valid observations solely by IQR; discrete ratings can have zero IQR.
+Screen mean aesthetics 5.747667/10, SD 0.642084, min 3.666667, Q1 5.333333, median 5.666667, Q3 6.333333, max 7.666667. Average within-screen SD 0.745748 among multiply rated screens, 516/1000 with rating range >=2. Weak/medium/strong exploratory pilot thresholds (<4.5, [4.5,7.5), >=7.5): 37/961/2. A constant medium classifier gets 96.1% accuracy across this descriptive corpus, yet misses both tails. These are not validated product quality classes. Do not change them on the previous test to claim improved results. Need genuinely diverse labeled screens, independent user outcomes and uncertainty-aware continuous targets before categorical calibration.
+
+## Correlations and feature engineering
+Aesthetics vs usability Pearson 0.807959, vs overall design quality 0.938248, vs perceived efficiency 0.631210, vs learnability 0.565981. These are ratings by annotators, not actual observed task efficiency. Overall design quality is definitionally related to aesthetics/usability; do NOT use other labels as inference features. Correlation is not causation.
+RICO train: 33,945 source records, 506 join to UICrit, 143 empty icon lists, 363 valid feature rows. Excluded mean aesthetics 5.697552 vs included 5.744720; similarity of means does not prove missing at random. 28.26% of matched train screens excluded. Prior pilot overall matched 640/1000, usable 457/1000.
+All nine icon geometry features individually have |Pearson r| <= 0.073070 against aesthetics; strongest absolute Spearman 0.057726. Example box count r=-0.021098, union coverage r=0.051890. Strong predictor redundancy: mean area vs mean width r=0.883007, mean area vs mean height 0.846179, y-center SD vs envelope area 0.829577. This supports testing richer actual pixel/DOM features rather than just changing model complexity. It does not rule out nonlinear relationships. Old pilot rejected: test MAE gain only 0.52% vs mean baseline, all medium classifications, no app-disjoint verification.
+
+## OR descriptive groups (median, not quality labels)
+28 public references / 12 Daybreak I2 / 18 new Daybreak screen captures. Six projected metrics complete, no duplicate group/case keys. Reference / I2 / new respectively: bordered top8 surface share .235/.750/.895; heavy text character share .020/.477/.4255; raster area .2845/0/0; type-scale ratio 3.48/2.325/2.375; repeated card group share .017/.0335/.4035; colourfulness 27.75/20.45/8.65. No inference from pooled dissimilar page types/device widths; potential degraded benchmark captures; no thresholds or supervised labels assigned. These findings are hypotheses to test within matched screens, not quality causation. OR historical measurement formulas differ from UXQE v0.1.
+ 
+## Decisions
+1. Do not promote v0.1. Acquire license-qualified actual screenshots and app grouping; expand coverage deliberately for lower and higher quality examples. No synthetic labels masquerading as human labels.
+2. Develop consistent offline and live automatic features (colour/contrast/edge density/whitespace/alignment/hierarchy/repetition), qualify on known fixtures and assess extraction parity. Treat source and screen context as audit strata, not shortcut IDs.
+3. Pre-register new target/class definition and uncertainty; recruit independent raters and test real user completion, time, errors. Separate aesthetics, usability, accessibility, task effectiveness and integrity; hard blockers cannot be averaged away. 
+4. Train-only EDA and grouped CV, fit imputers/scalers within folds, compare naive, regularized, KNN, tree, RF and boosting baselines; quantify MAE/RMSE/R2, per-class support, macro-F1, severe errors and clustered intervals, calibration, abstention and held-out performance. No GPU unless profiling justifies.
+5. Continuous collection discovery is not feature ingestion. Keep public discovery metadata separate from licensed datasets, lab results and approved anonymous product outcomes. No cross-client raw data. No live collection activation in this EDA task.
+ 
+## Reproduction
+eda-v0.1.mjs and eda-train-geometry.mjs; respective JSON reports. Run with Node and exact source blobs; CLI verifies Git blob SHA. No new fit or model deployment in this EDA task.

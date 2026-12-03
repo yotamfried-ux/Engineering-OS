@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "runtime_ai": false,
+  "metrics": [
+    {
+      "id": "overflow_px",
+      "unit": "CSS px",
+      "definition": "max(0, max(documentElement.scrollWidth, body.scrollWidth)-viewport width)",
+      "kind": "layout defect candidate",
+      "qualification": "fixture-tested; page-level gate, not full responsive pass"
+    },
+    {
+      "id": "overflow_elements",
+      "unit": "count",
+      "definition": "visible nonzero body descendant bounding boxes outside horizontal viewport by >1 CSS px",
+      "kind": "layout defect candidate",
+      "qualification": "fixture-tested; offcanvas, clipped and transformed elements may be false positives"
+    },
+    {
+      "id": "bordered_surface_share",
+      "unit": "ratio",
+      "definition": "count of visible >=2000 CSS px² surfaces with CSS border divided by count of surfaces with fill, border, shadow or background image; null if empty",
+      "kind": "descriptive proxy",
+      "qualification": "fixture-tested formula; not original OR top8 formula; uncalibrated"
+    },
+    {
+      "id": "media_fold_share",
+      "unit": "ratio",
+      "definition": "union of rects clipped to first viewport of img/video/canvas/iframe/background-image (including gradients) or SVG >=48px in both dimensions; divided by viewport area",
+      "kind": "descriptive proxy",
+      "qualification": "exact rectangle union fixture tested, not visible pixel/loaded image proof; gradients counted; uncalibrated"
+    },
+    {
+      "id": "type_scale_ratio",
+      "unit": "ratio",
+      "definition": "max visible direct-text CSS font size / most frequent size weighted by direct trimmed character count; ties smaller; null if empty",
+      "kind": "descriptive proxy",
+      "qualification": "fixture tested; not legibility or actual typography quality"
+    },
+    {
+      "id": "distinct_font_sizes",
+      "unit": "count",
+      "definition": "distinct CSS font sizes for visible direct text with >=2 characters",
+      "kind": "descriptive proxy",
+      "qualification": "uncalibrated"
+    },
+    {
+      "id": "small_targets",
+      "unit": "count",
+      "definition": "visible button, link, input, select, textarea, or role=button with width or height <44 CSS px",
+      "kind": "heuristic",
+      "qualification": "not WCAG pass/fail; exclusions and spacing alternatives not assessed"
+    }
+  ],
+  "overall_quality": "NOT_CALIBRATED",
+  "unimplemented": [
+    "pixel-based colour/complexity",
+    "occlusion and overlap",
+    "actual journeys with server oracle",
+    "axe",
+    "performance",
+    "profile baselines",
+    "historical comparison",
+    "approved aggregate linkage"
+  ]
+}

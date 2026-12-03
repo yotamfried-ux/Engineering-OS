@@ -31,3 +31,6 @@ This commit is planning, reusable event registry and aggregate schema only. No a
 
 ## Direct project adapter qualification
 Each adopted project must implement and verify a server-to-server adapter to the EOS-owned receiver `POST /v1/aggregate-reports` (configured endpoint, no hard-coded unverified domain). Central service remains separately deployed, source/contracts in EOS. Include approved non-identifying product usage and task behavior reports, not customer identifiers or user-level histories. Activation only after project-owner permission, privacy/anonymity review, separate consent as applicable and end-to-end synthetic auth/schema/replay/suppression/revocation tests. With no qualified receiver or insufficient cohort, no transfer. Do not label this requirement implemented merely because contracts exist.
+
+## UX Quality Engine bridge (research pilot, no live activation)
+[Deterministic UX Quality Engine](../../../tools/ux-quality-engine/README.md) produces separate versioned lab reports. Join only approved anonymous aggregate release/window measures to lab release metadata for research; never join individual telemetry to browser captures. Existing schema, suppression, purpose and revocation remain unchanged; no receiver or live collection enabled by this bridge. See the engine research programme for calibration and validation.

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXQEIndependentBenchmarkItem",
+  "type": "object",
+  "required": [
+    "eval_id", "product_id", "design_brief", "task_context", "platform",
+    "screen_state_id", "design_intent", "locale", "rtl", "theme", "version",
+    "source_and_license"
+  ],
+  "properties": {
+    "eval_id": { "type": "string", "description": "Blind evaluation ID (hides generator & UXQE score)" },
+    "product_id": { "type": "string" },
+    "domain": { "type": "string" },
+    "design_brief": { "type": "string" },
+    "task_context": { "type": "string" },
+    "platform": { "type": "string", "enum": ["web_desktop", "web_mobile", "desktop_app", "mobile_app"] },
+    "screen_state_id": { "type": "string" },
+    "screenshot_path": { "type": ["string", "null"] },
+    "dom_html_path": { "type": ["string", "null"] },
+    "design_intent": { "type": "string" },
+    "locale": { "type": "string" },
+    "rtl": { "type": "boolean" },
+    "theme": { "type": "string", "enum": ["light", "dark", "mixed"] },
+    "density_target": { "type": "string", "enum": ["sparse", "balanced", "dense"] },
+    "version": { "type": "string" },
+    "component_metadata": { "type": "object" },
+    "source_and_license": { "type": "string" }
+  }
+}

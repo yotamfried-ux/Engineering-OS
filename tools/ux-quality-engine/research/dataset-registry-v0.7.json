@@ -1,0 +1,16 @@
+{
+  "schema_version": 7,
+  "updated_at": "2026-12-03",
+  "preserved_manifests": {
+    "vsgui10k": {
+      "source_url": "https://osf.io/download/wbxdr/",
+      "sha256": "f11869c490fba2204b8bbf6cb2836324dc160fb73f26b5d003c53ca50c9a47a4",
+      "restore_note": "Raw zip deleted after extraction to preserve disk space; extracted CSVs/images remain intact."
+    }
+  },
+  "newly_audited_v07": [
+    { "id": "revelohq_ui_quality_bench", "source": "https://huggingface.co/datasets/revelohq/ui-quality-bench", "license": "CC-BY-4.0", "status": "EXCLUDED_NO_LINKED_INTERFACES", "notes": "Contains prompts.csv & RUBRIC.md only; no linked HTML/screenshots." },
+    { "id": "comprehensive_website_aesthetics", "source": "https://github.com/nehalotaif/Comprehensive-website-aesthetics-dataset", "license": "UNRESOLVED", "status": "LICENSE_UNRESOLVED" },
+    { "id": "uxqe_independent_benchmark_pilot", "path": "tools/ux-quality-engine/research/independent-benchmark/pilot_items.json", "license": "CC0-1.0", "items": 20, "status": "INFRASTRUCTURE_READY_AWAITING_HUMAN_RATINGS" }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "vsgui10k": {
+    "raw_fixation_rows": 295370,
+    "visual_search_rows": 119482,
+    "trials_total": 10282,
+    "unique_participants": 84,
+    "unique_images": 900,
+    "present_trials": 9366,
+    "aim_images": 900,
+    "search_time_mean_s": 4.267728138494457,
+    "search_time_median_s": 2.61951,
+    "search_time_std_s": 4.787728466275716,
+    "categories": {
+      "web": 3521,
+      "desktop": 3422,
+      "mobile": 3339
+    }
+  },
+  "uicrit": {
+    "raw_rows": 2981,
+    "valid_rows": 2980,
+    "unique_screens": 1000,
+    "ratings_describe": {
+      "aesthetics_rating": {
+        "count": 2980.0,
+        "mean": 5.74731543624161,
+        "std": 1.0862021080968693,
+        "min": 1.0,
+        "25%": 5.0,
+        "50%": 6.0,
+        "75%": 6.0,
+        "max": 10.0
+      },
+      "usability_rating": {
+        "count": 2980.0,
+        "mean": 5.815436241610739,
+        "std": 1.0636806664675351,
+        "min": 1.0,
+        "25%": 5.0,
+        "50%": 6.0,
+        "75%": 6.0,
+        "max": 10.0
+      },
+      "design_quality_rating": {
+        "count": 2980.0,
+        "mean": 5.815771812080537,
+        "std": 1.0190957435651502,
+        "min": 1.0,
+        "25%": 5.0,
+        "50%": 6.0,
+        "75%": 6.0,
+        "max": 9.0
+      },
+      "learnability": {
+        "count": 2980.0,
+        "mean": 3.0093959731543625,
+        "std": 0.6108938615568508,
+        "min": 1.0,
+        "25%": 3.0,
+        "50%": 3.0,
+        "75%": 3.0,
+        "max": 5.0
+      },
+      "efficency": {
+        "count": 2980.0,
+        "mean": 3.0191275167785236,
+        "std": 0.6513625380227595,
+        "min": 1.0,
+        "25%": 3.0,
+        "50%": 3.0,
+        "75%": 3.0,
+        "max": 5.0
+      }
+    }
+  },
+  "manchester_nc": {
+    "license": "CC BY-NC 4.0 (NON-COMMERCIAL ONLY)",
+    "rows": 1008,
+    "unique_participants": 63,
+    "unique_dashboards": 8,
+    "accuracy_mean": 0.5466269841269841,
+    "time_mean": 3.5188293650793656,
+    "time_median": 2.75
+  }
+}

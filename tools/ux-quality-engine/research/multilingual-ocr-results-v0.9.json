@@ -1,0 +1,178 @@
+{
+  "schema_version": "0.9.0",
+  "tessdata_available": {
+    "eng": true,
+    "heb": true,
+    "ara": true
+  },
+  "tesseract_license": "Apache-2.0",
+  "summary_by_language": {
+    "ar": {
+      "n_cases": 1,
+      "rapidocr_mean_token_recall": 0.0,
+      "rapidocr_mean_cer": 1.0,
+      "tesseract_mean_token_recall": 0.9286,
+      "tesseract_mean_cer": 0.0549
+    },
+    "en": {
+      "n_cases": 4,
+      "rapidocr_mean_token_recall": 0.9808,
+      "rapidocr_mean_cer": 0.0029,
+      "tesseract_mean_token_recall": 0.9688,
+      "tesseract_mean_cer": 0.0169
+    },
+    "he": {
+      "n_cases": 2,
+      "rapidocr_mean_token_recall": 0.0,
+      "rapidocr_mean_cer": 0.9204,
+      "tesseract_mean_token_recall": 0.866,
+      "tesseract_mean_cer": 0.062
+    },
+    "mixed": {
+      "n_cases": 1,
+      "rapidocr_mean_token_recall": 0.4,
+      "rapidocr_mean_cer": 0.7667,
+      "tesseract_mean_token_recall": 0.4,
+      "tesseract_mean_cer": 0.8167
+    }
+  },
+  "cases": [
+    {
+      "case_id": "en_ltr",
+      "lang_group": "en",
+      "tess_lang": "eng",
+      "rapidocr": {
+        "cer": 0.0115,
+        "wer": 0.0769,
+        "token_recall": 0.9231,
+        "pred_sample": "Analytics Dashboard Monthly active users grew by 24 percent this quarter Export "
+      },
+      "tesseract": {
+        "cer": 0.046,
+        "wer": 0.1538,
+        "token_recall": 1.0,
+        "pred_sample": "Analytics Dashboard Monthly active users grew by 24 percent this quarter. [ Expo"
+      }
+    },
+    {
+      "case_id": "he_rtl",
+      "lang_group": "he",
+      "tess_lang": "heb+eng",
+      "rapidocr": {
+        "cer": 1.0,
+        "wer": 1.0,
+        "token_recall": 0.0,
+        "pred_sample": "AINLIU"
+      },
+      "tesseract": {
+        "cer": 0.1013,
+        "wer": 0.2857,
+        "token_recall": 0.8571,
+        "pred_sample": "לוח בקרה למנהלים מספר המשתמשים הפעילים ‎AY‏ ב 24 אחוזים ברבעון האחרון | ייצוא דו"
+      }
+    },
+    {
+      "case_id": "ar_rtl",
+      "lang_group": "ar",
+      "tess_lang": "ara+eng",
+      "rapidocr": {
+        "cer": 1.0,
+        "wer": 1.0,
+        "token_recall": 0.0,
+        "pred_sample": ""
+      },
+      "tesseract": {
+        "cer": 0.0549,
+        "wer": 0.2143,
+        "token_recall": 0.9286,
+        "pred_sample": "لوحة التحكم الرئيسية ارتفع عدد المستخدمين النشطين بنسبة 24 خلال الريع الأخير. | "
+      }
+    },
+    {
+      "case_id": "mixed_he_en",
+      "lang_group": "mixed",
+      "tess_lang": "heb+eng",
+      "rapidocr": {
+        "cer": 0.7667,
+        "wer": 0.9,
+        "token_recall": 0.4,
+        "pred_sample": "CRM nonvn7 API Ia'n J'nr 99.9% I'7n Production mu oluuo"
+      },
+      "tesseract": {
+        "cer": 0.8167,
+        "wer": 0.9,
+        "token_recall": 0.4,
+        "pred_sample": "CRM ‏למערכת‎ API ‏חיבור‎ ‎int 99.9% ‏תקין‎ Production mw ‏סטטוס‎"
+      }
+    },
+    {
+      "case_id": "numbers_dates",
+      "lang_group": "en",
+      "tess_lang": "eng",
+      "rapidocr": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "token_recall": 1.0,
+        "pred_sample": "Invoice #4821 Date: 2026-12-03 Total: $1,440.50"
+      },
+      "tesseract": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "token_recall": 1.0,
+        "pred_sample": "Invoice #4821 Date: 2026-12-03 Total: $1,440.50"
+      }
+    },
+    {
+      "case_id": "dark_mode_he",
+      "lang_group": "he",
+      "tess_lang": "heb+eng",
+      "rapidocr": {
+        "cer": 0.8409,
+        "wer": 1.0,
+        "token_recall": 0.0,
+        "pred_sample": "urluiu xtouu X.UIU LI ALT, GA2, nCIL LUACIl"
+      },
+      "tesseract": {
+        "cer": 0.0227,
+        "wer": 0.125,
+        "token_recall": 0.875,
+        "pred_sample": "הגדרות אבטחה אימות דו שלבי פעיל עבור החשבון"
+      }
+    },
+    {
+      "case_id": "small_font_12px",
+      "lang_group": "en",
+      "tess_lang": "eng",
+      "rapidocr": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "token_recall": 1.0,
+        "pred_sample": "Compact audit log entry verified at 10:15 UTC."
+      },
+      "tesseract": {
+        "cer": 0.0217,
+        "wer": 0.125,
+        "token_recall": 0.875,
+        "pred_sample": "‘Compact audit log entry verified at 10:15 UTC."
+      }
+    },
+    {
+      "case_id": "low_res_480",
+      "lang_group": "en",
+      "tess_lang": "eng",
+      "rapidocr": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "token_recall": 1.0,
+        "pred_sample": "Mobile Checkout Confirm order total $38.00"
+      },
+      "tesseract": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "token_recall": 1.0,
+        "pred_sample": "Mobile Checkout Confirm order total $38.00"
+      }
+    }
+  ],
+  "elapsed_sec": 12.07
+}

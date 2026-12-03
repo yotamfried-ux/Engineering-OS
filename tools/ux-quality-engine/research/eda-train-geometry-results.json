@@ -1,0 +1,185 @@
+{
+  "scope": "train partition only; feature-target EDA, prior pilot already used old test; no model promotion or new test tuning; icon geometry not entire UI",
+  "source_records": 33945,
+  "matched": 506,
+  "usable": 363,
+  "excluded": 143,
+  "empty": 143,
+  "invalid": 0,
+  "usable_target": {
+    "n": 363,
+    "mean": 5.74472,
+    "sd": 0.637498,
+    "min": 3.666667,
+    "q1": 5.333333,
+    "median": 5.666667,
+    "q3": 6.333333,
+    "max": 7.333333,
+    "iqr_outliers": 1
+  },
+  "excluded_target": {
+    "n": 143,
+    "mean": 5.697552,
+    "sd": 0.533519,
+    "min": 4.333333,
+    "q1": 5.333333,
+    "median": 5.666667,
+    "q3": 6,
+    "max": 7,
+    "iqr_outliers": 0
+  },
+  "feature_statistics": {
+    "box_count": {
+      "n": 363,
+      "mean": 2.264463,
+      "sd": 1.910253,
+      "min": 1,
+      "q1": 1,
+      "median": 2,
+      "q3": 3,
+      "max": 15,
+      "iqr_outliers": 13,
+      "zero_count": 0,
+      "pearson_with_aesthetics": -0.021098,
+      "spearman_with_aesthetics": -0.033002
+    },
+    "area_mean": {
+      "n": 363,
+      "mean": 0.001802,
+      "sd": 0.001689,
+      "min": 0.000183,
+      "q1": 0.001008,
+      "median": 0.001446,
+      "q3": 0.002035,
+      "max": 0.018367,
+      "iqr_outliers": 24,
+      "zero_count": 0,
+      "pearson_with_aesthetics": 0.044836,
+      "spearman_with_aesthetics": 0.03492
+    },
+    "area_sd": {
+      "n": 363,
+      "mean": 0.000412,
+      "sd": 0.001046,
+      "min": 0,
+      "q1": 0,
+      "median": 0.000127,
+      "q3": 0.000572,
+      "max": 0.017065,
+      "iqr_outliers": 15,
+      "zero_count": 164,
+      "pearson_with_aesthetics": 0.045227,
+      "spearman_with_aesthetics": -0.012554
+    },
+    "width_mean": {
+      "n": 363,
+      "mean": 0.051571,
+      "sd": 0.021659,
+      "min": 0.018519,
+      "q1": 0.038503,
+      "median": 0.048765,
+      "q3": 0.060725,
+      "max": 0.175386,
+      "iqr_outliers": 11,
+      "zero_count": 0,
+      "pearson_with_aesthetics": 0.046739,
+      "spearman_with_aesthetics": 0.029094
+    },
+    "height_mean": {
+      "n": 363,
+      "mean": 0.031061,
+      "sd": 0.009612,
+      "min": 0.009896,
+      "q1": 0.025738,
+      "median": 0.029514,
+      "q3": 0.034635,
+      "max": 0.086458,
+      "iqr_outliers": 17,
+      "zero_count": 0,
+      "pearson_with_aesthetics": 0.014559,
+      "spearman_with_aesthetics": -0.019235
+    },
+    "center_x_sd": {
+      "n": 363,
+      "mean": 0.145751,
+      "sd": 0.176843,
+      "min": 0,
+      "q1": 0,
+      "median": 0.020139,
+      "q3": 0.33491,
+      "max": 0.462963,
+      "iqr_outliers": 0,
+      "zero_count": 165,
+      "pearson_with_aesthetics": -0.0465,
+      "spearman_with_aesthetics": -0.057206
+    },
+    "center_y_sd": {
+      "n": 363,
+      "mean": 0.098989,
+      "sd": 0.14414,
+      "min": 0,
+      "q1": 0,
+      "median": 0.000521,
+      "q3": 0.20268,
+      "max": 0.427084,
+      "iqr_outliers": 0,
+      "zero_count": 165,
+      "pearson_with_aesthetics": -0.07307,
+      "spearman_with_aesthetics": -0.057726
+    },
+    "envelope_area": {
+      "n": 363,
+      "mean": 0.160367,
+      "sd": 0.270868,
+      "min": 0.000183,
+      "q1": 0.001538,
+      "median": 0.015988,
+      "q3": 0.150671,
+      "max": 0.900855,
+      "iqr_outliers": 67,
+      "zero_count": 0,
+      "pearson_with_aesthetics": -0.054054,
+      "spearman_with_aesthetics": -0.04431
+    },
+    "union_area": {
+      "n": 363,
+      "mean": 0.004109,
+      "sd": 0.006294,
+      "min": 0.000183,
+      "q1": 0.001485,
+      "median": 0.002469,
+      "q3": 0.004446,
+      "max": 0.075803,
+      "iqr_outliers": 29,
+      "zero_count": 0,
+      "pearson_with_aesthetics": 0.05189,
+      "spearman_with_aesthetics": -0.00613
+    }
+  },
+  "correlated_feature_pairs": [
+    {
+      "a": "area_mean",
+      "b": "width_mean",
+      "r": 0.883007
+    },
+    {
+      "a": "area_mean",
+      "b": "height_mean",
+      "r": 0.846179
+    },
+    {
+      "a": "center_y_sd",
+      "b": "envelope_area",
+      "r": 0.829577
+    },
+    {
+      "a": "width_mean",
+      "b": "height_mean",
+      "r": 0.70994
+    }
+  ],
+  "source": {
+    "uicrit_blob": "a7abf4ff0cb9f3879c01d89b90d2473caba44117",
+    "rico_train_blob": "0f3ac3aa1c7b7142a6772d31610028a542b72276"
+  }
+}

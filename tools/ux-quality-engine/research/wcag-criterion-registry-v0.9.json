@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.9.0",
+  "sources": [
+    "https://www.w3.org/TR/WCAG22/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+    "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "https://www.w3.org/WAI/WCAG22/Understanding/conformance"
+  ],
+  "policy": "Never emit blanket wcag22_aa_pass=True when keyboard/dynamic criteria require manual review.",
+  "criteria_implemented": [
+    "1.1.1",
+    "1.3.1/4.1.2",
+    "1.4.3",
+    "1.4.10",
+    "2.5.8",
+    "2.5.5",
+    "2.4.7/2.4.11"
+  ]
+}

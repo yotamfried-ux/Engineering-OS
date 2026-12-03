@@ -1,0 +1,98 @@
+{
+  "schema_version": 5,
+  "updated_at": "2026-12-02",
+  "datasets": [
+    {
+      "id": "innsbruck_3domain",
+      "name": "Web Design Prototypicality (eCommerce, Universities, Commercial Banks)",
+      "doi": "10.7910/DVN/9FKSQI, 10.7910/DVN/XOI0HI, 10.7910/DVN/Z7KLIH",
+      "license": "CC0-1.0",
+      "classification": "COMMERCIAL_ELIGIBLE",
+      "evidence_level": "Level C",
+      "observations": 3157,
+      "domains": { "ecommerce": 1064, "universities": 1059, "banks": 1034 }
+    },
+    {
+      "id": "calista",
+      "name": "Calista Website Aesthetics",
+      "doi": "10.1016/j.ijhcs.2023.103019",
+      "license": "MIT (code/ratings; verify screenshot rights separately)",
+      "classification": "COMMERCIAL_ELIGIBLE",
+      "evidence_level": "Level C",
+      "rating_observations": 398,
+      "comparison_sites": 100
+    },
+    {
+      "id": "vsgui10k",
+      "name": "VSGUI10K",
+      "doi": "10.1016/j.ijhcs.2024.103431",
+      "license": "CC-BY-4.0 / MIT",
+      "classification": "COMMERCIAL_ELIGIBLE",
+      "evidence_level": "Level B",
+      "observations": 10282,
+      "unique_guis": 900
+    },
+    {
+      "id": "uicrit_rico",
+      "name": "UICrit + RICO Semantics",
+      "doi": "10.1145/3654777.3676381",
+      "license": "CC-BY-4.0 / CC-BY-SA-4.0",
+      "classification": "COMMERCIAL_ELIGIBLE",
+      "evidence_level": "Level C + Level D",
+      "observations": 2980,
+      "matched_screens": 640
+    },
+    {
+      "id": "contra_fdb",
+      "name": "Contra Frontier Design Benchmark",
+      "source_url": "https://huggingface.co/datasets/contra-labs/Frontier-Design-Benchmark",
+      "license": "CC-BY-4.0",
+      "classification": "COMMERCIAL_ELIGIBLE",
+      "evidence_level": "Level C (votes) + Level D (AI rubric)",
+      "votes": 360
+    },
+    {
+      "id": "apple_rldf",
+      "name": "Apple RLDF (Ranking, Comment, Sketch, Revision)",
+      "source_url": "https://github.com/apple-aiml-research/ml-rldf",
+      "license": "CC-BY-NC-ND-4.0",
+      "classification": "RESEARCH_ONLY",
+      "evidence_level": "Level C (designer feedback on synthetic UIs)",
+      "pairs_total": 1499
+    },
+    {
+      "id": "manchester_nc",
+      "name": "Manchester Interactive Dashboards",
+      "doi": "10.48420/21335622",
+      "license": "CC-BY-NC-4.0",
+      "classification": "RESEARCH_ONLY",
+      "evidence_level": "Level A/B",
+      "observations": 1008
+    },
+    {
+      "id": "uiclip_paired",
+      "name": "UIClip-Paired",
+      "source_url": "https://huggingface.co/datasets/biglab/uiclip_human_data-paired_hf",
+      "license": "Academic / Research",
+      "classification": "RESEARCH_ONLY",
+      "evidence_level": "Level C/D",
+      "pairs_total": 892
+    },
+    {
+      "id": "owleye",
+      "name": "OwlEye Display Defect Dataset",
+      "source_url": "https://github.com/franklinbill/OwlEye",
+      "license": "UNRESOLVED",
+      "classification": "LICENSE_UNRESOLVED",
+      "evidence_level": "Level C/D"
+    },
+    {
+      "id": "vibe_arenas",
+      "name": "Vibe Design Arena & Vibe Landing Page Arena",
+      "source_url": "https://huggingface.co/datasets/datapointai/vibe-design-arena",
+      "license": "CC-BY-4.0",
+      "classification": "ACCESS_BLOCKED",
+      "notes": "HuggingFace gated=auto (HTTP 401 without HF auth token)."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.7.0",
+  "recommendations": [
+    {
+      "defect_id": "overflow_horizontal",
+      "category": "mandatory_deterministic",
+      "source": "WCAG 2.1 SC 1.4.10 Reflow + engine.py",
+      "evidence_level": "Deterministic",
+      "detection": "overflow_px > 1 or overflow_elements > 0",
+      "applicable_context": "All web/mobile viewports",
+      "suggested_changes": ["Apply max-width: 100%; box-sizing: border-box;", "Replace fixed pixel widths with flex/grid wrapping"],
+      "expected_impact": "Eliminates horizontal scrolling (100% deterministic verification)",
+      "retest": "Run engine.scan() and assert overflow_px <= 1 and overflow_elements == 0"
+    },
+    {
+      "defect_id": "small_touch_target",
+      "category": "mandatory_deterministic",
+      "source": "WCAG 2.2 SC 2.5.8 / Apple HIG 44x44 CSS px",
+      "evidence_level": "Deterministic",
+      "detection": "small_targets > 0",
+      "applicable_context": "Interactive controls (buttons, links, inputs)",
+      "suggested_changes": ["Set min-width: 44px; min-height: 44px; or increase padding"],
+      "expected_impact": "Reduces motor tap errors; satisfies touch target gate",
+      "retest": "Run engine.scan() and assert small_targets == 0"
+    },
+    {
+      "defect_id": "low_luminance_contrast",
+      "category": "mandatory_deterministic",
+      "source": "WCAG 2.1 SC 1.4.3 Contrast (Minimum) + W3C ACT",
+      "evidence_level": "Deterministic",
+      "detection": "cv_michelson_contrast < 0.20",
+      "applicable_context": "All text and UI controls (Light & Dark Mode)",
+      "suggested_changes": ["Increase foreground/background luminance separation to >= 4.5:1"],
+      "expected_impact": "Improves legibility without altering layout density",
+      "retest": "Recompute contrast and assert >= 0.20 Michelson / >= 4.5:1 WCAG"
+    },
+    {
+      "defect_id": "excess_visual_clutter",
+      "category": "empirical_hypothesis",
+      "source": "VSGUI10K (Level B SHAP) + Apple RLDF Direct Revisions (FDR < 0.05)",
+      "evidence_level": "Level B/C Hypothesis",
+      "detection": "cv_edge_density > 0.22 or cv_laplacian_var > p95",
+      "applicable_context": "Visual search & landing pages (NOT dense pro dashboards where high density is intentional)",
+      "suggested_changes": ["Remove redundant decorative borders", "Group secondary controls into collapsible sections"],
+      "expected_impact": "Associated with faster visual search in VSGUI10K; requires A/B or human verification",
+      "retest": "Verify edge_density drops while task-critical content remains visible"
+    }
+  ]
+}

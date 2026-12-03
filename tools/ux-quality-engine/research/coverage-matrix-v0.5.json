@@ -1,0 +1,16 @@
+{
+  "schema_version": 5,
+  "updated_at": "2026-12-02",
+  "domains": [
+    { "domain": "eCommerce (Web)", "independent_items": 1064, "evidence": "Level C", "holdout_r2": 0.2677, "status": "RESEARCH_VALIDATED" },
+    { "domain": "Education / Universities (Web)", "independent_items": 1059, "evidence": "Level C", "holdout_r2": 0.4804, "status": "RESEARCH_VALIDATED" },
+    { "domain": "Finance / Commercial Banks (Web)", "independent_items": 1034, "evidence": "Level C", "holdout_r2": 0.3183, "status": "RESEARCH_VALIDATED" },
+    { "domain": "General Websites (Calista)", "independent_items": 498, "evidence": "Level C", "holdout_r2": 0.4758, "status": "RESEARCH_VALIDATED" },
+    { "domain": "Visual Search GUI (Web/Desktop/Mobile)", "independent_items": 900, "evidence": "Level B", "holdout_r2": 0.1576, "status": "RESEARCH_VALIDATED" },
+    { "domain": "Interactive Dashboards (Non-Commercial)", "independent_items": 8, "evidence": "Level A/B", "cv_auc": 0.7271, "status": "RESEARCH_ONLY_NON_COMMERCIAL" },
+    { "domain": "SaaS / CRM / Operational Systems", "independent_items": 0, "evidence": "None", "status": "NOT_CERTIFIED_OOD" },
+    { "domain": "Healthcare / Medical", "independent_items": 0, "evidence": "None", "status": "NOT_CERTIFIED" },
+    { "domain": "Hebrew / Arabic / RTL", "independent_items": 0, "evidence": "None (OR-system held out as OOD external test)", "status": "NOT_CERTIFIED_OOD" },
+    { "domain": "Dark Mode", "independent_items": 0, "evidence": "None", "status": "NOT_CERTIFIED" }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "blocker": "Hetzner SSH permission denied (publickey,password) on n8n.d2ryf.com / 2.28.196.204; local copies preserved intact.",
+  "total_files": 7587,
+  "total_bytes": 5038906444,
+  "total_gb": 5.0389,
+  "bytes_by_license_tier": {
+    "COMMERCIAL_ELIGIBLE": 4.2066,
+    "RESEARCH_ONLY": 0.1742,
+    "LICENSE_UNRESOLVED": 0.6581
+  },
+  "bytes_by_artifact_type": {
+    "processed_features": 0.4114,
+    "raw_dataset_or_repo": 4.4181,
+    "embeddings_cache": 0.0253,
+    "model_or_weights": 0.1841
+  },
+  "gcp_audit": {
+    "account": "yotam.fried@gmail.com",
+    "project": "d2r-management",
+    "enabled_services_count": 26,
+    "gpu_quotas": []
+  },
+  "top_datasets_summary": {
+    "processed_v07_innsbruck_local2x2.csv": {
+      "files": 1,
+      "bytes": 1193910,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0012
+    },
+    "apple_rldf": {
+      "files": 36,
+      "bytes": 92390,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.0001
+    },
+    "apple_rldf_data_nc": {
+      "files": 40,
+      "bytes": 161594246,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.1616
+    },
+    "appsthetics": {
+      "files": 31,
+      "bytes": 24841169,
+      "license_tier": "LICENSE_UNRESOLVED",
+      "gb": 0.0248
+    },
+    "calista": {
+      "files": 991,
+      "bytes": 518367751,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.5184
+    },
+    "contra_frontier": {
+      "files": 7,
+      "bytes": 111891,
+      "license_tier": "LICENSE_UNRESOLVED",
+      "gb": 0.0001
+    },
+    "embeddings_cache_v06": {
+      "files": 4,
+      "bytes": 17924404,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0179
+    },
+    "embeddings_cache_v06_nc": {
+      "files": 2,
+      "bytes": 7386941,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.0074
+    },
+    "innsbruck_prototypicality": {
+      "files": 3201,
+      "bytes": 2485353997,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 2.4854
+    },
+    "manchester_nc": {
+      "files": 2,
+      "bytes": 200010,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.0002
+    },
+    "models_v02": {
+      "files": 1,
+      "bytes": 469968,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0005
+    },
+    "models_v03": {
+      "files": 2,
+      "bytes": 307294,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0003
+    },
+    "models_v05": {
+      "files": 1,
+      "bytes": 3993,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0
+    },
+    "models_v05_nc": {
+      "files": 1,
+      "bytes": 1895506,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.0019
+    },
+    "onnx_models": {
+      "files": 3,
+      "bytes": 174910640,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.1749
+    },
+    "owleye": {
+      "files": 48,
+      "bytes": 600625235,
+      "license_tier": "LICENSE_UNRESOLVED",
+      "gb": 0.6006
+    },
+    "processed": {
+      "files": 3,
+      "bytes": 13278302,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0133
+    },
+    "processed_v03": {
+      "files": 7,
+      "bytes": 2268869,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0023
+    },
+    "processed_v05": {
+      "files": 1,
+      "bytes": 2781208,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0028
+    },
+    "processed_v05_nc": {
+      "files": 8,
+      "bytes": 2984038,
+      "license_tier": "RESEARCH_ONLY",
+      "gb": 0.003
+    },
+    "rico_semantics": {
+      "files": 40,
+      "bytes": 185365102,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.1854
+    },
+    "ueyes": {
+      "files": 147,
+      "bytes": 32554656,
+      "license_tier": "LICENSE_UNRESOLVED",
+      "gb": 0.0326
+    },
+    "uiclip_paired": {
+      "files": 4,
+      "bytes": 388824633,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.3888
+    },
+    "uicrit": {
+      "files": 31,
+      "bytes": 5994402,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.006
+    },
+    "vibe_design_arena": {
+      "files": 1,
+      "bytes": 4961,
+      "license_tier": "LICENSE_UNRESOLVED",
+      "gb": 0.0
+    },
+    "vsgui10k": {
+      "files": 2897,
+      "bytes": 401049468,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.401
+    },
+    "vsgui10k_repo": {
+      "files": 74,
+      "bytes": 2014912,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.002
+    },
+    "tessdata": {
+      "files": 3,
+      "bytes": 6506548,
+      "license_tier": "COMMERCIAL_ELIGIBLE",
+      "gb": 0.0065
+    }
+  }
+}

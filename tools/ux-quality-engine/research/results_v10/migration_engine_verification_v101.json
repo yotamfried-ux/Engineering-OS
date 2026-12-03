@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.1",
+  "total_manifest_files": 7587,
+  "total_manifest_gb": 5.0389,
+  "missing_local_files": 0,
+  "unmanifested_extra_files": 0,
+  "rehash_checked": 50,
+  "rehash_matched": 50,
+  "staging_transfer_test": {
+    "transferred_unique": 47,
+    "dedup_skipped": 3,
+    "remote_sha256_and_restore_verified": 47,
+    "checkpoint_written": true
+  },
+  "live_hetzner_migration_status": "BLOCKED_SSH_AUTH_REQUIRED",
+  "local_files_deleted_gb": 0.0,
+  "elapsed_sec": 0.97
+}

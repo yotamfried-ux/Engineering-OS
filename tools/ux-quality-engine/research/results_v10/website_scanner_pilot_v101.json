@@ -1,0 +1,8 @@
+{
+  "example_com_status": "SCANNED_READ_ONLY",
+  "example_com_desktop_words": 25,
+  "ssrf_localhost_blocked": {
+    "status": "BLOCKED",
+    "reason": "ssrf_localhost_blocked"
+  }
+}
