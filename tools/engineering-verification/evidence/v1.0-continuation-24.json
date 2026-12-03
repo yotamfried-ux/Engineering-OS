@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 24,
+  "scope": "Self-authored isolated browser fixture only; three selected axe-core rules and real file-backed SQLite transactions; no authorized target execution.",
+  "red": {
+    "run_id": 47079729947,
+    "job_id": 144160190213,
+    "revision": "33d19cbf51c18f28a4505c267c3413ae37a0da78",
+    "tests": 12,
+    "failures": 6,
+    "conclusion": "failure"
+  },
+  "green": {
+    "run_id": 47079826319,
+    "revision": "7d60f95cff9b1585c1f17600ea3a2cb41ca90ac0",
+    "tests": 12,
+    "conclusion": "success"
+  },
+  "native_runs": [
+    {
+      "run_id": 47080009608,
+      "job_id": 144161319896,
+      "revision": "71bb8dafee95ebbd0650327812a7790eef3d1edd",
+      "conclusion": "success",
+      "chrome": "158.0.8127.36",
+      "chrome_sha256": "08d5a3fba3197010b28113da201bd31a49b4439619dbf558f8040e4015c787bb",
+      "artifact_id": 15706290992,
+      "archive_bytes": 2436,
+      "archive_sha256": "94500bfe1a3d008559127d1178e60ba4a1389b47917e5d559f01b2512853906f",
+      "report_bytes": 4368,
+      "report_sha256": "fe5102aba61e365dabc00a87cfc62441441bc8383beb8367e2134167ae5a78fd",
+      "mirror": "evidence/v1.0-accessibility-db-first-report.json"
+    },
+    {
+      "run_id": 47080354416,
+      "contract_job": 144162701260,
+      "job_id": 144162770948,
+      "revision": "5ecce06b5b08ff51f400553a17b3cab008f465ed",
+      "conclusion": "success",
+      "chrome": "158.0.8127.88",
+      "chrome_sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
+      "artifact_id": 15705634182,
+      "archive_bytes": 4403,
+      "archive_sha256": "a5871666c9dd468272a5c8d1236cc69c526d6211670f15fced8ed07a9092477b",
+      "report_bytes": 27103,
+      "report_sha256": "f21db508f9d44fed555db49e9ec8aad91090e8c1fa5b14fa5efb71accaeedbf1",
+      "mirror": "evidence/v1.0-accessibility-db-native-report.json",
+      "host_verification_sha256": "66fbe3522f2ca4b2ae01f60048a9fd997378d2042186cfbf0462fed3622f147c",
+      "raw_axe_hashes_independently_checked": 5
+    }
+  ],
+  "intermediate_cancelled_run": 47080317030,
+  "tools": {
+    "playwright": "1.57.0",
+    "axe_core": "4.11.1",
+    "axe_tarball_integrity": "sha512-BASOg+YwO2C+346x3LZOeoovTIoTrRqEsqMa6fmfAV0P+U9mFr9NsyOEpiYvFjbc64NMrSswhV50WdXzdb/Z5A==",
+    "axe_script_sha256": "7dbfabdfc6062936d79c873ddbb5f811a1219fca3928bd8cc9dd81f1e65f4720",
+    "sqlite": "3.45.1"
+  },
+  "per_native_run": {
+    "accessibility": 5,
+    "database": 4,
+    "boundary": 9,
+    "sandbox": 4
+  },
+  "accessibility_rules": [
+    "button-name",
+    "image-alt",
+    "label"
+  ],
+  "database_expected": {
+    "clean": [
+      2,
+      1,
+      "PASS"
+    ],
+    "lost_commit": [
+      2,
+      0,
+      "FAIL"
+    ],
+    "duplicate_write": [
+      2,
+      2,
+      "FAIL"
+    ],
+    "submit_error": [
+      0,
+      0,
+      "FAIL"
+    ]
+  },
+  "limitations": [
+    "Only three selected axe-core rules, not WCAG compliance; manual review remains required.",
+    "SQLite is a real file-backed test database, not PostgreSQL/Supabase; reopened read-only connection runs within the fixture service, host replay independently compares saved observations but is not an independent database custodian.",
+    "Hosted Chrome is rolling; two patch versions observed, not a fully immutable browser pin.",
+    "Full raw axe results preserved in final run; the first run retains summaries and raw hashes only.",
+    "No new n8n integration, no general target dispatch, issuer custody, complete runner qualification or production approval."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}
