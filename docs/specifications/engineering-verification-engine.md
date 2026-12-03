@@ -1,6 +1,10 @@
 # Engineering Verification Engine — system specification
 Version: V0.14 (partial) | Updated: 2026-12-03 | State: research / isolated draft, NOT production-ready
 
+## V1.0 checkpoint 37 — bounded fixture dispatch
+
+A separate subprocess executes the allowlisted compile fixture under a 90-second deadline and a 128 KiB reply limit. Its owning supervisor stops the process group on a deadline or output cap. If the result or cleanup cannot be verified, dispatch records a quarantined job as `BLOCKED`, with a stable retry response and no subsequent worker claims. Release of that hold requires operator review. Native CI checked normal receipt acceptance and replay, and the blocked deadline behavior. Live n8n transport and Tori execution remain pending. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-37.json)
+
 ## V1.0 checkpoint 36 — live runner reconciliation and Tori source prerequisites
 
 **BLOCKED / NO_GO.** The maintenance connector confirmed the dedicated runner is absent, no registration operation is exposed, and the current principal lacks the owner-required `service:register` scope. All 15 self-hosted n8n research drafts are inactive. The pinned Git source still declares a missing seed. Exact-revision CI reproduced the source review and reran locked toolchain fixtures. The priority review records 46 proposed cases across 25 required scenarios and one proposed exclusion. No Tori program or SQL ran. All 196 obligations remain `NOT_TESTED`. [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Owner request](../../tools/engineering-verification/pilots/tori/runner-owner-request.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-36.json)

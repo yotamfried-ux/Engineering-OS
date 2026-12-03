@@ -4,6 +4,8 @@
 
 The maintenance registry and the registered deployment targets do not include this service. The existing maintenance deployment interface accepts registered targets, and the exposed capability registry contains no new-service registration tool. The existing maintenance Compose source is read-only through the connector. Supply the approved operator route, the immutable deployment candidate revision and the owner authorization reference. A pending request or a chat acknowledgment alone does not establish the server-side grant or a successful registration.
 
+The supplied operator SSH command uses a private key on the owner's Windows computer. The managed Cloud executor has no access to that key or a forwarding agent. Its TCP connection to the supplied SSH endpoint was refused before authentication. Continue via a reachable operator-approved route or a host-initiated PowerShell session. Record host inventory and exact deployment authority before transferring a candidate. Keep connection details and credentials in the approved operator channel.
+
 ## Candidate boundary for review
 
 - Separate the private request dispatcher, worker and evidence observer. The dispatcher accepts a fixed compile-only job by an authenticated, scoped identity, records durable queue state and cannot reach a Docker socket or invoke host commands. The worker takes only the operator-owned fixed job definition. The observer verifies exits, identity, task cleanup and evidence independently of outputs from the worker. Use separate service identities, restricted credentials, and protected state.

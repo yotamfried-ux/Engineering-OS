@@ -46,6 +46,8 @@ Read-only capability inspection verified missing service:register for engineerin
 
 ## Execution readiness — ordered gates
 
+Checkpoint 37 verified bounded dispatch supervision on the self-authored compile fixture and a controlled deadline. The supplied SSH endpoint refused TCP from managed Cloud, so the dedicated server remains unqualified and no Tori obligations were executed. [Checkpoint evidence](../../evidence/v1.0-continuation-37.json) · [Operator request](runner-owner-request.md)
+
 | Gate | Current status | Required acceptance |
 |---|---|---|
 | T01 source identity | VERIFIED in disposable acquisition | Recheck commit/tree/lock in protected operator mirror and admission record. No branch substitution. |

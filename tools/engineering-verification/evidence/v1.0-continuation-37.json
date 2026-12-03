@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 37,
+  "tested_revision": "8fabc2344d4423cef9f23d0d752d0b5dd12e409d",
+  "scope": "Supervision of the fixed compile-only research worker and a controlled deadline. No live deployment or target execution.",
+  "operator_access": {
+    "supplied_ssh_host_matches_n8n_dns": true,
+    "n8n_https_status": 200,
+    "ssh_tcp_result": "CONNECTION_REFUSED_BEFORE_AUTHENTICATION",
+    "ssh_host_key_authenticated": false,
+    "windows_key_available_in_cloud": false,
+    "server_login_attempted": false,
+    "sudo_executed": false,
+    "server_changes": false,
+    "next": "Obtain a reachable approved SSH route or host-initiated operator session."
+  },
+  "supervision": {
+    "workload": "compile-controls-v1",
+    "absolute_deadline_seconds": 90,
+    "output_bytes": 131072,
+    "helper_group": "dedicated process group",
+    "uncertain_outcome": "public BLOCKED, protected internal quarantine, preserves the same result on retry and pauses further worker claims",
+    "limits": "The deadline control witnesses broker behavior and stops its fixed child processes. It does not prove Docker cleanup for arbitrary interrupted jobs."
+  },
+  "cloud_regression": {
+    "engine_python_cases": 291,
+    "n8n_contract_cases": 13,
+    "tori_preflight_cases": 31,
+    "total_cases": 335
+  },
+  "ci": {
+    "dispatch": {
+      "run_id": 47118756629,
+      "contract_job_id": 144296803841,
+      "native_job_id": 144296991365,
+      "conclusion": "success",
+      "dispatch_contract_cases": 10,
+      "related_regression_cases": 21,
+      "artifact_id": 15727825318,
+      "archive_bytes": 4414,
+      "artifact_sha256": "820ccd55ffb46ff026bb9b6c36525a62fc6606bac164c9415cf18d6c8dddf3fb",
+      "deadline_control": {
+        "cleanup_verified": false,
+        "duplicate_kept_blocked": true,
+        "http_status": 200,
+        "next_claim_paused": true,
+        "operator_review_required": true,
+        "reason": "WORKER_OUTCOME_UNVERIFIED",
+        "state": "BLOCKED"
+      },
+      "fixture_cases": [
+        {
+          "artifact_sha256": "e1431be4a6a0b6fe8cafd0d843c3d53df89704155c2eacc3518464c6a1243958",
+          "case": "clean",
+          "receipt_sha256": "c59712bb4c6a64df89aac533c9386f2392d59251a23e4c015fa5de567c78c4a4",
+          "status": "FIXTURE_PASS"
+        },
+        {
+          "artifact_sha256": "fc137797cfb15f9b1255c7f0a823cef3ce773d75b4ab736713776ce2f07911f7",
+          "case": "syntax-error",
+          "receipt_sha256": "007820aebc14f413ed518c30131332839418d3e9541f69baa2f311cc25c161db",
+          "status": "FIXTURE_FAIL"
+        }
+      ],
+      "member_sha256": "3316d67cf0675d2da58424cae3239f99d4a9dc43e75cf961e9e7961c75fad56b"
+    },
+    "existing_regression": {
+      "fixture_ci_run_id": 47118756574,
+      "runner_boundary_ci_run_id": 47118756575,
+      "conclusion": "success"
+    }
+  },
+  "decision": "NO_GO",
+  "tori_obligations_not_tested": 196,
+  "release_authorized": false
+}

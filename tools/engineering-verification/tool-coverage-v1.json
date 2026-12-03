@@ -304,11 +304,12 @@
     "critical": 63,
     "obligations": 196,
     "handoff": "pilots/tori/codex-execution-handoff.md",
-    "latest_evidence": "evidence/v1.0-continuation-36.json",
+    "latest_evidence": "evidence/v1.0-continuation-37.json",
     "runner_registration_status": "OWNER_OPERATOR_ACTION_REQUIRED",
     "seed_preflight": "pilots/tori/seed-preflight-proof.json",
     "critical_oracle_draft": "pilots/tori/draft-critical-oracles.json",
     "draft_cases": 46,
-    "draft_oracle_approved": false
+    "draft_oracle_approved": false,
+    "runner_access_status": "SSH_ROUTE_REQUIRED"
   }
 }

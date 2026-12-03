@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 37 — bounded fixture worker and operator access
+
+**BLOCKED / NO_GO.** The dispatch launcher now supervises its fixed worker as a separate process group with a 90-second deadline and a 128 KiB output limit. A native deadline control recorded `BLOCKED`, retained that state on retry and paused the next worker claim after reopening. The separate normal run produced two verified compile receipts and both replay attempts were rejected. The deadline control records cleanup as unverified. The dedicated Hetzner runner remains undeployed. The supplied SSH endpoint refused connection before authentication from the Cloud executor. [CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47118756629) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-37.json) · [Operator request](../../tools/engineering-verification/pilots/tori/runner-owner-request.md)
+
 ## V1.0 checkpoint 36 — live runner reconciliation and Tori source prerequisites
 
 **BLOCKED / NO_GO.** The maintenance connector confirmed the dedicated runner is absent, no registration operation is exposed, and the current principal lacks the owner-required `service:register` scope. All 15 self-hosted n8n research drafts are inactive. The pinned Git source still declares a missing seed. Exact-revision CI reproduced the source review and reran locked toolchain fixtures. The priority review records 46 proposed cases across 25 required scenarios and one proposed exclusion. No Tori program or SQL ran. All 196 obligations remain `NOT_TESTED`. [Pilot readiness](../../tools/engineering-verification/pilots/tori/pilot-readiness.md) · [Owner request](../../tools/engineering-verification/pilots/tori/runner-owner-request.md) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-36.json)
