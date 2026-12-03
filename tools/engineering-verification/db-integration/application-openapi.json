@@ -1,0 +1,251 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Disposable PostgreSQL Booking Fixture",
+    "version": "1.0.0",
+    "description": "A synthetic loopback fixture for scoped booking reads and updates."
+  },
+  "security": [
+    {
+      "FixtureBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/bookings/{booking_id}": {
+      "parameters": [
+        {
+          "name": "booking_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/BookingId"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readBooking",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Booking"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateBookingNote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Booking"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/BodyTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMedia"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "FixtureBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "BookingId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 999999999
+      },
+      "Note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "not": {
+          "pattern": "[^ -~]"
+        }
+      },
+      "BookingUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "$ref": "#/components/schemas/Note"
+          }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "booking_id",
+          "note"
+        ],
+        "properties": {
+          "booking_id": {
+            "$ref": "#/components/schemas/BookingId"
+          },
+          "note": {
+            "$ref": "#/components/schemas/Note"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Booking": {
+        "description": "The scoped booking.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Booking"
+            }
+          }
+        }
+      },
+      "InvalidRequest": {
+        "description": "The body or its length header is invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "invalid_body",
+                    "invalid_length"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "A fixture Bearer credential is required.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "unauthorized"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "WWW-Authenticate": {
+            "required": true,
+            "schema": {
+              "const": "Bearer"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The booking is absent or outside the caller's scope.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "not_found"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "BodyTooLarge": {
+        "description": "The encoded body exceeds 1024 bytes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "body_too_large"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnsupportedMedia": {
+        "description": "The update requires application/json.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "enum": [
+                    "unsupported_media_type"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

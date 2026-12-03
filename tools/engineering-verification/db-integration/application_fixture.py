@@ -10,6 +10,11 @@ import secrets
 import sys
 from threading import Thread
 
+from openapi_core import OpenAPI
+from openapi_core.contrib.werkzeug import WerkzeugOpenAPIRequest, WerkzeugOpenAPIResponse
+from openapi_core.exceptions import OpenAPIError
+from werkzeug.wrappers import Request, Response
+
 from login_controls import _query, fixture_passwords, observe
 
 
@@ -29,6 +34,18 @@ SELECT json_agg(json_build_array(tenant, booking_id, note) ORDER BY booking_id)
 FROM {_TABLE};
 """
 _MAX_BODY = 1024
+_DOCUMENT = Path(__file__).with_name("application-openapi.json")
+_OPENAPI_REJECTIONS = {
+    "missing_token": "SecurityValidationError",
+    "unauthenticated_write": "SecurityValidationError",
+    "extra_field": "InvalidRequestBody",
+    "wrong_type": "InvalidRequestBody",
+    "empty_note": "InvalidRequestBody",
+    "long_note": "InvalidRequestBody",
+    "malformed_json": "RequestBodyValidationError",
+    "oversize_body": "RequestBodyValidationError",
+    "wrong_media": "RequestBodyValidationError",
+}
 
 
 def _note(body):
@@ -52,6 +69,8 @@ def _handler(container, passwords, tokens):
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))
+            if status == 401:
+                self.send_header("WWW-Authenticate", "Bearer")
             self.end_headers()
             self.wfile.write(payload)
 
@@ -100,18 +119,67 @@ def _handler(container, passwords, tokens):
 
 def _request(port, method, booking, token, body, media):
     connection = HTTPConnection("127.0.0.1", port, timeout=8)
-    headers = {"Content-Type": media}
+    headers = {"Content-Type": media} if body is not None else {}
     if token is not None:
         headers["Authorization"] = f"Bearer {token}"
+    path = f"/v1/bookings/{booking}"
     try:
-        connection.request(method, f"/v1/bookings/{booking}", body=body, headers=headers)
+        connection.request(method, path, body=body, headers=headers)
         response = connection.getresponse()
-        return response.status, json.loads(response.read())
+        response_body = response.read()
+        request = WerkzeugOpenAPIRequest(
+            Request.from_values(path=path, method=method, headers=headers, data=body,
+                                base_url=f"http://127.0.0.1:{port}")
+        )
+        observed = WerkzeugOpenAPIResponse(
+            Response(response_body, status=response.status, headers=response.getheaders())
+        )
+        return request, observed
     finally:
         connection.close()
 
 
+def _validate_exchange(contract, label, request, response):
+    try:
+        contract.validate_request(request)
+    except OpenAPIError as error:
+        request_result = type(error).__name__
+    else:
+        request_result = "valid"
+    if request_result != _OPENAPI_REJECTIONS.get(label, "valid"):
+        raise ValueError(f"OPENAPI_REQUEST_MISMATCH {label} {request_result}")
+    try:
+        contract.validate_response(request, response)
+    except OpenAPIError:
+        raise ValueError(f"OPENAPI_RESPONSE_MISMATCH {label}") from None
+    return request_result
+
+
+def _response_drift_controls(contract, request, observed):
+    original = json.loads(observed.data)
+    controls = [
+        ("undeclared_status", original, 201, "application/json"),
+        ("wrong_media_type", original, 200, "text/plain"),
+        ("unexpected_field", {**original, "unexpected": True}, 200, "application/json"),
+        ("invalid_booking_id", {**original, "booking_id": 0}, 200, "application/json"),
+        ("invalid_note", {**original, "note": "line\n"}, 200, "application/json"),
+    ]
+    rejected = {}
+    for label, payload, status, media in controls:
+        response = WerkzeugOpenAPIResponse(
+            Response(json.dumps(payload), status=status, content_type=media)
+        )
+        try:
+            contract.validate_response(request, response)
+        except OpenAPIError as error:
+            rejected[label] = type(error).__name__
+        else:
+            raise ValueError(f"OPENAPI_MISSED_RESPONSE_DRIFT {label}")
+    return rejected
+
+
 def _exercise(container, passwords, tokens):
+    contract = OpenAPI.from_file_path(str(_DOCUMENT))
     first, second = tokens.values()
     updated = "Guest's room \\ north"
     update_body = json.dumps({"note": updated}).encode()
@@ -129,6 +197,9 @@ def _exercise(container, passwords, tokens):
         ("duplicate_field", "PATCH", 1, first, b'{"note":"a","note":"b"}', 400, "invalid_body"),
         ("extra_field", "PATCH", 1, first, b'{"note":"a","tenant":"b"}', 400, "invalid_body"),
         ("malformed_json", "PATCH", 1, first, b'{', 400, "invalid_body"),
+        ("wrong_type", "PATCH", 1, first, b'{"note":42}', 400, "invalid_body"),
+        ("empty_note", "PATCH", 1, first, b'{"note":""}', 400, "invalid_body"),
+        ("long_note", "PATCH", 1, first, json.dumps({"note": "x" * 81}).encode(), 400, "invalid_body"),
         ("oversize_body", "PATCH", 1, first, b'x' * (_MAX_BODY + 1), 413, "body_too_large"),
         ("wrong_media", "PATCH", 1, first, update_body, 415, "unsupported_media_type"),
         ("first_own_write", "PATCH", 1, first, update_body, 200, updated),
@@ -136,6 +207,7 @@ def _exercise(container, passwords, tokens):
         ("second_unmodified_read", "GET", 2, second, None, 200, "initial"),
     ]
     statuses = {}
+    request_contracts = {}
     with HTTPServer(("127.0.0.1", 0), _handler(container, passwords, tokens)) as server:
         worker = Thread(target=server.serve_forever)
         worker.start()
@@ -146,11 +218,14 @@ def _exercise(container, passwords, tokens):
                     if denied_rows != [[role, row, "initial"] for row, role in enumerate(passwords, 1)]:
                         raise ValueError("DENIED_HTTP_REQUEST_CHANGED_DATABASE")
                 media = "text/plain" if label == "wrong_media" else "application/json"
-                observed = _request(server.server_port, method, booking, token, body, media)
+                request, response = _request(server.server_port, method, booking, token, body, media)
+                request_contracts[label] = _validate_exchange(contract, label, request, response)
                 payload = {"booking_id": booking, "note": value} if status == 200 else {"error": value}
-                if observed != (status, payload):
+                if (response.status_code, json.loads(response.data)) != (status, payload):
                     raise ValueError(f"HTTP_CONTROL_FAILED {label}")
-                statuses[label] = observed[0]
+                statuses[label] = response.status_code
+                if label == "first_own_read":
+                    rejected_drift = _response_drift_controls(contract, request, response)
         finally:
             server.shutdown()
             worker.join()
@@ -161,6 +236,8 @@ def _exercise(container, passwords, tokens):
     if rows != expected:
         raise ValueError("HTTP_DATABASE_SNAPSHOT_MISMATCH")
     return {"status": "FIXTURE_HTTP_RLS_OBSERVED", "checks": statuses,
+            "openapi": {"request_results": request_contracts, "responses_conforming": len(statuses),
+                        "response_drift_rejections": rejected_drift},
             "database_rows_after_denials": denied_rows,
             "independent_database_rows": rows, "address": "127.0.0.1",
             "release_authorized": False}

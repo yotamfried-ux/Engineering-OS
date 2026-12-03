@@ -23,8 +23,12 @@ jobs:
         run: python3 -B -m unittest -v test_verify_snapshot
       - name: Acquire the fixed PostgreSQL image
         run: docker pull docker.io/library/postgres@sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+      - name: Install the hash-locked OpenAPI fixture validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/eos-openapi"
+          "$RUNNER_TEMP/eos-openapi/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r tools/engineering-verification/db-integration/openapi-fixture-requirements.txt
       - name: Exercise PostgreSQL login, row policies, migrations, concurrent transactions and loopback HTTP
-        run: bash tools/engineering-verification/db-integration/run_postgres_fixture.sh "$RUNNER_TEMP/eos-postgres"
+        run: PATH="$RUNNER_TEMP/eos-openapi/bin:$PATH" bash tools/engineering-verification/db-integration/run_postgres_fixture.sh "$RUNNER_TEMP/eos-postgres"
       - name: Preserve sanitized native fixture evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
