@@ -20,3 +20,33 @@ jobs:
       - name: pgTAP result contracts
         working-directory: tools/engineering-verification/pilots/tori
         run: python3 -B -m unittest -v test_db_contract
+  native:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire fixed official image and record identity
+        run: |
+          set -euo pipefail
+          docker pull supabase/postgres:17.6.1.063
+          docker image inspect supabase/postgres:17.6.1.063 --format '{{index .RepoDigests 0}}' | tee "$RUNNER_TEMP/tori-db-image.txt"
+      - name: Run offline pgTAP controls
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 180s python3 -B qualify_database.py "$(cat "$RUNNER_TEMP/tori-db-image.txt")" "eos-tori-db-$GITHUB_RUN_ID" | tee "$RUNNER_TEMP/tori-db-report.json"
+      - name: Cleanup and preserve evidence
+        if: ${{ always() }}
+        run: docker rm -f -v "eos-tori-db-$GITHUB_RUN_ID" >/dev/null 2>&1 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: eos-tori-db
+          path: |
+            ${{ runner.temp }}/tori-db-image.txt
+            ${{ runner.temp }}/tori-db-report.json
+          retention-days: 1
+          if-no-files-found: warn
