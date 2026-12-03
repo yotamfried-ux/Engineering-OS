@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "check_id": ".:review",
+      "critical": true,
+      "mode": "manual",
+      "next_action": "Obtain independent manual or external evidence.",
+      "observations": [],
+      "required_evidence": [
+        "review"
+      ],
+      "target_status": "NOT_TESTED"
+    },
+    {
+      "check_id": ".:syntax",
+      "critical": true,
+      "mode": "native",
+      "next_action": "Execute the exact target only on a qualified, authorized runner.",
+      "observations": [
+        {
+          "action": "Fixture compilation succeeded; qualify target execution separately.",
+          "artifact_sha256": "263b2cfd3965b889d8aab51f0f0516154a0c312196f9e273ebbeec636d08f266",
+          "attempt_id": "attempt-1",
+          "environment_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "exit_code": 0,
+          "finished_at": 1796290367,
+          "issuer": "observer-1",
+          "job_id": "job-1",
+          "receipt_id": "receipt-1",
+          "receipt_sha256": "3234d950bbc9711df86ed3d3ab61a295dc04dfb4a0ba097f506cd9db00f2de8f",
+          "scope": "FIXTURE_ONLY",
+          "source_sha256": "d7fece91ddfb69b2449e9da169e939418093e0ff99cdf04a1d66abc132c3c01b",
+          "status": "FIXTURE_PASS",
+          "tool_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+          "tool_version": "3.12.3"
+        }
+      ],
+      "required_evidence": [
+        "syntax"
+      ],
+      "target_status": "NOT_TESTED"
+    }
+  ],
+  "counts": {
+    "fixture_fail": 0,
+    "fixture_observations": 1,
+    "fixture_pass": 1,
+    "required_checks": 2,
+    "target_not_tested": 2
+  },
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "limitations": [
+    "No target check was qualified by fixture observations.",
+    "Historical local records are not fresh authorization or release evidence.",
+    "Independent production issuer custody and runner admission remain open."
+  ],
+  "plan_sha256": "4b992cc9a0822aef52f2ba2a9f839aa1ef8d90e37a492f5328289b472d0b490e",
+  "policy_sha256": "8211735fe4f270d04e1c4a54f99efe6f739db6ed062920ee61276e918aa86577",
+  "release_authorized": false,
+  "request_id": "req",
+  "run_id": "run-1",
+  "schema_version": 1,
+  "scope": "HISTORICAL_RESEARCH_FIXTURE_ONLY",
+  "target": {
+    "commit": "c6f8846e41263ced96a12f8e6a1c384d2fe69b5a",
+    "repository": "example/fixture",
+    "tree": "3891d6e194bfb639b855605c7e1e8845fb971412"
+  },
+  "tenant": "research"
+}
