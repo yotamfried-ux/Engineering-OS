@@ -10,7 +10,7 @@ permissions:
 jobs:
   preflight:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,10 +30,42 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B verify_source.py "$RUNNER_TEMP/eos-tori-objects" | tee "$RUNNER_TEMP/tori-source-report.json"
+      - name: Verify dependency policy and acquire locked packages without scripts
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/tori-acquisition"
+          python3 -B prepare_dependencies.py "$RUNNER_TEMP/eos-tori-objects" "$dest" | tee "$RUNNER_TEMP/tori-dependency-policy.json"
+          cd "$dest"
+          test "$(node --version)" = v22.23.5
+          test "$(npm --version)" = 10.9.9
+          before=$(sha256sum package.json package-lock.json)
+          mkdir -m 700 "$dest/home"
+          env -i PATH="$PATH" HOME="$dest/home" CI=true \
+            npm_config_userconfig=/dev/null npm_config_globalconfig=/dev/null \
+            npm_config_registry=https://registry.npmjs.org/ npm_config_ignore_scripts=true \
+            npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false \
+            npm_config_cache="$dest/cache" \
+            npm ci --ignore-scripts --no-audit --no-fund --include=dev --fetch-retries=1 --fetch-timeout=60000
+          test "$(sha256sum package.json package-lock.json)" = "$before"
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path(".")
+          lock=json.loads((root/"package-lock.json").read_text())
+          installed={}
+          for name in ("next","typescript","eslint","vitest","@playwright/test","supabase"):
+              path="node_modules/"+name
+              actual=json.loads((root/path/"package.json").read_text())["version"]
+              if actual!=lock["packages"][path]["version"]:raise SystemExit("VERSION_DRIFT")
+              installed[name]=actual
+          print(json.dumps({"status":"LOCKED_ACQUISITION_VERIFIED","installed_versions":installed,"target_code_executed":False,"lifecycle_scripts_enabled":False,"execution_authorized":False,"release_authorized":False},sort_keys=True))
+          PY
       - name: Preserve read-only source evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: eos-tori-source-proof
-          path: ${{ runner.temp }}/tori-source-report.json
+          path: |
+            ${{ runner.temp }}/tori-source-report.json
+            ${{ runner.temp }}/tori-dependency-policy.json
           if-no-files-found: error
           retention-days: 1
