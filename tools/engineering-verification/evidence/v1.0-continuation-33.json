@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "checkpoint": 33,
+  "scope": "Tori pilot immutable package acquisition and candidate source traceability, no target execution",
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+  },
+  "dependency_contract": {
+    "red": {
+      "run": 47101723361,
+      "job": 144236918311,
+      "failures": 11
+    },
+    "green": {
+      "run": 47101826881,
+      "job": 144237284570,
+      "tests": 6
+    },
+    "first_acquisition": {
+      "run": 47101933933,
+      "job": 144237661896,
+      "status": "failure",
+      "reason": "npm refused duplicate /dev/null user/global config; no dependency installation attempted"
+    },
+    "successful_acquisition": {
+      "run": 47102031324,
+      "job": 144237996864,
+      "status": "success",
+      "installed_packages": 611
+    },
+    "registry_entries": 731,
+    "bundled_entries": 6,
+    "lifecycle_entries": 4,
+    "total_entries": 737,
+    "versions": {
+      "node": "22.23.5",
+      "npm": "10.9.9",
+      "next": "16.4.2",
+      "typescript": "5.9.3",
+      "eslint": "10.12.0",
+      "vitest": "5.0.3",
+      "@playwright/test": "1.64.0",
+      "supabase": "2.120.0"
+    },
+    "lock_sha256": "90937cfcdce3cf65ee02ffb08747fdf89a9a11ad5f2eed3f7067393c65b4d5ab",
+    "lifecycle_scripts_enabled": false
+  },
+  "traceability": {
+    "red": {
+      "run": 47102212060,
+      "job": 144238610445,
+      "failures": 1,
+      "errors": 1
+    },
+    "files": 167,
+    "source_bytes": 1246835,
+    "references": 378,
+    "with_reference": 91,
+    "without_reference": 52,
+    "critical_with_reference": 45,
+    "critical_without_reference": 18,
+    "referenced_blobs": 64,
+    "scope": "explicit lexical references only; no semantic coverage claim"
+  },
+  "final": {
+    "run": 47102349809,
+    "job": 144239082231,
+    "revision": "5ee0057bfe4945499ca3387689b6aaccf3783cfa",
+    "conclusion": "success",
+    "tests": 9,
+    "installed_packages": 611,
+    "artifact": {
+      "id": 15716062004,
+      "bytes": 8031,
+      "sha256": "cc775c6c86d436d424b0fa5816f9795ee17889c416546a55c61df29f7e03dbb7",
+      "downloaded_and_independently_hashed": true,
+      "members": {
+        "tori-dependency-policy.json": {
+          "bytes": 601,
+          "sha256": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
+          "mirror": "pilots/tori/dependency-policy-proof.json"
+        },
+        "tori-acquisition-result.json": {
+          "bytes": 327,
+          "sha256": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
+          "mirror": "pilots/tori/dependency-acquisition-proof.json"
+        },
+        "tori-source-report.json": {
+          "bytes": 1949,
+          "sha256": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
+          "mirror": "pilots/tori/source-proof.json"
+        },
+        "tori-traceability.json": {
+          "bytes": 53127,
+          "sha256": "474c7e085248972debd0bbb48f21e226da99b4122c4223c851179d7890b4a6fe",
+          "summary_mirror": "pilots/tori/traceability-summary.json"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Package acquisition is networked in disposable CI, not a deployed protected immutable cache or offline execution runner. npm integrity validation and script suppression verified by successful installation with exact flags; not a proof of all dependency code safety or binary/CLI/browser assets being runnable. No target build/test or lifecycle scripts executed.",
+    "Traceability is lexical and includes comments, not proof of executable tests or correct assertion semantics. Missing references do not establish missing tests. 143 required rows and 196 obligations remain NOT_TESTED.",
+    "No dedicated protected runner deployed, no new credential, no production access, no live n8n transport, no signed scope or independently approved scenario oracle. Continuous research loop explicitly deferred; no implementation started."
+  ],
+  "decision": "NO_GO",
+  "execution_authorized": false,
+  "release_authorized": false
+}
