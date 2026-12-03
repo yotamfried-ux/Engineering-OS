@@ -8,6 +8,8 @@ on:
       - 'tools/engineering-verification/isolated_fixture.py'
       - 'tools/engineering-verification/evidence_attestation.py'
       - 'tools/engineering-verification/descendant_observation.py'
+      - 'tools/engineering-verification/memory_limit_observation.py'
+      - 'tools/engineering-verification/test_memory_limit_observation.py'
 permissions:
   contents: read
 concurrency:
@@ -67,6 +69,13 @@ jobs:
           set -euo pipefail
           python3 -B tools/engineering-verification/descendant_observation.py |
             tee "$RUNNER_TEMP/eos-boundary/descendant-observer.json"
+      - name: Independently verify memory-limit termination and teardown
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tools/engineering-verification -p test_memory_limit_observation.py
+          python3 -B tools/engineering-verification/memory_limit_observation.py |
+            tee "$RUNNER_TEMP/eos-boundary/memory-limit-observer.json"
       - name: Preserve observed fixture evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
