@@ -87,6 +87,19 @@ jobs:
           tail -c 8000 "$out/diagnostics.txt"
           test "$(sudo systemctl is-active "$unit" || true)" != active
           test "$rc" = 0
+      - name: Verify native observations outside the browser service
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-accessibility"
+          python3 -B tools/engineering-verification/browser-accessibility/verify_native_report.py "$out/result.json" | tee "$out/verification.json"
+          python3 - "$out" <<'PY'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1])
+          report=json.loads((p/"result.json").read_text())
+          assert report["axe_script_sha256"]==(p/"axe-integrity.txt").read_text().splitlines()[1]
+          assert report["browser_sha256"]==(p/"chrome.sha256").read_text().split()[0]
+          PY
       - name: Preserve observed evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -94,6 +107,7 @@ jobs:
           name: eos-accessibility-db
           path: |
             ${{ runner.temp }}/eos-accessibility/result.json
+            ${{ runner.temp }}/eos-accessibility/verification.json
             ${{ runner.temp }}/eos-accessibility/diagnostics.txt
             ${{ runner.temp }}/eos-accessibility/axe-integrity.txt
             ${{ runner.temp }}/eos-accessibility/chrome-version.txt
