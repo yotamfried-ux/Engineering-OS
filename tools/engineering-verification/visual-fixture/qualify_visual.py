@@ -1,5 +1,7 @@
 """Native screenshots and layout-shift controls in isolated Chromium."""
 import base64,hashlib,json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from playwright.sync_api import sync_playwright
 from qualify_hosted import CHROME,boundary,sandbox_status
 HTML='''<!doctype html><html lang="en"><style>*{box-sizing:border-box}body{margin:0;background:white}main{margin:16px}#panel{width:180px;height:100px;background:#174ea6}#action{margin-top:16px;width:160px;height:48px;background:#eee;border:0}#dynamic{width:40px;height:40px;background:#aaa}</style><main><div id="panel"></div><button id="action">Book</button><div id="dynamic"></div></main></html>'''
@@ -24,19 +26,31 @@ def visual(browser,w,h):
         return {"viewport":[w,h],"clean":a,"mutated":b,"baseline_sha256":hashlib.sha256(baseline).hexdigest(),"mutant_sha256":hashlib.sha256(mutant).hexdigest(),"status":"FIXTURE_MATCH"}
     finally:page.close()
 def shift(browser,mutated):
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            raw=HTML.encode()
+            self.send_response(200);self.send_header("Content-Type","text/html")
+            self.send_header("Content-Length",str(len(raw)));self.end_headers();self.wfile.write(raw)
+        def log_message(self,*args):pass
+    server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
+    worker=Thread(target=server.serve_forever,daemon=True);worker.start()
     page=browser.new_page(viewport={"width":375,"height":667})
     try:
-        page.set_content(HTML,wait_until="load")
+        page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="load")
+        page.bring_to_front()
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
         page.evaluate("""()=>{window.shifts=[];window.observer=new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.shifts.push(e.value)});window.observer.observe({type:'layout-shift',buffered:true})}""")
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(1000)
         if mutated:page.locator("#panel").evaluate("(e)=>e.style.height='360px'")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(1000)
         entries=page.evaluate("window.shifts")
         # One isolated shift only; not a general CLS session-window implementation.
         observed=sum(entries)
         if (mutated and observed<=0.01) or (not mutated and observed!=0):raise ValueError("LAYOUT_SHIFT "+repr(entries))
         return {"scenario":"shift" if mutated else "stable","observed_shift_sum":observed,"entries":entries,"status":"FAIL" if observed>.01 else "PASS"}
-    finally:page.close()
+    finally:
+        page.close();server.shutdown();server.server_close();worker.join(3)
+        if worker.is_alive():raise RuntimeError("SERVER_CLEANUP")
 if __name__=="__main__":
     probe=boundary()
     with sync_playwright() as p:
