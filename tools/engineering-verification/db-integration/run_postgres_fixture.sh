@@ -15,7 +15,7 @@ trap '"${docker[@]}" container rm -f "$name" >/dev/null 2>&1 || true' EXIT
 "${docker[@]}" image inspect --format '{{.Id}} {{.Architecture}} {{json .RepoDigests}}' "$image" > "$report/image.txt"
 "${docker[@]}" info --format '{{.CgroupDriver}}/{{.CgroupVersion}}' > "$report/backend.txt"
 git -C "$root" rev-parse HEAD > "$report/revision.txt"
-timeout --kill-after=3s 60s "${docker[@]}" container create --name "$name" --pull=never \
+timeout --kill-after=3s 60s "${docker[@]}" container create --name "$name" --pull=never --label org.eos.verification.fixture=postgres \
   --network none --user 999:999 --cap-drop ALL --security-opt no-new-privileges --read-only \
   --memory 768m --pids-limit 64 --cpus .75 \
   --tmpfs /var/lib/postgresql/data:rw,noexec,nosuid,nodev,size=256m,uid=999,gid=999,mode=0700 \
@@ -43,9 +43,10 @@ psql=("${docker[@]}" exec -i "$name" psql -X -A -t -q -v ON_ERROR_STOP=1 -h /var
 (ulimit -f 32; timeout --kill-after=2s 15s "${psql[@]}" < "$here/controls.sql") > "$report/controls.json"
 (ulimit -f 32; timeout --kill-after=2s 15s "${psql[@]}" < "$here/backend_snapshot.sql") > "$report/backend-snapshot.json"
 python3 -B "$here/verify_snapshot.py" "$report" > "$report/verdict.json"
+python3 -B "$here/lifecycle_controls.py" "$name" > "$report/lifecycle.json"
 "${docker[@]}" container stop --time 10 "$name" >/dev/null
 "${docker[@]}" container rm "$name" >/dev/null
 remaining=$("${docker[@]}" container ls -aq --filter "name=^/?$name$")
 test -z "$remaining"
 printf '{"container_removed":true,"release_authorized":false}\n' > "$report/cleanup.json"
-cat "$report/verdict.json"
+cat "$report/verdict.json" "$report/lifecycle.json"
