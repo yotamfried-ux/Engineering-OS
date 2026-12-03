@@ -7,6 +7,8 @@ on:
       - 'tools/engineering-verification/fixture_dispatch.py'
       - 'tools/engineering-verification/test_fixture_dispatch.py'
       - 'tools/engineering-verification/qualify_dispatch.py'
+      - 'tools/engineering-verification/dispatch_service.py'
+      - 'tools/engineering-verification/isolated_fixture.py'
 permissions:
   contents: read
 jobs:
@@ -20,3 +22,31 @@ jobs:
       - name: Dispatch contracts
         working-directory: tools/engineering-verification
         run: python3 -B -m unittest -v test_fixture_dispatch
+      - name: Related regression
+        working-directory: tools/engineering-verification
+        run: python3 -B -m unittest -v test_isolated_fixture test_research_api test_collector_api.CollectorTest test_evidence_attestation
+  native:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire pinned fixture container
+        run: docker pull mcr.microsoft.com/playwright/python@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+      - name: Native dispatch HTTP and independent replay verification
+        working-directory: tools/engineering-verification
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/eos-dispatch"
+          mkdir -p "$out"
+          timeout --kill-after=5s 180s python3 -B qualify_dispatch.py | tee "$out/result.json"
+      - name: Preserve actual dispatch evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eos-native-dispatch
+          path: ${{ runner.temp }}/eos-dispatch/result.json
+          if-no-files-found: warn
+          retention-days: 1
