@@ -3,6 +3,14 @@ Version 0.9 | Updated: 2026-12-03 (V0.14 partial) | PARTIAL FIXTURE CONTRACT, RU
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
 
+## V1.0 continuation checkpoint 29 — fourteen-source historical intake
+
+**Status: RESEARCH / NO_GO.** [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-29.json) · [Workflow snapshot](../../tools/engineering-verification/evidence/v1.0-unified-fourteen-adapter-n8n-snapshot.json).
+
+- Shared self-hosted n8n workflow L3DJsQVdnPKhTwXg expanded from nine to fourteen historical sources: Vitest, axe/SQLite, PostgreSQL, OpenAPI and webhook added. RED 66062; GREEN 66063, version e8211d43-1e67-475d-a1b5-74628079d363, 42/42 controls (14 original matches, 14 byte mutations, 14 digest-valid semantic negative controls). Not 42 fresh native executions; all target statuses NOT_TESTED. No raw archive retrieval by n8n; some added inputs are historical checkpoint records.
+- Gitleaks, OSV and Semgrep historical-source extension attempted, execution 66066 failed at retrieval (HTTP 403 GitHub unauthenticated API rate limit), before semantic checks. Source pins recorded, validators not implemented. Restored 14-source catalog/assertion; configuration readback confirmed version 025e7a12-b2e7-4520-a781-d2b55026a18e, not rerun because of rate limit. Thirteen workflows remain inactive.
+- Next: qualify raw scanner reports and implement remaining semantic adapters; use approved repository-scoped read-only transport or bounded request scheduling rather than unbounded anonymous retrieval. Protected authenticated dynamic dispatch, independent issuer, lifecycle, raw evidence acquisition, all applicable runner and target gates remain open. No new credentials, permission expansion, production deployment, main merge, arbitrary target execution or runtime AI.
+
 ## V1.0 continuation checkpoint 28 — initial coverage of all previously pending families and nine-source n8n intake
 
 **Status: RESEARCH / NO_GO.** [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-28.json) · [Updated tool coverage](../../tools/engineering-verification/tool-coverage-v1.json) · [Python pinned CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47090640490) · [Visual CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47090724948) · [Trivy and promtool CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47092019091) · [ZAP CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47091731976).
