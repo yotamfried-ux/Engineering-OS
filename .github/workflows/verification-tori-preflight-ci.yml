@@ -112,3 +112,54 @@ jobs:
             ${{ runner.temp }}/tori-build-result.json
           if-no-files-found: error
           retention-days: 1
+
+  local-research-adapters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire exact Tori configuration without executing target code
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/eos-tori-config-objects"
+          proof="$RUNNER_TEMP/eos-tori-adapter-proof"
+          mkdir -m 700 "$proof"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git init --bare "$repo"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c core.hooksPath=/dev/null -C "$repo" fetch --depth=1 --no-tags --no-recurse-submodules https://github.com/yotamfried-ux/Appointment-scheduling-system.git 57f30cb64411bb5c473c5973d1d19871743cd49b
+          test "$(git -C "$repo" rev-parse 'FETCH_HEAD^{tree}')" = 35a0f4b0bcb64f55f9618385c4787d18c68f2328
+          git -C "$repo" show FETCH_HEAD:supabase/config.toml > "$proof/source-config.toml"
+          echo "db8b084a071fd5c9842bba308a294a7791e33a67a259c7c5db40514e7ee2d81e  $proof/source-config.toml" | sha256sum -c
+      - name: Native Node configuration preparation controls
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/eos-tori-adapter-proof"
+          node --version | tee "$proof/node-version.txt"
+          node test-local-config.mjs "$proof/source-config.toml" | tee "$proof/config-controls.json"
+          node prepare-local-config.mjs "$proof/source-config.toml" > "$proof/derived-config.toml"
+          cmp config.local-research.toml "$proof/derived-config.toml"
+          sha256sum "$proof/derived-config.toml" | tee "$proof/derived-config.sha256"
+      - name: Native process capture fixture controls
+        working-directory: tools/engineering-verification/fixtures/ops
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_pgtap_process_capture 2>&1 | tee "$RUNNER_TEMP/eos-tori-adapter-proof/process-controls.log"
+      - name: Independent booking evaluator synthetic controls
+        working-directory: tools/engineering-verification/pilots/tori
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_booking_persistence_oracle 2>&1 | tee "$RUNNER_TEMP/eos-tori-adapter-proof/booking-controls.log"
+      - name: Preserve research-only scope and proof
+        if: ${{ always() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/eos-tori-adapter-proof"
+          printf '%s\n' '{"scope":"native adapter controls and exact target configuration only","target_code_executed":false,"target_status":"NOT_TESTED","execution_authorized":false,"release_authorized":false}' > "$RUNNER_TEMP/eos-tori-adapter-proof/scope.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: eos-tori-native-adapter-proof
+          path: ${{ runner.temp }}/eos-tori-adapter-proof/
+          retention-days: 1
+          if-no-files-found: error
