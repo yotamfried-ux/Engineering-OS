@@ -1,0 +1,42 @@
+{
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "version_id": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+  "head_and_terminal": [
+    "Run research evidence assembly",
+    "Preserve fixture outcomes and target hold"
+  ],
+  "ordered_nodes": [
+    "Run research evidence assembly",
+    "Read fixed static SQL report",
+    "Preserve SQL report bytes",
+    "Hash SQL report",
+    "Read fixed Playwright report",
+    "Preserve browser report bytes",
+    "Hash browser fixture",
+    "Mixed verified evidence summary",
+    "Read exact Tori requirement inventory",
+    "Preserve inventory bytes",
+    "Hash inventory bytes",
+    "Bind coverage to exact target",
+    "Read pinned draft oracles",
+    "Preserve draft oracle bytes",
+    "Hash draft oracle bytes",
+    "Review eight unresolved layers",
+    "Read pinned native recovery receipt",
+    "Keep exact recovery report bytes",
+    "Hash native recovery report",
+    "Recognize restore fixture without awarding credit",
+    "Read original native profile rehearsal",
+    "Keep native profile bytes",
+    "Hash original fixture profile",
+    "Preserve fixture outcomes and target hold"
+  ],
+  "allowed_reads": {
+    "Read fixed static SQL report": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/fef564217f0215f40536205e140b0e8295eeddc4/tools/engineering-verification/pilots/tori/sql-review-proof.json",
+    "Read fixed Playwright report": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/52f23de988f8992afbb7cf2751cb960e6c8327df/tools/engineering-verification/evidence/v1.0-playwright-hosted-report.json",
+    "Read exact Tori requirement inventory": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/4ff4069e7c520055bdb366982e4b9e960ce6b851/tools/engineering-verification/pilots/tori/source-inventory.json",
+    "Read pinned draft oracles": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/0ed1844a8d395e7b9722d2cd8d0413ce94e7a17e/tools/engineering-verification/pilots/tori/draft-critical-oracles.json",
+    "Read pinned native recovery receipt": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/8501d2b9240288f529401d57746bf3c59d23659a/tools/engineering-verification/evidence/v1.0-postgres-named-point-native-report.json",
+    "Read original native profile rehearsal": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/e2717b9bc82af5fdd8b25f97ff6463d255a54d1a/tools/engineering-verification/evidence/v1.0-native-profile-rehearsal-report.json"
+  }
+}

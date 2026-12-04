@@ -1,0 +1,739 @@
+{
+  "schema": "eos-n8n-research-snapshot-v1",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "version_id": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+  "name": "[DRAFT] EOS Engineering Verification — mixed CI evidence with scoped verdicts",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true,
+    "executionTimeout": 90,
+    "callerPolicy": "none"
+  },
+  "nodeGroups": [
+    {
+      "id": "da2c09a1-7953-4351-aefb-2fe938720b63",
+      "name": "Static SQL evidence",
+      "nodeNames": [
+        "Read fixed static SQL report",
+        "Preserve SQL report bytes",
+        "Hash SQL report"
+      ]
+    },
+    {
+      "id": "5c4890be-d217-4cc2-afd3-8c939caa11f5",
+      "name": "Playwright fixture evidence",
+      "nodeNames": [
+        "Read fixed Playwright report",
+        "Preserve browser report bytes",
+        "Hash browser fixture",
+        "Mixed verified evidence summary"
+      ]
+    },
+    {
+      "id": "5d57ee28-452e-4b88-bbdc-8d61d998f968",
+      "name": "Tori requirements and coverage",
+      "nodeNames": [
+        "Read exact Tori requirement inventory",
+        "Preserve inventory bytes",
+        "Hash inventory bytes",
+        "Bind coverage to exact target"
+      ]
+    },
+    {
+      "id": "e1ecb784-abdb-4431-942f-876506fed162",
+      "name": "Draft evidence review queue",
+      "nodeNames": [
+        "Read pinned draft oracles",
+        "Preserve draft oracle bytes",
+        "Hash draft oracle bytes",
+        "Review eight unresolved layers"
+      ]
+    },
+    {
+      "id": "15373245-209c-4f3f-b035-8299d562b427",
+      "name": "Native restore fixture evidence",
+      "nodeNames": [
+        "Read pinned native recovery receipt",
+        "Keep exact recovery report bytes",
+        "Hash native recovery report",
+        "Recognize restore fixture without awarding credit"
+      ]
+    },
+    {
+      "id": "916a5829-cd46-4578-a92d-607b1dd99ad2",
+      "name": "Native fixture rehearsal outcomes",
+      "nodeNames": [
+        "Read original native profile rehearsal",
+        "Keep native profile bytes",
+        "Hash original fixture profile",
+        "Preserve fixture outcomes and target hold"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Run research evidence assembly",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Read fixed static SQL report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/fef564217f0215f40536205e140b0e8295eeddc4/tools/engineering-verification/pilots/tori/sql-review-proof.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hash SQL report",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "report",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Read fixed Playwright report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/52f23de988f8992afbb7cf2751cb960e6c8327df/tools/engineering-verification/evidence/v1.0-playwright-hosted-report.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hash browser fixture",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "report",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Mixed verified evidence summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const allow={sql:{digest:\"52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2\",run:47119895878},browser:{digest:\"4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f\",run:47078310211}};\nconst src=[\n {kind:'sql',run:47119895878,digest:$('Hash SQL report').first().json.digest,raw:Buffer.from($('Preserve SQL report bytes').first().json.opaque,'base64').toString('utf8')},\n {kind:'browser',run:47078310211,digest:$('Hash browser fixture').first().json.digest,raw:Buffer.from($('Preserve browser report bytes').first().json.opaque,'base64').toString('utf8')}\n];\nfunction combine(entries){\n if(!Array.isArray(entries)||entries.length!==2)throw Error('two sources required');\n const seen=new Set(), observations=[];\n for(const {kind,run,digest,raw} of entries){\n  if(!Object.hasOwn(allow,kind)||seen.has(kind))throw Error('duplicate or unknown kind');\n  seen.add(kind);\n  if(allow[kind].digest!==digest||allow[kind].run!==run||typeof raw!=='string'||!raw.length||Buffer.byteLength(raw)>140000)throw Error('digest, run or size mismatch');\n  const x=JSON.parse(raw);\n  if(x.target_status!=='NOT_TESTED'||x.release_authorized!==false)throw Error('no fixture or static source may claim release');\n  if(kind==='sql'){\n   if(x.status!=='SQL_STATIC_REVIEW_OBSERVED'||x.execution_authorized!==false||x.target_sql_executed!==false||x.files_parsed!==80||x.total_statements!==3324||x.target?.repository!=='yotamfried-ux/Appointment-scheduling-system'||x.target?.tree!=='35a0f4b0bcb64f55f9618385c4787d18c68f2328'||x.target?.commit!=='57f30cb64411bb5c473c5973d1d19871743cd49b')throw Error('not exact static target observation');\n   observations.push({kind:'STATIC_SQL_REVIEW',files:80,statements:3324,target:{repository:x.target.repository,commit:x.target.commit,tree:x.target.tree},run,digest,targetVerdict:'NOT_TESTED'});\n  }else{\n   const expected={clean:'PASS',broken_submit:'FAIL',silent_data_loss:'FAIL',missing:'BLOCKED',skipped:'BLOCKED'};\n   if(x.status!=='FIXTURE_VERIFIED'||x.scope!=='self-authored fixture only'||x.playwright!=='1.57.0'||x.sandbox?.adequate!==true||x.results?.length!==5||new Set(x.results.map(q=>q.mode)).size!==5||!x.results.every(q=>Object.hasOwn(expected,q.mode)&&expected[q.mode]===q.status&&q.release_authorized===false))throw Error('invalid browser control results');\n   observations.push({kind:'PLAYWRIGHT_RUNTIME_FIXTURE',controls:5,run,digest,targetVerdict:'NOT_TESTED'});\n  }\n }\n return {release:'NO_GO',targetExecution:'NOT_TESTED',releaseAuthorized:false,observations};\n}\nconst out=combine(src);\nconst mutate=(i,key,val)=>src.map((e,j)=>i===j?{...e,[key]:val}:e);\nfunction patch(i,key,val){let o=JSON.parse(src[i].raw);o[key]=val;return mutate(i,'raw',JSON.stringify(o))}\nconst tests=[\n ()=>combine([src[0],src[0]]),()=>combine([src[1]]),()=>combine(mutate(0,'digest',src[1].digest)),\n ()=>combine(mutate(0,'run',src[1].run)),()=>combine(mutate(1,'kind','target')),\n ()=>combine(patch(0,'target_sql_executed',true)),()=>combine(patch(1,'target_status','PASS')),\n ()=>combine(patch(1,'release_authorized',true)),()=>combine(patch(1,'results',[]))\n];\nfor(const test of tests){let rejected=false;try{test()}catch{rejected=true};if(!rejected)throw Error('unsafe mixed evidence accepted');}\nreturn [{json:{...out,checksPassed:tests.length+1,checksFailed:0}}];"
+      }
+    },
+    {
+      "name": "Preserve SQL report bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -150
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(), b=await this.helpers.getBinaryDataBuffer(0,'report'); if(!b.length||b.length>140000) throw Error('invalid report size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Preserve browser report bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -150
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(), b=await this.helpers.getBinaryDataBuffer(0,'report'); if(!b.length||b.length>140000) throw Error('invalid report size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Read exact Tori requirement inventory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1500,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/4ff4069e7c520055bdb366982e4b9e960ce6b851/tools/engineering-verification/pilots/tori/source-inventory.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "inventory"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Preserve inventory bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(), b=await this.helpers.getBinaryDataBuffer(0,'inventory');if(!b.length||b.length>65536)throw Error('input size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Hash inventory bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1940,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "binaryData": true,
+        "type": "SHA256",
+        "binaryPropertyName": "inventory",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Bind coverage to exact target",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function compileCoverage(inventory,readHash,mixed){\nconst TARGET={repository:'yotamfried-ux/Appointment-scheduling-system',commit:'57f30cb64411bb5c473c5973d1d19871743cd49b',tree:'35a0f4b0bcb64f55f9618385c4787d18c68f2328'};\nconst EXPECT='743d758f1113b66137bdf4943872809675468d578fcf3b7e0da91751cd816c56';\nconst DISTR={A:12,C:4,D:8,E:31,F:21,I:56,R:8,S:10,U:30,X:16};\nconst PROOF={\n STATIC_SQL_REVIEW:{run:47119895878,sha:'52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2'},\n PLAYWRIGHT_RUNTIME_FIXTURE:{run:47078310211,sha:'4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f'}\n};\nif(readHash!==EXPECT||inventory?.schema_version!==1||inventory.scope!=='TORI_PILOT_READ_ONLY_SOURCE_INVENTORY'||inventory.decision!=='NO_GO'||!['repository','commit'].every(k=>inventory[k]===TARGET[k])||inventory.tree!==null||inventory.execution_authorized!==false||inventory.release_authorized!==false)throw Error('inventory binding failed');\nif(mixed?.targetExecution!=='NOT_TESTED'||mixed.release!=='NO_GO'||mixed.releaseAuthorized!==false||mixed.checksFailed!==0||mixed.observations?.length!==2)throw Error('invalid mixed verdict');\nconst seen=new Set();\nfor(const x of mixed.observations){\n const p=Object.hasOwn(PROOF,x.kind)?PROOF[x.kind]:null;\n if(!p||seen.has(x.kind)||x.run!==p.run||x.digest!==p.sha||x.targetVerdict!=='NOT_TESTED')throw Error('unbound or duplicate observation');\n if(x.kind==='STATIC_SQL_REVIEW'&&!Object.keys(TARGET).every(k=>x.target?.[k]===TARGET[k]))throw Error('static source target mismatch');\n if(x.kind==='PLAYWRIGHT_RUNTIME_FIXTURE'&&x.target!==undefined)throw Error('fixture target spoof');\n seen.add(x.kind);\n}\nif(inventory.scenarios?.length!==144)throw Error('inventory size drift');\nlet db=new Set(),required=0,critical=0,criticalObligations=0,exclusions=[],obligations=[],counts=Object.fromEntries(Object.keys(DISTR).map(k=>[k,0]));\nfor(const r of inventory.scenarios){\n if(typeof r.id!=='string'||!(/^[A-Z]+-\\d\\d$/.test(r.id))||db.has(r.id)||!Array.isArray(r.layers)||new Set(r.layers).size!==r.layers.length)throw Error('invalid or duplicate scenario');\n db.add(r.id);\n if(r.scope!=='REQUIRED'){if(r.scope!=='EXCLUDED_FUTURE_REVIEW_REQUIRED'||r.id!=='BIL-12'||r.layers.length)throw Error('invalid exclusion');exclusions.push({scenario:r.id,status:'REVIEW_REQUIRED_NOT_WAIVED'});continue}\n required++;\n if(r.priority==='P0')critical++;\n for(const l of [...(r.layers.length?r.layers:['R'])].sort()){\n  if(!Object.hasOwn(DISTR,l))throw Error('unknown layer');\n  counts[l]++;\n  if(r.priority==='P0')criticalObligations++;\n  const relatedEvidence=l==='D'?['STATIC_SQL_REVIEW']:['E','S'].includes(l)?['PLAYWRIGHT_RUNTIME_FIXTURE']:[];\n  obligations.push({id:r.id+':'+l,scenario:r.id,layer:l,priority:r.priority,targetStatus:'NOT_TESTED',relatedEvidence,creditApplied:false});\n }\n}\nif(required!==143||critical!==63||criticalObligations!==94||exclusions.length!==1||obligations.length!==196||!Object.keys(DISTR).every(k=>counts[k]===DISTR[k]))throw Error('coverage invariants failed');\nobligations.sort((a,b)=>a.id<b.id?-1:a.id===b.id?0:1);\nreturn {target:TARGET,treeBindingSource:'STATIC_SQL_REVIEW_HASH_VERIFIED',inventoryDeclaresTree:false,requiredScenarios:required,criticalScenarios:critical,criticalObligations,layerCounts:counts,targetRuntimePassed:0,targetRuntimeFailed:0,notTested:obligations.length,coverageCredit:0,release:'NO_GO',exclusions,obligations};\n}\nconst digest=$input.first().json.digest;\nconst inv=JSON.parse(Buffer.from($('Preserve inventory bytes').first().json.opaque,'base64').toString('utf8'));\nconst mixed=$('Mixed verified evidence summary').first().json;\nconst result=compileCoverage(inv,digest,mixed);\nconst mutInv=f=>()=>{const x=JSON.parse(JSON.stringify(inv));f(x);return compileCoverage(x,digest,mixed)};\nconst mutReport=f=>()=>{const x=JSON.parse(JSON.stringify(mixed));f(x);return compileCoverage(inv,digest,x)};\nconst checks=[\n ()=>compileCoverage(inv,'0'.repeat(64),mixed),\n mutInv(x=>x.commit='wrong'),mutInv(x=>x.tree='wrong'),\n mutInv(x=>x.scenarios.push(x.scenarios[0])),\n mutInv(x=>x.scenarios[0].layers.push(x.scenarios[0].layers[0])),\n mutInv(x=>x.scenarios[0].layers=['Q']),\n mutInv(x=>x.scenarios.find(q=>q.id==='BIL-12').scope='REQUIRED'),\n mutInv(x=>x.scenarios[0].layers=['D']),\n mutReport(x=>x.observations[0].targetVerdict='PASS'),\n mutReport(x=>x.observations[0].target.tree='wrong'),\n mutReport(x=>x.observations[1].target=x.observations[0].target),\n mutReport(x=>x.observations[0]=x.observations[1]),\n mutReport(x=>x.releaseAuthorized=true)\n];\nfor(let i=0;i<checks.length;i++){let denied=false;try{checks[i]()}catch{denied=true}if(!denied)throw Error('unexpected accepted control '+i);}\nif(result.coverageCredit!==0||result.obligations.some(x=>x.creditApplied!==false||x.targetStatus!=='NOT_TESTED'))throw Error('fixture became target credit');\nreturn [{json:{coverageChecks:checks.length+1,mixedChecks:mixed.checksPassed,...result}}];"
+      }
+    },
+    {
+      "name": "Read pinned draft oracles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2350,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/0ed1844a8d395e7b9722d2cd8d0413ce94e7a17e/tools/engineering-verification/pilots/tori/draft-critical-oracles.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "oracle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Preserve draft oracle bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2570,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(),b=await this.helpers.getBinaryDataBuffer(0,'oracle');if(!b.length||b.length>65536)throw Error('invalid oracle length');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Hash draft oracle bytes",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        2790,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "oracle",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Review eight unresolved layers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3010,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const INPUT=$('Bind coverage to exact target').first().json;\nconst doc=JSON.parse(Buffer.from($('Preserve draft oracle bytes').first().json.opaque,'base64').toString('utf8'));\nconst digest=$input.first().json.digest;\nconst EXPECT='72c5a9fb670113ebf2df7b7483fe9f5cc8345bfe72bfc38b2041fc11f8f7e91f';\nconst CATALOG='021f697e851660e13c80b3cf48a1ddae501fa77c';\nconst WHY={\n 'CAT-07':'CONFIRM_SCOPE_WITHOUT_BUNDLES','BKG-18':'CONFIRM_SINGLE_ATTENDEE_CONTRACT',\n 'NTF-07':'FREEZE_LOCAL_EMAIL_EVIDENCE','BIL-10':'DEFINE_APPROVED_INVOICE_ADAPTER',\n 'BIL-11':'DEFINE_PROVIDER_MIGRATION_DESIGN','OPS-07':'DEFINE_DISPOSABLE_RESTORE_ORACLE',\n 'OPS-08':'DEFINE_SYNTHETIC_PREVIEW_ISOLATION_ORACLE','OPS-09':'FREEZE_EVENT_SCHEMA_AND_LOCAL_SINK'\n};\nfunction review(coverage, draft, got){\n if(got!==EXPECT||draft?.schema_version!==1||draft.artifact_status!=='DRAFT_REVIEW_REQUIRED'||draft.pilot_decision!=='NO_GO'||draft.sources?.catalog_git_blob!==CATALOG||draft.oracle_approved!==false||draft.approval_ref!==null||draft.execution_authorized!==false||draft.release_authorized!==false||draft.target_code_executed!==false)throw Error('draft binding or authority');\n if(coverage?.release!=='NO_GO'||coverage.notTested!==196||coverage.coverageCredit!==0||coverage.targetRuntimePassed!==0||coverage.targetRuntimeFailed!==0||coverage.obligations?.length!==196||!['repository','commit','tree'].every(k=>coverage.target?.[k]&&coverage.target[k]===draft.target?.[k]))throw Error('coverage mismatch');\n const queue=coverage.obligations.filter(x=>x.layer==='R'), refs=draft.scenarios;\n if(queue.length!==8||new Set(queue.map(x=>x.id)).size!==8||!Array.isArray(refs)||refs.length!==26||new Set(refs.map(x=>x.scenario_id)).size!==26||refs.filter(x=>x.unlayered_required===true).length!==8)throw Error('unlayered set mismatch');\n const seen=new Set();\n const rows=queue.map(row=>{\n  const d=refs.find(q=>q.scenario_id===row.scenario);\n  if(!d||!Object.hasOwn(WHY,row.scenario)||row.id!==row.scenario+':R'||row.creditApplied!==false||row.targetStatus!=='NOT_TESTED'||d.unlayered_required!==true||d.priority!==row.priority||d.target_status!=='NOT_TESTED'||d.catalog_scope!=='REQUIRED'||d.catalog_layers?.length!==0||JSON.stringify(d.effective_plan_layers)!=='[\"R\"]'||d.original_resolution!=='SCOPE_OR_LAYER_REVIEW_REQUIRED'||d.oracle_review_status!=='DRAFT_REVIEW_REQUIRED'||d.assertions_verified!==false)throw Error('case not linked or promoted');\n  if(!d.proposed_cases?.length||!d.source_locations?.some(x=>x.path==='docs/04-scenarios-catalog.md'&&Number.isSafeInteger(x.line)&&x.line>0))throw Error('draft provenance missing');\n  const cases=d.proposed_cases.map(q=>{\n   if(q.purpose!=='ORACLE_DRAFT'||q.case_id!=='TORI-'+row.scenario+'-'+q.layer||!['C','D','F','I','MANUAL','X'].includes(q.layer)||seen.has(q.case_id))throw Error('invalid proposal');\n   seen.add(q.case_id);\n   return {id:q.case_id,suggestedLayer:q.layer,state:'DRAFT_NOT_APPROVED'};\n  });\n  return {scenario:row.scenario,priority:row.priority,effectiveLayer:'R',status:'REVIEW_REQUIRED',targetStatus:'NOT_TESTED',nextDecision:WHY[row.scenario],candidates:cases};\n }).sort((a,b)=>a.priority.localeCompare(b.priority)||a.scenario.localeCompare(b.scenario));\n if(seen.size!==19||rows.filter(x=>x.priority==='P0').length!==2)throw Error('proposal census mismatch');\n return {queue:rows,draftCandidates:seen.size,criticalUnassigned:2,unassigned:8,notTested:196,coverageCredit:0,decision:'NO_GO'};\n}\nconst result=review(INPUT,doc,digest);\nconst copy=x=>JSON.parse(JSON.stringify(x));\nconst md=fn=>()=>{const d=copy(doc);fn(d,d.scenarios.find(s=>s.scenario_id==='OPS-07'));return review(INPUT,d,digest)};\nconst mc=fn=>()=>{const c=copy(INPUT);fn(c);return review(c,doc,digest)};\nconst checks=[\n ()=>review(INPUT,doc,'0'.repeat(64)),\n md(d=>d.oracle_approved=true),md(d=>d.approval_ref='fake'),md(d=>d.target.tree='wrong'),\n md(d=>d.sources.catalog_git_blob='wrong'),md((d,s)=>s.assertions_verified=true),\n md((d,s)=>s.effective_plan_layers=['I']),md((d,s)=>s.proposed_cases.push(s.proposed_cases[0])),\n md((d,s)=>s.proposed_cases[0].layer='R'),md(d=>d.scenarios.shift()),\n mc(c=>c.coverageCredit=1),mc(c=>c.obligations.find(x=>x.id==='OPS-07:R').targetStatus='PASS')\n];\nfor(let i=0;i<checks.length;i++){let blocked=false;try{checks[i]()}catch{blocked=true;}if(!blocked)throw Error('accepted invalid review '+i);}\nreturn [{json:{triageChecks:checks.length+1,coverageChecks:INPUT.coverageChecks,mixedChecks:INPUT.mixedChecks,...result}}];"
+      }
+    },
+    {
+      "name": "Read pinned native recovery receipt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3230,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/8501d2b9240288f529401d57746bf3c59d23659a/tools/engineering-verification/evidence/v1.0-postgres-named-point-native-report.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "recovery"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Keep exact recovery report bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3450,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const item=$input.first();const b=await this.helpers.getBinaryDataBuffer(0,'recovery');if(!b.length||b.length>4096)throw Error('invalid report size');return [{json:{opaque:b.toString('base64')},binary:item.binary}];"
+      }
+    },
+    {
+      "name": "Hash native recovery report",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        3670,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "recovery",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Recognize restore fixture without awarding credit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3890,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const P='e6931dc2e11b9bea47ade37cdf40281213972d62bb62bba61e577da490359ffd';\nconst triage=$('Review eight unresolved layers').first().json;\nconst raw=Buffer.from($('Keep exact recovery report bytes').first().json.opaque,'base64');\nconst h=$input.first().json.digest;\nconst doc=JSON.parse(raw.toString('utf8'));\nfunction incorporate(d,digest,queue){\n if(digest!==P||d.schema_version!==1||d.scope!=='SYNTHETIC_POSTGRESQL_NAMED_POINT_ONLY'||d.postgres_version_num!==170012||d.target_status!=='NOT_TESTED'||d.target_executed!==false||d.release_authorized!==false||d.target!==undefined)throw Error('invalid native fixture scope or origin');\n for(const k of ['named_point_reached','post_base_pre_point_row_present','post_point_row_absent','original_source_had_all_markers'])if(d[k]!==true)throw Error('restore observation incomplete');\n if(queue?.notTested!==196||queue.decision!=='NO_GO'||queue.coverageCredit!==0||!Array.isArray(queue.queue))throw Error('invalid review state');\n const hit=queue.queue.filter(x=>x.scenario==='OPS-07');\n if(hit.length!==1||hit[0].priority!=='P0'||hit[0].effectiveLayer!=='R'||hit[0].targetStatus!=='NOT_TESTED'||hit[0].status!=='REVIEW_REQUIRED')throw Error('invalid target relationship');\n return {...queue,recoveryObservation:{kind:'NATIVE_SYNTHETIC_POSTGRESQL_RECOVERY',scenarioHint:'OPS-07',scope:'FIXTURE_ONLY',authorizesTarget:false,coverageCredit:0,run:47330577660,artifact:15838832820,reportDigest:digest}};\n}\nconst result=incorporate(doc,h,triage);\nconst md=(k,v)=>()=>incorporate({...doc,[k]:v},h,triage);\nconst tests=[()=>incorporate(doc,'0'.repeat(64),triage),md('scope','TARGET'),md('target_status','PASS'),md('target',{}),md('release_authorized',true),md('named_point_reached',false),md('post_base_pre_point_row_present',false),md('post_point_row_absent',false),()=>incorporate(doc,h,{...triage,coverageCredit:1}),()=>incorporate(doc,h,{...triage,queue:triage.queue.filter(x=>x.scenario!=='OPS-07')})];\nfor(let i=0;i<tests.length;i++){let denied=false;try{tests[i]()}catch{denied=true;}if(!denied)throw Error('invalid control accepted '+i);}\nreturn [{json:{...result,nativeRecoveryIntakeChecks:tests.length+1}}];"
+      }
+    },
+    {
+      "name": "Read original native profile rehearsal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4110,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/e2717b9bc82af5fdd8b25f97ff6463d255a54d1a/tools/engineering-verification/evidence/v1.0-native-profile-rehearsal-report.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "profile"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Keep native profile bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4330,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(),b=await this.helpers.getBinaryDataBuffer(0,'profile');if(!b.length||b.length>4096)throw Error('invalid profile size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Hash original fixture profile",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        4550,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "profile",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Preserve fixture outcomes and target hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4770,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const EXPECT='5089389a01695621d53ba632989769bfe9dc779636cae06688880aca6313a48e';\nconst prior=$('Recognize restore fixture without awarding credit').first().json;\nconst input=Buffer.from($('Keep native profile bytes').first().json.opaque,'base64');\nconst doc=JSON.parse(input.toString('utf8')), checksum=$input.first().json.digest;\nconst labels={\n clean:['FIXTURE_PASS',[],[]],\n 'late-row':['FIXTURE_FAIL',['restore'],[]],\n misrouted:['FIXTURE_FAIL',['preview'],[]],\n 'missing-preview':['FIXTURE_BLOCKED',[],['preview']],\n 'restore-fail-and-preview-missing':['FIXTURE_BLOCKED',['restore'],['preview']]\n};\nfunction check(d,h,p){\n if(h!==EXPECT||d.schema_version!==1||d.scope!=='SYNTHETIC_NATIVE_REHEARSAL_ONLY'||d.target!==undefined||Object.keys(d.cases??{}).length!==5)throw Error('unbound profile');\n if(p?.decision!=='NO_GO'||p.notTested!==196||p.coverageCredit!==0||p.recoveryObservation?.scope!=='FIXTURE_ONLY')throw Error('invalid coverage context');\n const outcomes=[];\n for(const [k,label] of Object.entries(labels)){\n   const c=d.cases[k];const keys=['fixture_result','observed_failures','blocked','target_status','release_authorized','coverage_credit'];\n   if(!c||Object.keys(c).length!==keys.length||!keys.every(x=>Object.hasOwn(c,x))||c.target_status!=='NOT_TESTED'||c.release_authorized!==false||c.coverage_credit!==0||JSON.stringify([c.fixture_result,c.observed_failures,c.blocked])!==JSON.stringify(label))throw Error('invalid scenario decision');\n   outcomes.push({scenario:k,fixtureResult:c.fixture_result,failures:c.observed_failures,blocked:c.blocked});\n }\n return {outcomes,fixtureOnly:true,coverageCredit:0,toriNotTested:196,decision:'NO_GO',sourceRun:47332495099,reportDigest:h};\n}\nconst result=check(doc,checksum,prior);\nconst alter=(k,v,f)=>()=>{const d=JSON.parse(JSON.stringify(doc));if(f)delete d.cases[k];else d.cases[k]={...d.cases[k],...v};return check(d,checksum,prior);};\nconst tests=[\n ()=>check(doc,'0'.repeat(64),prior),\n alter('restore-fail-and-preview-missing',{observed_failures:[]}),\n alter('restore-fail-and-preview-missing',{fixture_result:'FIXTURE_FAIL'}),\n alter('missing-preview',{target_status:'PASS'}),\n alter('clean',{release_authorized:true}),alter('clean',{coverage_credit:1}),\n alter('misrouted',{},true),()=>check(doc,checksum,{...prior,notTested:195}),\n alter('late-row',{blocked:['preview']})\n];\nfor(let i=0;i<tests.length;i++){let denied=false;try{tests[i]()}catch{denied=true;}if(!denied)throw Error('control improperly accepted '+i);}\nreturn [{json:{...result,rehearsalIntakeChecks:tests.length+1,priorChecks:prior.nativeRecoveryIntakeChecks+prior.triageChecks+prior.coverageChecks+prior.mixedChecks}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run research evidence assembly": {
+      "main": [
+        [
+          {
+            "node": "Read fixed static SQL report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash SQL report": {
+      "main": [
+        [
+          {
+            "node": "Read fixed Playwright report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash browser fixture": {
+      "main": [
+        [
+          {
+            "node": "Mixed verified evidence summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read fixed static SQL report": {
+      "main": [
+        [
+          {
+            "node": "Preserve SQL report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve SQL report bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash SQL report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read fixed Playwright report": {
+      "main": [
+        [
+          {
+            "node": "Preserve browser report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve browser report bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash browser fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mixed verified evidence summary": {
+      "main": [
+        [
+          {
+            "node": "Read exact Tori requirement inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read exact Tori requirement inventory": {
+      "main": [
+        [
+          {
+            "node": "Preserve inventory bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve inventory bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash inventory bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash inventory bytes": {
+      "main": [
+        [
+          {
+            "node": "Bind coverage to exact target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bind coverage to exact target": {
+      "main": [
+        [
+          {
+            "node": "Read pinned draft oracles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read pinned draft oracles": {
+      "main": [
+        [
+          {
+            "node": "Preserve draft oracle bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve draft oracle bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash draft oracle bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash draft oracle bytes": {
+      "main": [
+        [
+          {
+            "node": "Review eight unresolved layers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review eight unresolved layers": {
+      "main": [
+        [
+          {
+            "node": "Read pinned native recovery receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read pinned native recovery receipt": {
+      "main": [
+        [
+          {
+            "node": "Keep exact recovery report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep exact recovery report bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash native recovery report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash native recovery report": {
+      "main": [
+        [
+          {
+            "node": "Recognize restore fixture without awarding credit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recognize restore fixture without awarding credit": {
+      "main": [
+        [
+          {
+            "node": "Read original native profile rehearsal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read original native profile rehearsal": {
+      "main": [
+        [
+          {
+            "node": "Keep native profile bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep native profile bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash original fixture profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash original fixture profile": {
+      "main": [
+        [
+          {
+            "node": "Preserve fixture outcomes and target hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
