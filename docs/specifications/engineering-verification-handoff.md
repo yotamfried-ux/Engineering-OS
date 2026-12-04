@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 40 — exact requirements bound to mixed evidence
+
+**NO_GO.** [Inactive n8n research run](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm/executions/67592) passed 14 coverage controls and 10 mixed evidence controls. The SHA-256 verified 143-scenario inventory expands to 196 obligations, including 94 critical obligations. Exact IDs independently matched the canonical Python planner. The inventory does not itself declare a Git tree: the report binds the verified tree from the exact static SQL record, and does not give a fixture a target identity. All obligations are still `NOT_TESTED`; related SQL and browser evidence gives zero runtime credit. Run 67591 stopped on missing inventory tree before the independently bound design. No target execution, runtime AI, activation, release or infrastructure change. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-40.json).
+
 ## V1.0 checkpoint 39 — two independently typed CI inputs in n8n
 
 **NO_GO.** Manual draft [n8n cS630Zc13lHaUCWm](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm) execution 67590 passed 10/10 controls after initial execution 67588 blocked both text-normalized inputs. The final workflow downloads the two fixed public CI report mirrors as binary, hashes original bytes using native SHA-256, and assembles static SQL evidence and actual browser behavior on an isolated fixture as independent observations. Unknown/missing/duplicate evidence, provenance substitutions and false runtime/release claims fail closed. The exact SQL mirror bytes independently match the original archived CI report; only the browser report's previously approved digest is used here. Neither target SQL nor target browser runs: all 196 Tori obligations remain `NOT_TESTED`. No instance activation, production change, runtime AI or infrastructure migration. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-39.json).
