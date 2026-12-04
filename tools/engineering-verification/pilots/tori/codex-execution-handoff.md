@@ -1,4 +1,28 @@
-# Codex execution handoff — Tori full isolated pilot (Checkpoint 35)
+# Engineering Verification Engine — continuation handoff (Checkpoint 50)
+
+Updated: 2026-12-04. **RESEARCH / NO_GO.** This is a continuation brief, not execution or deployment approval. The current instruction is to continue developing the pipeline without a server pilot. Earlier provisioning-first instructions below are historical and deferred. Do not stop independent local engineering work because Hetzner access is blocked. The full isolated Tori experiment remains the eventual objective, but do not execute the target without applicable independent admission and safety qualification.
+
+## Start here
+
+Read the canonical specification, threat model, research map, product roadmap, completion manifest, tool coverage, [pilot readiness](pilot-readiness.md), and [checkpoint 50 reconciliation](../../evidence/v1.0-continuation-50.json). Fetch current branch HEAD before making edits, preserve concurrent work. Prior implementation checkpoint 49 verified actual checkout f08e7826fb55de772dec4fcb3232fa8ab0ed5c1b (CI 47375676696, 5/5 synthetic pgTAP gate tests); checkpoint 50 is documentation and evidence readback only.
+
+- Engineering-OS: yotamfried-ux/Engineering-OS, branch research/engineering-verification-engine. Pre-reconciliation HEAD a58d4c4e78841d9a3f7cf932d1c7727c1334a8d4.
+- Tori: pinned commit 57f30cb64411bb5c473c5973d1d19871743cd49b, tree 35a0f4b0bcb64f55f9618385c4787d18c68f2328. All 196 obligations NOT_TESTED (94 P0 obligations, 63 P0 scenarios), zero runtime credit.
+- 18 inactive research workflows. The mixed evidence workflow cS630Zc13lHaUCWm version 3cd34fc8-5a6a-4406-b199-ed20997ec60d, execution 67626, passed 58 checks; 24 nodes, six fixed reads, 90 seconds, callerPolicy none, no credential nodes. It preserves fixture outcomes and hold, not live target execution. Historical 17-source intake remains separate.
+- 80 SQL files, 3324 parsed statements; two test files contain RLS-disable statements, 30 no_plan markers. Static review is not execution. Missing default seed remains unresolved. The existing local Tori setup and mobile booking fixture can be reused only after review; never use hosted demo seeding.
+
+## Immediate implementation order
+
+1. Review exact source prerequisites for deterministic local synthetic seed/config overlay, including tenant roles, Auth, migrations, fake billing/mail and absence of production access. Create bounded reproducible artifacts and verify no production route or credentials.
+2. Review and freeze independent expected outcomes and case-to-obligation mappings; resolve the eight unassigned layers (OPS-07 and OPS-08 critical), review BIL-12 separately. Keep unsupported and unapproved obligations open.
+3. Wire the native pgTAP evidence gate to separately captured process exit and complete exact independently preregistered totals; reject missing/partial/skipped/TODO/failure evidence. Add real positive and negative control observations. Use the existing parser rather than duplicating it.
+4. Prepare the smallest bounded local booking validation lane: date/time/confirmation in real sandboxed browser and independent SQL observer of exactly one persisted booking (including wrong-tenant and duplicate/failed-write controls). Run only after applicable independent admission and safety gates. Do not award Tori coverage to fixtures, lexical references, or static observations.
+5. Integrate only new genuinely verified evidence into the deterministic n8n pipeline; retain failures, blocked, NOT_TESTED and scope identities; verify original bytes and signatures, test negative controls and no false green. Keep workflows manual/inactive unless explicitly approved. Avoid duplicating simulations that do not advance readiness.
+
+Server provisioning and private live submit/poll/collect are deferred to a separately authorized operator phase. Read-only registry op-822aa0920f7c confirms runner absent; B04 (registration scope, missing action and prior refused SSH route) remains open. No new server pilot, credential expansion, production activation, infrastructure migration, or paid resource without approval. No runtime AI, no continuous research/improvement work, no commercialization or main merge. Update evidence and manifests at each meaningful checkpoint, verify actual results, commit only research branch.
+
+## Historical full-pilot handoff (deferred execution phase)
+
 
 Status: **BLOCKED / NO_GO**. Continue implementation and execute the actual pilot after independent admission; do not stop at a plan or merely historical evidence intake. This handoff is not itself execution approval, a security-policy change or a production release authorization.
 
