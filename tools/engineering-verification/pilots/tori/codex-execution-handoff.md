@@ -1,6 +1,16 @@
-# Engineering Verification Engine — continuation handoff (Checkpoint 50)
+# Engineering Verification Engine — continuation handoff (Checkpoint 51)
 
 Updated: 2026-12-04. **RESEARCH / NO_GO.** This is a continuation brief, not execution or deployment approval. The current instruction is to continue developing the pipeline without a server pilot. Earlier provisioning-first instructions below are historical and deferred. Do not stop independent local engineering work because Hetzner access is blocked. The full isolated Tori experiment remains the eventual objective, but do not execute the target without applicable independent admission and safety qualification.
+
+## Checkpoint 51 — local preparation and evidence safeguards
+
+2026-12-04 — RESEARCH / NO_GO. Tori pinned source unchanged; 196/196 obligations NOT_TESTED, 94 critical, zero target credit. No server pilot or n8n mutation. Evidence: tools/engineering-verification/evidence/v1.0-continuation-51.json.
+
+- Local config removes missing default seed dependency, not seed creation requirement. 9/9 JS-isolate transform checks; native Node CLI, Supabase boot, migrations, Auth, seed and fake providers unverified.
+- Python process capture passes native exit, bounded combined output and preregistered counts to existing pgTAP gate; 9/9 local synthetic-output subprocess checks. Actual pg_prove and signed evidence integration pending.
+- Booking persistence evaluator: 8/8 synthetic snapshot checks. Draft read-only observer SQL and booking lane; no target DB/browser, independent admission or coverage credit. Candidate mappings only; eight unassigned obligations open.
+- Next: qualified local runtime, reviewed deterministic fixtures, frozen independent oracles and counts, then actual tool and signed evidence integration into existing n8n. Dedicated server runner deferred.
+
 
 ## Start here
 

@@ -1,0 +1,101 @@
+{
+  "checkpoint": 51,
+  "date": "2026-12-04",
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "scope": "LOCAL_RESEARCH_ONLY",
+  "baseline": "f83a0846498f454af8596d8b3a8ed2640538fd9f",
+  "implementation_revision": "1fe02199901f0e3e909ea964abf8c38b1ef6c66b",
+  "target": {
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "execution": "NOT_TESTED",
+    "obligations": 196,
+    "critical": 94,
+    "coverage_credit": 0
+  },
+  "n8n": {
+    "inactive_readback": 18,
+    "mutated": false,
+    "server_pilot": false
+  },
+  "local_config": {
+    "source_sha256": "db8b084a071fd5c9842bba308a294a7791e33a67a259c7c5db40514e7ee2d81e",
+    "passed": 9,
+    "total": 9,
+    "identity_baseline_failed": 7,
+    "scope": "JS isolate transform with injected exact source identity oracle after hash verification",
+    "native_node_cli_executed": false,
+    "supabase_executed": false,
+    "seed_disabled_not_replaced": true
+  },
+  "native_process": {
+    "command": "python -m unittest -v test_pgtap_process_capture",
+    "scope": "native Python subprocess with synthetic pgTAP output",
+    "passed": 9,
+    "total": 9,
+    "exit_code": 0,
+    "seconds": 8.505,
+    "red_exit": 1,
+    "red_log_sha256": "84c91b6fd532f10486ae567e4b286eb0711e1ffa4eef0f4b061a4a324a6f263e",
+    "green_log_sha256": "257616a79a07f723641f820f2d79bfeac01959b552688b93a562006e22e5c5b7",
+    "actual_pg_prove": false
+  },
+  "booking_oracle": {
+    "command": "python -m unittest -v test_booking_persistence_oracle",
+    "scope": "synthetic snapshots",
+    "passed": 8,
+    "total": 8,
+    "exit_code": 0,
+    "seconds": 0.002,
+    "red_exit": 1,
+    "red_log_sha256": "5081919140461940fd51fb80423fa593f5206d161e10fc4d7c5b1a1f1f0c981e",
+    "green_log_sha256": "fd1ec7881fc3024b24efa4cfa1554684f2cb04564cbfd3d884a49663b1379199",
+    "observer_sql_executed": false
+  },
+  "artifacts": {
+    "pilots/tori/prepare-local-config.mjs": {
+      "git_blob": "dfdac14e01329816bc92c0e56d63503a644c53be",
+      "sha256": "4ce0d63f7fdd030ccc9c235f554ced7e5b764f1190594d933fae31608c646a42"
+    },
+    "pilots/tori/test-local-config.mjs": {
+      "git_blob": "cd1463f819a70a876ba926b9cd8027916d6f9188",
+      "sha256": "71b91ead1a959e8452567888de848384fafb4bbb4ed83fa294488f31ff93c129"
+    },
+    "pilots/tori/config.local-research.toml": {
+      "git_blob": "5e21a9ecc357ecad60eda77870dff0b7cd8e286e",
+      "sha256": "1fc856c325a8ff047cad12d6c1ac1c97e9c95632cc0f43e90b55c86ce20666c7"
+    },
+    "fixtures/ops/pgtap_process_capture.py": {
+      "git_blob": "ece51ce52303390ca403610be6ebe0cf79716438",
+      "sha256": "621066b07e03a4fc6e675c9c3ebc7e636fbcdcb46c45a1cda317c8467b1ae712"
+    },
+    "fixtures/ops/test_pgtap_process_capture.py": {
+      "git_blob": "b1de20e651e2be7a45290b7f3244c500eb3f6c8c",
+      "sha256": "e213bf38aba6d522e239b0e91bbf6370fc9224f01cc2123e8424397ef22fbff7"
+    },
+    "pilots/tori/booking_persistence_oracle.py": {
+      "git_blob": "002a9aa012857e9246d96005cd89ed1a4727f8db",
+      "sha256": "360b5afe5259b3522d1256f32cd8275579414e29063e4cc313246e0cfe00226e"
+    },
+    "pilots/tori/test_booking_persistence_oracle.py": {
+      "git_blob": "82389a233782a8dcbdc54f973b4b542e7c81a970",
+      "sha256": "00d8d00c2f483cd195578dbb25a3be69ee9541efd706b862dcba4d469e049da1"
+    },
+    "pilots/tori/local-booking-lane-draft.md": {
+      "sha256": "313463bf3127b325aa47d7f83d30ad20c4a34907eca190500bcc64142740ec26"
+    },
+    "pilots/tori/booking-observer.sql": {
+      "sha256": "e089bfda0a6e1ede4d111328c90dacbc6680063a0cc4e68dc7b607ea28c89731"
+    }
+  },
+  "raw_local_logs_zip_sha256": "b6425de6600646b9d1ea0db820ab2dac81be53381ad97adbb09037bfaa2b6cee",
+  "limitations": [
+    "No Docker/PostgreSQL/pg_prove/Supabase CLI available locally.",
+    "No actual seed, Auth, roles, fake providers, migrations, browser or target execution.",
+    "Independent oracle approval, signed admission, full mapping and eight unresolved layers open.",
+    "All ten requested documents fetched; targeted review, not full line-by-line reading of all canonical documents.",
+    "No live n8n integration or runner registration."
+  ],
+  "next": "Validate native Node CLI and config in qualified disposable environment; implement reviewed synthetic seed/Auth/fakes, migration checks and observer visibility; independently freeze approved cases and counts; wire real pg_prove and signed independent evidence into existing inactive graph after qualification."
+}

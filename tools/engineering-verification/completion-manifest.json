@@ -4,7 +4,7 @@
   "state": "RESEARCH",
   "decision": "NO_GO",
   "release_authorized": false,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "inspected_baseline": "db1c0b1e8288b6f7a4c7f7efb8923006de172a89",
   "latest_verified_implementation_revision": "f08e7826fb55de772dec4fcb3232fa8ab0ed5c1b",
   "normative_sources": [
@@ -88,7 +88,10 @@
     "M08-COMBINED-PROFILE-REHEARSAL-01": "evidence/v1.0-continuation-46.json",
     "M09-COMBINED-PROFILE-INTAKE-01": "evidence/v1.0-continuation-47.json",
     "M09-OFFLINE-BOUNDARY-AUDIT-01": "evidence/v1.0-continuation-48.json",
-    "TORI-CONTINUATION-RECONCILE-01": "evidence/v1.0-continuation-50.json"
+    "TORI-CONTINUATION-RECONCILE-01": "evidence/v1.0-continuation-50.json",
+    "TORI-LOCAL-CONFIG-PREP-01": "evidence/v1.0-continuation-51.json",
+    "M04-PGTAP-PROCESS-CAPTURE-01": "evidence/v1.0-continuation-51.json",
+    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "evidence/v1.0-continuation-51.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -128,7 +131,7 @@
     "evidence/v1.0-ui-quality-native-report.json": "b5ae62547688275fec5bebb10516004efeb3619fb60452f0e2edf8b681ffe4d0",
     "evidence/v1.0-syft-native-summary.json": "3e27a9a2f9c7fa851dda25731ae6587a0610909dca1c849bd490b3fed3f9b8cd",
     "evidence/v1.0-unified-native-intake-n8n-snapshot.json": "85aa4221335978ae00cd2b59bd98dd917c4a72e13962e79cb7cefb3fddd79ce4",
-    "tool-coverage-v1.json": "023ef6fcca176827c710d8dbeba956cc6aa336395c9758050b7a065014151612",
+    "tool-coverage-v1.json": "09f67e0e0cec433527bd84631520ee67cca906a2f5cab496aa6f96821b8416eb",
     "evidence/v1.0-continuation-28.json": "19e0fec9115df4d781aeb89c05dd0e2b78b9a2113c601f1840be351e3472590e",
     "evidence/v1.0-python-quality-native-report.json": "12df5404eb764dd472ec83cfaec18545a6a2a70d500320a37d13f0dd0c126139",
     "evidence/v1.0-python-quality-pinned-report.json": "7d1080c7341d04fe75aec19946dbf07f8c5e076bddcf401debb6f6535cf626ec",
@@ -149,7 +152,7 @@
     "pilots/tori/source-inventory.json": "743d758f1113b66137bdf4943872809675468d578fcf3b7e0da91751cd816c56",
     "pilots/tori/source-proof.json": "ab7acebced527d0a94ff93e4ced05ccc7302a31ca3efdc82f586a3f9aa98a20d",
     "pilots/tori/n8n-preflight-snapshot.json": "041c6b06aaecdcb5d6044964375c7ab504b09ca7419d9f78afbfd1e9d0cccde4",
-    "pilots/tori/pilot-readiness.md": "1981f326fca2be9d3440792c536c2d22583ce8ac4d5711f966d449355b4f9097",
+    "pilots/tori/pilot-readiness.md": "92896410c5e8a954312f3b728cc64b1f68997b6d94e8006570b7402fbd1a74e0",
     "evidence/v1.0-continuation-33.json": "36db534452f646eb36aeb590fcc330ce5aca271d15f0e5d7b05466767226b870",
     "pilots/tori/dependency-policy-proof.json": "5112797e4c6d2e9b51f0bd5f78986261e20366414921cdadb452185686fc3406",
     "pilots/tori/dependency-acquisition-proof.json": "f8cc60d692a37ca6d9b7eb6c051e1af9e5fc346eb5c1ddb91600ecbcb26dc809",
@@ -160,7 +163,7 @@
     "pilots/tori/next-build-proof.json": "ec44a0e773c07339df66f5ef184fe26e30ded730450432fce233a1569b21397f",
     "pilots/tori/database-inventory-summary.json": "3f264340a807594f0811f4c43463d9d7d815be47328d953cc8f1c4c7415532e9",
     "evidence/v1.0-continuation-35.json": "97e20b0ba8186da81596945cdd8fc86b124d474e024f03aada65437df5368867",
-    "pilots/tori/codex-execution-handoff.md": "77c658b4dd458b3ffebea9f1ed668428c3384d5824bc9a7224f2c43b7d21fba3",
+    "pilots/tori/codex-execution-handoff.md": "11a8ba14f9ad39814c44d9bfb1b78f3a4e2082227c15d771d95a4489f5b0bca1",
     "evidence/v1.0-continuation-36.json": "dd14c123414bcdc57b3eb280396f69377ff8c2380c89f98b9cbef924fc17f9a7",
     "evidence/v1.0-continuation-37.json": "7548cf68e37a0feea6f93d9f86f60b52607ad8b59d9c95dcf28bc68ec6994464",
     "evidence/v1.0-continuation-38.json": "ebe536c01edfe19e7d7613657a746317eb472c64a6be9bb3f201f374ccf30c02",
@@ -174,7 +177,17 @@
     "evidence/v1.0-continuation-46.json": "ccbef6bc983479658d292ca9e502a613d52318d42e24dfc02f0d9716613b04ac",
     "evidence/v1.0-continuation-47.json": "3ffa39af1d495d8ada64fec4d52fdff340a8d44d57a027523366dae263a82817",
     "evidence/v1.0-continuation-48.json": "64aceca58ccacb40833426739a09da20bd6e2449169237e8ef9bea29ec27c39b",
-    "evidence/v1.0-continuation-50.json": "0ef76fa3fc616c44f6801ce2c8ebdab2caf18f9a4f34c83e640f756aad488aeb"
+    "evidence/v1.0-continuation-50.json": "0ef76fa3fc616c44f6801ce2c8ebdab2caf18f9a4f34c83e640f756aad488aeb",
+    "pilots/tori/local-booking-lane-draft.md": "313463bf3127b325aa47d7f83d30ad20c4a34907eca190500bcc64142740ec26",
+    "pilots/tori/booking-observer.sql": "e089bfda0a6e1ede4d111328c90dacbc6680063a0cc4e68dc7b607ea28c89731",
+    "evidence/v1.0-continuation-51.json": "dc85853e1a1722d2b80d4419819f58c0050e6b256120af39cdc795536ddf8f33",
+    "pilots/tori/prepare-local-config.mjs": "4ce0d63f7fdd030ccc9c235f554ced7e5b764f1190594d933fae31608c646a42",
+    "pilots/tori/test-local-config.mjs": "71b91ead1a959e8452567888de848384fafb4bbb4ed83fa294488f31ff93c129",
+    "pilots/tori/config.local-research.toml": "1fc856c325a8ff047cad12d6c1ac1c97e9c95632cc0f43e90b55c86ce20666c7",
+    "fixtures/ops/pgtap_process_capture.py": "621066b07e03a4fc6e675c9c3ebc7e636fbcdcb46c45a1cda317c8467b1ae712",
+    "fixtures/ops/test_pgtap_process_capture.py": "e213bf38aba6d522e239b0e91bbf6370fc9224f01cc2123e8424397ef22fbff7",
+    "pilots/tori/booking_persistence_oracle.py": "360b5afe5259b3522d1256f32cd8275579414e29063e4cc313246e0cfe00226e",
+    "pilots/tori/test_booking_persistence_oracle.py": "00d8d00c2f483cd195578dbb25a3be69ee9541efd706b862dcba4d469e049da1"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -249,7 +262,10 @@
     "M08-COMBINED-PROFILE-REHEARSAL-01": "Five labeled restore/preview synthetic native cases; failures and blocked evidence retained.",
     "M09-COMBINED-PROFILE-INTAKE-01": "Five fixture outcomes preserved, 58 controls, zero target coverage.",
     "M09-OFFLINE-BOUNDARY-AUDIT-01": "Prior CI boundary audit ten unsafe graph mutations rejected; 24-node inactive workflow run 67626, 58 controls.",
-    "TORI-CONTINUATION-RECONCILE-01": "Checkpoint 49 pgTAP synthetic gate CI 5/5 and exact blob readback; existing n8n run 67626 and 18 inactive drafts confirmed; dedicated runner absent. Reconciliation only, no new tests."
+    "TORI-CONTINUATION-RECONCILE-01": "Checkpoint 49 pgTAP synthetic gate CI 5/5 and exact blob readback; existing n8n run 67626 and 18 inactive drafts confirmed; dedicated runner absent. Reconciliation only, no new tests.",
+    "TORI-LOCAL-CONFIG-PREP-01": "9 JS-isolate transform controls; native CLI and environment unverified",
+    "M04-PGTAP-PROCESS-CAPTURE-01": "9 native local subprocess controls; no actual pg_prove",
+    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "8 synthetic snapshot evaluator controls; no target database/browser"
   },
   "milestones": [
     {
@@ -1246,6 +1262,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Continue development without a server pilot: deterministic local synthetic seed/config overlay with reviewed table, role and Auth prerequisites; independently review and freeze scenario oracles and eight unresolved layers; integrate real native pgTAP exit and exact preregistered completeness; prepare bounded local booking date/time/confirmation lane with independent persisted-state observer. Execute target only after applicable independent admission and safety qualification. Dedicated runner and private n8n live transport deferred to separately authorized operator phase; all 196 obligations NOT_TESTED; continuous improvement deferred. Maintain NO_GO.",
+  "next_action": "Validate native Node CLI and config in qualified disposable environment; implement reviewed synthetic seed/Auth/fakes, migration checks and observer visibility; independently freeze approved cases and counts; wire real pg_prove and signed independent evidence into existing inactive graph after qualification. All 196 obligations NOT_TESTED; maintain NO_GO; server pilot deferred.",
   "source_catalog": "source-catalog.json"
 }

@@ -7,6 +7,16 @@ Commit: 57f30cb64411bb5c473c5973d1d19871743cd49b
 Observed Git tree: 35a0f4b0bcb64f55f9618385c4787d18c68f2328
 Lock SHA-256: 90937cfcdce3cf65ee02ffb08747fdf89a9a11ad5f2eed3f7067393c65b4d5ab
 
+## Checkpoint 51 — local preparation and evidence safeguards
+
+2026-12-04 — RESEARCH / NO_GO. Tori pinned source unchanged; 196/196 obligations NOT_TESTED, 94 critical, zero target credit. No server pilot or n8n mutation. Evidence: tools/engineering-verification/evidence/v1.0-continuation-51.json.
+
+- Local config removes missing default seed dependency, not seed creation requirement. 9/9 JS-isolate transform checks; native Node CLI, Supabase boot, migrations, Auth, seed and fake providers unverified.
+- Python process capture passes native exit, bounded combined output and preregistered counts to existing pgTAP gate; 9/9 local synthetic-output subprocess checks. Actual pg_prove and signed evidence integration pending.
+- Booking persistence evaluator: 8/8 synthetic snapshot checks. Draft read-only observer SQL and booking lane; no target DB/browser, independent admission or coverage credit. Candidate mappings only; eight unassigned obligations open.
+- Next: qualified local runtime, reviewed deterministic fixtures, frozen independent oracles and counts, then actual tool and signed evidence integration into existing n8n. Dedicated server runner deferred.
+
+
 ## Checkpoint 50 — current verified state and local continuation
 
 Updated 2026-12-04. [Reconciliation evidence](../../evidence/v1.0-continuation-50.json) · [Handoff](codex-execution-handoff.md).

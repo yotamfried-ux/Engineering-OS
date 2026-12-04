@@ -265,7 +265,7 @@
       "scope": "same-run self-authored fixture; not approved target baseline or full web-vitals"
     }
   },
-  "research_checkpoint": 50,
+  "research_checkpoint": 51,
   "n8n_unified": {
     "workflow_id": "L3DJsQVdnPKhTwXg",
     "execution_id": "66076",
@@ -320,7 +320,7 @@
     "critical": 63,
     "obligations": 196,
     "handoff": "pilots/tori/codex-execution-handoff.md",
-    "latest_evidence": "evidence/v1.0-continuation-50.json",
+    "latest_evidence": "evidence/v1.0-continuation-51.json",
     "runner_registration_status": "OWNER_OPERATOR_ACTION_REQUIRED",
     "seed_preflight": "pilots/tori/seed-preflight-proof.json",
     "critical_oracle_draft": "pilots/tori/draft-critical-oracles.json",
@@ -338,13 +338,27 @@
       "ci_run": 47375676696,
       "tests": 5,
       "scope": "synthetic evidence gate",
-      "native_integration_verified": false
+      "native_integration_verified": false,
+      "local_process_capture_tests": 9
     },
     "fixture_recovery_and_preview": {
       "native_postgres_named_point": true,
       "offline_preview_witness": true,
       "combined_rehearsal_cases": 5,
       "target_credit": 0
+    },
+    "local_config_preparation": {
+      "status": "PARTIAL",
+      "transform_checks": 9,
+      "native_cli_verified": false,
+      "seed_ready": false
+    },
+    "booking_persistence_oracle": {
+      "synthetic_tests": 8,
+      "observer_sql_executed": false,
+      "approved": false,
+      "target_credit": 0,
+      "draft": "pilots/tori/local-booking-lane-draft.md"
     }
   }
 }
