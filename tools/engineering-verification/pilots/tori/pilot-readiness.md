@@ -7,6 +7,15 @@ Commit: 57f30cb64411bb5c473c5973d1d19871743cd49b
 Observed Git tree: 35a0f4b0bcb64f55f9618385c4787d18c68f2328
 Lock SHA-256: 90937cfcdce3cf65ee02ffb08747fdf89a9a11ad5f2eed3f7067393c65b4d5ab
 
+## Checkpoint 50 — current verified state and local continuation
+
+Updated 2026-12-04. [Reconciliation evidence](../../evidence/v1.0-continuation-50.json) · [Handoff](codex-execution-handoff.md).
+
+- 196 obligations (94 critical), all NOT_TESTED; 143 provisionally required scenarios, 63 P0. Eight unresolved layer obligations and BIL-12 proposed exclusion remain subject to independent review. Mixed evidence and review queue do not grant target credit.
+- Native synthetic recovery and preview controls verified at checkpoints 42–46, including real isolated PostgreSQL named-point recovery. The hardened 24-node inactive n8n evidence intake cS630Zc13lHaUCWm, execution 67626, preserved the five fixture outcomes and passed 58 checks; ten unsafe graph mutations rejected by prior CI. Live readback confirmed 18 inactive research workflows and no dedicated registered runner.
+- pgTAP evidence gate CI 47375676696 passed 5/5 synthetic test methods at f08e7826fb55de772dec4fcb3232fa8ab0ed5c1b; gate, tests and workflow match current blobs. Still wire true native exit independently of target output, exact preregistered file/test counts and complete summary. No actual Tori SQL executed.
+- **Current scope: develop locally/in disposable research environments without a server pilot.** This supersedes earlier provisioning-first priorities. Resolve synthetic seed/config overlay with exact reviewed schema/Auth/role prerequisites; independently review scenario outcomes and eight unresolved layers; prepare a bounded local booking date/time/confirmation lane plus an independent observer of exactly one persisted booking. Actual target execution only after applicable independently approved scope and safety gates. Dedicated server provisioning, private live n8n transport, broader pilot and release authority remain open/deferred, not waived. Do not repeat synthetic simulations unrelated to removing these gates. No continuous collection/self-improvement work now.
+
 ## Pilot boundary
 
 - Disposable isolated runner; no production Supabase, Vercel, email, payment, customer data, cloud credentials, deployment hooks or public scanner targets. Local database seeded with synthetic tenants, bookings and dates; fake billing/email providers. Any external integration not explicitly approved stays NOT_TESTED.
