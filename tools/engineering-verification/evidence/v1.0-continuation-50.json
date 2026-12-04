@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "checkpoint": 50,
+  "date": "2026-12-04",
+  "scope": "Documentation reconciliation, read-only live service and n8n inspection, prior CI log recheck; no new execution or deployment",
+  "prior_head": "a58d4c4e78841d9a3f7cf932d1c7727c1334a8d4",
+  "latest_verified_pgtap_implementation": "f08e7826fb55de772dec4fcb3232fa8ab0ed5c1b",
+  "pgtap": {
+    "checkpoint": 49,
+    "run_id": 47375676696,
+    "job_id": 145190008061,
+    "conclusion": "success",
+    "tests_passed": 5,
+    "actual_checkout_sha": "f08e7826fb55de772dec4fcb3232fa8ab0ed5c1b",
+    "blobs": {
+      "tools/engineering-verification/fixtures/ops/pgtap_evidence_gate.py": {
+        "tested_blob": "fa40a3131f3fbeada1ad65a495b1ef4901639977",
+        "current_blob": "fa40a3131f3fbeada1ad65a495b1ef4901639977",
+        "identical": true
+      },
+      "tools/engineering-verification/fixtures/ops/test_pgtap_evidence_gate.py": {
+        "tested_blob": "169c56b1e70ad574bdc03fba3c4a057db66f8ecb",
+        "current_blob": "169c56b1e70ad574bdc03fba3c4a057db66f8ecb",
+        "identical": true
+      },
+      ".github/workflows/verification-pgtap-evidence-gate-ci.yml": {
+        "tested_blob": "912328d766a7a89690e259cba4e65033f8378de3",
+        "current_blob": "912328d766a7a89690e259cba4e65033f8378de3",
+        "identical": true
+      }
+    },
+    "scope": "synthetic evidence-gate tests only; native target process exit and independently preregistered expected totals not wired",
+    "prior_checkpoint_49_standalone_evidence": "not found at prior HEAD; this record reconciles observed CI logs"
+  },
+  "n8n": {
+    "workflow_id": "cS630Zc13lHaUCWm",
+    "version": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+    "execution_id": "67626",
+    "execution_status": "success",
+    "nodes": 24,
+    "credential_nodes": 0,
+    "caller_policy": "none",
+    "timeout_seconds": 90,
+    "available_in_mcp": true,
+    "prior_checks": 48,
+    "rehearsal_intake_checks": 10,
+    "total_checks": 58,
+    "scope": "fixed historical and native synthetic report intake only",
+    "fixture_outcomes": [
+      {
+        "scenario": "clean",
+        "result": "FIXTURE_PASS",
+        "failures": [],
+        "blocked": []
+      },
+      {
+        "scenario": "late-row",
+        "result": "FIXTURE_FAIL",
+        "failures": [
+          "restore"
+        ],
+        "blocked": []
+      },
+      {
+        "scenario": "misrouted",
+        "result": "FIXTURE_FAIL",
+        "failures": [
+          "preview"
+        ],
+        "blocked": []
+      },
+      {
+        "scenario": "missing-preview",
+        "result": "FIXTURE_BLOCKED",
+        "failures": [],
+        "blocked": [
+          "preview"
+        ]
+      },
+      {
+        "scenario": "restore-fail-and-preview-missing",
+        "result": "FIXTURE_BLOCKED",
+        "failures": [
+          "restore"
+        ],
+        "blocked": [
+          "preview"
+        ]
+      }
+    ],
+    "workflow_count": 18,
+    "active_count": 0,
+    "live_dispatch_verified": false
+  },
+  "infrastructure": {
+    "readback_operation": "op-822aa0920f7c",
+    "registered_services": 7,
+    "deployable_services": 6,
+    "dedicated_runner_registered": false,
+    "prior_registration_scope_blocker": "B04; no new authorization or connectivity attempt in this checkpoint",
+    "server_pilot_deferred": true
+  },
+  "target": {
+    "repository": "yotamfried-ux/Appointment-scheduling-system",
+    "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "required_scenarios": 143,
+    "critical_scenarios": 63,
+    "obligations": 196,
+    "critical_obligations": 94,
+    "not_tested": 196,
+    "coverage_credit": 0
+  },
+  "next": "Continue independent local/disposable development without server pilot: reviewed deterministic seed overlay and independently frozen oracle, native pgTAP exit and completeness integration, bounded local booking persistence lane preparation; only execute target after applicable independent admission and safety gates; defer server registration/live transport to authorized operator phase.",
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "execution_authorized": false,
+  "limitations": [
+    "Prior CI checkout and test results inspected, not rerun in this turn. Existing native fixture reports from checkpoints 39–48 not all independently re-downloaded today.",
+    "No new target or fixture tests, no workflow changes, no service registration, credential changes, deployment or runtime AI."
+  ]
+}
