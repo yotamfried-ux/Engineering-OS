@@ -1,0 +1,488 @@
+{
+  "schema": "eve-autonomous-static-lane-evidence-v1",
+  "date": "2026-12-04",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "f84f104f-8b0f-4d13-8de2-b96c49371bbd",
+  "workflow_active": false,
+  "live_manual_executions": [
+    {
+      "execution_id": "68212",
+      "status": "success",
+      "started_at": "2026-12-04T21:54:22.078Z",
+      "stopped_at": "2026-12-04T21:54:24.928Z",
+      "last_node": "Verify and issue scoped report",
+      "report": {
+        "schema": "eve-static-lane-v1",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "execution_id": "68212",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "scope": "npm root dependency declaration parity only",
+        "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+        "counts": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "checks": [
+          {
+            "id": "npm-lock-root:",
+            "component": ".",
+            "status": "STATIC_PASS",
+            "reason": "root dependency maps match",
+            "mismatches": [],
+            "manifest_sha": "de68d6e144960cc7370ad2ef0487580cb2ce52a0",
+            "lock_sha": "97c4d5c2e5f6c695610fbd463a52fa0b3d29e582",
+            "cross_check": "MATCH"
+          }
+        ],
+        "source": {
+          "files": 691,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+        },
+        "detected": [
+          "api",
+          "database",
+          "javascript",
+          "supabase",
+          "web"
+        ],
+        "planned_checks": [
+          {
+            "id": "build",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "unit",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "secrets",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "dependencies",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "static_analysis",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "sbom",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "observability",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "recovery",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "contract",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "integration",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "e2e",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "accessibility",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "authorization",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "security",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "performance",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "visual_regression",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "migration",
+            "status": "NOT_TESTED"
+          }
+        ],
+        "scope_review": [
+          "missing, unknown or duplicate declared scope",
+          "detected but not declared: api",
+          "detected but not declared: database",
+          "detected but not declared: supabase",
+          "detected but not declared: web"
+        ],
+        "target_code_executed": false,
+        "ai_calls": 0,
+        "execution_authorized": false,
+        "release_authorized": false,
+        "decision": "NO_GO",
+        "limitations": [
+          "not a signed or independently isolated observer",
+          "tree identity from GitHub provider; blob SHA-1 recomputed",
+          "not a dependency vulnerability scan or install check",
+          "runtime, browser, DB and all other required checks NOT_TESTED"
+        ]
+      },
+      "error": null
+    },
+    {
+      "execution_id": "68213",
+      "status": "success",
+      "started_at": "2026-12-04T21:54:33.121Z",
+      "stopped_at": "2026-12-04T21:54:35.116Z",
+      "last_node": "Verify and issue scoped report",
+      "report": {
+        "schema": "eve-static-lane-v1",
+        "target": {
+          "repository": "yotamfried-ux/Appointment-scheduling-system",
+          "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+          "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+        },
+        "execution_id": "68213",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "scope": "npm root dependency declaration parity only",
+        "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+        "counts": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "checks": [
+          {
+            "id": "npm-lock-root:",
+            "component": ".",
+            "status": "STATIC_PASS",
+            "reason": "root dependency maps match",
+            "mismatches": [],
+            "manifest_sha": "29837af1ef0da6e9eeb0eb4efb3790213033bf89",
+            "lock_sha": "abb8e119b28ca0590a669e5676cf0ca9531885b5",
+            "cross_check": "MATCH"
+          }
+        ],
+        "source": {
+          "files": 697,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+        },
+        "detected": [
+          "api",
+          "database",
+          "javascript",
+          "supabase",
+          "web"
+        ],
+        "planned_checks": [
+          {
+            "id": "build",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "unit",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "secrets",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "dependencies",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "static_analysis",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "sbom",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "observability",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "recovery",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "contract",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "integration",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "e2e",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "accessibility",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "authorization",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "security",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "performance",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "visual_regression",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "migration",
+            "status": "NOT_TESTED"
+          }
+        ],
+        "scope_review": [
+          "missing, unknown or duplicate declared scope",
+          "detected but not declared: api",
+          "detected but not declared: database",
+          "detected but not declared: supabase",
+          "detected but not declared: web"
+        ],
+        "target_code_executed": false,
+        "ai_calls": 0,
+        "execution_authorized": false,
+        "release_authorized": false,
+        "decision": "NO_GO",
+        "limitations": [
+          "not a signed or independently isolated observer",
+          "tree identity from GitHub provider; blob SHA-1 recomputed",
+          "not a dependency vulnerability scan or install check",
+          "runtime, browser, DB and all other required checks NOT_TESTED"
+        ]
+      },
+      "error": null
+    },
+    {
+      "execution_id": "68214",
+      "status": "success",
+      "started_at": "2026-12-04T21:54:34.819Z",
+      "stopped_at": "2026-12-04T21:54:37.244Z",
+      "last_node": "Verify and issue scoped report",
+      "report": {
+        "schema": "eve-static-lane-v1",
+        "target": {
+          "repository": "yotamfried-ux/Video-editing-with-drone",
+          "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+          "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+        },
+        "execution_id": "68214",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "scope": "npm root dependency declaration parity only",
+        "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+        "counts": {
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0
+        },
+        "checks": [
+          {
+            "id": "npm-lock-root:annotation-studio/",
+            "component": "annotation-studio/",
+            "status": "STATIC_PASS",
+            "reason": "root dependency maps match",
+            "mismatches": [],
+            "manifest_sha": "da651505da9ea7f076a7a3f96d63344d0e6a2ec1",
+            "lock_sha": "5685a96800d67090275991c31ba93351f3d4738d",
+            "cross_check": "MATCH"
+          },
+          {
+            "id": "npm-lock-root:mobile/",
+            "component": "mobile/",
+            "status": "STATIC_PASS",
+            "reason": "root dependency maps match",
+            "mismatches": [],
+            "manifest_sha": "466702b3f3446bb0465f63c7b2c4f41dd56a3fca",
+            "lock_sha": "62d1dba36808424794a45bbd550f9f1ad47567f3",
+            "cross_check": "MATCH"
+          },
+          {
+            "id": "npm-lock-root:web-api/",
+            "component": "web-api/",
+            "status": "STATIC_PASS",
+            "reason": "root dependency maps match",
+            "mismatches": [],
+            "manifest_sha": "9119eb2c6caf85347c95ee608480fe7eb3b3ad3b",
+            "lock_sha": "30e8a56e2b171167fc7352a80b89d9520a31d67e",
+            "cross_check": "MATCH"
+          }
+        ],
+        "source": {
+          "files": 1336,
+          "verified_blobs": 6,
+          "manifest_paths": 6,
+          "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+        },
+        "detected": [
+          "api",
+          "database",
+          "javascript",
+          "mobile_android",
+          "payments",
+          "python",
+          "supabase",
+          "web"
+        ],
+        "planned_checks": [
+          {
+            "id": "build",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "unit",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "secrets",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "dependencies",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "static_analysis",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "sbom",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "observability",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "recovery",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "contract",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "integration",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "e2e",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "accessibility",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "authorization",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "security",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "performance",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "visual_regression",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "migration",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "payment",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "webhook",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "mobile_e2e",
+            "status": "NOT_TESTED"
+          },
+          {
+            "id": "mobile_security",
+            "status": "NOT_TESTED"
+          }
+        ],
+        "scope_review": [
+          "missing, unknown or duplicate declared scope",
+          "detected but not declared: api",
+          "detected but not declared: database",
+          "detected but not declared: mobile_android",
+          "detected but not declared: payments",
+          "detected but not declared: supabase",
+          "detected but not declared: web"
+        ],
+        "target_code_executed": false,
+        "ai_calls": 0,
+        "execution_authorized": false,
+        "release_authorized": false,
+        "decision": "NO_GO",
+        "limitations": [
+          "not a signed or independently isolated observer",
+          "tree identity from GitHub provider; blob SHA-1 recomputed",
+          "not a dependency vulnerability scan or install check",
+          "runtime, browser, DB and all other required checks NOT_TESTED"
+        ]
+      },
+      "error": null
+    },
+    {
+      "execution_id": "68215",
+      "status": "error",
+      "started_at": "2026-12-04T21:54:36.301Z",
+      "stopped_at": "2026-12-04T21:54:36.537Z",
+      "last_node": "Admit repository",
+      "report": null,
+      "error": "REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH [line 9]"
+    }
+  ],
+  "scope": "actual read-only acquisition, npm root dependency parity, same-workflow second implementation cross-check",
+  "claims": {
+    "ai_calls_in_graph": 0,
+    "credential_nodes": 0,
+    "target_code_executed": false,
+    "full_pipeline_verified": false,
+    "target_runtime_credit": false,
+    "release_authorized": false
+  },
+  "limitations": [
+    "Only three pinned public repositories admitted. Private/other repositories require separate admission and source provider support.",
+    "No actual independent signer/isolated observer, complete Git tree rehash, vulnerability scan, runtime test, or fault-injected lock case in this increment.",
+    "Network or malformed acquisition failures stop the workflow; no unified terminal report for those errors yet.",
+    "No production activation, no target mutations, no server runner deployment. Existing graph snapshots reused; red-green TDD not established."
+  ]
+}
