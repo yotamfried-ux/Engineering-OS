@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 42 — native synthetic restore-oracle fixture
+
+**NO_GO.** Five native tests passed locally and in [GitHub CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47329008239). Generated data only: a real SQLite snapshot is restored and read independently; missing backup, wrong bytes, a wrong tenant and a post-checkpoint row are rejected. This qualifies a small evidence-oracle fixture only, not PostgreSQL, PITR, hosted backup, target isolation or OPS-07. No target code, SQL or server ran. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-42.json).
+
 ## V1.0 checkpoint 41 — unresolved requirements review queue
 
 **NO_GO.** [Inactive n8n research run](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm/executions/67598) passed 13 review controls in addition to 14 coverage and 10 mixed-evidence controls. It joins the eight canonical unassigned obligations to 19 draft proposals tied to exact source bytes and prioritizes the two critical gaps: backup/restore and preview isolation. The published review queue is research-only; it does not assign an effective layer, approve an expected outcome, waive an obligation or replace independent review. All 196 obligations remain `NOT_TESTED`. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-41.json).

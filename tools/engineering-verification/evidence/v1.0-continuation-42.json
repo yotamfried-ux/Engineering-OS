@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "checkpoint": 42,
+  "date": "2026-12-04",
+  "fixture_revision": "455e7525374a64b1f00af1ff439a87db8bb02c10",
+  "scope": "SYNTHETIC_SQLITE_SNAPSHOT_ORACLE_ONLY",
+  "local_cases": 5,
+  "ci_cases": 5,
+  "ci_run": 47329008239,
+  "job_id": 145027500866,
+  "target_scenario_reference": "OPS-07",
+  "target_status": "NOT_TESTED",
+  "target_code_executed": false,
+  "pitr_verified": false,
+  "postgres_verified": false,
+  "release_authorized": false,
+  "decision": "NO_GO"
+}
