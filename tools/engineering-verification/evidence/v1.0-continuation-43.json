@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "checkpoint": 43,
+  "date": "2026-12-04",
+  "fixture_revision": "3d89be882ca06329574a79994db6113ed0fc15ae",
+  "run": 47330577660,
+  "job": 145032872015,
+  "artifact": 15838832820,
+  "archive_sha256": "b4ddfba8a5f26922565f07670069a0ca14f3e97cacb7cfafd00dd02f73511797",
+  "report_sha256": "e6931dc2e11b9bea47ade37cdf40281213972d62bb62bba61e577da490359ffd",
+  "original_byte_mirror": "evidence/v1.0-postgres-named-point-native-report.json",
+  "result": {
+    "schema_version": 1,
+    "scope": "SYNTHETIC_POSTGRESQL_NAMED_POINT_ONLY",
+    "postgres_version_num": 170012,
+    "named_point_reached": true,
+    "post_base_pre_point_row_present": true,
+    "post_point_row_absent": true,
+    "original_source_had_all_markers": true,
+    "target_status": "NOT_TESTED",
+    "target_executed": false,
+    "release_authorized": false
+  },
+  "scope": "Native PostgreSQL fixture only; no Tori, hosted restore or independent SLA coverage",
+  "tori_status": "NOT_TESTED",
+  "release": "NO_GO"
+}

@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 43 — native PostgreSQL named-point recovery
+
+**NO_GO.** [GitHub CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47330577660) verified real PostgreSQL 17.12 point-in-time recovery to a named point with generated markers, separate source and recovery clusters, and no container network. An independent SQL read saw both the baseline row and the row written after the base backup but before the checkpoint, and did not see the later row. CI confirmed the named restore point via the native recovery log and completed container removal. The downloaded original ZIP and its JSON member were independently verified. This certifies the isolated fixture, not Tori, the hosted backup provider, tenant policy, or operational recovery targets. No activation or target coverage credit. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-43.json).
+
 ## V1.0 checkpoint 42 — native synthetic restore-oracle fixture
 
 **NO_GO.** Five native tests passed locally and in [GitHub CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47329008239). Generated data only: a real SQLite snapshot is restored and read independently; missing backup, wrong bytes, a wrong tenant and a post-checkpoint row are rejected. This qualifies a small evidence-oracle fixture only, not PostgreSQL, PITR, hosted backup, target isolation or OPS-07. No target code, SQL or server ran. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-42.json).
