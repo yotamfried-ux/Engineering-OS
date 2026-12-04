@@ -1,0 +1,28 @@
+name: Verification PostgreSQL named recovery fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-postgres-recovery-fixture-ci.yml'
+      - 'tools/engineering-verification/fixtures/ops/run_postgres_recovery.sh'
+permissions:
+  contents: read
+jobs:
+  native-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire the pinned PostgreSQL fixture image
+        run: docker pull docker.io/library/postgres@sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+      - name: Recover synthetic markers to one fixed named restore point
+        run: bash tools/engineering-verification/fixtures/ops/run_postgres_recovery.sh "$RUNNER_TEMP/eos-named-point.json"
+      - name: Preserve the independent fixture result
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: eos-native-recovery-fixture
+          path: ${{ runner.temp }}/eos-named-point.json
+          if-no-files-found: error
+          retention-days: 1
