@@ -155,8 +155,8 @@
       "id": "orchestration",
       "tools": "self-hosted n8n",
       "status": "PARTIAL",
-      "remaining": "Dedicated private service deployment/registration, scoped auth, independent signer, live n8n submit/poll/collect, signed plan and broader tool dispatch, running cancellation/recovery/retention, raw scanner provenance, complete target execution.",
-      "verified_scope": "17 historical native reports/checkpoint records accepted in shared self-hosted n8n workflow, 51/51 controls; fresh fixed compile fixture HTTP queue and separate isolated worker verified on hosted CI; n8n client lifecycle 18/18 synthetic controls."
+      "remaining": "Local deterministic target preparation and evidence integration; later authorized dedicated runner provisioning and live authenticated n8n dispatch, independent issuer, raw artifact verification, lifecycle recovery and real target E2E.",
+      "verified_scope": "17 historical native reports/checkpoint records accepted in shared self-hosted n8n workflow, 51/51 controls; fresh fixed compile fixture HTTP queue and separate isolated worker verified on hosted CI; n8n client lifecycle 18/18 synthetic controls.; mixed scoped evidence workflow 58 checks, 24 nodes, 196 target obligations remain NOT_TESTED."
     },
     {
       "id": "interfaces",
@@ -265,7 +265,7 @@
       "scope": "same-run self-authored fixture; not approved target baseline or full web-vitals"
     }
   },
-  "research_checkpoint": 35,
+  "research_checkpoint": 50,
   "n8n_unified": {
     "workflow_id": "L3DJsQVdnPKhTwXg",
     "execution_id": "66076",
@@ -295,6 +295,22 @@
       "policy": "OWNER_APPROVAL_REQUIRED_FOR_CATEGORY",
       "registration_action_available": false,
       "live_transport_verified": false
+    },
+    "mixed_scoped_evidence": {
+      "workflow_id": "cS630Zc13lHaUCWm",
+      "version": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+      "execution_id": "67626",
+      "checks": 58,
+      "nodes": 24,
+      "active": false,
+      "scope": "historical static and native fixture evidence only",
+      "target_credit": 0,
+      "live_dispatch": false
+    },
+    "workflow_inventory": {
+      "count": 18,
+      "active": 0,
+      "observed_date": "2026-12-04"
     }
   },
   "tori_pilot": {
@@ -304,7 +320,7 @@
     "critical": 63,
     "obligations": 196,
     "handoff": "pilots/tori/codex-execution-handoff.md",
-    "latest_evidence": "evidence/v1.0-continuation-38.json",
+    "latest_evidence": "evidence/v1.0-continuation-50.json",
     "runner_registration_status": "OWNER_OPERATOR_ACTION_REQUIRED",
     "seed_preflight": "pilots/tori/seed-preflight-proof.json",
     "critical_oracle_draft": "pilots/tori/draft-critical-oracles.json",
@@ -313,6 +329,22 @@
     "runner_access_status": "SSH_ROUTE_REQUIRED",
     "static_sql_review": "pilots/tori/sql-review-proof.json",
     "sql_files_parsed": 80,
-    "sql_semantic_review_complete": false
+    "sql_semantic_review_complete": false,
+    "critical_obligations": 94,
+    "not_tested": 196,
+    "coverage_credit": 0,
+    "server_pilot_deferred": true,
+    "pgTAP_gate": {
+      "ci_run": 47375676696,
+      "tests": 5,
+      "scope": "synthetic evidence gate",
+      "native_integration_verified": false
+    },
+    "fixture_recovery_and_preview": {
+      "native_postgres_named_point": true,
+      "offline_preview_witness": true,
+      "combined_rehearsal_cases": 5,
+      "target_credit": 0
+    }
   }
 }
