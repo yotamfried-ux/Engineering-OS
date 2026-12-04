@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "checkpoint": 45,
+  "date": "2026-12-04",
+  "fixture_revision": "ed7e186a6edbab317bd5280276d280001c5c6913",
+  "scope": "SYNTHETIC_LOCAL_IPC_PREVIEW_WITNESS_ONLY",
+  "ci_run": 47331622319,
+  "job_id": 145036431645,
+  "controls_passed": 5,
+  "controls_failed": 0,
+  "scenario_hint": "OPS-08",
+  "target_status": "NOT_TESTED",
+  "target_executed": false,
+  "release_authorized": false
+}

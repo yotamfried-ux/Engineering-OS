@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 45 — independent preview fixture witness
+
+**NO_GO.** Five native controls passed in [GitHub CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47331622319). A subprocess sent a generated marker only through an anonymous Unix socket. The independent observer verified intended routing, denied missing or forbidden synthetic destinations and wrong modes, and detected an intentional wrong-pipe wiring control. No URL, HTTP, TCP, deployed preview, production credentials or Tori target were used. This does not authorize or verify actual OPS-08. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-45.json).
+
 ## V1.0 checkpoint 44 — native restore fixture evidence intake
 
 **NO_GO.** [Inactive n8n draft run](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm/executions/67614) passed 11 new native evidence intake controls, plus 37 existing mixed, coverage, and triage controls. The graph hashes the preserved original report bytes, checks the expected PostgreSQL version, all native marker observations and the exact OPS-07 review linkage. No target identity, coverage credit or release is awarded. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-44.json).
