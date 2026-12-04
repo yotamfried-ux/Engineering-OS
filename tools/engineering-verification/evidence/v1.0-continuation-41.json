@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "checkpoint": 41,
+  "date": "2026-12-04",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "workflow_version": "82a3d38b-3944-4268-b909-816b83173a9f",
+  "execution_id": "67598",
+  "oracle_git_blob": "ec9212650c210fd06d1ddfec12ff56a1b1bf44ca",
+  "oracle_sha256": "72c5a9fb670113ebf2df7b7483fe9f5cc8345bfe72bfc38b2041fc11f8f7e91f",
+  "pinned_revision": "0ed1844a8d395e7b9722d2cd8d0413ce94e7a17e",
+  "triage_result": {
+    "triageChecks": 13,
+    "coverageChecks": 14,
+    "mixedChecks": 10,
+    "queue": [
+      {
+        "scenario": "OPS-07",
+        "priority": "P0",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "DEFINE_DISPOSABLE_RESTORE_ORACLE",
+        "candidates": [
+          {
+            "id": "TORI-OPS-07-I",
+            "suggestedLayer": "I",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-OPS-07-F",
+            "suggestedLayer": "F",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-OPS-07-MANUAL",
+            "suggestedLayer": "MANUAL",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "OPS-08",
+        "priority": "P0",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "DEFINE_SYNTHETIC_PREVIEW_ISOLATION_ORACLE",
+        "candidates": [
+          {
+            "id": "TORI-OPS-08-X",
+            "suggestedLayer": "X",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-OPS-08-I",
+            "suggestedLayer": "I",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-OPS-08-MANUAL",
+            "suggestedLayer": "MANUAL",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "BIL-10",
+        "priority": "P1",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "DEFINE_APPROVED_INVOICE_ADAPTER",
+        "candidates": [
+          {
+            "id": "TORI-BIL-10-C",
+            "suggestedLayer": "C",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-BIL-10-MANUAL",
+            "suggestedLayer": "MANUAL",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "OPS-09",
+        "priority": "P1",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "FREEZE_EVENT_SCHEMA_AND_LOCAL_SINK",
+        "candidates": [
+          {
+            "id": "TORI-OPS-09-I",
+            "suggestedLayer": "I",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-OPS-09-X",
+            "suggestedLayer": "X",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "BIL-11",
+        "priority": "P2",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "DEFINE_PROVIDER_MIGRATION_DESIGN",
+        "candidates": [
+          {
+            "id": "TORI-BIL-11-D",
+            "suggestedLayer": "D",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-BIL-11-C",
+            "suggestedLayer": "C",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-BIL-11-MANUAL",
+            "suggestedLayer": "MANUAL",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "BKG-18",
+        "priority": "P2",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "CONFIRM_SINGLE_ATTENDEE_CONTRACT",
+        "candidates": [
+          {
+            "id": "TORI-BKG-18-C",
+            "suggestedLayer": "C",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-BKG-18-I",
+            "suggestedLayer": "I",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "CAT-07",
+        "priority": "P2",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "CONFIRM_SCOPE_WITHOUT_BUNDLES",
+        "candidates": [
+          {
+            "id": "TORI-CAT-07-D",
+            "suggestedLayer": "D",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-CAT-07-C",
+            "suggestedLayer": "C",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      },
+      {
+        "scenario": "NTF-07",
+        "priority": "P2",
+        "effectiveLayer": "R",
+        "status": "REVIEW_REQUIRED",
+        "targetStatus": "NOT_TESTED",
+        "nextDecision": "FREEZE_LOCAL_EMAIL_EVIDENCE",
+        "candidates": [
+          {
+            "id": "TORI-NTF-07-C",
+            "suggestedLayer": "C",
+            "state": "DRAFT_NOT_APPROVED"
+          },
+          {
+            "id": "TORI-NTF-07-I",
+            "suggestedLayer": "I",
+            "state": "DRAFT_NOT_APPROVED"
+          }
+        ]
+      }
+    ],
+    "draftCandidates": 19,
+    "criticalUnassigned": 2,
+    "unassigned": 8,
+    "notTested": 196,
+    "coverageCredit": 0,
+    "decision": "NO_GO"
+  },
+  "target_executed": false,
+  "approval_granted": false,
+  "release_authorized": false
+}
