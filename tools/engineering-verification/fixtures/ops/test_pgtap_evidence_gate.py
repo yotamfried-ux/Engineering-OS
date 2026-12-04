@@ -23,7 +23,7 @@ class GateTest(unittest.TestCase):
                 gate(log=log)
 
     def test_failure_even_if_pass_marker_is_present(self):
-        for log in (GOOD+"    not ok 5 - a broken check", GOOD+"Result: FAIL", GOOD+"Bail out!"):
+        for log in (GOOD+"    not ok 5 - a broken check", GOOD+"Result: FAIL", GOOD+"Bail out!", GOOD+"ok 9 # SKIP unsupported", GOOD+"ok 9 # TODO pending"):
             with self.subTest(log=log), self.assertRaisesRegex(EvidenceBlocked, "FAILURE"):
                 gate(log=log)
 

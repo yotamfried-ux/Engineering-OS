@@ -8,7 +8,7 @@ class EvidenceBlocked(ValueError):
 
 COUNT = re.compile(r"^Files=(\d+), Tests=(\d+)(?:, .*)?$", re.MULTILINE)
 RESULT = re.compile(r"^Result:\s*([A-Z]+)\s*$", re.MULTILINE)
-FAILED = re.compile(r"^\s*not ok\b|\b(?:Dubious|Bail out!|Parse errors|No plan found)\b", re.MULTILINE)
+FAILED = re.compile(r"^\s*not ok\b|Bail out!|\b(?:Dubious|Parse errors|No plan found)\b|#\s*(?:SKIP|TODO)\b", re.MULTILINE | re.IGNORECASE)
 
 
 def admit(exit_code, log, *, expected_files, expected_tests):
