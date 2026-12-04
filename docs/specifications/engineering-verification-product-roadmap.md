@@ -2,6 +2,10 @@
 Updated: 2026-12-04 | Planning baseline V0.14 partial increment 3 | Target V1.0
 Status: REQUIRED WORK / NO_GO. This is a plan, not evidence of implementation or approval.
 
+## Next application pilots (owner direction, 2026-12-04)
+
+Or-System and SportReel are the next two pilot targets, after the integrated Tori lane. Use the same generic engine and preserve unsupported components explicitly. See [next pilot cohort](../../tools/engineering-verification/pilots/next-pilot-cohort.md) for immutable candidates, scope boundaries and acceptance. This is not target execution approval or benchmark holdout evidence.
+
 ## Owner product direction — repository-agnostic execution and future Google Cloud MCP (2026-12-04)
 
 **Required product direction:** accept any repository the owner chooses and is authorized to read/test; Tori is a pilot, not an architectural dependency. The engine must discover the repository's stack, components, capabilities and requirements from immutable source and independently approved scope, then select applicable qualified adapters and generate a deterministic execution plan. Acceptance of an arbitrary repository as input is distinct from support for every technology: unsupported/unknown components must be reported explicitly with BLOCKED or NOT_TESTED outcomes and reasons, never an inferred PASS. V1.0 supported profile remains as declared; extend it with qualified plugins without changing the core. No AI calls during execution, and no requirement to edit each target repository or add its own CI workflow to run the engine.

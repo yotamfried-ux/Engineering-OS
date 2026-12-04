@@ -1,0 +1,72 @@
+name: Verification multi-repository discovery
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-multi-repository-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  discovery:
+    name: Discovery — ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: or-system
+            repository: yotamfried-ux/Or-system
+            commit: 542c8231a3b1be2dbdc7f4e56e95b8cafa38848c
+            tree: 4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1
+          - label: sportreel
+            repository: yotamfried-ux/Video-editing-with-drone
+            commit: a4e513ef04bc90210ecd2aa4010c7241200fdd28
+            tree: 4d483be36420de3e63fee56acfafddfe87d05ab9
+    env:
+      TARGET_REPOSITORY: ${{ matrix.repository }}
+      TARGET_COMMIT: ${{ matrix.commit }}
+      TARGET_TREE: ${{ matrix.tree }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Read immutable Git metadata only
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/discovery"
+          mirror="$RUNNER_TEMP/discovery-mirror"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git init --bare "$mirror"
+          timeout --kill-after=5s 120s env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c core.hooksPath=/dev/null -C "$mirror" fetch --depth=1 --filter=blob:limit=2097153 --no-tags --no-recurse-submodules "https://github.com/$TARGET_REPOSITORY.git" "$TARGET_COMMIT"
+          test "$(git -C "$mirror" rev-parse FETCH_HEAD)" = "$TARGET_COMMIT"
+          test "$(git -C "$mirror" rev-parse 'FETCH_HEAD^{tree}')" = "$TARGET_TREE"
+      - name: Existing common inventory and classification — no target execution
+        working-directory: tools/engineering-verification
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' | tee "$RUNNER_TEMP/discovery/result.json"
+          import json, os, sys
+          from pathlib import Path
+          from acquisition.inventory import Approval, inventory, InventoryError
+          from planning import discover_scope
+          target = {key: os.environ["TARGET_" + key.upper()] for key in ("repository", "commit", "tree")}
+          result = {"target": target, "target_code_executed": False, "execution_authorized": False, "release_authorized": False, "target_status": "NOT_TESTED"}
+          try:
+              source = inventory(Path(os.environ["RUNNER_TEMP"]) / "discovery-mirror", Approval(**target))
+              discovery = discover_scope(source)
+              result.update(status="DISCOVERY_OBSERVED" if discovery.complete else "DISCOVERY_BLOCKED",
+                            file_count=source["file_count"], components=source["components"],
+                            inventory_sha256=discovery.inventory_sha256,
+                            scope=discovery.scope, blockers=discovery.blockers)
+          except InventoryError as exc:
+              result.update(status="DISCOVERY_BLOCKED", reason=str(exc))
+          print(json.dumps(result, indent=2, sort_keys=True))
+          sys.exit(0 if result["status"] == "DISCOVERY_OBSERVED" else 2)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: discovery-${{ matrix.label }}
+          path: ${{ runner.temp }}/discovery/
+          retention-days: 1
+          if-no-files-found: warn
