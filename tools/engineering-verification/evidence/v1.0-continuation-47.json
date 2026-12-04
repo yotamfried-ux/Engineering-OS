@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "checkpoint": 47,
+  "date": "2026-12-04",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "workflow_version": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+  "execution_id": "67625",
+  "profile_fixture_run": 47332495099,
+  "profile_fixture_artifact": 15840925307,
+  "verified_outcomes": {
+    "outcomes": [
+      {
+        "scenario": "clean",
+        "fixtureResult": "FIXTURE_PASS",
+        "failures": [],
+        "blocked": []
+      },
+      {
+        "scenario": "late-row",
+        "fixtureResult": "FIXTURE_FAIL",
+        "failures": [
+          "restore"
+        ],
+        "blocked": []
+      },
+      {
+        "scenario": "misrouted",
+        "fixtureResult": "FIXTURE_FAIL",
+        "failures": [
+          "preview"
+        ],
+        "blocked": []
+      },
+      {
+        "scenario": "missing-preview",
+        "fixtureResult": "FIXTURE_BLOCKED",
+        "failures": [],
+        "blocked": [
+          "preview"
+        ]
+      },
+      {
+        "scenario": "restore-fail-and-preview-missing",
+        "fixtureResult": "FIXTURE_BLOCKED",
+        "failures": [
+          "restore"
+        ],
+        "blocked": [
+          "preview"
+        ]
+      }
+    ],
+    "fixtureOnly": true,
+    "coverageCredit": 0,
+    "toriNotTested": 196,
+    "decision": "NO_GO",
+    "sourceRun": 47332495099,
+    "reportDigest": "5089389a01695621d53ba632989769bfe9dc779636cae06688880aca6313a48e",
+    "rehearsalIntakeChecks": 10,
+    "priorChecks": 48
+  },
+  "target_executed": false,
+  "release_authorized": false,
+  "decision": "NO_GO"
+}

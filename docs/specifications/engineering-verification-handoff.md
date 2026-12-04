@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 47 — complete synthetic evidence report in n8n
+
+**NO_GO.** [Inactive n8n run](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm/executions/67625) passed 58 controls including 10 additional original-report intake controls. All five independently labeled native fixture outcomes survived intake unchanged: successful, failed, blocked, and blocked-with-a-recorded-failure are distinct. A changed digest, hidden failure, missing case, unsupported promotion and improperly credited target were rejected. The fixture report was verified byte-for-byte before parsing. Every Tori obligation is still `NOT_TESTED`, with zero target coverage credit. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-47.json).
+
 ## V1.0 checkpoint 46 — native offline profile rehearsal
 
 **NO_GO.** [GitHub CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47332495099) passed independently labeled tests over five native synthetic cases: clean, late restore row, wrong preview sink, missing preview, and failed restore with missing preview. The last case preserves both the failure and the blocked evidence in a non-green report. The original ZIP and its JSON member were independently hash-verified. SQLite snapshot and offline preview IPC only; not PostgreSQL PITR in this integration run, not a Tori application run and not release permission. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-46.json).
