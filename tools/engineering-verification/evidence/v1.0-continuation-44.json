@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "checkpoint": 44,
+  "date": "2026-12-04",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "workflow_version": "039fd4a0-aa08-4c4a-8150-17422a8f5711",
+  "execution_id": "67614",
+  "linked_fixture_hints": {
+    "kind": "NATIVE_SYNTHETIC_POSTGRESQL_RECOVERY",
+    "scenarioHint": "OPS-07",
+    "scope": "FIXTURE_ONLY",
+    "authorizesTarget": false,
+    "coverageCredit": 0,
+    "run": 47330577660,
+    "artifact": 15838832820,
+    "reportDigest": "e6931dc2e11b9bea47ade37cdf40281213972d62bb62bba61e577da490359ffd"
+  },
+  "fixture_native_intake_controls": 11,
+  "coverage_controls": 14,
+  "mixed_controls": 10,
+  "triage_controls": 13,
+  "tori_not_tested": 196,
+  "coverage_credit": 0,
+  "release": "NO_GO"
+}
