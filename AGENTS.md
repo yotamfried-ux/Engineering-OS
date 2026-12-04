@@ -12,6 +12,10 @@ This repository is a **knowledge library, not a runtime**. Use this file as a ma
 5. For installable capabilities, use the [60-second start](docs/GETTING-STARTED.md) and the qualified installer profile when supported; open a tool's `activation.md` only when it is outside the automatic profile, missing, broken, or needs troubleshooting.
 6. For testing/security/release claims, produce evidence on the exact revision/environment; never turn NOT TESTED, BLOCKED or PARTIAL into PASS.
 
+## Engineering Verification Engine — scoped development rule
+
+For work on `tools/engineering-verification/`, its n8n workflows, execution adapters, or verification-engine product, first read the **Active owner-directed development priority** in [engineering-verification-engine.md](docs/specifications/engineering-verification-engine.md) and the [handoff](docs/specifications/engineering-verification-handoff.md). Follow P0 integrated autonomous execution → P1 reusable native test library/evidence → P2 full multi-project pilots → P3 MCP/Google Cloud/subscription. Extend the existing workflow rather than accumulating disconnected demonstrations; only actual scoped evidence establishes progress. This route applies only to the Engineering Verification Engine, not unrelated EOS work, and does not override existing safety or approval gates.
+
 ## Advisory knowledge discovery (not an execution gate)
 
 For a task that crosses disciplines, use the routing map to consider adjacent knowledge domains (e.g. a booking UI may involve UX, accessibility, privacy, analytics and testing). Read only the relevant guides, follow their links selectively, and make trade-offs according to the user's scope. No additional mandatory hook, tool install, report, audit trace, or approval is created by knowledge discovery. If a specialized guide uses the word “mandatory”, treat its workflow as a suggested checklist unless another existing project rule independently requires it. Existing security, qualification and release rules remain unchanged.
