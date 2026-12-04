@@ -1,0 +1,226 @@
+{
+  "schema": "eos-n8n-research-snapshot-v1",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "version_id": "cc05f9bc-9f21-48b7-a075-d24567647856",
+  "name": "[DRAFT] EOS Engineering Verification — mixed CI evidence with scoped verdicts",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "name": "Run research evidence assembly",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Read fixed static SQL report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/fef564217f0215f40536205e140b0e8295eeddc4/tools/engineering-verification/pilots/tori/sql-review-proof.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hash SQL report",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "report",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Read fixed Playwright report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/yotamfried-ux/Engineering-OS/52f23de988f8992afbb7cf2751cb960e6c8327df/tools/engineering-verification/evidence/v1.0-playwright-hosted-report.json",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Hash browser fixture",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "report",
+        "dataPropertyName": "digest",
+        "encoding": "hex"
+      }
+    },
+    {
+      "name": "Mixed verified evidence summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const allow={sql:{digest:\"52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2\",run:47119895878},browser:{digest:\"4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f\",run:47078310211}};\nconst src=[\n {kind:'sql',run:47119895878,digest:$('Hash SQL report').first().json.digest,raw:Buffer.from($('Preserve SQL report bytes').first().json.opaque,'base64').toString('utf8')},\n {kind:'browser',run:47078310211,digest:$('Hash browser fixture').first().json.digest,raw:Buffer.from($('Preserve browser report bytes').first().json.opaque,'base64').toString('utf8')}\n];\nfunction combine(entries){\n if(!Array.isArray(entries)||entries.length!==2)throw Error('two sources required');\n const seen=new Set(), observations=[];\n for(const {kind,run,digest,raw} of entries){\n  if(!Object.hasOwn(allow,kind)||seen.has(kind))throw Error('duplicate or unknown kind');\n  seen.add(kind);\n  if(allow[kind].digest!==digest||allow[kind].run!==run||typeof raw!=='string'||!raw.length||Buffer.byteLength(raw)>140000)throw Error('digest, run or size mismatch');\n  const x=JSON.parse(raw);\n  if(x.target_status!=='NOT_TESTED'||x.release_authorized!==false)throw Error('no fixture or static source may claim release');\n  if(kind==='sql'){\n   if(x.status!=='SQL_STATIC_REVIEW_OBSERVED'||x.execution_authorized!==false||x.target_sql_executed!==false||x.files_parsed!==80||x.total_statements!==3324||x.target?.commit!=='57f30cb64411bb5c473c5973d1d19871743cd49b')throw Error('not exact static target observation');\n   observations.push({kind:'STATIC_SQL_REVIEW',files:80,statements:3324,run,digest,targetVerdict:'NOT_TESTED'});\n  }else{\n   const expected={clean:'PASS',broken_submit:'FAIL',silent_data_loss:'FAIL',missing:'BLOCKED',skipped:'BLOCKED'};\n   if(x.status!=='FIXTURE_VERIFIED'||x.scope!=='self-authored fixture only'||x.playwright!=='1.57.0'||x.sandbox?.adequate!==true||x.results?.length!==5||new Set(x.results.map(q=>q.mode)).size!==5||!x.results.every(q=>Object.hasOwn(expected,q.mode)&&expected[q.mode]===q.status&&q.release_authorized===false))throw Error('invalid browser control results');\n   observations.push({kind:'PLAYWRIGHT_RUNTIME_FIXTURE',controls:5,run,digest,targetVerdict:'NOT_TESTED'});\n  }\n }\n return {release:'NO_GO',targetExecution:'NOT_TESTED',releaseAuthorized:false,observations};\n}\nconst out=combine(src);\nconst mutate=(i,key,val)=>src.map((e,j)=>i===j?{...e,[key]:val}:e);\nfunction patch(i,key,val){let o=JSON.parse(src[i].raw);o[key]=val;return mutate(i,'raw',JSON.stringify(o))}\nconst tests=[\n ()=>combine([src[0],src[0]]),()=>combine([src[1]]),()=>combine(mutate(0,'digest',src[1].digest)),\n ()=>combine(mutate(0,'run',src[1].run)),()=>combine(mutate(1,'kind','target')),\n ()=>combine(patch(0,'target_sql_executed',true)),()=>combine(patch(1,'target_status','PASS')),\n ()=>combine(patch(1,'release_authorized',true)),()=>combine(patch(1,'results',[]))\n];\nfor(const test of tests){let rejected=false;try{test()}catch{rejected=true};if(!rejected)throw Error('unsafe mixed evidence accepted');}\nreturn [{json:{...out,checksPassed:tests.length+1,checksFailed:0}}];"
+      }
+    },
+    {
+      "name": "Preserve SQL report bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -150
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(), b=await this.helpers.getBinaryDataBuffer(0,'report'); if(!b.length||b.length>140000) throw Error('invalid report size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    },
+    {
+      "name": "Preserve browser report bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -150
+      ],
+      "parameters": {
+        "jsCode": "const i=$input.first(), b=await this.helpers.getBinaryDataBuffer(0,'report'); if(!b.length||b.length>140000) throw Error('invalid report size');return [{json:{opaque:b.toString('base64')},binary:i.binary}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run research evidence assembly": {
+      "main": [
+        [
+          {
+            "node": "Read fixed static SQL report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash SQL report": {
+      "main": [
+        [
+          {
+            "node": "Read fixed Playwright report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash browser fixture": {
+      "main": [
+        [
+          {
+            "node": "Mixed verified evidence summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read fixed static SQL report": {
+      "main": [
+        [
+          {
+            "node": "Preserve SQL report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve SQL report bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash SQL report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read fixed Playwright report": {
+      "main": [
+        [
+          {
+            "node": "Preserve browser report bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve browser report bytes": {
+      "main": [
+        [
+          {
+            "node": "Hash browser fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

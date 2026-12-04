@@ -2,6 +2,10 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 39 — two independently typed CI inputs in n8n
+
+**NO_GO.** Manual draft [n8n cS630Zc13lHaUCWm](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm) execution 67590 passed 10/10 controls after initial execution 67588 blocked both text-normalized inputs. The final workflow downloads the two fixed public CI report mirrors as binary, hashes original bytes using native SHA-256, and assembles static SQL evidence and actual browser behavior on an isolated fixture as independent observations. Unknown/missing/duplicate evidence, provenance substitutions and false runtime/release claims fail closed. The exact SQL mirror bytes independently match the original archived CI report; only the browser report's previously approved digest is used here. Neither target SQL nor target browser runs: all 196 Tori obligations remain `NOT_TESTED`. No instance activation, production change, runtime AI or infrastructure migration. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-39.json).
+
 ## V1.0 checkpoint 38 — Tori static SQL review
 
 **NO_GO.** Pinned PostgreSQL 17.7 grammar parsed 3,324 statements across all 48 migrations and 32 SQL test files in the exact Tori revision. The report identifies statement ordinals for RLS changes, privilege changes and routine review. Two SQL test files contain RLS-disable statements. A separate execution oracle must show that required role and tenant checks run with RLS active. GitHub CI reproduced the exact report and passed six parser contracts. No target SQL or server pilot ran. All 196 pilot obligations remain `NOT_TESTED`. [CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47119895878) · [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-38.json)

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "checkpoint": 39,
+  "date": "2026-12-04",
+  "goal": "Verify mixed evidence intake end-to-end in an inactive manual research workflow. No target execution, external account changes or release authority.",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "execution_id": "67590",
+  "workflow_version": "cc05f9bc-9f21-48b7-a075-d24567647856",
+  "sources": {
+    "sql": {
+      "kind": "STATIC_SQL_REVIEW",
+      "files": 80,
+      "statements": 3324,
+      "run": 47119895878,
+      "digest": "52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2",
+      "targetVerdict": "NOT_TESTED"
+    },
+    "browser": {
+      "kind": "PLAYWRIGHT_RUNTIME_FIXTURE",
+      "controls": 5,
+      "run": 47078310211,
+      "digest": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+      "targetVerdict": "NOT_TESTED"
+    }
+  },
+  "first_expected_fail_execution": "67588",
+  "expected_fail_reason": "Text response removed trailing newline, changing both SHA-256 hashes. Fail closed. Changed to binary bytes before native hashing.",
+  "negative_controls": [
+    "duplicate kind",
+    "missing input",
+    "source digest substitution",
+    "run substitution",
+    "unknown evidence kind",
+    "static claim of SQL runtime",
+    "fixture claim of target pass",
+    "fixture claim of release authority",
+    "missing browser controls"
+  ],
+  "result": {
+    "release": "NO_GO",
+    "targetExecution": "NOT_TESTED",
+    "releaseAuthorized": false,
+    "observations": [
+      {
+        "kind": "STATIC_SQL_REVIEW",
+        "files": 80,
+        "statements": 3324,
+        "run": 47119895878,
+        "digest": "52acff73021edee9f7172f67b3d2d4538ddb9d27d4f1207595673769a105dff2",
+        "targetVerdict": "NOT_TESTED"
+      },
+      {
+        "kind": "PLAYWRIGHT_RUNTIME_FIXTURE",
+        "controls": 5,
+        "run": 47078310211,
+        "digest": "4e39e51b61499c147d70c9b69e69287837a33f0cfc3fd2389d6a92786650909f",
+        "targetVerdict": "NOT_TESTED"
+      }
+    ],
+    "checksPassed": 10,
+    "checksFailed": 0
+  },
+  "not_tested_obligations": 196,
+  "target_executed": false
+}
