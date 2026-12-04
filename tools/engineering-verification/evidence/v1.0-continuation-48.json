@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checkpoint": 48,
+  "date": "2026-12-04",
+  "workflow_id": "cS630Zc13lHaUCWm",
+  "workflow_version": "3cd34fc8-5a6a-4406-b199-ed20997ec60d",
+  "execution_id": "67626",
+  "rehearsal_checks": 58,
+  "ci_run": 47333068311,
+  "ci_job": 145041396000,
+  "ci_pass": true,
+  "mutations_rejected": 10,
+  "nodes": 24,
+  "fixed_get_reads": 6,
+  "caller_policy": "none",
+  "timeout_seconds": 90,
+  "target_not_tested": 196,
+  "release_authorized": false,
+  "decision": "NO_GO",
+  "pilot_preconditions": [
+    "REVIEWED_SYNTHETIC_SEED_OR_EXPLICIT_OVERLAY",
+    "INDEPENDENT_ORACLE_AND_SIGNED_TARGET_SCOPE",
+    "QUALIFIED_PRIVATE_RUNNER_AND_TRANSPORT",
+    "ISOLATED_TARGET_BASELINE_AND_FAULT_RUNS"
+  ]
+}

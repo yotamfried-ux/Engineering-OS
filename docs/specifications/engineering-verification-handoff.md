@@ -2,6 +2,12 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 48 — bounded rehearsal and pilot decision
+
+**NO_GO for Tori; isolated rehearsal verified.** The inactive evidence intake is manual only, denies workflow callers, caps execution at 90 seconds and uses six fixed immutable GitHub GETs without credentials or redirects. The frozen 24-node graph passed an independent [CI boundary audit](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47333068311) with ten rejected unsafe changes. Its hardened n8n run 67626 passed all 58 existing checks. The offline audit verifies the snapshot structure, not a live private runner or a general code safety proof.
+
+The next step that changes real pilot readiness is a deliberately authorized target validation lane. In order: (1) prepare exact-revision disposable local Supabase with an independently reviewed synthetic seed or explicit no-default-seed overlay, fake billing/mail and no production data; (2) independently freeze the required scenario outcomes, especially the eight open layer decisions, and sign exact target/scope/tool authorization; (3) qualify an isolated runner and private n8n submit/poll/collect and evidence transport on a fixed non-target fixture; (4) only then admit isolated Tori baseline and controlled fault repeats. Neither Hetzner access nor a move to Google was requested for this research increment. Any preparatory design does not move a target obligation out of `NOT_TESTED`. Stop repeating automated simulations that do not remove these gates. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-48.json).
+
 ## V1.0 checkpoint 47 — complete synthetic evidence report in n8n
 
 **NO_GO.** [Inactive n8n run](https://n8n.d2ryf.com/workflow/cS630Zc13lHaUCWm/executions/67625) passed 58 controls including 10 additional original-report intake controls. All five independently labeled native fixture outcomes survived intake unchanged: successful, failed, blocked, and blocked-with-a-recorded-failure are distinct. A changed digest, hidden failure, missing case, unsupported promotion and improperly credited target were rejected. The fixture report was verified byte-for-byte before parsing. Every Tori obligation is still `NOT_TESTED`, with zero target coverage credit. [Evidence](../../tools/engineering-verification/evidence/v1.0-continuation-47.json).
