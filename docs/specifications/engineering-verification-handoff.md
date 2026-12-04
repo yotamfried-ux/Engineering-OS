@@ -2,6 +2,12 @@
 Updated: 2026-12-03 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 
+## V1.0 checkpoint 49 — pgTAP evidence integrity and reusable local pilot sources
+
+**NO_GO.** The exact Tori CI workflow at commit `57f30cb64411bb5c473c5973d1d19871743cd49b` tolerates a nonzero pgTAP pipeline status before trying to interpret output. A missing or truncated summary can therefore lack usable test evidence; do not count a green job or a log search as full pgTAP coverage. The research gate now requires the original command status, one complete PASS summary, independently preregistered exact file/test counts and no skipped/TODO/failure markers. Five synthetic test methods passed in [CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47375676696). Before wiring the native runner, preserve the true process exit status independently from the log and keep expected totals outside target control. This does not change Tori CI, run Tori SQL or grant target coverage.
+
+The pinned source already includes local Supabase setup and a Playwright UI capture spec that creates a synthetic barbershop and tests the mobile booking surface. Reuse the local fixture, not the hosted demo seed. First bounded target acceptance after independent admission: date, time, and confirmation steps plus an independent observer showing one persisted booking, not merely a screenshot or a successful UI transition. A missing configured default seed is still a separate precondition. No target execution or infrastructure change.
+
 ## V1.0 checkpoint 48 — bounded rehearsal and pilot decision
 
 **NO_GO for Tori; isolated rehearsal verified.** The inactive evidence intake is manual only, denies workflow callers, caps execution at 90 seconds and uses six fixed immutable GitHub GETs without credentials or redirects. The frozen 24-node graph passed an independent [CI boundary audit](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47333068311) with ten rejected unsafe changes. Its hardened n8n run 67626 passed all 58 existing checks. The offline audit verifies the snapshot structure, not a live private runner or a general code safety proof.
