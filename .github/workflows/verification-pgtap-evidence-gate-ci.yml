@@ -1,0 +1,20 @@
+name: Verification pgTAP evidence gate fixture CI
+on:
+  push:
+    branches: [research/engineering-verification-engine]
+    paths:
+      - '.github/workflows/verification-pgtap-evidence-gate-ci.yml'
+      - 'tools/engineering-verification/fixtures/ops/*pgtap*.py'
+permissions:
+  contents: read
+jobs:
+  evidence-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check benign pgTAP transcript fixtures without a target
+        working-directory: tools/engineering-verification/fixtures/ops
+        run: python3 -B -m unittest -v test_pgtap_evidence_gate
