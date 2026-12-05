@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "base_commit": "953d5eb97fa1957b81946ef3bd611e78d7d451d1",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "9be5bf2c-3c8a-4e93-8eb1-09cf84e4fd5a",
+  "active": false,
+  "tests": {
+    "local_node": 58,
+    "native_git_tree_controls": 6,
+    "n8n_manual_real_public_reads": 3,
+    "n8n_pinned_faults": 2
+  },
+  "runs": {
+    "or": {
+      "execution": {
+        "id": "69121",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:34:48.765Z",
+        "stoppedAt": "2026-12-05T12:34:51.775Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "source": {
+          "files": 691,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 150
+        },
+        "decision": "NO_GO",
+        "python": "NOT_TESTED",
+        "migration": "STATIC_PASS"
+      },
+      "native_git_crosscheck": {
+        "sha": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1",
+        "count": 150
+      }
+    },
+    "sport": {
+      "execution": {
+        "id": "69124",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:35:05.302Z",
+        "stoppedAt": "2026-12-05T12:35:10.136Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Video-editing-with-drone",
+          "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+          "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+        },
+        "source": {
+          "files": 1336,
+          "verified_blobs": 7,
+          "manifest_paths": 7,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 216
+        },
+        "decision": "NO_GO",
+        "python": "STATIC_FINDINGS",
+        "migration": "STATIC_FINDINGS"
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Build canonical Git tree bytes",
+        "Hash canonical Git trees",
+        "Verify native tree hashes",
+        "Plan source acquisition",
+        "Expand planned blobs",
+        "Fetch planned manifest blobs",
+        "Prepare blob evidence",
+        "Native Git object SHA1",
+        "Verify source and extract metadata",
+        "Discover project",
+        "Compile draft policy",
+        "Execute static dependency checks",
+        "Verify and issue scoped report",
+        "Plan public npm advisory queries",
+        "Query live OSV advisories",
+        "Verify advisory results and issue report"
+      ],
+      "native_git_crosscheck": {
+        "sha": "4d483be36420de3e63fee56acfafddfe87d05ab9",
+        "count": 216
+      }
+    },
+    "tori": {
+      "execution": {
+        "id": "69125",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:35:05.765Z",
+        "stoppedAt": "2026-12-05T12:35:09.883Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Appointment-scheduling-system",
+          "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+          "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+        },
+        "source": {
+          "files": 697,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 202
+        },
+        "decision": "NO_GO",
+        "python": "NOT_TESTED",
+        "migration": "STATIC_PASS"
+      },
+      "native_git_crosscheck": {
+        "sha": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+        "count": 202
+      }
+    },
+    "parent": {
+      "execution": {
+        "id": "69122",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:35:03.859Z",
+        "stoppedAt": "2026-12-05T12:35:03.997Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69122",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "GIT_TREE_PARENT_UNDECLARED",
+        "source_stage": "tree_integrity",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Build canonical Git tree bytes",
+        "Report source blocked"
+      ]
+    },
+    "wrongTree": {
+      "execution": {
+        "id": "69123",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:35:04.410Z",
+        "stoppedAt": "2026-12-05T12:35:04.522Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69123",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "GIT_TREE_HASH_MISMATCH",
+        "source_stage": "tree_integrity",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Build canonical Git tree bytes",
+        "Hash canonical Git trees",
+        "Verify native tree hashes",
+        "Report source blocked"
+      ]
+    }
+  },
+  "limits": [
+    "Root digest was previously admitted. All Git SHA-1 subtree preimages are rebuilt from the recursive listing and hashed by the native n8n Crypto node, not by trusting the response root label.",
+    "Local native Git checkout-independent counts and exact tree identities matched. External signer/custody, commit-object rehash, non-SHA1 Git, provider size metadata for unfetched blobs, linkage execution and broader target checks are not established.",
+    "No SQL, media or application code executed."
+  ]
+}
