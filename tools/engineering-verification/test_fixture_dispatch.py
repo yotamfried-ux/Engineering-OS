@@ -1,11 +1,11 @@
 """Dispatch lifecycle controls. HTTP client cannot select arbitrary code or paths."""
-import hashlib,json,http.client,tempfile,unittest
+import hashlib,json,http.client,sqlite3,tempfile,unittest
 from pathlib import Path
 from threading import Thread
 from concurrent.futures import ThreadPoolExecutor
 from wsgiref.simple_server import make_server
 from test_research_api import QuietHandler
-from fixture_dispatch import DispatchStore, WorkerUncertain, dispatch_api, run_one
+from fixture_dispatch import DispatchStore, WorkerUncertain, dispatch_api, dispatch_run_id, run_one
 
 def fingerprint(s):return hashlib.sha256(s.encode()).hexdigest()
 
@@ -76,6 +76,61 @@ class DispatchTest(unittest.TestCase):
         self.call()
         self.assertTrue(run_one(self.store,runner=lambda job:{"release_authorized":True},clock=lambda:2001))
         self.assertEqual(self.call("GET")[1]["state"],"BLOCKED")
+
+    @staticmethod
+    def result(job):
+        run=dispatch_run_id(job)
+        host=dict.fromkeys(("pinned_image","nonroot_user","network_disabled","read_only_root",
+                            "not_privileged","capabilities_dropped","no_new_privileges",
+                            "resource_limits_configured","only_fixture_bind"),True)
+        worker=dict.fromkeys(("nonroot","loopback_only","no_new_privileges","no_effective_capabilities",
+                              "daemon_socket_absent"),True)
+        cases=[{"case":case,"status":status,"exit_code":code,"container_removed":True,
+                "release_authorized":False,"execution_authorized":False,"host":host,"worker":worker,
+                "binding":{"tenant":job["tenant"],"run_id":run,"check_id":".:syntax-"+case}}
+               for case,status,code in [("clean","FIXTURE_PASS",0),("syntax-error","FIXTURE_FAIL",1)]]
+        return {"scope":"self-authored isolated compile fixture","release_authorized":False,
+                "run_id":run,"cases":cases}
+
+    def test_result_is_checked_after_restart_and_corruption_blocks(self):
+        self.call()
+        self.assertTrue(run_one(self.store,runner=self.result,clock=lambda:2001))
+        self.assertEqual(DispatchStore(self.path).get("research","job-1")["state"],"FIXTURE_VERIFIED")
+        with sqlite3.connect(self.path) as conn:
+            conn.execute("UPDATE fixture_jobs SET result='{}'")
+        self.assertEqual(self.call("GET"),(503,{"error":"STORED_DISPATCH_INVALID"}))
+        self.assertEqual(self.call(),(503,{"error":"STORED_DISPATCH_INVALID"}))
+
+    def test_verified_state_cannot_claim_missing_result(self):
+        self.call()
+        self.assertTrue(run_one(self.store,runner=self.result,clock=lambda:2001))
+        with sqlite3.connect(self.path) as conn:
+            conn.execute("UPDATE fixture_jobs SET result=NULL")
+        self.assertEqual(self.call("GET"),(503,{"error":"STORED_DISPATCH_INVALID"}))
+
+    def test_terminal_state_and_claim_clock_are_bound(self):
+        self.call()
+        self.assertTrue(run_one(self.store,runner=self.result,clock=lambda:2001))
+        with sqlite3.connect(self.path) as conn:
+            conn.execute("UPDATE fixture_jobs SET finished=9999")
+        self.assertEqual(self.call("GET"),(503,{"error":"STORED_DISPATCH_INVALID"}))
+
+    def test_upgrade_does_not_grant_credit_to_unsealed_legacy_result(self):
+        legacy=self.path.with_name("legacy.sqlite3")
+        with sqlite3.connect(legacy) as conn:
+            conn.execute("""CREATE TABLE fixture_jobs(
+                tenant TEXT NOT NULL, job_id TEXT NOT NULL, created INTEGER NOT NULL,
+                state TEXT NOT NULL, claimed INTEGER, finished INTEGER, result BLOB,
+                PRIMARY KEY(tenant,job_id))""")
+            conn.execute("INSERT INTO fixture_jobs VALUES ('research','legacy',2000,'FIXTURE_VERIFIED',2001,2002,?)",
+                         (json.dumps(self.result({"tenant":"research","job_id":"legacy","claimed_at":2001})),))
+        upgraded=DispatchStore(legacy)
+        with self.assertRaisesRegex(ValueError,"STORED_DISPATCH_INVALID"):
+            upgraded.get("research","legacy")
+        with sqlite3.connect(legacy) as conn:
+            state,digest=conn.execute("SELECT state,result_sha256 FROM fixture_jobs").fetchone()
+        self.assertEqual((state,digest),("FIXTURE_VERIFIED",None))
+        self.assertEqual(upgraded.submit("research","new",now=2003)["state"],"QUEUED")
 
     def test_unverified_worker_pauses_claims_across_reopen(self):
         self.call()
