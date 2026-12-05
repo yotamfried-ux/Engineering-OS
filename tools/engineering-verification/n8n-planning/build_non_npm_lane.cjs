@@ -51,7 +51,9 @@ if(!p.requests.length&&(incoming.length!==1||!Array.isArray(incoming[0].requests
    p.manifests.length||incoming[0].target?.commit!==p.target.commit||incoming[0].target?.tree!==p.target.tree))
  throw Error('GIT_OBJECT_HASH_MISMATCH');
 const rows=p.requests.length?incoming:[], bySha=new Map(rows.map(r=>[r.sha,r]));`);
- const parity = replaceOnce(code(verifyParity), 'r.checks.length!==source.length||!source.length', 'r.checks.length!==source.length');
+ let parity = replaceOnce(code(verifyParity), 'r.checks.length!==source.length||!source.length', 'r.checks.length!==source.length');
+ parity = replaceOnce(parity, "status:counts.fail?'STATIC_FINDINGS':",
+  "status:!verified.length?'NOT_TESTED':counts.fail?'STATIC_FINDINGS':");
  let advisories = replaceOnce(code(advisoryPlan),
   'base.target.commit!==src.target.commit||!base.planned_checks.some',
   'base.target.commit!==src.target.commit||base.target.tree!==src.target.tree||!base.planned_checks.some');

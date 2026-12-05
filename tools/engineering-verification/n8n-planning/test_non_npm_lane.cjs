@@ -45,6 +45,7 @@ test('a Python-only source report preserves an unpinned declaration and skips np
  const state = plan([source]);
  const result = report(state, [{sha: source.sha, observed_sha: source.sha, body: 'example>=1'}]);
  assert.equal(state['Plan public npm advisory queries'].request, null);
+ assert.equal(state['Verify and issue scoped report'].status, 'NOT_TESTED');
  assert.equal(result.status, 'STATIC_FINDINGS');
  assert.deepEqual(result.static_check_summary.finding_checks, ['python_pins']);
  assert.equal(result.advisory_scan.status, 'NOT_TESTED');
