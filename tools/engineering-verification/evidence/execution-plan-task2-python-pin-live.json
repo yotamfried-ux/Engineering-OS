@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "400148a9-3104-491d-97e0-58aa3c2e4918",
+  "prior_workflow_version": "88577932-21d7-43ad-a185-5416dac37214",
+  "active": false,
+  "local_node_controls": 37,
+  "runs": {
+    "sport": {
+      "execution": {
+        "id": "69072",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:56:31.543Z",
+        "stoppedAt": "2026-12-05T11:56:36.698Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "schema": "eve-static-lane-v3",
+      "source": {
+        "files": 1336,
+        "verified_blobs": 7,
+        "manifest_paths": 7,
+        "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+      },
+      "npm_counts": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "npm_advisory_status": "PARTIAL",
+      "npm_completed": 900,
+      "planned_not_tested": 21,
+      "python_pin_check": {
+        "scope": "literal Python requirements declarations only",
+        "status": "STATIC_FINDINGS",
+        "files": [
+          {
+            "path": "requirements.txt",
+            "blob_sha": "e3bf4119329c9019ed76e7af99a237df3137594d",
+            "counts": {
+              "pinned": 0,
+              "unpinned": 23,
+              "review": 0
+            },
+            "observations": [
+              {
+                "line": 1,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 2,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 3,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 4,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 5,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 6,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 7,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 8,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 9,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 10,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 11,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 12,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 13,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 14,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 15,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 16,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 17,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 18,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 19,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 20,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 21,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 22,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              },
+              {
+                "line": 24,
+                "code": "NOT_ONE_LITERAL_EXACT_PIN"
+              }
+            ]
+          }
+        ],
+        "omitted": [],
+        "dependency_resolution": "NOT_TESTED",
+        "vulnerability_scan": "NOT_TESTED",
+        "target_code_executed": false
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "target_code_executed": false,
+      "release_authorized": false
+    },
+    "tori": {
+      "execution": {
+        "id": "69071",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:56:31.135Z",
+        "stoppedAt": "2026-12-05T11:56:35.001Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "schema": "eve-static-lane-v3",
+      "source": {
+        "files": 697,
+        "verified_blobs": 2,
+        "manifest_paths": 2,
+        "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+      },
+      "npm_counts": {
+        "pass": 1,
+        "fail": 0,
+        "blocked": 0
+      },
+      "npm_advisory_status": "PARTIAL",
+      "npm_completed": 713,
+      "planned_not_tested": 17,
+      "python_pin_check": {
+        "scope": "literal Python requirements declarations only",
+        "status": "NOT_TESTED",
+        "files": [],
+        "omitted": [],
+        "dependency_resolution": "NOT_TESTED",
+        "vulnerability_scan": "NOT_TESTED",
+        "target_code_executed": false
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "target_code_executed": false,
+      "release_authorized": false
+    },
+    "or": {
+      "execution": {
+        "id": "69073",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:56:31.887Z",
+        "stoppedAt": "2026-12-05T11:56:35.410Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Or-system",
+        "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+        "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+      },
+      "schema": "eve-static-lane-v3",
+      "source": {
+        "files": 691,
+        "verified_blobs": 2,
+        "manifest_paths": 2,
+        "provider_tree_identity": "HTTPS provider response, not independently rehashed"
+      },
+      "npm_counts": {
+        "pass": 1,
+        "fail": 0,
+        "blocked": 0
+      },
+      "npm_advisory_status": "NO_KNOWN_ADVISORIES_RETURNED",
+      "npm_completed": 198,
+      "planned_not_tested": 17,
+      "python_pin_check": {
+        "scope": "literal Python requirements declarations only",
+        "status": "NOT_TESTED",
+        "files": [],
+        "omitted": [],
+        "dependency_resolution": "NOT_TESTED",
+        "vulnerability_scan": "NOT_TESTED",
+        "target_code_executed": false
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "target_code_executed": false,
+      "release_authorized": false
+    }
+  },
+  "independent_readback": {
+    "method": "GitHub exact commit Contents plus local Git blob SHA-1 and Python packaging.Requirement parse",
+    "sportreel_blob_sha": "e3bf4119329c9019ed76e7af99a237df3137594d",
+    "n8n_affected_lines_match": true
+  },
+  "limitations": [
+    "Source observations only. Non-exact requirements do not prove a vulnerable or unreproducible deployment: another environment may pin versions.",
+    "No Python dependency resolution, advisories, runtime execution or independent runner receipt. Project categories remain NOT_TESTED."
+  ]
+}
