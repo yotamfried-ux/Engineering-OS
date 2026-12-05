@@ -1,0 +1,19 @@
+{
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "version_id": "bb49f312-7ed3-43a8-8596-2f40f8da5c7b",
+  "execution_id": "68936",
+  "target": {
+    "repository": "yotamfried-ux/Video-editing-with-drone",
+    "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+    "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+  },
+  "graph_canonical_sha256": "09bb79c2c410daab39cc85d07ba52911b0e3815cb2ce532ad45a2ca3410990a8",
+  "baseline_bytes_sha256": "7b13576306846fdcc011c2c77792209c0d77dd93fc7585b68c86690608b9cc99",
+  "static_pass": 3,
+  "advisory_status": "PARTIAL",
+  "planned_not_tested": 21,
+  "target_code_executed": false,
+  "independent_signed_runner_receipt": false,
+  "release_authorized": false,
+  "decision": "NO_GO"
+}

@@ -92,7 +92,8 @@
     "TORI-CONTINUATION-RECONCILE-01": "evidence/v1.0-continuation-50.json",
     "TORI-LOCAL-CONFIG-PREP-01": "evidence/v1.0-continuation-51.json",
     "M04-PGTAP-PROCESS-CAPTURE-01": "evidence/v1.0-continuation-51.json",
-    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "evidence/v1.0-continuation-51.json"
+    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "evidence/v1.0-continuation-51.json",
+    "EXECUTION-PLAN-T0-READBACK-01": "evidence/execution-plan-task0-reconciliation.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -188,7 +189,8 @@
     "fixtures/ops/pgtap_process_capture.py": "621066b07e03a4fc6e675c9c3ebc7e636fbcdcb46c45a1cda317c8467b1ae712",
     "fixtures/ops/test_pgtap_process_capture.py": "e213bf38aba6d522e239b0e91bbf6370fc9224f01cc2123e8424397ef22fbff7",
     "pilots/tori/booking_persistence_oracle.py": "360b5afe5259b3522d1256f32cd8275579414e29063e4cc313246e0cfe00226e",
-    "pilots/tori/test_booking_persistence_oracle.py": "00d8d00c2f483cd195578dbb25a3be69ee9541efd706b862dcba4d469e049da1"
+    "pilots/tori/test_booking_persistence_oracle.py": "00d8d00c2f483cd195578dbb25a3be69ee9541efd706b862dcba4d469e049da1",
+    "evidence/execution-plan-task0-reconciliation.json": "230d8a4f581d3173f90680d312efe356fbfd1f9948709209d1428ea678aacb2f"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -266,7 +268,8 @@
     "TORI-CONTINUATION-RECONCILE-01": "Checkpoint 49 pgTAP synthetic gate CI 5/5 and exact blob readback; existing n8n run 67626 and 18 inactive drafts confirmed; dedicated runner absent. Reconciliation only, no new tests.",
     "TORI-LOCAL-CONFIG-PREP-01": "9 JS-isolate transform controls; native CLI and environment unverified",
     "M04-PGTAP-PROCESS-CAPTURE-01": "9 native local subprocess controls; no actual pg_prove",
-    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "8 synthetic snapshot evaluator controls; no target database/browser"
+    "TORI-BOOKING-PERSISTENCE-ORACLE-01": "8 synthetic snapshot evaluator controls; no target database/browser",
+    "EXECUTION-PLAN-T0-READBACK-01": "Reconcile the exact inactive v2 graph and live 68936 report with the frozen bytes; 14 baseline controls and 13 planning regressions passed locally. No target execution or runtime credit."
   },
   "milestones": [
     {
@@ -289,7 +292,8 @@
         "TORI-PILOT-SEED-PREREQUISITES-01",
         "TORI-PILOT-DRAFT-CRITICAL-ORACLES-01",
         "M03-M09-FIXTURE-WORKER-DEADLINE-01",
-        "TORI-PILOT-STATIC-SQL-REVIEW-01"
+        "TORI-PILOT-STATIC-SQL-REVIEW-01",
+        "EXECUTION-PLAN-T0-READBACK-01"
       ],
       "actual_result": "Checkpoint 01 recorded 137 local tests and 179 n8n synthetic assertions, plus four native controls. Checkpoint 02 recorded 147 local regression tests and 68 separate CI contracts, plus four native controls in the newer run. The traceability matrix and a scoped verified-tool source catalog are versioned. Checkpoint 03 observed 149 local cases, 70 CI contracts and four native controls. Checkpoint 04 passed 167 local tests, 88 CI contracts and four native Gitleaks controls on the final tested revision. Checkpoint 05 passed 176 local tests, 97 CI contracts and four native Gitleaks fixture controls. Checkpoint 06 passed 181 local tests, 102 CI contracts and four native scanner fixtures. Checkpoint 07 passed 185 local tests and 106 exact-revision CI contracts, plus four native scanner cases. Checkpoint 08 passed 198 local tests, 119 CI contracts, four native scanner fixtures and 13 manual self-hosted n8n contract cases. Checkpoint 09 passed 205 local checks, 126 CI contracts and four native Gitleaks fixture controls. Checkpoint 10 passed 208 local checks and 129 CI contracts. Two isolated compile controls were independently verified in each of the local and CI backends. Checkpoint 11 passed 211 local checks and 132 CI contracts, plus native Gitleaks and bounded resource fixtures. Checkpoint 12 passed 214 local checks and 135 CI contracts, with a native CI host-observed descendant timeout control. Checkpoint 13 passed 218 local checks and the dedicated PostgreSQL CI fixture with four contract cases and 12 native checks. Checkpoint 14 repeated 218 local contracts, three cold native database fixture runs and the dedicated CI run. Checkpoint 15 repeated 218 local checks and qualified six PostgreSQL native login and role controls locally and in dedicated CI. Checkpoint 16 passed 218 Cloud regression checks and 18 HTTP controls in temporary Cloud and GitHub CI runs. Checkpoint 17 passed 218 Cloud regression checks and matched reviewed OpenAPI reports across Cloud and GitHub CI. Checkpoint 18 passed 218 Cloud regression checks, and three cold Cloud fixture reports matched dedicated GitHub CI output. Checkpoint 19 passed 223 Cloud regression checks and dedicated runner CI verified two memory termination phases. Checkpoint 20 passed 229 Cloud regression checks and 18 native HTTP cancellation fixture controls in dedicated runner CI. Checkpoint 21 passed 236 Cloud regression checks and three native interrupted-cancellation trials after correcting two recorded fixture failures. Checkpoint 36 verified 331 Cloud contract/regression cases and two exact-revision GitHub runs for Tori read-only preflight and self-authored controls. Both archive and member hashes were independently checked. Checkpoint 37 passed 335 Cloud regressions, 10 dispatch contracts and 21 related tests in CI. The native dispatch archive was independently verified. Checkpoint 38 passed 341 Cloud regression checks, 16 prior contracts and six pinned parser controls in CI. The full static review bytes matched the committed report.",
       "evidence": [
@@ -1264,5 +1268,93 @@
     }
   ],
   "next_action": "Follow docs/specifications/engineering-verification-execution-plan.md tasks 0–6: reconcile live baseline 68936, then connect actual qualified native execution in existing n8n lane; expand reusable adapters and artifact/behavior checks, verify SportReel/Tori/Or and held-out cases, then MCP/product. Continue unblocked tasks autonomously; keep NO_GO until independent evidence closes requirements. No server pilot or new authorization.",
-  "source_catalog": "source-catalog.json"
+  "source_catalog": "source-catalog.json",
+  "execution_plan": {
+    "revision": "246e28f71327a53be327b5f222dcff1b712d919f",
+    "tasks": {
+      "0": {
+        "milestones": [
+          "M00"
+        ],
+        "status": "PARTIAL",
+        "evidence": [
+          "EXECUTION-PLAN-T0-READBACK-01"
+        ],
+        "limitations": "Exact readback and graph reconciled; broader M00 release scope and coverage gates unchanged."
+      },
+      "1": {
+        "milestones": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M09"
+        ],
+        "status": "OPEN",
+        "blockers": [
+          "B01",
+          "B02",
+          "B04"
+        ]
+      },
+      "2": {
+        "milestones": [
+          "M05"
+        ],
+        "status": "OPEN",
+        "dependencies": [
+          "1"
+        ]
+      },
+      "3": {
+        "milestones": [
+          "M06",
+          "M07",
+          "M08"
+        ],
+        "status": "OPEN",
+        "dependencies": [
+          "1",
+          "2"
+        ]
+      },
+      "4": {
+        "milestones": [
+          "M04",
+          "M09"
+        ],
+        "status": "OPEN",
+        "dependencies": [
+          "1"
+        ]
+      },
+      "5": {
+        "milestones": [
+          "M10"
+        ],
+        "status": "OPEN",
+        "dependencies": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "blockers": [
+          "B03"
+        ]
+      },
+      "6": {
+        "milestones": [
+          "M11"
+        ],
+        "status": "OPEN",
+        "dependencies": [
+          "5"
+        ],
+        "blockers": [
+          "B03"
+        ]
+      }
+    }
+  }
 }
