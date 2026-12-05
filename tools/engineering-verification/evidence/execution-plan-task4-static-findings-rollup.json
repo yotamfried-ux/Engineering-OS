@@ -213,10 +213,145 @@
       "reason_code": "REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH",
       "decision": "NO_GO",
       "release_authorized": false
+    },
+    {
+      "execution": {
+        "id": "69172",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:10:22.891Z",
+        "stoppedAt": "2026-12-05T13:10:26.037Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Or-system",
+        "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+        "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+      },
+      "report_status": "SCOPED_STATIC_CHECKS_COMPLETE",
+      "source": {
+        "files": 691,
+        "verified_blobs": 2,
+        "manifest_paths": 2,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 150
+      },
+      "summary": {
+        "finding_checks": [],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "python_pins",
+          "supabase_seed"
+        ]
+      },
+      "advisories": {
+        "status": "NO_KNOWN_ADVISORIES_RETURNED",
+        "queried": 198,
+        "completed": 198,
+        "matches": 0
+      },
+      "decision": "NO_GO",
+      "release_authorized": false
+    },
+    {
+      "execution": {
+        "id": "69174",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:10:46.727Z",
+        "stoppedAt": "2026-12-05T13:10:50.291Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "report_status": "STATIC_FINDINGS",
+      "source": {
+        "files": 697,
+        "verified_blobs": 3,
+        "manifest_paths": 3,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 202
+      },
+      "summary": {
+        "finding_checks": [
+          "npm_advisories",
+          "supabase_seed"
+        ],
+        "incomplete_checks": [
+          "npm_advisories"
+        ],
+        "untested_checks": [
+          "python_pins"
+        ]
+      },
+      "advisories": {
+        "status": "PARTIAL",
+        "queried": 713,
+        "completed": 713,
+        "matches": 11
+      },
+      "decision": "NO_GO",
+      "release_authorized": false
+    },
+    {
+      "execution": {
+        "id": "69177",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:10:49.827Z",
+        "stoppedAt": "2026-12-05T13:10:55.112Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "report_status": "STATIC_FINDINGS",
+      "source": {
+        "files": 1336,
+        "verified_blobs": 7,
+        "manifest_paths": 7,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 216
+      },
+      "summary": {
+        "finding_checks": [
+          "npm_advisories",
+          "python_pins",
+          "supabase_migrations"
+        ],
+        "incomplete_checks": [
+          "npm_advisories"
+        ],
+        "untested_checks": [
+          "supabase_seed"
+        ]
+      },
+      "advisories": {
+        "status": "PARTIAL",
+        "queried": 900,
+        "completed": 900,
+        "matches": 45
+      },
+      "decision": "NO_GO",
+      "release_authorized": false
     }
   ],
   "limitations": [
-    "Fresh admitted runs did not reach the changed report node. SportReel commit acquisition returned GitHub HTTP 403 rate limiting and Tori failed blob acquisition.",
+    "Earlier admitted attempts blocked during source acquisition. SportReel commit acquisition returned GitHub HTTP 403 rate limiting and Tori failed blob acquisition. Subsequent fresh Or-System, Tori and SportReel runs reached the changed report node.",
     "Pinned replays kept the actual n8n graph and reran source hash checks and reporting using earlier public HTTP response data. They do not establish a fresh provider or advisory result.",
     "Independent Git reads verified the named immutable source observations only. No target code, database, processing or video behavior was exercised.",
     "No qualified runner, independent signed runtime receipt, target coverage or release authority."
