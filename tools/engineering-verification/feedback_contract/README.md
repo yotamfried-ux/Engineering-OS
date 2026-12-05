@@ -1,0 +1,5 @@
+# Feedback observations (IMP-01, partial)
+
+Local deterministic normalization for unadjudicated observations. It stores no raw code, log, customer or user records, free text, file paths, repository URLs or credentials. Use an independently validated SHA for each referenced artifact and a digest over a stable scoped locator. Admission and storage authorization are outside this pure module; a valid record is not trustworthy by itself. Dedupe fingerprints are scoped to the exact tenant, target revision and tree, check and locator. A repeat measurement remains a separate event.
+
+Only `PENDING_REVIEW` exists in this intake. It never infers confirmation from repeated evidence, absence of objection or a tool verdict. There is no candidate promotion, persistent ledger, API, target repair, or connection to the live workflow in this change. Future adjudication must bind a separate trusted reviewer and label history before promotion can be considered. Run the focused tests from `tools/engineering-verification` with `python -B -m unittest feedback_contract.test_observation`.
