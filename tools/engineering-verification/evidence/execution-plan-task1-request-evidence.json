@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "d8239942da2d510179db38ee819dd75059e2c4b4",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version_unchanged": "88577932-21d7-43ad-a185-5416dac37214",
+  "verification": {
+    "red": "One report routing regression returned 1 observation under a distinct request with the same plan hash; expected 0.",
+    "green": {
+      "tests": 56,
+      "failed": 0,
+      "command": "python -B -m unittest test_research_report test_evidence_attestation test_admitted_fixture test_collector_api test_research_api test_plan_store"
+    },
+    "controls": [
+      "identical plan hash under distinct requests",
+      "unscoped legacy observation remains uncredited and replay remains blocked",
+      "rollback of receipt, observation and routing in single transaction",
+      "existing native compile, signature, replay and HTTP report regressions"
+    ]
+  },
+  "sha256": {
+    "evidence_attestation.py": "b3d601141146b4bf0b7b88f022e589044066c373a6f9be78952a4f4d6558522f",
+    "research_report.py": "15c96853914e247ea4e1eef8b037672a1a23ad28371d3511693911c60f931c31",
+    "test_research_report.py": "80dbb706b09040c0619db47f2b6cb0c365b8ffe96dca3c788e10782d9eefef1f"
+  },
+  "scope": "Local research fixture collector and persisted report only; v1 signed receipt format unchanged. Request is trusted service routing, not a signed v1 field. No deployment or actual target tests.",
+  "native_backend": "BLOCKED",
+  "release_authorized": false
+}

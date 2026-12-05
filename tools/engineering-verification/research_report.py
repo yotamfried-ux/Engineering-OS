@@ -74,7 +74,7 @@ def accept_fixture(store: PlanStore, ledger: EvidenceLedger, tenant: str, reques
     plan, document, checks = _plan(store, tenant, request_id)
     _bound(plan, document, checks, tenant, expected)
     return verify_fixture_evidence(payload, signature, artifact, expected, public_keys,
-                                  revoked, ledger, now=now)
+                                  revoked, ledger, now=now, request_id=request_id)
 
 
 def build_report(store: PlanStore, ledger: EvidenceLedger, tenant: str,
@@ -83,7 +83,7 @@ def build_report(store: PlanStore, ledger: EvidenceLedger, tenant: str,
     if type(run_id) is not str or not _ID.fullmatch(run_id):
         raise ReportBlocked("INVALID_RUN_ID")
     plan, document, checks = _plan(store, tenant, request_id)
-    observations = ledger.observations(tenant, run_id, plan.sha256)
+    observations = ledger.observations(tenant, run_id, plan.sha256, request_id=request_id)
     by_check = {key: [] for key in checks}
     for observation in observations:
         binding = observation["binding"]

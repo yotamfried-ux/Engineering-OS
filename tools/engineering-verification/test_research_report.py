@@ -120,6 +120,39 @@ class ReportTest(unittest.TestCase):
             build_report(self.store,self.ledger,"other","req","run-1")
         self.assertEqual(self.report(run="other-run")["counts"]["fixture_observations"],0)
 
+    def test_identical_plan_in_another_request_cannot_claim_observation(self):
+        raw = self.s.payload()
+        other = self.store.submit("research", "req-2", self.s.mirrors, self.s.policy, raw,
+                                  self.s.sign(raw), self.s.keyring, frozenset(), now=2000)
+        self.assertEqual(other.sha256, self.plan.sha256)
+        self.accept()
+        self.assertEqual(self.report()["counts"]["fixture_observations"], 1)
+        summary = build_report(self.store, self.ledger, "research", "req-2", "run-1")
+        self.assertEqual(summary["counts"]["fixture_observations"], 0)
+
+    def test_legacy_unscoped_observation_is_not_credited_but_replay_stays_blocked(self):
+        self.accept()
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("DROP TABLE fixture_observation_requests")
+        self.ledger = EvidenceLedger(self.db)
+        self.assertEqual(self.report()["counts"]["fixture_observations"], 0)
+        with self.assertRaisesRegex(EvidenceBlocked, "EVIDENCE_REPLAY"):
+            self.accept()
+
+    def test_request_routing_storage_failure_rolls_back_observation_and_replay(self):
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("""CREATE TRIGGER refuse_request_route BEFORE INSERT
+                ON fixture_observation_requests BEGIN SELECT RAISE(ABORT,'test'); END""")
+        with self.assertRaises(EvidenceBlocked):
+            self.accept()
+        with sqlite3.connect(self.db) as conn:
+            for table in ("consumed_runner_evidence", "verified_fixture_observations",
+                          "fixture_observation_requests"):
+                self.assertEqual(conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0], 0)
+            conn.execute("DROP TRIGGER refuse_request_route")
+        self.assertEqual(self.accept()["status"], "FIXTURE_PASS")
+        self.assertEqual(self.report()["counts"]["fixture_observations"], 1)
+
     def test_concurrent_duplicate_keeps_one_durable_observation(self):
         def attempt(_):
             try:

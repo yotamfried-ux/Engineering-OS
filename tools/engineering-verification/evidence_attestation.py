@@ -44,6 +44,12 @@ CREATE TABLE IF NOT EXISTS verified_fixture_observations (
     plan_sha256 TEXT NOT NULL, payload BLOB NOT NULL, payload_sha256 TEXT NOT NULL
 )
 """
+_REQUEST_SCOPE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS fixture_observation_requests (
+    receipt_sha256 TEXT PRIMARY KEY, request_id TEXT NOT NULL
+)
+"""
+_REQUEST_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
 _MAX_OBSERVATIONS = 256
 
 
@@ -60,6 +66,7 @@ class EvidenceLedger:
             with closing(self._connect()) as conn, conn:
                 conn.execute(_SCHEMA)
                 conn.execute(_RESULT_SCHEMA)
+                conn.execute(_REQUEST_SCOPE_SCHEMA)
                 conn.execute('CREATE INDEX IF NOT EXISTS fixture_observations_scope ON verified_fixture_observations (tenant, run_id, plan_sha256)')
         except sqlite3.Error as exc:
             raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
@@ -69,7 +76,9 @@ class EvidenceLedger:
 
     def consume(self, issuer: str, receipt_id: str, tenant: str, run_id: str,
                 check_id: str, attempt_id: str, receipt_sha256: str, *,
-                observation: dict | None = None) -> None:
+                observation: dict | None = None, request_id: str | None = None) -> None:
+        if request_id is not None and (not _matches(_REQUEST_ID, request_id) or observation is None):
+            raise EvidenceBlocked("INVALID_OBSERVATION_REQUEST")
         try:
             with closing(self._connect()) as conn, conn:
                 conn.execute("INSERT INTO consumed_runner_evidence VALUES (?,?,?,?,?,?,?)",
@@ -79,28 +88,36 @@ class EvidenceLedger:
                     conn.execute("INSERT INTO verified_fixture_observations VALUES (?,?,?,?,?,?)",
                                  (receipt_sha256, tenant, run_id, observation["binding"]["plan_sha256"],
                                   raw, hashlib.sha256(raw).hexdigest()))
+                    if request_id is not None:
+                        conn.execute("INSERT INTO fixture_observation_requests VALUES (?,?)",
+                                     (receipt_sha256, request_id))
         except sqlite3.IntegrityError as exc:
             raise EvidenceBlocked("EVIDENCE_REPLAY") from exc
         except sqlite3.Error as exc:
             raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
 
-    def observations(self, tenant: str, run_id: str, plan_sha256: str) -> list[dict]:
+    def observations(self, tenant: str, run_id: str, plan_sha256: str, *, request_id: str) -> list[dict]:
         """Read bounded historical, locally verified fixture observations.
 
         Storage is operator-owned; checksums detect accidental corruption,
         not a malicious database administrator. Older consumed receipts have
         no observation and cannot be reconstructed as verified results.
+        Historical observations without request routing are not attributed
+        to a new request. This local route is not a signed v1 receipt field.
         """
+        if not _matches(_REQUEST_ID, request_id):
+            raise EvidenceBlocked("INVALID_OBSERVATION_REQUEST")
         try:
             with closing(self._connect()) as conn:
                 rows = conn.execute(
                     "SELECT o.payload,o.payload_sha256,o.receipt_sha256,c.issuer,c.receipt_id,"
                     "c.check_id,c.attempt_id,c.tenant,c.run_id "
-                    "FROM verified_fixture_observations o LEFT JOIN consumed_runner_evidence c "
+                    "FROM verified_fixture_observations o JOIN fixture_observation_requests q "
+                    "ON q.receipt_sha256=o.receipt_sha256 LEFT JOIN consumed_runner_evidence c "
                     "ON o.receipt_sha256=c.receipt_sha256 "
-                    "WHERE o.tenant=? AND o.run_id=? AND o.plan_sha256=? "
+                    "WHERE o.tenant=? AND o.run_id=? AND o.plan_sha256=? AND q.request_id=? "
                     "ORDER BY o.rowid LIMIT ?",
-                    (tenant, run_id, plan_sha256, _MAX_OBSERVATIONS + 1)).fetchall()
+                    (tenant, run_id, plan_sha256, request_id, _MAX_OBSERVATIONS + 1)).fetchall()
         except sqlite3.Error as exc:
             raise EvidenceBlocked("EVIDENCE_LEDGER_UNAVAILABLE") from exc
         if len(rows) > _MAX_OBSERVATIONS:
@@ -214,7 +231,7 @@ def _browser_status(artifact: bytes, binding: dict, exit_code: int) -> str:
 def verify_fixture_evidence(payload: bytes, signature: bytes, artifact: bytes,
                            expected: dict, public_keys: Mapping[str, bytes],
                            revoked: Collection[tuple[str, str]], ledger: EvidenceLedger, *,
-                           now: int) -> dict:
+                           now: int, request_id: str | None = None) -> dict:
     """Verify a bounded allowlisted historical fixture result and consume its receipt."""
     if type(payload) is not bytes or not 1 <= len(payload) <= _MAX_BYTES:
         raise EvidenceBlocked("EVIDENCE_SIZE")
@@ -259,7 +276,7 @@ def verify_fixture_evidence(payload: bytes, signature: bytes, artifact: bytes,
                    "finished_at": end, "exit_code": receipt["exit_code"]}
     ledger.consume(issuer, receipt["receipt_id"], binding["tenant"], binding["run_id"],
                    binding["check_id"], binding["attempt_id"], receipt_sha256,
-                   observation=observation)
+                   observation=observation, request_id=request_id)
     return verdict
 
 def verify_syntax_evidence(payload: bytes, signature: bytes, artifact: bytes,
