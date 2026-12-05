@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "scope": "One self-generated MP4 locally, native observer plus manifest accounting. Not an n8n or target run.",
+  "based_on_commit": "d4888baa1c3a89bb0d7605affa20209164a56fc7",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version_unchanged": "88577932-21d7-43ad-a185-5416dac37214",
+  "tools": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "fixture_observation": {
+    "sha256": "8671108c9217686e6d1b74c95ea60a18e0a82a46a8cd0aba212a68056597def2",
+    "probe_stdout_sha256": "1f29e8042526fe1e2f09da935360755342b3b290cda325b06559b5d99dc261b9",
+    "duration_ms": 400
+  },
+  "observed_results": {
+    "declared_400_ms": {
+      "schema_version": 1,
+      "scope": "PROCESSING_MANIFEST_AND_NATIVE_DURATION",
+      "status": "PASS",
+      "findings": [],
+      "blockers": [],
+      "content_identity_verified": false,
+      "target_status": "NOT_TESTED",
+      "execution_authorized": false,
+      "release_authorized": false,
+      "native_duration_verified_count": 1
+    },
+    "declared_320_ms": {
+      "schema_version": 1,
+      "scope": "PROCESSING_MANIFEST_AND_NATIVE_DURATION",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "VIDEO_DURATION_MISMATCH",
+          "output_id": "out-1",
+          "input_id": "clip-1",
+          "expected_ms": 320,
+          "observed_ms": 400,
+          "probe_stdout_sha256": "1f29e8042526fe1e2f09da935360755342b3b290cda325b06559b5d99dc261b9"
+        }
+      ],
+      "blockers": [],
+      "content_identity_verified": false,
+      "target_status": "NOT_TESTED",
+      "execution_authorized": false,
+      "release_authorized": false,
+      "native_duration_verified_count": 0
+    },
+    "no_observation": {
+      "schema_version": 1,
+      "scope": "PROCESSING_MANIFEST_AND_NATIVE_DURATION",
+      "status": "BLOCKED",
+      "findings": [],
+      "blockers": [
+        {
+          "code": "ARTIFACT_NOT_OBSERVED",
+          "input_id": "clip-1",
+          "output_id": "out-1"
+        }
+      ],
+      "content_identity_verified": false,
+      "target_status": "NOT_TESTED",
+      "execution_authorized": false,
+      "release_authorized": false,
+      "native_duration_verified_count": 0
+    }
+  },
+  "local_controls": {
+    "manifest_accounting": 9,
+    "native_observation": 4
+  },
+  "implementation_sha256": {
+    "processing-contract/accounting.py": "76f46a800bd0b6dffcdf3a5cef7b0f12d566d6544267475cea85c16ad5e185f7",
+    "processing-contract/media_observation.py": "ffbc6f34f7da9ff9135e5ef24a0975cbaa56d42f80ef4f55de72192e4b2e91ff",
+    "processing-contract/test_accounting.py": "06fcf8aa96e168a4fbe784c285b3997ca801b2b86ad4bc95f5957785fa272b57",
+    "processing-contract/test_native_observation.py": "4f71b897f3e4e4eba1e27110cee3c31a94695d59e1082b1c9daff8755028b103"
+  },
+  "limitations": [
+    "No admitted SportReel artifacts or content identity oracle used. Output identity compared at manifest level only.",
+    "Tool pinning, private collector, independent custody and n8n integration for native observations remain unqualified."
+  ],
+  "target_status": "NOT_TESTED",
+  "release_authorized": false
+}

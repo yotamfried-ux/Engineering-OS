@@ -95,7 +95,8 @@
     "TORI-BOOKING-PERSISTENCE-ORACLE-01": "evidence/v1.0-continuation-51.json",
     "EXECUTION-PLAN-T0-READBACK-01": "evidence/execution-plan-task0-reconciliation.json",
     "EXECUTION-PLAN-T1-SOURCE-ADMISSION-01": "evidence/execution-plan-task1-source-admission-live.json",
-    "EXECUTION-PLAN-T1-REQUEST-EVIDENCE-01": "evidence/execution-plan-task1-request-evidence.json"
+    "EXECUTION-PLAN-T1-REQUEST-EVIDENCE-01": "evidence/execution-plan-task1-request-evidence.json",
+    "EXECUTION-PLAN-T3-MEDIA-ACCOUNTING-01": "evidence/execution-plan-task3-media-accounting.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -194,7 +195,8 @@
     "pilots/tori/test_booking_persistence_oracle.py": "00d8d00c2f483cd195578dbb25a3be69ee9541efd706b862dcba4d469e049da1",
     "evidence/execution-plan-task0-reconciliation.json": "230d8a4f581d3173f90680d312efe356fbfd1f9948709209d1428ea678aacb2f",
     "evidence/execution-plan-task1-source-admission-live.json": "d5ec54ba8d52293575a305937059e2f26e311b1be421fac6dd15e5b163a425f8",
-    "evidence/execution-plan-task1-request-evidence.json": "4048a8a7406796350f0889660419ab620d202cb2c1701ab326e1a997a39009ec"
+    "evidence/execution-plan-task1-request-evidence.json": "4048a8a7406796350f0889660419ab620d202cb2c1701ab326e1a997a39009ec",
+    "evidence/execution-plan-task3-media-accounting.json": "0236c9d56c11dfadf7c861a800f84b86a2206da505d262c38e95f6caceae8da6"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -275,7 +277,8 @@
     "TORI-BOOKING-PERSISTENCE-ORACLE-01": "8 synthetic snapshot evaluator controls; no target database/browser",
     "EXECUTION-PLAN-T0-READBACK-01": "Reconcile the exact inactive v2 graph and live 68936 report with the frozen bytes; 14 baseline controls and 13 planning regressions passed locally. No target execution or runtime credit.",
     "EXECUTION-PLAN-T1-SOURCE-ADMISSION-01": "Existing inactive n8n graph: live exact source and npm scope on three admitted repositories, denial before HTTP for unauthorized repository. Local Node 30/30 and Python 41/41. No runner.",
-    "EXECUTION-PLAN-T1-REQUEST-EVIDENCE-01": "RED/GREEN checks for local report request routing, preservation of historical replay prevention and atomic intake; 56 affected tests passed."
+    "EXECUTION-PLAN-T1-REQUEST-EVIDENCE-01": "RED/GREEN checks for local report request routing, preservation of historical replay prevention and atomic intake; 56 affected tests passed.",
+    "EXECUTION-PLAN-T3-MEDIA-ACCOUNTING-01": "Nine processing-accounting controls and four native ffprobe controls using one local self-generated MP4. No n8n or target runtime."
   },
   "milestones": [
     {
@@ -658,7 +661,8 @@
         "M08-RESTORE-ORACLE-FIXTURE-01",
         "M08-PG-NAMED-POINT-FIXTURE-01",
         "M08-PREVIEW-WITNESS-01",
-        "M08-COMBINED-PROFILE-REHEARSAL-01"
+        "M08-COMBINED-PROFILE-REHEARSAL-01",
+        "EXECUTION-PLAN-T3-MEDIA-ACCOUNTING-01"
       ],
       "actual_result": "No qualifying experiment recorded. Checkpoints 26–27: Native bounded k6 fixture: 3 scenarios, 20 requests each, observed thresholds and exit codes, fixed publisher archive and executable digests, two successful runs. Fixture scope only; no target acceptance. Checkpoint 28: Pinned native Prometheus test rules and rule parser, three controls healthy/down, inverted rule, invalid expression. Pinned native ZAP passive-only isolated loopback two-route security header rule 10021, negative control identified, actual raw report archived. Native same-run screenshot pixel comparisons at three viewports and two actual browser layout shift controls; initial empty observation failed, corrected loopback navigation succeeded. Fixture scope only; no target qualification. Checkpoint 50 reconciliation: Native SQLite restore-oracle fixture, no target credit. Native isolated PostgreSQL named-point recovery, no Tori or hosted backup qualification. Offline native preview witness control; not deployed preview. Five labeled restore/preview synthetic native cases; failures and blocked evidence retained. Prior evidence registered, no new execution in this checkpoint. All target obligations NOT_TESTED.",
       "evidence": [
@@ -1277,7 +1281,7 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Task 1: extend protected plan-bound adapter boundary using existing policy, plan store and dispatch; qualify an existing authorized disposable backend and connect from the same n8n draft only when approved. If missing backend remains blocked, implement unblocked registry and artifact-scoped checks without target code execution; do not re-run unchanged baseline.",
+  "next_action": "Advance Tasks 1–4 in the existing engine: protect acquisition/observer evidence for artifact accounting and integrate its narrow preflight in the existing inactive n8n lane; advance reusable safe static checks if runtime gates are still absent. Do not upgrade target status from fixtures, rerun unchanged baseline or provision unauthorized services.",
   "source_catalog": "source-catalog.json",
   "execution_plan": {
     "revision": "246e28f71327a53be327b5f222dcff1b712d919f",
@@ -1327,11 +1331,15 @@
           "M07",
           "M08"
         ],
-        "status": "OPEN",
+        "status": "PARTIAL",
         "dependencies": [
           "1",
           "2"
-        ]
+        ],
+        "evidence": [
+          "EXECUTION-PLAN-T3-MEDIA-ACCOUNTING-01"
+        ],
+        "limitations": "Local accounting and real fixture duration observation only. No qualified intake or independent content identity."
       },
       "4": {
         "milestones": [
