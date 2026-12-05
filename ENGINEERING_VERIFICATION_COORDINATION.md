@@ -1,0 +1,15 @@
+# Engineering Verification Engine: Dot / Codex coordination
+
+Base integration branch: `research/engineering-verification-engine`. Any contributor uses a separate work branch, never edits shared integration files without an explicit claim, and requests cross-review before integration. No merge to main, production activation, or spending from this protocol.
+
+**Live claims (authoritative at the current head of this coordination branch)**
+
+| Resource | Owner | State | Scope |
+|---|---|---|---|
+| n8n `jXk2RwDgbKcmPbDD`, its workflow snapshots/builders and live graph | Codex | Reserved pending acknowledgement | Dot will not edit or execute the graph while reserved or claimed by Codex. |
+| `tools/engineering-verification/feedback_contract/` | Dot | Claimed | New pure validation and tests for IMP-01; branch `dot/verification-feedback-contract`. No shared manifest, service, workflow, runner, or deployment edits. |
+| `completion-manifest.json`, policy/runtime interfaces and integration branch | Shared | Unclaimed | Obtain a separate claim before modification; update only after reviewed integration. |
+
+To claim, release, or hand off: read the latest coordination head, update this file in a commit based on that head, and advance the coordination ref without force. If another update wins, reread and reconcile; never overwrite. A claim must name owner, exact paths/resource, work branch and status. An unresolved or stale claim is not permission to take over; coordinate in the shared issue. Report test evidence and publish a draft PR when ready. Do not merge another contributor's work without reviewing the diff and appropriate regressions.
+
+Baseline at handoff: `2a3fe4ca53159d54bfecd6e833bf37f943823b9f`, n8n inactive workflow version `887a1782-5292-4642-88ab-d6940c401ccc`. No new authorization or self-modification. Feedback records for any draft must explicitly distinguish an observed local label from independent reviewer confirmation.
