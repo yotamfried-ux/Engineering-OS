@@ -67,6 +67,7 @@ test('an unsupported project with no executed static checks stays untested', () 
  const state = plan([entry('README.md')]);
  const result = report(state, [state['Plan source acquisition']]);
  assert.equal(result.status, 'NOT_TESTED');
+ assert.equal(state['Verify and issue scoped report'].status, 'NOT_TESTED');
  assert.equal(result.component_coverage.status, 'REVIEW_REQUIRED');
  assert.equal(result.release_authorized, false);
 });
