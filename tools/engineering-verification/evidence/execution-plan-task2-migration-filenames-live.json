@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "271d2935-0211-4372-a976-14cb278e7fe3",
+  "active": false,
+  "tests": {
+    "local_node": 52,
+    "real_public_n8n_runs": 3
+  },
+  "runs": {
+    "sport": {
+      "execution": {
+        "id": "69093",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:07:58.521Z",
+        "stoppedAt": "2026-12-05T12:08:03.584Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "status": "STATIC_FINDINGS",
+      "migration_version_check": {
+        "scope": "exact numeric filename prefix uniqueness per Supabase migrations directory",
+        "status": "STATIC_FINDINGS",
+        "coverage": "SCOPED_COMPLETE",
+        "applicable_files": 29,
+        "directories": [
+          "supabase/migrations/"
+        ],
+        "duplicate_versions": [
+          {
+            "directory": "supabase/migrations/",
+            "version": "20260612",
+            "paths": [
+              "supabase/migrations/20260612_add_pipeline_status.sql",
+              "supabase/migrations/20260612_create_core_schema.sql"
+            ]
+          },
+          {
+            "directory": "supabase/migrations/",
+            "version": "20260624",
+            "paths": [
+              "supabase/migrations/20260624_add_delivery_runs.sql",
+              "supabase/migrations/20260624_add_pipeline_runs.sql"
+            ]
+          },
+          {
+            "directory": "supabase/migrations/",
+            "version": "20260723",
+            "paths": [
+              "supabase/migrations/20260723_single_put_size_evidence.sql",
+              "supabase/migrations/20260723_source_upload_exact_dedup.sql",
+              "supabase/migrations/20260723_source_upload_local_cleanup_evidence.sql",
+              "supabase/migrations/20260723_source_upload_multipart_foundation.sql",
+              "supabase/migrations/20260723_upload_batch_verified_gate.sql",
+              "supabase/migrations/20260723_upload_start_idempotency.sql"
+            ]
+          },
+          {
+            "directory": "supabase/migrations/",
+            "version": "20260918",
+            "paths": [
+              "supabase/migrations/20260918_remove_residual_biometric_functions.sql",
+              "supabase/migrations/20260918_supabase_rate_limit.sql"
+            ]
+          },
+          {
+            "directory": "supabase/migrations/",
+            "version": "20261006",
+            "paths": [
+              "supabase/migrations/20261006_seal_ready_upload_batches.sql",
+              "supabase/migrations/20261006_upload_batch_exclude_removed_sources.sql"
+            ]
+          },
+          {
+            "directory": "supabase/migrations/",
+            "version": "20261114",
+            "paths": [
+              "supabase/migrations/20261114_discover_preview_and_athlete_follow.sql",
+              "supabase/migrations/20261114_security_hardening.sql"
+            ]
+          }
+        ],
+        "unrecognized_paths": [],
+        "database_execution": "NOT_TESTED"
+      },
+      "planned_migration_status": "NOT_TESTED",
+      "decision": "NO_GO",
+      "matched_native_git_tree": true
+    },
+    "tori": {
+      "execution": {
+        "id": "69095",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:07:59.472Z",
+        "stoppedAt": "2026-12-05T12:08:07.562Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "status": "STATIC_FINDINGS",
+      "migration_version_check": {
+        "scope": "exact numeric filename prefix uniqueness per Supabase migrations directory",
+        "status": "STATIC_PASS",
+        "coverage": "SCOPED_COMPLETE",
+        "applicable_files": 48,
+        "directories": [
+          "supabase/migrations/"
+        ],
+        "duplicate_versions": [],
+        "unrecognized_paths": [],
+        "database_execution": "NOT_TESTED"
+      },
+      "planned_migration_status": "NOT_TESTED",
+      "decision": "NO_GO",
+      "matched_native_git_tree": true
+    },
+    "or": {
+      "execution": {
+        "id": "69094",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:07:58.866Z",
+        "stoppedAt": "2026-12-05T12:08:03.137Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Or-system",
+        "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+        "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+      },
+      "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+      "migration_version_check": {
+        "scope": "exact numeric filename prefix uniqueness per Supabase migrations directory",
+        "status": "STATIC_PASS",
+        "coverage": "SCOPED_COMPLETE",
+        "applicable_files": 18,
+        "directories": [
+          "supabase/migrations/"
+        ],
+        "duplicate_versions": [],
+        "unrecognized_paths": [],
+        "database_execution": "NOT_TESTED"
+      },
+      "planned_migration_status": "NOT_TESTED",
+      "decision": "NO_GO",
+      "matched_native_git_tree": true
+    }
+  },
+  "independent_verification": "Native Git shallow blobless fetch of exact three commits, rev-parse tree matched, ls-tree filename inventory and independent Python grouping matched.",
+  "scope_reference": "https://supabase.com/docs/guides/deployment/branching/troubleshooting#migration-order-problems",
+  "notes": [
+    "No migration contents read by this check; no SQL execution, CLI invocation or database history read.",
+    "Exact duplicates are a source finding, not a confirmed deployment failure and not permission to rename existing migrations."
+  ]
+}

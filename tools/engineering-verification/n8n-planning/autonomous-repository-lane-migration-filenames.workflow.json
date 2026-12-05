@@ -1,0 +1,685 @@
+{
+  "id": "jXk2RwDgbKcmPbDD",
+  "name": "[DRAFT] EOS Engineering Verification — autonomous repository lane",
+  "versionId": "271d2935-0211-4372-a976-14cb278e7fe3",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8514f2b6-98cd-44ca-8671-fc1105d8e54f",
+      "name": "Repository request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eve-research-static-v1",
+        "authentication": "none",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson"
+      },
+      "webhookId": "68d35577-e969-4848-8564-53b4bf44ef1f"
+    },
+    {
+      "id": "b0dbb2e8-dd2e-44c6-aa00-0f3b03f912af",
+      "name": "Admit repository",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Generated from versioned, operator-maintained source-admission.json.\nconst approved = [{\"repository\":\"yotamfried-ux/Appointment-scheduling-system\",\"commit\":\"57f30cb64411bb5c473c5973d1d19871743cd49b\",\"tree\":\"35a0f4b0bcb64f55f9618385c4787d18c68f2328\"},{\"repository\":\"yotamfried-ux/Or-system\",\"commit\":\"542c8231a3b1be2dbdc7f4e56e95b8cafa38848c\",\"tree\":\"4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1\"},{\"repository\":\"yotamfried-ux/Video-editing-with-drone\",\"commit\":\"a4e513ef04bc90210ecd2aa4010c7241200fdd28\",\"tree\":\"4d483be36420de3e63fee56acfafddfe87d05ab9\"}];\nconst body = $input.first().json.body;\nif (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 1 ||\n    !Object.hasOwn(body, 'repository') || typeof body.repository !== 'string' ||\n    body.repository.length > 180) throw Error('REPOSITORY_INPUT_REQUIRED');\nconst repo = body.repository.replace(/^https:\\/\\/github\\.com\\//,'').replace(/\\/$/,'').replace(/\\.git$/,'');\nconst row = approved.find(x => x.repository === repo);\nif (!row) throw Error('REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH');\nreturn [{json:{target:{repository:row.repository,commit:row.commit,tree:row.tree},\n  url:'https://api.github.com/repos/'+row.repository+'/commits/'+row.commit}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "1be53748-78fa-49a6-8530-eefe0ddf3b18",
+      "name": "Fetch exact commit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-autonomous-readonly-research"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a07a1ab1-27a2-42b7-9bac-02816ed7b02d",
+      "name": "Verify commit identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const t=$('Admit repository').first().json.target,r=$input.first().json;\nif(r.statusCode!==200)throw Error('COMMIT_READ_UNAVAILABLE');\nif(r.body?.sha!==t.commit||r.body?.commit?.tree?.sha!==t.tree)throw Error('COMMIT_IDENTITY_BLOCKED');\nreturn [{json:{target:t,url:'https://api.github.com/repos/'+t.repository+'/git/trees/'+t.tree+'?recursive=1'}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "8c2134f3-407b-47d5-8622-6a4a73a17aac",
+      "name": "Fetch exact tree",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-autonomous-readonly-research"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9b19737b-c1f6-4e89-83d4-43352661aa80",
+      "name": "Plan source acquisition",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const t=$('Admit repository').first().json.target,r=$input.first().json;\nif(r.statusCode!==200)throw Error('TREE_READ_UNAVAILABLE');\nif(r.body?.sha!==t.tree||r.body.truncated!==false||!Array.isArray(r.body.tree)||!r.body.tree.length||r.body.tree.length>20000)throw Error('TREE_INCOMPLETE');\nconst seen=new Set(),files=[];\nfor(const e of r.body.tree){\n if(typeof e.path!=='string'||e.path.includes('\\\\')||e.path.split('/').some(p=>!p||p==='.'||p==='..'||p.toLowerCase()==='.git')||seen.has(e.path)||!/^[0-9a-f]{40}$/.test(e.sha))throw Error('TREE_ENTRY_INVALID');\n seen.add(e.path);\n if(e.type==='tree'&&e.mode==='040000')continue;\n if(e.type!=='blob'||!['100644','100755'].includes(e.mode)||!Number.isSafeInteger(e.size)||e.size<0)throw Error('TREE_ENTRY_UNSUPPORTED');\n files.push({path:e.path,sha:e.sha,size:e.size});\n}\nconst npm=files.filter(e=>/(^|\\/)package(-lock)?\\.json$/.test(e.path)&&!e.path.split('/').some(p=>['node_modules','vendor','dist','build'].includes(p)));\nif(!npm.length||npm.length>16||npm.some(e=>e.size>1048576))throw Error('MANIFEST_SCOPE_BLOCKED');\nconst pyCandidates=files.filter(e=>/(^|\\/)requirements(?:[-_.][A-Za-z0-9_.-]+)?\\.txt$/.test(e.path)&&!e.path.split('/').some(p=>['node_modules','vendor','dist','build','.venv','venv'].includes(p))).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);\nconst py=pyCandidates.filter(e=>e.size<=65536).slice(0,8), selected=new Set(py.map(p=>p.path));\nconst pythonOmitted=pyCandidates.filter(e=>!selected.has(e.path)).map(e=>e.path);\nconst manifests=[...npm,...py];\nconst paths=files.map(x=>x.path).sort();\nreturn [{json:{target:t,paths,manifests,pythonOmitted,requests:[...new Map(manifests.map(e=>[e.sha,e])).values()].map(e=>({...e,url:'https://api.github.com/repos/'+t.repository+'/git/blobs/'+e.sha}))}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "a64479ea-982e-4fd5-91fa-be6f3460c222",
+      "name": "Expand planned blobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.first().json.requests.map(e=>({json:e}));"
+      }
+    },
+    {
+      "id": "09f856fc-fda5-4927-b4b8-a8684cd87209",
+      "name": "Fetch planned manifest blobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1568,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "EOS-autonomous-readonly-research"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "70de20ec-f832-4609-897f-73f9c90e5ebc",
+      "name": "Prepare blob evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const expected=$('Plan source acquisition').first().json.requests, responses=$input.all().map(i=>i.json);\nif(responses.length!==expected.length)throw Error('BLOB_COUNT_MISMATCH');\nconst bySha=new Map();\nfor(const r of responses){\n const b=r.body;\n if(r.statusCode!==200)throw Error('BLOB_READ_UNAVAILABLE');\n if(!b||b.encoding!=='base64'||typeof b.content!=='string'||bySha.has(b.sha))throw Error('BLOB_RESPONSE_BLOCKED');\n bySha.set(b.sha,b);\n}\nreturn expected.map(e=>{\n const b=bySha.get(e.sha);\n if(!b||b.size!==e.size)throw Error('BLOB_IDENTITY_BLOCKED');\n const enc=b.content.replace(/\\s/g,''),raw=Buffer.from(enc,'base64'),body=raw.toString('utf8');\n if(raw.length!==e.size||raw.toString('base64')!==enc||!Buffer.from(body,'utf8').equals(raw))throw Error('BLOB_BYTES_BLOCKED');\n return {json:{sha:e.sha,body,preimage:'blob '+raw.length+'\\u0000'+body}};\n});"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "a90349ab-f599-4102-8918-5f4cc7a040db",
+      "name": "Native Git object SHA1",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA1",
+        "binaryData": false,
+        "value": "={{ $json.preimage }}",
+        "dataPropertyName": "observed_sha",
+        "encoding": "hex"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "89fde5bb-e7e4-46ac-a8fb-c93d897f26da",
+      "name": "Verify source and extract metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Plan source acquisition').first().json, rows=$input.all().map(i=>i.json),bySha=new Map(rows.map(r=>[r.sha,r]));\nif(rows.length!==p.requests.length||bySha.size!==rows.length||p.requests.some(e=>bySha.get(e.sha)?.observed_sha!==e.sha))throw Error('GIT_OBJECT_HASH_MISMATCH');\nconst docs=p.manifests.map(e=>{\n const raw=bySha.get(e.sha).body;\n if(/\\.txt$/.test(e.path))return {path:e.path,sha:e.sha,text:raw};\n let value=null;try{value=JSON.parse(raw)}catch{}return {path:e.path,sha:e.sha,value};\n});\nconst groups=['dependencies','devDependencies','optionalDependencies','peerDependencies'];\nconst packages=[...new Set(docs.filter(d=>/(^|\\/)package\\.json$/.test(d.path)).flatMap(d=>groups.flatMap(g=>Object.keys(d.value?.[g]||{}))))].sort();\nreturn [{json:{target:p.target,input:{repository:p.target.repository,revision:p.target.commit,complete:true,paths:p.paths,packages},scope:[],docs,pythonOmitted:p.pythonOmitted,integrity:{files:p.paths.length,verified_blobs:rows.length,manifest_paths:p.manifests.length,provider_tree_identity:'HTTPS provider response, not independently rehashed'}}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "4af5357a-5398-4673-abdf-0e5346e0b9e0",
+      "name": "Discover project",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function discover(input){\n const blocked=reason=>({state:'BLOCKED',reason,surfaces:[],checks:[],execution_authorized:false});\n if(!input||typeof input.repository!=='string'||!input.repository.trim()||typeof input.revision!=='string'||!/^[0-9a-f]{40}$/.test(input.revision)||input.complete!==true||!Array.isArray(input.paths)||!Array.isArray(input.packages))return blocked('invalid or incomplete inventory');\n if(input.paths.length>50000||input.packages.length>10000||input.paths.some(p=>typeof p!=='string'||!p||p.startsWith('/')||p.includes('\\\\')||p.split('/').some(s=>s===''||s==='.'||s==='..'))||input.packages.some(p=>typeof p!=='string'||!p))return blocked('invalid path or package metadata');\n const paths=input.paths.filter(p=>!p.split('/').some(s=>['node_modules','vendor','.git','dist','build','.venv'].includes(s)));\n const has=re=>paths.some(p=>re.test(p));const pkg=p=>input.packages.includes(p);\n const surfaces=new Set();const checks=new Map();\n function check(id,tools,reason){if(!checks.has(id))checks.set(id,{id,tools:[],reasons:[],status:'NOT_TESTED'});const c=checks.get(id);c.tools=[...new Set([...c.tools,...tools])];c.reasons=[...new Set([...c.reasons,reason])];}\n check('secrets',['Gitleaks'],'universal');check('dependencies',['OSV-Scanner'],'universal');check('build',['project-native runner'],'universal');check('unit',['project-native runner'],'universal');\n if(has(/(^|\\/)package\\.json$/))surfaces.add('javascript');\n if(has(/(^|\\/)(pyproject\\.toml|requirements[^/]*\\.txt|setup\\.py)$/))surfaces.add('python');\n if(has(/(^|\\/)(vitest\\.config\\.[^/]+)$/)||pkg('vitest'))check('unit',['Vitest'],'Vitest marker');\n if(has(/(^|\\/)jest\\.config\\.[^/]+$/)||pkg('jest'))check('unit',['Jest'],'Jest marker');\n if(pkg('pytest')||has(/(^|\\/)pytest\\.ini$/)||has(/(^|\\/)tests\\/test_[^/]+\\.py$/))check('unit',['pytest'],'pytest marker');\n if(pkg('next')||pkg('react')||pkg('vue')||pkg('@angular/core')||has(/(^|\\/)app\\/page\\.[jt]sx$/)||has(/(^|\\/)playwright\\.config\\.[^/]+$/)){\n surfaces.add('web');check('e2e',['Playwright'],'web surface');check('accessibility',['axe-core'],'web surface');check('security',['OWASP ZAP'],'web surface');check('performance',['k6'],'web surface');check('visual_regression',['Playwright'],'web surface');check('authorization',['project-native runner'],'web surface');\n }\n if((pkg('next')&&(has(/(^|\\/)(?:src\\/)?app\\/(?:[^/]+\\/)*route\\.[jt]s$/)||has(/(^|\\/)(?:src\\/)?pages\\/api\\/(?:[^/]+\\/)*[^/]+\\.[jt]sx?$/)))||pkg('fastapi')||pkg('express')||pkg('@nestjs/core')||has(/(^|\\/)(openapi|swagger)\\.(json|yaml|yml)$/)){surfaces.add('api');check('contract',['Schemathesis'],'API surface');check('integration',['Testcontainers'],'API surface');check('authorization',['project-native runner'],'API surface');check('security',['OWASP ZAP'],'API surface');check('performance',['k6'],'API surface');}\n if(pkg('@supabase/supabase-js')||has(/(^|\\/)supabase\\/(migrations\\/|config\\.toml$)/)){surfaces.add('supabase');surfaces.add('database');check('authorization',['pgTAP'],'Supabase marker; tenant/role isolation');check('migration',['pgTAP'],'Supabase migrations');check('integration',['Testcontainers'],'disposable database');check('recovery',['project-native runner'],'database recovery');}\n if(has(/(^|\\/)(Dockerfile(\\.[^/]+)?|docker-compose\\.ya?ml|compose\\.ya?ml)$/)){surfaces.add('container');check('container_security',['Trivy'],'container marker');}\n if(has(/(^|\\/)AndroidManifest\\.xml$/)||has(/(^|\\/)android\\/(build\\.gradle(\\.kts)?|settings\\.gradle(\\.kts)?)$/)){surfaces.add('mobile_android');check('mobile_e2e',['Maestro'],'Android marker');check('mobile_security',['MobSF'],'Android marker');}\n if(has(/\\.xcodeproj\\/project\\.pbxproj$/)){surfaces.add('mobile_ios');check('mobile_e2e',['Maestro'],'iOS marker');check('mobile_security',['MobSF'],'iOS marker');}\n if(pkg('stripe')||pkg('@stripe/stripe-js')||pkg('@paypal/paypal-server-sdk')){surfaces.add('payments');check('payment',['provider sandbox'],'payment dependency');check('webhook',['provider sandbox'],'payment dependency');}\n check('observability',['project-native runner'],'universal');check('recovery',['project-native runner'],'universal');\n const recognized=['web','api','mobile_android','mobile_ios'].some(s=>surfaces.has(s));\n return {state:recognized?'PLAN_DRAFT':'REVIEW_REQUIRED',identity:{repository:input.repository,revision:input.revision},surfaces:[...surfaces].sort(),checks:[...checks.values()],execution_authorized:false,limitations:['metadata hints only; missing markers do not prove non-applicability','package metadata is untrusted; provenance and component scoping not verified','requires approved capability manifest and independent runner before execution']};\n}\nreturn $input.all().map(i=>({json:{...i.json,discovery:discover(i.json.input)}}));"
+      }
+    },
+    {
+      "id": "a9a4bb37-9d72-4f9f-ac3d-cf0a4a27c772",
+      "name": "Compile draft policy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2688,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const policy='mandatory-policy-v0.1';\nconst known=['web','api','database','supabase','container','mobile_android','mobile_ios','payments'];\nconst defs={\nbuild:['build','build','native-build'],unit:['functional','unit','native-unit'],secrets:['supply-chain','static','gitleaks'],dependencies:['supply-chain','static','osv'],static_analysis:['security','static','semgrep'],sbom:['supply-chain','static','sbom'],observability:['operations','observability','native-observability'],recovery:['operations','recovery','native-recovery'],contract:['api-compatibility','contract','native-contract'],integration:['functional','integration','native-integration'],e2e:['user-journey','e2e','playwright'],accessibility:['experience','accessibility','axe'],authorization:['security','authorization','native-authorization'],security:['security','dynamic','zap'],performance:['operations','performance','k6'],visual_regression:['experience','visual','playwright-visual'],migration:['data-integrity','integration','native-migration'],container_security:['supply-chain','static','trivy'],payment:['transactions','integration','provider-sandbox'],webhook:['transactions','contract','provider-sandbox'],mobile_e2e:['user-journey','e2e','maestro'],mobile_security:['security','static-dynamic','mobsf']};\nfunction compile(r){\n const d=r.discovery;const out={policy_version:policy,identity:d?.identity??null,state:'BLOCKED',checks:[],gaps:[],decision:'NO_GO',execution_authorized:false,release_authorized:false,scope_authority:'synthetic declaration; not authenticated',synthetic_only:true};\n if(!d||d.state==='BLOCKED'){out.gaps.push('invalid inventory');return out;}\n const detected=d.surfaces.filter(s=>known.includes(s));const raw=r.scope;const declared=Array.isArray(raw)?raw.filter(s=>known.includes(s)):[];\n if(!Array.isArray(raw)||!raw.length||raw.some(s=>!known.includes(s))||new Set(raw).size!==raw.length)out.gaps.push('missing, unknown or duplicate declared scope');\n for(const s of detected)if(!declared.includes(s))out.gaps.push('detected but not declared: '+s);\n for(const s of declared)if(!detected.includes(s))out.gaps.push('declared but not detected: '+s);\n const union=new Set([...declared,...detected]);\n if(d.state!=='PLAN_DRAFT')out.gaps.push('discovery requires review');\n const add=(id,base=id,platform=null)=>{if(out.checks.some(c=>c.id===id))return;const def=defs[base];const requirements=['exact target identity','approved policy identity','trusted runner receipt','raw artifact digest','actual outcome and execution counts'];if(['integration','e2e','authorization','migration','payment','webhook','mobile_e2e','recovery'].includes(base))requirements.push('required real boundary and authoritative assertions');out.checks.push({id,capability_id:def[0],layer:def[1],adapter_id:def[2],platform,required:true,criticality:'blocking',status:'NOT_TESTED',evidence_requirements:requirements});};\n for(const id of ['build','unit','secrets','dependencies','static_analysis','sbom','observability','recovery'])add(id);\n if(union.has('web'))for(const id of ['contract','integration','e2e','accessibility','authorization','security','performance','visual_regression'])add(id);\n if(union.has('api'))for(const id of ['contract','integration','authorization','security','performance'])add(id);\n if(union.has('database')||union.has('supabase'))for(const id of ['migration','authorization','integration'])add(id);\n if(union.has('container'))add('container_security');\n if(union.has('payments'))for(const id of ['payment','webhook','authorization','integration'])add(id);\n const platforms=['mobile_android','mobile_ios'].filter(s=>union.has(s));\n if(platforms.length){add('authorization');add('performance');for(const s of platforms){const p=s==='mobile_android'?'android':'ios';for(const base of ['mobile_e2e','mobile_security'])add(platforms.length===1?base:base+'.'+p,base,p);}}\n for(const c of d.checks){if(c.id==='mobile_e2e'||c.id==='mobile_security')continue;if(defs[c.id])add(c.id);else out.gaps.push('unmapped discovery check: '+c.id);}\n out.state=out.gaps.length?'REVIEW_REQUIRED':'PLAN_DRAFT';out.surfaces=[...union].sort();return out;\n}\nreturn $input.all().map(i=>({json:{...i.json,plan:compile(i.json)}}));"
+      }
+    },
+    {
+      "id": "6e408d98-9a19-4e93-a349-c375d5504821",
+      "name": "Execute static dependency checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2912,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r=$input.first().json,groups=['dependencies','devDependencies','optionalDependencies','peerDependencies'],checks=[];\nconst object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);\nconst docs=new Map(r.docs.map(d=>[d.path,d]));\nfor(const d of r.docs.filter(d=>/(^|\\/)package\\.json$/.test(d.path))){\n const root=d.path.slice(0,-'package.json'.length),l=docs.get(root+'package-lock.json'),m=d.value,k=l?.value,lr=k?.packages?.[''];\n const reasons=[];\n if(!object(m)||!object(k)||![2,3].includes(k.lockfileVersion)||!object(lr)){checks.push({id:'npm-lock-root:'+root,component:root||'.',status:'BLOCKED',reason:'missing or invalid manifest/lock format',manifest_sha:d.sha,lock_sha:l?.sha??null});continue;}\n for(const g of groups){\n  const a=m[g]??{},b=lr[g]??{};\n  if(!object(a)||!object(b)||[...Object.values(a),...Object.values(b)].some(v=>typeof v!=='string')){reasons.push(g+': invalid dependency map');continue;}\n  for(const name of new Set([...Object.keys(a),...Object.keys(b)]))if(a[name]!==b[name])reasons.push(g+': '+name);\n }\n checks.push({id:'npm-lock-root:'+root,component:root||'.',status:reasons.length?'STATIC_FAIL':'STATIC_PASS',reason:reasons.length?'root dependency specifier drift':'root dependency maps match',mismatches:reasons.sort(),manifest_sha:d.sha,lock_sha:l.sha});\n}\nreturn [{json:{target:r.target,integrity:r.integrity,plan:r.plan,discovery:r.discovery,checks}}];"
+      }
+    },
+    {
+      "id": "ca8662c3-5fed-4c42-86cf-631cd1e30bbc",
+      "name": "Verify and issue scoped report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3136,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r=$input.first().json,p=$('Verify source and extract metadata').first().json;\nconst groups=['dependencies','devDependencies','optionalDependencies','peerDependencies'];\nconst source=p.docs.filter(d=>/(^|\\/)package\\.json$/.test(d.path));\nif(r.checks.length!==source.length||!source.length)throw Error('REPORT_COUNT_MISMATCH');\nconst verified=[];\nconst obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);\nconst canonical=x=>JSON.stringify(Object.entries(x??{}).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0));\nfor(const d of source){\n const root=d.path.slice(0,-12),lock=p.docs.find(x=>x.path===root+'package-lock.json'),m=d.value,l=lock?.value,lr=l?.packages?.[''];\n const a=r.checks.filter(x=>x.id==='npm-lock-root:'+root);\n if(a.length!==1||a[0].manifest_sha!==d.sha||a[0].lock_sha!==(lock?.sha??null))throw Error('REPORT_IDENTITY_MISMATCH');\n let expected='BLOCKED';\n if(obj(m)&&obj(l)&&[2,3].includes(l.lockfileVersion)&&obj(lr)){\n  const match=groups.every(g=>obj(m[g]??{})&&obj(lr[g]??{})&&Object.values(m[g]??{}).every(v=>typeof v==='string')&&Object.values(lr[g]??{}).every(v=>typeof v==='string')&&canonical(m[g])===canonical(lr[g]));\n  expected=match?'STATIC_PASS':'STATIC_FAIL';\n }\n if(expected!==a[0].status)throw Error('INDEPENDENT_REPORT_MISMATCH');\n verified.push({...a[0],cross_check:'MATCH'});\n}\nconst counts={pass:verified.filter(x=>x.status==='STATIC_PASS').length,fail:verified.filter(x=>x.status==='STATIC_FAIL').length,blocked:verified.filter(x=>x.status==='BLOCKED').length};\nreturn [{json:{schema:'eve-static-lane-v1',target:r.target,execution_id:$execution.id,workflow_id:$workflow.id,scope:'npm root dependency declaration parity only',status:counts.fail?'STATIC_FINDINGS':counts.blocked?'BLOCKED':'SCOPED_STATIC_CHECKS_COMPLETE',counts,checks:verified,source:r.integrity,detected:r.discovery.surfaces,planned_checks:r.plan.checks.map(c=>({id:c.id,status:'NOT_TESTED'})),scope_review:r.plan.gaps,target_code_executed:false,ai_calls:0,execution_authorized:false,release_authorized:false,decision:'NO_GO',limitations:['not a signed or independently isolated observer','tree identity from GitHub provider; blob SHA-1 recomputed','not a dependency vulnerability scan or install check','runtime, browser, DB and all other required checks NOT_TESTED']}}];"
+      }
+    },
+    {
+      "id": "45412c1c-7b29-447c-90f7-acafd542519a",
+      "name": "Plan public npm advisory queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const base=$input.first().json;\nconst src=$('Verify source and extract metadata').first().json;\nif(base.target.repository!==src.target.repository||base.target.commit!==src.target.commit||!base.planned_checks.some(x=>x.id==='dependencies'))throw Error('ADVISORY_PLAN_IDENTITY');\nconst map=new Map(),excluded=[],locks=[];\nfor(const d of src.docs.filter(d=>/(^|\\/)package-lock\\.json$/.test(d.path))){\n const k=d.value; if(!k||![2,3].includes(k.lockfileVersion)||!k.packages||typeof k.packages!=='object'||Array.isArray(k.packages)){excluded.push({file:d.path,reason:'unsupported lock format'});continue;}\n locks.push({file:d.path,sha:d.sha});\n for(const [p,v] of Object.entries(k.packages)){\n  if(!p)continue;\n  const m=p.match(/(?:^|\\/)node_modules\\/((?:@[a-z0-9][a-z0-9._-]*\\/)?[a-z0-9][a-z0-9._-]*)$/);\n  const name=m?.[1],version=v?.version,short=name?.split('/').pop();\n  if(!name||typeof version!=='string'||!/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$/.test(version)||v.link===true||(v.name&&v.name!==name)||v.resolved!=='https://registry.npmjs.org/'+name+'/-/'+short+'-'+version+'.tgz'){\n   excluded.push({file:d.path,entry:p,reason:'noncanonical public registry lock entry or unsupported package identity'});continue;\n  }\n  const key=name+'@'+version;\n  if(!map.has(key))map.set(key,{name,version,locations:[]});\n  map.get(key).locations.push({file:d.path,entry:p,lock_sha:d.sha});\n }\n}\nconst all=[...map.values()].sort((a,b)=>(a.name+'@'+a.version).localeCompare(b.name+'@'+b.version));\nconst selected=all.slice(0,1500);\nconst control={package:{name:'lodash',ecosystem:'npm'},version:'4.17.20'};\nreturn [{json:{target:base.target,locks,excluded,eligible:all.length,selected,omitted:all.length-selected.length,request:{queries:[control,...selected.map(x=>({package:{name:x.name,ecosystem:'npm'},version:x.version}))]}}}];"
+      }
+    },
+    {
+      "id": "fbd4b4dc-2094-4e57-b42e-fee4fc0d8927",
+      "name": "Query live OSV advisories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3584,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.osv.dev/v1/querybatch",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request }}",
+        "options": {
+          "timeout": 25000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f75c3db1-77f5-4d53-ab9c-48a8f6ea27c5",
+      "name": "Verify advisory results and issue report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3808,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const b=$('Verify and issue scoped report').first().json,p=$('Plan public npm advisory queries').first().json,r=$input.first().json;\nconst rows=r.body?.results,known='GHSA-35jh-r3h4-6jhm';\nconst fail=(reason)=>({status:'BLOCKED',reason,queried:p.selected.length,completed:0,findings:[],eligible:p.eligible,excluded:p.excluded,omitted:p.omitted});\nlet result;\nconst valid=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>['vulns','next_page_token'].includes(k))&&(x.vulns===undefined||Array.isArray(x.vulns)&&x.vulns.every(v=>typeof v.id==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(v.id)&&typeof v.modified==='string'))&&(x.next_page_token===undefined||typeof x.next_page_token==='string');\nif(r.statusCode!==200||!Array.isArray(rows)||rows.length!==p.request.queries.length||!rows.every(valid))result=fail('invalid, missing or incomplete OSV response');\nelse if(rows[0].next_page_token||!rows[0].vulns?.some(v=>v.id===known))result=fail('known positive control not detected');\nelse{\n const findings=[],incomplete=[];\n for(let i=0;i<p.selected.length;i++){\n  const row=rows[i+1],pkg=p.selected[i];\n  if(row.next_page_token)incomplete.push({name:pkg.name,version:pkg.version});\n  for(const v of row.vulns??[])findings.push({package:pkg.name,version:pkg.version,advisory_id:v.id,modified:v.modified,url:'https://osv.dev/vulnerability/'+v.id,locations:pkg.locations});\n }\n const partial=!!(incomplete.length||p.omitted||p.excluded.length||!p.selected.length);\n result={status:partial?'PARTIAL':findings.length?'KNOWN_ADVISORIES_FOUND':'NO_KNOWN_ADVISORIES_RETURNED',provider:'OSV querybatch including GitHub Advisory Database',positive_control:known,queried:p.selected.length,completed:p.selected.length-incomplete.length,eligible:p.eligible,omitted:p.omitted,excluded:p.excluded,paginated:incomplete,findings,locks:p.locks,observed_at:new Date().toISOString(),limitations:['known advisory matches, not exploitability or proof of safety','provider response order trusted; no independently signed receipt','severity and patched versions not returned by batch API','npm only; no Python or runtime checks']};\n}\nconst source=$('Verify source and extract metadata').first().json;\nif(source.target.repository!==b.target.repository||source.target.commit!==b.target.commit||source.target.tree!==b.target.tree||!Array.isArray(source.pythonOmitted))throw Error('PYTHON_SOURCE_REPORT_IDENTITY');\nconst inspectPythonPins=function inspectPythonPins(documents, omitted) {\n const result={scope:'literal Python requirements declarations only',status:'NOT_TESTED',\n  files:[],omitted,dependency_resolution:'NOT_TESTED',vulnerability_scan:'NOT_TESTED',target_code_executed:false};\n let partial=omitted.length>0, found=false;\n for(const d of documents){\n  const row={path:d.path,blob_sha:d.sha,counts:{pinned:0,unpinned:0,review:0},observations:[]};\n  result.files.push(row);\n  if(typeof d.text!=='string'){partial=true;row.reason='TEXT_UNAVAILABLE';continue;}\n  const lines=d.text.split(/\\r?\\n/);\n  if(lines.length>512){partial=true;row.reason='LINE_LIMIT';continue;}\n  let continued=false;\n  for(let i=0;i<lines.length;i++){\n   const value=lines[i].replace(/(?:^|\\s)#.*$/,'').trim();\n   if(!value)continue;\n   const pending=continued;\n   continued=value.endsWith('\\\\');\n   const m=!pending&&!continued&&value.length<=512&&value.match(/^([A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?)(?:\\[[A-Za-z0-9_.\\s,-]+\\])?\\s*(.*)$/);\n   const version=/^(?:[0-9]+!)?[0-9]+(?:\\.[0-9]+)*(?:(?:a|b|rc|\\.post|\\.dev)[0-9]+)*(?:\\+[A-Za-z0-9]+(?:\\.[A-Za-z0-9]+)*)?$/i;\n   const spec=m&&m[2].trim(), exact=spec&&spec.match(/^==\\s*(\\S+)$/);\n   if(m&&exact&&version.test(exact[1])){row.counts.pinned++;continue;}\n   const qualifiers=spec?spec.split(',').map(x=>x.trim()):[];\n   const range=qualifiers.length>0&&qualifiers.every(x=>{\n    const a=x.match(/^(~=|==|!=|<=|>=|<|>)\\s*(\\S+)$/);\n    return a&&(version.test(a[2])||(['==','!='].includes(a[1])&&/^[0-9]+(?:\\.[0-9]+)*\\.\\*$/.test(a[2])));\n   });\n   if(m&&(spec===''||range)){\n    found=true;row.counts.unpinned++;\n    row.observations.push({line:i+1,code:'NOT_ONE_LITERAL_EXACT_PIN'});\n   }else{\n    partial=true;row.counts.review++;\n    row.observations.push({line:i+1,code:'UNSUPPORTED_DECLARATION'});\n   }\n  }\n  if(!Object.values(row.counts).some(Boolean)){partial=true;row.reason='NO_DECLARATIONS';}\n }\n if(documents.length||partial)result.status=partial?'PARTIAL':found?'STATIC_FINDINGS':'STATIC_PASS';\n return result;\n};\nconst python_pin_check=inspectPythonPins(source.docs.filter(x=>/\\.txt$/.test(x.path)),source.pythonOmitted);\nconst migration_version_check=(function inspectMigrationVersions(paths){\n const report={scope:'exact numeric filename prefix uniqueness per Supabase migrations directory',\n  status:'NOT_TESTED',coverage:'NOT_TESTED',applicable_files:0,directories:[],\n  duplicate_versions:[],unrecognized_paths:[],database_execution:'NOT_TESTED'};\n if(!Array.isArray(paths)||paths.length>20000||paths.some(p=>typeof p!=='string')){\n  report.status='BLOCKED';report.coverage='BLOCKED';return report;\n }\n const groups=new Map();\n for(const p of paths){\n  if(p.split('/').some(s=>['vendor','node_modules','.venv','dist','build'].includes(s)))continue;\n  const loc=p.match(/^((?:[^/]+\\/)*supabase\\/migrations\\/)([^/]+\\.sql)$/);\n  if(!loc)continue;\n  report.applicable_files++;\n  const match=loc[2].match(/^([0-9]{1,32})_[^/]+\\.sql$/);\n  if(!match){report.unrecognized_paths.push(p);continue;}\n  if(!groups.has(loc[1]))groups.set(loc[1],new Map());\n  const versions=groups.get(loc[1]);\n  if(!versions.has(match[1]))versions.set(match[1],[]);\n  versions.get(match[1]).push(p);\n }\n if(!report.applicable_files)return report;\n report.coverage=report.unrecognized_paths.length?'PARTIAL':'SCOPED_COMPLETE';\n report.unrecognized_paths.sort();\n report.directories=[...groups.keys()].sort();\n for(const directory of report.directories){\n  for(const [version,paths] of [...groups.get(directory).entries()].sort()){\n   if(paths.length>1)report.duplicate_versions.push({directory,version,paths:paths.sort()});\n  }\n }\n report.status=report.duplicate_versions.length?'STATIC_FINDINGS':report.coverage==='PARTIAL'?'PARTIAL':'STATIC_PASS';\n return report;\n})(source.input?.paths);\nreturn [{json:{...b,migration_version_check,schema:'eve-static-lane-v3',scope:'npm root parity and advisory lookup; literal Python requirements; Supabase migration version filenames',python_pin_check,status:result.status==='BLOCKED'?'BLOCKED':result.findings.length||b.counts.fail||migration_version_check.status==='STATIC_FINDINGS'?'STATIC_FINDINGS':result.status==='PARTIAL'||b.counts.blocked?'PARTIAL':'SCOPED_STATIC_CHECKS_COMPLETE',advisory_scan:result,native_execution:{status:'BLOCKED',reason_code:'QUALIFIED_BACKEND_NOT_CONNECTED',submitted:false,independent_receipt:false,cleanup_status:'NOT_APPLICABLE_NO_JOB'},limitations:[...b.limitations.filter(x=>!x.startsWith('not a dependency vulnerability')), 'no install check; advisory lookup limited to eligible canonical public npm lock entries']}}];"
+      }
+    },
+    {
+      "id": "b655c0de-43a2-42ef-af97-cbf079fa82a2",
+      "name": "Report admission blocked",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        240
+      ],
+      "parameters": {
+        "jsCode": "const blockedAdmission=function blockedAdmission(error, executionId, workflowId) {\n // Error shape may vary across n8n versions. Never reflect original input,\n // error stack, or partially populated source identity into the report.\n const candidates=[error?.message,error?.description,error?.error?.message,error?.error];\n const recognized=['REPOSITORY_INPUT_REQUIRED','REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH'];\n const reason=candidates.filter(x=>typeof x==='string').map(x=>x.split(/\\s/)[0]).find(x=>recognized.includes(x))\n             || 'ADMISSION_UNVERIFIED';\n return {\n  schema:'eve-static-lane-v3',execution_id:executionId,workflow_id:workflowId,\n  target:null,scope:'source admission only',status:'BLOCKED',reason_code:reason,\n  source_acquisition_started:false,target_code_executed:false,\n  planned_checks:[],checks_planned:false,decision:'NO_GO',\n  native_execution:{status:'NOT_TESTED',submitted:false,cleanup_status:'NOT_APPLICABLE_NO_JOB'},\n  execution_authorized:false,release_authorized:false,ai_calls:0,\n };\n};\nreturn [{json:blockedAdmission($input.first().json,$execution.id,$workflow.id)}];"
+      }
+    },
+    {
+      "id": "f6444491-6eda-4d2d-bf0c-de74278e09d7",
+      "name": "Report source blocked",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        360
+      ],
+      "parameters": {
+        "jsCode": "const sourceBlocked=function sourceBlocked(target,error,executionId,workflowId){\n const known={COMMIT_IDENTITY_BLOCKED:'commit',COMMIT_READ_UNAVAILABLE:'commit',TREE_READ_UNAVAILABLE:'tree',TREE_INCOMPLETE:'tree',TREE_ENTRY_INVALID:'tree',\n  TREE_ENTRY_UNSUPPORTED:'tree',MANIFEST_SCOPE_BLOCKED:'manifest_scope',BLOB_COUNT_MISMATCH:'blob',BLOB_READ_UNAVAILABLE:'blob',\n  BLOB_RESPONSE_BLOCKED:'blob',BLOB_IDENTITY_BLOCKED:'blob',BLOB_BYTES_BLOCKED:'blob',\n  GIT_OBJECT_HASH_MISMATCH:'blob_integrity'};\n const candidates=[error?.message,error?.description,error?.error?.message,error?.error];\n const reason=candidates.filter(x=>typeof x==='string').map(x=>x.split(/\\s/)[0]).find(x=>Object.hasOwn(known,x))\n   || 'SOURCE_ACQUISITION_UNVERIFIED';\n const safe=typeof target?.repository==='string'&&/^[A-Za-z0-9_-]+\\/[A-Za-z0-9_.-]+$/.test(target.repository)\n  && /^[a-f0-9]{40}$/.test(target.commit)&&/^[a-f0-9]{40}$/.test(target.tree);\n return {schema:'eve-static-lane-v3',execution_id:executionId,workflow_id:workflowId,target:safe?\n  {repository:target.repository,commit:target.commit,tree:target.tree}:null,\n  scope:'source acquisition only',status:'BLOCKED',reason_code:reason,source_stage:known[reason]??'unknown',\n  source_acquisition_complete:false,checks_planned:false,checks:[],planned_checks:[],\n  native_execution:{status:'NOT_TESTED',submitted:false,cleanup_status:'NOT_APPLICABLE_NO_JOB'},\n  decision:'NO_GO',execution_authorized:false,release_authorized:false,target_code_executed:false,ai_calls:0};\n};\nreturn [{json:sourceBlocked($('Admit repository').first().json.target,$input.first().json,$execution.id,$workflow.id)}];"
+      }
+    }
+  ],
+  "connections": {
+    "Repository request": {
+      "main": [
+        [
+          {
+            "node": "Admit repository",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Admit repository": {
+      "main": [
+        [
+          {
+            "node": "Fetch exact commit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report admission blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch exact commit": {
+      "main": [
+        [
+          {
+            "node": "Verify commit identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify commit identity": {
+      "main": [
+        [
+          {
+            "node": "Fetch exact tree",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report source blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch exact tree": {
+      "main": [
+        [
+          {
+            "node": "Plan source acquisition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan source acquisition": {
+      "main": [
+        [
+          {
+            "node": "Expand planned blobs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report source blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand planned blobs": {
+      "main": [
+        [
+          {
+            "node": "Fetch planned manifest blobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch planned manifest blobs": {
+      "main": [
+        [
+          {
+            "node": "Prepare blob evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare blob evidence": {
+      "main": [
+        [
+          {
+            "node": "Native Git object SHA1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report source blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Native Git object SHA1": {
+      "main": [
+        [
+          {
+            "node": "Verify source and extract metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify source and extract metadata": {
+      "main": [
+        [
+          {
+            "node": "Discover project",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report source blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discover project": {
+      "main": [
+        [
+          {
+            "node": "Compile draft policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile draft policy": {
+      "main": [
+        [
+          {
+            "node": "Execute static dependency checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute static dependency checks": {
+      "main": [
+        [
+          {
+            "node": "Verify and issue scoped report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify and issue scoped report": {
+      "main": [
+        [
+          {
+            "node": "Plan public npm advisory queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan public npm advisory queries": {
+      "main": [
+        [
+          {
+            "node": "Query live OSV advisories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query live OSV advisories": {
+      "main": [
+        [
+          {
+            "node": "Verify advisory results and issue report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true,
+    "executionTimeout": 90,
+    "callerPolicy": "none"
+  },
+  "nodeGroups": [
+    {
+      "id": "b398ca3f-6d52-4d2a-a0c2-7dec195125f5",
+      "name": "Plan and verify",
+      "nodeNames": [
+        "Discover project",
+        "Compile draft policy",
+        "Execute static dependency checks",
+        "Verify and issue scoped report"
+      ]
+    },
+    {
+      "id": "cb110ac3-3817-4912-ab2d-6ed853b2d509",
+      "name": "Read-only advisory report",
+      "nodeNames": [
+        "Plan public npm advisory queries",
+        "Query live OSV advisories",
+        "Verify advisory results and issue report"
+      ]
+    },
+    {
+      "id": "68f29865-5946-4cbd-ab15-031455237051",
+      "name": "Commit receipt",
+      "nodeNames": [
+        "Fetch exact commit",
+        "Verify commit identity"
+      ]
+    },
+    {
+      "id": "1913af7d-cd81-408e-a4e3-e7004375d276",
+      "name": "Tree receipt",
+      "nodeNames": [
+        "Fetch exact tree",
+        "Plan source acquisition"
+      ]
+    },
+    {
+      "id": "7ceba11f-6434-4158-bc75-7e4be04478d9",
+      "name": "Manifest receipt",
+      "nodeNames": [
+        "Expand planned blobs",
+        "Fetch planned manifest blobs",
+        "Prepare blob evidence"
+      ]
+    },
+    {
+      "id": "317d965c-c33a-49af-af3b-c9e4105dd364",
+      "name": "Rehash source",
+      "nodeNames": [
+        "Native Git object SHA1",
+        "Verify source and extract metadata"
+      ]
+    }
+  ]
+}
