@@ -1313,7 +1313,7 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Advance Task 2 by completing supported non-npm static checks on exact-source content and measuring coverage, or Task 4 by reporting identified limits without conflating data integrity with test execution. Task 3 requires admitted media and qualified observer transport before real target tests.",
+  "next_action": "Advance Task 2 by completing supported non-npm static checks on exact-source content and measuring coverage, or Task 4 by reporting identified limits without conflating data integrity with test execution. Task 3 requires admitted media and qualified observer transport before real target tests. Preserve the current implementation priority; also apply the whole-project coverage and continuous improvement requirements COV-01, IMP-01/02/03, VAL-01 and execution-plan Task 5A. Capture evidence during current tasks; qualify the feedback cycle after integrated execution and before final product acceptance. No new status or authorization from this update.",
   "source_catalog": "source-catalog.json",
   "execution_plan": {
     "revision": "246e28f71327a53be327b5f222dcff1b712d919f",

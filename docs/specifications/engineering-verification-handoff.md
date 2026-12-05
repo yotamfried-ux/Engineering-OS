@@ -1,5 +1,16 @@
 # Engineering Verification Engine — current state and continuation
 
+## Owner direction — whole-project coverage and continuous improvement (2026-12-05)
+
+**Product objective:** build a broad, reusable verification engine that systematically discovers the entire software project, maps its components, interfaces, data flows, dependencies, requirements and deployment lifecycle, dynamically selects and runs the relevant engine-owned checks, and produces evidence-backed actionable findings, including defects missed by coding agents. The commercial advantage is materially shorter development-to-production-readiness time with no deterioration in correctness, security or release safety. Runtime verification uses zero AI calls/tokens. The engine must improve over time using independently validated evidence, not simply accumulate tools or change its verdict policy autonomously.
+
+**Whole-project coverage:** account for every identifiable component and applicable obligation, including unsupported or uncertain ones. Full accounting is not a guarantee of finding every possible defect or inferring unexpressed business requirements. Report supported, executed, verified, failed, blocked, untested and independently approved non-applicable scope separately. Missing critical coverage blocks readiness. Do not infer coverage from installed tools, project test counts, static signals or a green CI job.
+
+**Sequencing:** continue the current P0/P1 implementation first. Research supports actual integrated capability, not a detour. Capture useful evidence now; qualify an initial governed improvement cycle after a genuine end-to-end lane exists and before product acceptance. Thereafter expand the library and supported profiles continuously through versioned, independently tested releases. Preserve G1–G8, independent evidence, authorization, no production writes or unapproved paid resources, and the existing release gates. No uncontrolled self-modification, automatic target repair or release. Historical deferred-improvement wording is superseded as a product objective, not as permission to bypass its safety prerequisites.
+
+Continue earliest unblocked implementation task from the live branch and workflow. Preserve current checkpoints; do not restart because of this documentation update. The additional coverage and improvement objectives are binding acceptance requirements, but no standalone research or commercialization work displaces actual integrated native execution. Capture feedback evidence in the normal report path; implement initial improvement cycle once meaningful independently verified findings exist. See execution plan Task 5A and research map W1–W8. Routine decisions remain autonomous within existing authorization.
+
+
 ## Governing implementation plan — 2026-12-05
 
 [Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Start at earliest open task, use actual live path and checkpoint evidence. Prioritize unblocked implementation, not additional documentation or detached fixtures. The plan is not completion evidence.

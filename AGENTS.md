@@ -1,5 +1,10 @@
 # Engineering-OS — Agent Map
 
+## Owner direction — whole-project coverage and continuous improvement (2026-12-05)
+
+For Engineering Verification Engine tasks only, apply whole-project scope accounting, reusable dynamic checks and evidence-governed improvement under the [specification](docs/specifications/engineering-verification-engine.md), [research map](docs/specifications/engineering-verification-research-map.md) and [execution plan](docs/specifications/engineering-verification-execution-plan.md). Keep current P0/P1 implementation first, prove actual coverage and development-to-readiness savings, and qualify the improvement cycle before product acceptance. Never claim all possible defects detected or weaken safety, evidence or authorization gates. No runtime AI. This rule does not change unrelated EOS work.
+
+
 ## Governing implementation plan — 2026-12-05
 
 [Autonomous execution plan](docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. All Engine contributors must execute the governing plan continuously within available authorized resources; milestone-only reporting, no routine owner involvement. Preserve unrelated EOS rules. The plan is not completion evidence.

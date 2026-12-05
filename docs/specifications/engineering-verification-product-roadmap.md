@@ -1,5 +1,18 @@
 # Engineering Verification Engine — completion roadmap and product acceptance
 
+## Owner direction — whole-project coverage and continuous improvement (2026-12-05)
+
+**Product objective:** build a broad, reusable verification engine that systematically discovers the entire software project, maps its components, interfaces, data flows, dependencies, requirements and deployment lifecycle, dynamically selects and runs the relevant engine-owned checks, and produces evidence-backed actionable findings, including defects missed by coding agents. The commercial advantage is materially shorter development-to-production-readiness time with no deterioration in correctness, security or release safety. Runtime verification uses zero AI calls/tokens. The engine must improve over time using independently validated evidence, not simply accumulate tools or change its verdict policy autonomously.
+
+**Whole-project coverage:** account for every identifiable component and applicable obligation, including unsupported or uncertain ones. Full accounting is not a guarantee of finding every possible defect or inferring unexpressed business requirements. Report supported, executed, verified, failed, blocked, untested and independently approved non-applicable scope separately. Missing critical coverage blocks readiness. Do not infer coverage from installed tools, project test counts, static signals or a green CI job.
+
+**Sequencing:** continue the current P0/P1 implementation first. Research supports actual integrated capability, not a detour. Capture useful evidence now; qualify an initial governed improvement cycle after a genuine end-to-end lane exists and before product acceptance. Thereafter expand the library and supported profiles continuously through versioned, independently tested releases. Preserve G1–G8, independent evidence, authorization, no production writes or unapproved paid resources, and the existing release gates. No uncontrolled self-modification, automatic target repair or release. Historical deferred-improvement wording is superseded as a product objective, not as permission to bypass its safety prerequisites.
+
+### Product acceptance extensions
+
+Retain M00–M11 and current thresholds. COV-01, IMP-01/02/03 and VAL-01 in the system specification extend their acceptance evidence, not a second product or a replacement milestone series. M01/M02 must demonstrate complete component/obligation accounting with explicit unsupported scope. M05–M09 must demonstrate dynamically selected real checks and required evidence across all supported applicable obligations. M10 must prove detection/false-green safety and the full development-to-release-readiness time comparison; use the additional proposed >=30% median elapsed-time target, frozen before the study, without weakening existing quality/cost criteria. M11 must demonstrate a complete governed feedback-to-qualified-improvement cycle, reproducible release, rollback and regression/holdout acceptance, in addition to existing packaging and security. No production acceptance without required evidence. Ongoing research after release continues; it is not a claim that every future stack or defect is covered.
+
+
 ## Governing implementation plan — 2026-12-05
 
 [Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. The execution plan operationalizes P0–P3 and M00–M11; use it for sequencing, preserve normative benchmark/value thresholds. Product delivery follows qualified engine. The plan is not completion evidence.
