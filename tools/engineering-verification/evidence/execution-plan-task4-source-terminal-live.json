@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "f88dfdd0-c0f3-4b24-8f33-d4bee48164e4",
+  "active": false,
+  "tests": {
+    "node": 47,
+    "pinned_n8n": 5,
+    "real_public_read": 1
+  },
+  "runs": {
+    "provider": {
+      "execution": {
+        "id": "69087",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:37.034Z",
+        "stoppedAt": "2026-12-05T12:06:37.108Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69087",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "COMMIT_READ_UNAVAILABLE",
+        "source_stage": "commit",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Report source blocked"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    },
+    "identity": {
+      "execution": {
+        "id": "69088",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:37.449Z",
+        "stoppedAt": "2026-12-05T12:06:37.529Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69088",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "COMMIT_IDENTITY_BLOCKED",
+        "source_stage": "commit",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Report source blocked"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    },
+    "truncation": {
+      "execution": {
+        "id": "69089",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:38.080Z",
+        "stoppedAt": "2026-12-05T12:06:38.206Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69089",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "TREE_INCOMPLETE",
+        "source_stage": "tree",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Plan source acquisition",
+        "Report source blocked"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    },
+    "blobProvider": {
+      "execution": {
+        "id": "69090",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:38.624Z",
+        "stoppedAt": "2026-12-05T12:06:38.748Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69090",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "BLOB_READ_UNAVAILABLE",
+        "source_stage": "blob",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Plan source acquisition",
+        "Expand planned blobs",
+        "Fetch planned manifest blobs",
+        "Prepare blob evidence",
+        "Report source blocked"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    },
+    "blobHash": {
+      "execution": {
+        "id": "69091",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:39.137Z",
+        "stoppedAt": "2026-12-05T12:06:39.282Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "schema": "eve-static-lane-v3",
+        "execution_id": "69091",
+        "workflow_id": "jXk2RwDgbKcmPbDD",
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "scope": "source acquisition only",
+        "status": "BLOCKED",
+        "reason_code": "GIT_OBJECT_HASH_MISMATCH",
+        "source_stage": "blob_integrity",
+        "source_acquisition_complete": false,
+        "checks_planned": false,
+        "checks": [],
+        "planned_checks": [],
+        "native_execution": {
+          "status": "NOT_TESTED",
+          "submitted": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO",
+        "execution_authorized": false,
+        "release_authorized": false,
+        "target_code_executed": false,
+        "ai_calls": 0
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Plan source acquisition",
+        "Expand planned blobs",
+        "Fetch planned manifest blobs",
+        "Prepare blob evidence",
+        "Native Git object SHA1",
+        "Verify source and extract metadata",
+        "Report source blocked"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    },
+    "good": {
+      "execution": {
+        "id": "69092",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:06:39.694Z",
+        "stoppedAt": "2026-12-05T12:06:42.366Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+        "counts": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "decision": "NO_GO",
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        }
+      },
+      "nodes": [
+        "Repository request",
+        "Admit repository",
+        "Fetch exact commit",
+        "Verify commit identity",
+        "Fetch exact tree",
+        "Plan source acquisition",
+        "Expand planned blobs",
+        "Fetch planned manifest blobs",
+        "Prepare blob evidence",
+        "Native Git object SHA1",
+        "Verify source and extract metadata",
+        "Discover project",
+        "Compile draft policy",
+        "Execute static dependency checks",
+        "Verify and issue scoped report",
+        "Plan public npm advisory queries",
+        "Query live OSV advisories",
+        "Verify advisory results and issue report"
+      ],
+      "terminal_invocations": 1,
+      "terminal_items": 1
+    }
+  },
+  "notes": [
+    "Fault cases used pinned n8n data and did not contact an upstream. The normal Or-System control made real public read-only calls.",
+    "Scope and terminal nodes are intentionally distinct; groups split at branching boundaries. Layout warning does not change runtime behavior. No target code or project checks ran on failure."
+  ]
+}
