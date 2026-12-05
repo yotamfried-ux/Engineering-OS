@@ -1,5 +1,10 @@
 # Owner review for the dedicated Tori research runner
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Historical operator request remains conditional; no new server pilot, permission or paid provisioning authorized. Prefer existing qualified disposable route, record exact blockers. The plan is not completion evidence.
+
+
 **Requested action:** Register and provision one dedicated nonproduction service named `engineering-verification-research-runner` on an existing, operator-approved isolated Hetzner environment. Use the operator's supported provisioning route. The capability category is `owner_security_admin_deploy` and the missing scope is `service:register`. Restrict the action to this service identifier and the exact reviewed deployment revision. Do not grant this scope to the current assistant or to n8n. An authorized operator can carry out the registration.
 
 The maintenance registry and the registered deployment targets do not include this service. The existing maintenance deployment interface accepts registered targets, and the exposed capability registry contains no new-service registration tool. The existing maintenance Compose source is read-only through the connector. Supply the approved operator route, the immutable deployment candidate revision and the owner authorization reference. A pending request or a chat acknowledgment alone does not establish the server-side grant or a successful registration.

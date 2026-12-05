@@ -1,5 +1,10 @@
 # Autonomous repository lane — current integration status
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. The older graph snapshot and v1 record below are historical. Live v2 version bb49f312-7ed3-43a8-8596-2f40f8da5c7b run 68936 returned 45 advisory matches (43 IDs), PARTIAL, 21 NOT_TESTED; no target runtime. Extend this same entry point. The plan is not completion evidence.
+
+
 The draft workflow jXk2RwDgbKcmPbDD (version f84f104f-8b0f-4d13-8de2-b96c49371bbd) is the first new live integrated, bounded static lane; it is not a product-ready engine. Import snapshot: tools/engineering-verification/n8n-planning/autonomous-repository-lane.workflow.json. Readback evidence: tools/engineering-verification/evidence/autonomous-static-lane-v1.json. Manual n8n executions 68212 (Or-System), 68213 (Tori), 68214 (SportReel) completed, five npm root dependency map comparisons passed across five components, with ten distinct manifest/lock blobs rehashed. Execution 68215 rejected an unapproved repository before an HTTP request. Source tree identity is provider-attested metadata, not a native tree rehash. The verifier is a second comparison implementation in the same graph, not an isolated custodian. All broader mandatory test categories remain NOT_TESTED and decisions NO_GO. No target code or target CI was executed by this lane.
 
 The workflow is inactive, manual only, credential-free, 90-second execution timeout, callerPolicy none. Do not publish its unauthenticated test webhook. The admission map is intentionally narrow; no new credentials or production actions. A request contains only a repository name or GitHub URL. Source scope approval and runner admission remain separate.

@@ -1,5 +1,10 @@
 # Engineering Verification Engine — M10 study pre-registration
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Keep existing preregistration thresholds. Known SportReel failures and baseline are development/regression evidence, not a held-out blind test; use fresh protected labels. The plan is not completion evidence.
+
+
 **Status: DRAFT / NOT TESTED.** The numbers below are proposed acceptance criteria for independent review before registration. No corpus, participants, permissions, results, or release decision are recorded here. The governing requirements are M10 and §§5–6 of the [product roadmap](engineering-verification-product-roadmap.md). The benchmark addresses R16 and the paired study addresses R17 in the [system specification](engineering-verification-engine.md).
 
 ## 1. Freeze before execution

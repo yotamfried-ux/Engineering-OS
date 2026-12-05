@@ -1,5 +1,10 @@
 # Next multi-repository pilot cohort — Or-System and SportReel
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Compare exact pinned SportReel baseline first; separately match failed revision/artifacts and independent annotations. Pilot order may follow unblocked tasks; same generic engine and explicit coverage. The plan is not completion evidence.
+
+
 Owner direction, 2026-12-04. The next two application pilots after completing the integrated Tori lane are Or-System and SportReel. Both must use the same repository acquisition, discovery, policy, adapter, execution and evidence contracts. Do not fork the core or edit either target repository. These pinned revisions are research intake candidates, not deployment or execution authorization; refresh only by recording an explicit new revision and revalidating.
 
 | Pilot | Repository | Pinned commit | Tree |

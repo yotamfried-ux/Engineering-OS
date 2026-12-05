@@ -12,7 +12,8 @@
     "../../docs/specifications/engineering-verification-engine.md",
     "../../docs/specifications/engineering-verification-research-map.md",
     "../../docs/specifications/engineering-verification-runner-threat-model.md",
-    "../../docs/specifications/engineering-verification-handoff.md"
+    "../../docs/specifications/engineering-verification-handoff.md",
+    "../../docs/specifications/engineering-verification-execution-plan.md"
   ],
   "scope": {
     "acceptance_profile": "JS/TS web and API, Python API/service, PostgreSQL/Supabase, applicable auth/RLS, payments/webhooks, containers, accessibility and multi-component repositories",
@@ -1262,6 +1263,6 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Validate native Node CLI and config in qualified disposable environment; implement reviewed synthetic seed/Auth/fakes, migration checks and observer visibility; independently freeze approved cases and counts; wire real pg_prove and signed independent evidence into existing inactive graph after qualification. All 196 obligations NOT_TESTED; maintain NO_GO; server pilot deferred.",
+  "next_action": "Follow docs/specifications/engineering-verification-execution-plan.md tasks 0–6: reconcile live baseline 68936, then connect actual qualified native execution in existing n8n lane; expand reusable adapters and artifact/behavior checks, verify SportReel/Tori/Or and held-out cases, then MCP/product. Continue unblocked tasks autonomously; keep NO_GO until independent evidence closes requirements. No server pilot or new authorization.",
   "source_catalog": "source-catalog.json"
 }

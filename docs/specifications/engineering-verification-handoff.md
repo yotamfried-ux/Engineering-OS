@@ -1,4 +1,9 @@
 # Engineering Verification Engine — current state and continuation
+
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Start at earliest open task, use actual live path and checkpoint evidence. Prioritize unblocked implementation, not additional documentation or detached fixtures. The plan is not completion evidence.
+
 Updated: 2026-12-04 | Implementation baseline V0.13; V0.14 partial increment 3
 Status: RESEARCH / NO_GO / NOT PRODUCTION-READY
 

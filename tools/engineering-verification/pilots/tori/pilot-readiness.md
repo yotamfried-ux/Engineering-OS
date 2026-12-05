@@ -1,5 +1,10 @@
 # Tori controlled pilot — readiness gates
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Tori readiness remains NO_GO; prioritize shared execution/evidence path and authorized synthetic environment. All historical obligations remain unchanged until actual evidence. The plan is not completion evidence.
+
+
 Status: **BLOCKED / NO_GO**. This is a project-specific pilot profile, not a deployment authorization or a finding that Tori is defective.
 
 Target repository: yotamfried-ux/Appointment-scheduling-system

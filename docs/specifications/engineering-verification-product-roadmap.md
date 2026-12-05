@@ -1,4 +1,9 @@
 # Engineering Verification Engine — completion roadmap and product acceptance
+
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. The execution plan operationalizes P0–P3 and M00–M11; use it for sequencing, preserve normative benchmark/value thresholds. Product delivery follows qualified engine. The plan is not completion evidence.
+
 Updated: 2026-12-04 | Planning baseline V0.14 partial increment 3 | Target V1.0
 Status: REQUIRED WORK / NO_GO. This is a plan, not evidence of implementation or approval.
 

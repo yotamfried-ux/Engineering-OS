@@ -1,5 +1,10 @@
 # Engineering Verification Engine — continuation handoff (Checkpoint 51)
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Follow active plan, do not restart or require a separate Tori-specific core. Native target execution remains gated. The plan is not completion evidence.
+
+
 Updated: 2026-12-04. **RESEARCH / NO_GO.** This is a continuation brief, not execution or deployment approval. The current instruction is to continue developing the pipeline without a server pilot. Earlier provisioning-first instructions below are historical and deferred. Do not stop independent local engineering work because Hetzner access is blocked. The full isolated Tori experiment remains the eventual objective, but do not execute the target without applicable independent admission and safety qualification.
 
 ## Checkpoint 51 — local preparation and evidence safeguards

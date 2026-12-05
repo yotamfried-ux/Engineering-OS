@@ -1,4 +1,9 @@
 # Engineering Verification Engine — research map
+
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Freeze independent labels and compare actual 68936 baseline with improved same-revision run; known SportReel failures are development cases, not blind holdout. Research only as needed for the active implementation task. The plan is not completion evidence.
+
 Updated: 2026-12-04 | V0.14 partial | Companion: [specification](engineering-verification-engine.md)
 
 ## Checkpoint 51 — local preparation and evidence safeguards

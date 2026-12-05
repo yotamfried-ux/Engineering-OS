@@ -1,4 +1,9 @@
 # Engineering Verification Engine — system specification
+
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Product objective: reusable engine-owned verification, actual runtime and processing/video artifact checks, actionable report to repair agents, zero engine AI. No readiness claim until all applicable gates pass. The plan is not completion evidence.
+
 Version: V0.14 (partial) | Updated: 2026-12-04 | State: research / isolated draft, NOT production-ready
 
 ## Active owner-directed development priority — end-to-end first (2026-12-04)

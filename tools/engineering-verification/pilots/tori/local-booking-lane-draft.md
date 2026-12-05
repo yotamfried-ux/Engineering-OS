@@ -1,5 +1,10 @@
 # Tori local booking lane — draft, not approved
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. Booking lane is one reusable DB/browser profile, not the whole engine; independent persisted state and no fake PASS remain required. The plan is not completion evidence.
+
+
 Pinned target 57f30cb64411bb5c473c5973d1d19871743cd49b. No target execution authorized. All 196 obligations NOT_TESTED.
 
 - Validate the separate config with actual Supabase CLI; prove isolated disposable runtime and blocked external egress. Apply 48 reviewed migrations; disabling missing seed is not actual seed creation.

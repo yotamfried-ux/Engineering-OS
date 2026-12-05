@@ -1,5 +1,10 @@
 # Engineering-OS — Agent Map
 
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. All Engine contributors must execute the governing plan continuously within available authorized resources; milestone-only reporting, no routine owner involvement. Preserve unrelated EOS rules. The plan is not completion evidence.
+
+
 This repository is a **knowledge library, not a runtime**. Use this file as a map, not as an encyclopedia.
 
 ## Start here

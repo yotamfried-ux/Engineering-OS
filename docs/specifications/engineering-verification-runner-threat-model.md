@@ -1,4 +1,9 @@
 # Engineering Verification Engine — runner isolation and evidence threat model
+
+## Governing implementation plan — 2026-12-05
+
+[Autonomous execution plan](../../docs/specifications/engineering-verification-execution-plan.md) is the current owner-directed continuation contract for this project; supersedes conflicting historical sequencing only. No authorization or safety relaxation from autonomous implementation; preserve G1–G8, independent receipt and teardown. Server pilot remains deferred. Unavailable access is a blocker, not permission to bypass. The plan is not completion evidence.
+
 Version 0.9 | Updated: 2026-12-04 (V0.14 partial) | PARTIAL FIXTURE CONTRACT, RUNNER NOT QUALIFIED
 
 Companion: [system specification](engineering-verification-engine.md) and [research map](engineering-verification-research-map.md).
