@@ -6,7 +6,7 @@
   "workflow_id": "jXk2RwDgbKcmPbDD",
   "base_live_workflow_version": "be6a0299-dc8c-437b-8e58-e5a0b0ef2c4d",
   "candidate_snapshot_sha256": "386dcb747a7d44b9bdf3ab91a853c20d00f98f61ed77fead0f390e1e156919c4",
-  "candidate_applied_to_shared_workflow": false,
+  "candidate_applied_to_shared_workflow": true,
   "toolchain": {
     "n8n": "2.50.7",
     "node": "24.22.3",
@@ -177,9 +177,275 @@
     }
   ],
   "limitations": [
-    "This is real n8n graph execution with fixed synthetic Git objects and substituted HTTP response inputs. It does not establish fresh acquisition for a non-npm pilot.",
+    "Live smoke runs establish the existing npm source path and pre-acquisition rejection. No admitted public non-npm repository was run. The new branch was verified in the n8n CLI using fixed Git objects and substituted HTTP responses.",
     "The recorded SHA-256 values identify raw local n8n execution records; the evidence file retains the selected report observations.",
     "No target code or migrations ran. No production or release authority was granted."
   ],
-  "next_action": "Cross-review PRs #333 and #334, integrate per coordination claim, then verify the updated inactive workflow against authorized admitted inputs before registering the scoped evidence in the completion manifest."
+  "next_action": "Register scoped evidence after coordinated integration. Qualify a private execution backend and independently admit a non-npm pilot for a fresh source run.",
+  "reviewed_routing_commit": "d4396b165520a5789fcfda380eb7300676c7d7da",
+  "live_workflow_snapshot_sha256": "d0d60931b6ddc9685c51df0627a6459f86e01a4cbb8d070d11e3f327a9325e38",
+  "live_workflow_version": "d59b672b-1102-42b8-92d6-9848aaa16a94",
+  "live_readback": {
+    "active": false,
+    "matching_node_parameters_and_types": 25,
+    "connections_match": true,
+    "node_groups_match": true,
+    "canvas_warning": "14 top-level items, including separate tree-only and verified-blob paths."
+  },
+  "review_regression_runs": [
+    {
+      "fixture": "pythonpin",
+      "execution_id": "9",
+      "target": {
+        "repository": "fixture/offline",
+        "commit": "00b15b5b2d30776f17da1a554e3f1bc1605e314e",
+        "tree": "13294ac733b3e47398a33bd09fc23fbdb29a6840"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "intermediate_npm_status": "NOT_TESTED",
+      "status": "STATIC_FINDINGS",
+      "static_check_summary": {
+        "finding_checks": [
+          "python_pins"
+        ],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "npm_lock_root",
+          "npm_advisories",
+          "supabase_migrations",
+          "supabase_seed"
+        ]
+      },
+      "observed_blob_request_branch": true,
+      "observed_advisory_request_branch": false,
+      "decision": "NO_GO",
+      "source": {
+        "files": 1,
+        "verified_blobs": 1,
+        "manifest_paths": 1,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 1
+      },
+      "execution_archive_sha256": "cc08783ebacf7609b54ac94eec829a281f5a926481ada24c2423a29907dd9c5c"
+    },
+    {
+      "fixture": "migrations",
+      "execution_id": "10",
+      "target": {
+        "repository": "fixture/offline",
+        "commit": "6953a2981254edc86dd72e7951d6d96a9e2c7c57",
+        "tree": "1d425285ee8dbbc5723337ed2cbc83808fd74a7e"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "intermediate_npm_status": "NOT_TESTED",
+      "status": "STATIC_FINDINGS",
+      "static_check_summary": {
+        "finding_checks": [
+          "supabase_migrations"
+        ],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "npm_lock_root",
+          "npm_advisories",
+          "python_pins",
+          "supabase_seed"
+        ]
+      },
+      "observed_blob_request_branch": false,
+      "observed_advisory_request_branch": false,
+      "decision": "NO_GO",
+      "source": {
+        "files": 2,
+        "verified_blobs": 0,
+        "manifest_paths": 0,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 3
+      },
+      "execution_archive_sha256": "96dcc0f61f38a05d179dc8078f310bda96de2fc56762a024fe7c418166a74b35"
+    },
+    {
+      "fixture": "unsupported",
+      "execution_id": "11",
+      "target": {
+        "repository": "fixture/offline",
+        "commit": "ff2a93b533e775e6e0bc573cf205f12abf736c5a",
+        "tree": "beec4d781910abcfd4d7085892847f94eb0b6bbc"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "intermediate_npm_status": "NOT_TESTED",
+      "status": "NOT_TESTED",
+      "static_check_summary": {
+        "finding_checks": [],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "npm_lock_root",
+          "npm_advisories",
+          "python_pins",
+          "supabase_migrations",
+          "supabase_seed"
+        ]
+      },
+      "observed_blob_request_branch": false,
+      "observed_advisory_request_branch": false,
+      "decision": "NO_GO",
+      "source": {
+        "files": 1,
+        "verified_blobs": 0,
+        "manifest_paths": 0,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 1
+      },
+      "execution_archive_sha256": "c8bc16491117c1005ab28485a64173d6b1f2593a35b77b426293535501a24dde"
+    },
+    {
+      "fixture": "badblob",
+      "execution_id": "12",
+      "target": {
+        "repository": "fixture/offline",
+        "commit": "7212f566c98bd7032365d249bc0917c09afbae40",
+        "tree": "13294ac733b3e47398a33bd09fc23fbdb29a6840"
+      },
+      "terminal_node": "Report source blocked",
+      "status": "BLOCKED",
+      "observed_blob_request_branch": true,
+      "observed_advisory_request_branch": false,
+      "reason_code": "GIT_OBJECT_HASH_MISMATCH",
+      "decision": "NO_GO",
+      "execution_archive_sha256": "0e1ba2ebfe738727ca5b42d69a608bf4db5c4555ae21aac9a7838dc89dbfa9f0"
+    },
+    {
+      "fixture": "npmcontrol",
+      "execution_id": "13",
+      "target": {
+        "repository": "fixture/offline",
+        "commit": "8355c51fdaa97f9fcdcc0d6156c00dd5731cd6c6",
+        "tree": "c2b50b7134dcf3d224b14db03d453c94e95bb520"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "intermediate_npm_status": "SCOPED_STATIC_CHECKS_COMPLETE",
+      "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+      "static_check_summary": {
+        "finding_checks": [],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "python_pins",
+          "supabase_migrations",
+          "supabase_seed"
+        ]
+      },
+      "observed_blob_request_branch": true,
+      "observed_advisory_request_branch": true,
+      "decision": "NO_GO",
+      "source": {
+        "files": 2,
+        "verified_blobs": 2,
+        "manifest_paths": 2,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 1
+      },
+      "execution_archive_sha256": "1780afef95a42dc011b50eefb2696569028632cf495e941e7efee8eec5631c8a"
+    }
+  ],
+  "live_smoke_runs": [
+    {
+      "execution": {
+        "id": "69189",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:22:07.034Z",
+        "stoppedAt": "2026-12-05T13:22:10.082Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Or-system",
+        "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+        "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+      "summary": {
+        "finding_checks": [],
+        "incomplete_checks": [],
+        "untested_checks": [
+          "python_pins",
+          "supabase_seed"
+        ]
+      },
+      "decision": "NO_GO",
+      "release_authorized": false,
+      "blob_branch": [
+        1,
+        0
+      ],
+      "npm_branch": [
+        1,
+        0
+      ]
+    },
+    {
+      "execution": {
+        "id": "69190",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:22:10.185Z",
+        "stoppedAt": "2026-12-05T13:22:14.299Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "terminal_node": "Verify advisory results and issue report",
+      "status": "STATIC_FINDINGS",
+      "summary": {
+        "finding_checks": [
+          "npm_advisories",
+          "python_pins",
+          "supabase_migrations"
+        ],
+        "incomplete_checks": [
+          "npm_advisories"
+        ],
+        "untested_checks": [
+          "supabase_seed"
+        ]
+      },
+      "decision": "NO_GO",
+      "release_authorized": false,
+      "blob_branch": [
+        1,
+        0
+      ],
+      "npm_branch": [
+        1,
+        0
+      ]
+    },
+    {
+      "execution": {
+        "id": "69191",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:22:14.612Z",
+        "stoppedAt": "2026-12-05T13:22:14.684Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": null,
+      "terminal_node": "Report admission blocked",
+      "status": "BLOCKED",
+      "reason_code": "REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH",
+      "decision": "NO_GO",
+      "release_authorized": false
+    }
+  ]
 }
