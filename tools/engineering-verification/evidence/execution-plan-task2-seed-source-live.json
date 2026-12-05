@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "base_commit": "ed516c67607d2b3713466bb8aa0aec4dadeacc3e",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "2f7af780-f032-4bde-a2c1-a281962f07fb",
+  "active": false,
+  "tests": {
+    "local_node": 64,
+    "seed_controls": 6,
+    "real_n8n_read_only": 2
+  },
+  "runs": {
+    "tori": {
+      "execution": {
+        "id": "69142",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:46:31.775Z",
+        "stoppedAt": "2026-12-05T12:46:35.715Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Appointment-scheduling-system",
+          "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+          "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+        },
+        "status": "STATIC_FINDINGS",
+        "source": {
+          "files": 697,
+          "verified_blobs": 3,
+          "manifest_paths": 3,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 202
+        },
+        "seed_source_check": {
+          "scope": "explicit enabled Supabase seed path presence in exact Git inventory",
+          "status": "STATIC_FINDINGS",
+          "configs": [
+            {
+              "path": "supabase/config.toml",
+              "blob_sha": "36835dc610fe6811e0879a2971deddd399aa596b",
+              "status": "STATIC_FINDINGS",
+              "coverage": "SCOPED_COMPLETE",
+              "found": [],
+              "missing": [
+                {
+                  "path": "supabase/seed.sql",
+                  "line": 72
+                }
+              ],
+              "review": []
+            }
+          ],
+          "omitted": [],
+          "database_execution": "NOT_TESTED"
+        },
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO"
+      }
+    },
+    "or": {
+      "execution": {
+        "id": "69141",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:46:31.298Z",
+        "stoppedAt": "2026-12-05T12:46:35.841Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "status": "SCOPED_STATIC_CHECKS_COMPLETE",
+        "source": {
+          "files": 691,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 150
+        },
+        "seed_source_check": {
+          "scope": "explicit enabled Supabase seed path presence in exact Git inventory",
+          "status": "NOT_TESTED",
+          "configs": [],
+          "omitted": [],
+          "database_execution": "NOT_TESTED"
+        },
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        },
+        "decision": "NO_GO"
+      }
+    }
+  },
+  "crosscheck": {
+    "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+    "exact_blob": "36835dc610fe6811e0879a2971deddd399aa596b",
+    "method": "Independently fetched config at admitted commit; recomputed Git blob SHA; stdlib tomllib confirmed enabled and ./seed.sql; native Git ls-tree confirmed config tracked and seed not tracked."
+  },
+  "spec_reference": "https://supabase.com/docs/guides/local-development/seeding-your-database",
+  "limitations": [
+    "Checks only explicit straightforward paths in canonical TOML configs. Defaults, setup-supplied or ignored files, globs, environment overrides, alternative formats and general TOML validity not certified.",
+    "No seed contents read, SQL or CLI run, target code or release authorization."
+  ]
+}
