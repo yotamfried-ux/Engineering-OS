@@ -6,7 +6,7 @@ Base integration branch: `research/engineering-verification-engine`. Any contrib
 
 | Resource | Owner | State | Scope |
 |---|---|---|---|
-| n8n `jXk2RwDgbKcmPbDD`, its workflow snapshots/builders and live graph | Codex | Reserved pending acknowledgement | Dot will not edit or execute the graph while reserved or claimed by Codex. |
+| TASK4-STATIC-REPORT: n8n `jXk2RwDgbKcmPbDD` and `tools/engineering-verification/n8n-planning/` | Codex | Claimed | Branch `codex/verification-report-evidence`, base `2a3fe4ca53159d54bfecd6e833bf37f943823b9f`. Preserve definite static findings and scope gaps in the terminal report. Depends on the component-coverage graph and verified source acquisition. Updated 2026-12-05T12:53:00Z. [Base CI](https://github.com/yotamfried-ux/Engineering-OS/actions/runs/47521860941). |
 | `tools/engineering-verification/feedback_contract/` | Dot | Claimed | New pure validation and tests for IMP-01; branch `dot/verification-feedback-contract`. No shared manifest, service, workflow, runner, or deployment edits. |
 | `completion-manifest.json`, policy/runtime interfaces and integration branch | Shared | Unclaimed | Obtain a separate claim before modification; update only after reviewed integration. |
 
