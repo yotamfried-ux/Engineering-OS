@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "task": "4",
+  "scope": "Terminal status and coverage for existing bounded static checks",
+  "base_commit": "2a3fe4ca53159d54bfecd6e833bf37f943823b9f",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "previous_workflow_version": "887a1782-5292-4642-88ab-d6940c401ccc",
+  "workflow_version": "be6a0299-dc8c-437b-8e58-e5a0b0ef2c4d",
+  "active": false,
+  "readback": {
+    "nodes": 23,
+    "changed_node": "Verify advisory results and issue report",
+    "other_node_parameters_match": true,
+    "connections_match": true,
+    "node_code_sha256": "c70a53e3c8c38b361c21e37ea9aa5978cf657ac539b831cc01ecbfd093e20965",
+    "snapshot_sha256": "e7d23b99f158135a8629a9105d85ddef0dae287b8fd5e83193a2b73b0a5c1b5b"
+  },
+  "tests": {
+    "focused_red": 5,
+    "focused_green": 5,
+    "node_regression": 75,
+    "snapshot_consistency_checks": 1,
+    "python_regression": 61,
+    "versions": {
+      "node": "24.22.3",
+      "python": "3.12.14",
+      "git": "2.56.1"
+    }
+  },
+  "pinned_http_replays": [
+    {
+      "project": "Tori",
+      "recorded_http_execution": "69145",
+      "execution": {
+        "id": "69164",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:01:15.888Z",
+        "stoppedAt": "2026-12-05T13:01:17.419Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "source": {
+        "files": 697,
+        "verified_blobs": 3,
+        "manifest_paths": 3,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 202
+      },
+      "report_status": "STATIC_FINDINGS",
+      "summary": {
+        "finding_checks": [
+          "npm_advisories",
+          "supabase_seed"
+        ],
+        "incomplete_checks": [
+          "npm_advisories"
+        ],
+        "untested_checks": [
+          "python_pins"
+        ]
+      },
+      "native_execution": "BLOCKED",
+      "release_authorized": false,
+      "decision": "NO_GO",
+      "git_crosscheck": {
+        "config_blob": "36835dc610fe6811e0879a2971deddd399aa596b",
+        "enabled": true,
+        "declared_path": "supabase/seed.sql",
+        "tracked_path_present": false
+      }
+    },
+    {
+      "project": "SportReel",
+      "recorded_http_execution": "69143",
+      "execution": {
+        "id": "69165",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T13:01:37.556Z",
+        "stoppedAt": "2026-12-05T13:01:39.340Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "source": {
+        "files": 1336,
+        "verified_blobs": 7,
+        "manifest_paths": 7,
+        "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+        "tree_objects_rehashed": 216
+      },
+      "report_status": "STATIC_FINDINGS",
+      "summary": {
+        "finding_checks": [
+          "npm_advisories",
+          "python_pins",
+          "supabase_migrations"
+        ],
+        "incomplete_checks": [
+          "npm_advisories"
+        ],
+        "untested_checks": [
+          "supabase_seed"
+        ]
+      },
+      "native_execution": "BLOCKED",
+      "release_authorized": false,
+      "decision": "NO_GO",
+      "git_crosscheck": {
+        "requirements_blob": "e3bf4119329c9019ed76e7af99a237df3137594d",
+        "unpinned": 23,
+        "lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24
+        ]
+      }
+    }
+  ],
+  "fresh_manual_runs": [
+    {
+      "execution": {
+        "id": "69153",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:55:34.575Z",
+        "stoppedAt": "2026-12-05T12:55:34.737Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "report_status": "BLOCKED",
+      "reason_code": "COMMIT_READ_UNAVAILABLE",
+      "decision": "NO_GO",
+      "release_authorized": false
+    },
+    {
+      "execution": {
+        "id": "69152",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:55:31.219Z",
+        "stoppedAt": "2026-12-05T12:55:32.740Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "report_status": "BLOCKED",
+      "reason_code": "BLOB_READ_UNAVAILABLE",
+      "decision": "NO_GO",
+      "release_authorized": false
+    },
+    {
+      "execution": {
+        "id": "69155",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:55:38.522Z",
+        "stoppedAt": "2026-12-05T12:55:38.611Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": null,
+      "report_status": "BLOCKED",
+      "reason_code": "REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH",
+      "decision": "NO_GO",
+      "release_authorized": false
+    }
+  ],
+  "limitations": [
+    "Fresh admitted runs did not reach the changed report node. SportReel commit acquisition returned GitHub HTTP 403 rate limiting and Tori failed blob acquisition.",
+    "Pinned replays kept the actual n8n graph and reran source hash checks and reporting using earlier public HTTP response data. They do not establish a fresh provider or advisory result.",
+    "Independent Git reads verified the named immutable source observations only. No target code, database, processing or video behavior was exercised.",
+    "No qualified runner, independent signed runtime receipt, target coverage or release authority."
+  ],
+  "next_action": "Review report PR and append scoped evidence to the completion manifest after coordinated integration. Remove the npm prerequisite for the bounded source lane while preserving exact admission, explicit missing coverage and the existing OSV safety controls."
+}
