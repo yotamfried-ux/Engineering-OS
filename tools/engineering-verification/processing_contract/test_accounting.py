@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 
-from accounting import evaluate
+from .accounting import evaluate
 
 H = "a" * 64
 Q = "b" * 64

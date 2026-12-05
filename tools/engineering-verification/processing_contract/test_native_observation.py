@@ -6,8 +6,8 @@ import subprocess
 import tempfile
 import unittest
 
-from media_observation import observe_tool_output, evaluate_media
-from test_accounting import ORACLE, EVENTS, OUTPUTS
+from .media_observation import observe_tool_output, evaluate_media
+from .test_accounting import ORACLE, EVENTS, OUTPUTS
 
 
 class NativeObservationTest(unittest.TestCase):

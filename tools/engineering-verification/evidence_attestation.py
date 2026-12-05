@@ -10,6 +10,7 @@ import runpy
 import sqlite3
 
 from policy.ed25519 import SignatureBlocked, verify_signature
+from processing_contract.bundle import ADAPTER_ID as MEDIA_FIXTURE, classify_fixture
 
 
 _PREFIX = b"engineering-verification/runner-evidence/v1\x00"
@@ -169,7 +170,7 @@ def _decode(raw: bytes, fields: set, code: str) -> dict:
 
 def _valid_binding(binding: object) -> bool:
     return (type(binding) is dict and binding.keys() == _BINDING_FIELDS
-            and binding["adapter_id"] in ("python-syntax", "browser-axe-db")
+            and binding["adapter_id"] in ("python-syntax", "browser-axe-db", MEDIA_FIXTURE)
             and _matches(_REPOSITORY, binding["repository"])
             and _matches(_SCOPED_ID, binding["check_id"])
             and all(_matches(_ID, binding[key]) for key in
@@ -266,9 +267,15 @@ def verify_fixture_evidence(payload: bytes, signature: bytes, artifact: bytes,
     artifact_sha256 = hashlib.sha256(artifact).hexdigest()
     if artifact_sha256 != receipt["artifact_sha256"]:
         raise EvidenceBlocked("ARTIFACT_DIGEST_MISMATCH")
-    status = (_syntax_status(artifact, binding, receipt["exit_code"])
-              if binding["adapter_id"] == "python-syntax" else
-              _browser_status(artifact, binding, receipt["exit_code"]))
+    if binding["adapter_id"] == MEDIA_FIXTURE:
+        try:
+            status = classify_fixture(artifact, binding, receipt["exit_code"])
+        except ValueError as exc:
+            raise EvidenceBlocked("ARTIFACT_CONTRACT") from exc
+    elif binding["adapter_id"] == "python-syntax":
+        status = _syntax_status(artifact, binding, receipt["exit_code"])
+    else:
+        status = _browser_status(artifact, binding, receipt["exit_code"])
     receipt_sha256 = hashlib.sha256(payload).hexdigest()
     verdict = {"status": status, "receipt_sha256": receipt_sha256, "artifact_sha256": artifact_sha256,
                "execution_authorized": False, "release_authorized": False}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "bf629a81176b645e9dd670913edd41a29455caad",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version_unchanged": "271d2935-0211-4372-a976-14cb278e7fe3",
+  "verification": {
+    "red": "Before adapter allowlist, six new collector cases failed with INVALID_ADMISSION_BINDING.",
+    "green": {
+      "total_tests": 82,
+      "failed": 0,
+      "media_collector_cases": 8,
+      "adapter_local_cases": 13
+    },
+    "round_trip": "Native FFmpeg fixture and ffprobe; exact registered package; Ed25519; localhost HTTP; replay 409; report persisted after reopening ledger.",
+    "negative_controls": [
+      "wrong request context",
+      "different artifact bytes",
+      "oracle digest mismatch",
+      "missing observation",
+      "contradictory signed verdict",
+      "duplicate observation IDs",
+      "nonzero native tool exit"
+    ]
+  },
+  "local_report": {
+    "path": "evidence/execution-plan-task3-media-collector-report.json",
+    "sha256": "e07f60c9cf1e85bcea693b1bd17992dc82ab5c9f666b5e78655de694c44e497d",
+    "counts": {
+      "fixture_fail": 0,
+      "fixture_observations": 1,
+      "fixture_pass": 1,
+      "required_checks": 1,
+      "target_not_tested": 1
+    }
+  },
+  "artifact_and_source": {
+    "artifact_sha256": "93817065741aded47dd5b7bc7062f9f041324b5db18a76aaf671b863b70f536c",
+    "source_sha256": "373ef2b10666137c953fd9d5c6d822b1bf95f3d519068bdc6b08432ec22a3199",
+    "tool_sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46",
+    "tool_version": "7.1.5-0_deb13u1"
+  },
+  "limitations": [
+    "Temporary local key, no trusted production signer or independent installed runner.",
+    "Fixture only. No customer data, real SportReel output or target run; no live n8n graph change."
+  ],
+  "decision": "NO_GO",
+  "release_authorized": false
+}

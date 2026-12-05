@@ -10,6 +10,7 @@ from collections.abc import Collection, Mapping
 
 from evidence_attestation import EvidenceLedger, verify_fixture_evidence
 from plan_store import PlanStore
+from processing_contract.bundle import ADAPTER_ID as MEDIA_FIXTURE
 
 _ID = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
 _DIGEST = re.compile(r"[0-9a-f]{64}")
@@ -59,7 +60,7 @@ def _bound(plan, document, checks, tenant, expected):
                 "commit_sha":target["commit"],"tree_sha":target["tree"]}
     if (any(expected.get(k) != v for k,v in bindings.items())
             or check is None or check["mode"] != "native"
-            or check.get("adapter") not in ("python-syntax", "browser-axe-db")
+            or check.get("adapter") not in ("python-syntax", "browser-axe-db", MEDIA_FIXTURE)
             or expected.get("adapter_id") != check.get("adapter")
             or expected.get("adapter_sha256") != check.get("adapter_sha256")):
         raise ReportBlocked("PLAN_BINDING_MISMATCH")
@@ -98,7 +99,9 @@ def build_report(store: PlanStore, ledger: EvidenceLedger, tenant: str,
             "artifact_sha256":observation["artifact_sha256"],"finished_at":observation["finished_at"],
             "exit_code":observation["exit_code"],
             "scope":"FIXTURE_ONLY",
-            "action":("Historical browser, accessibility and database fixture controls matched; qualify target execution separately."
+            "action":("Historical media fixture evidence was rechecked; this is not target video validation."
+                      if binding["adapter_id"]==MEDIA_FIXTURE else
+                      "Historical browser, accessibility and database fixture controls matched; qualify target execution separately."
                       if binding["adapter_id"]=="browser-axe-db" else
                       "Inspect the syntax fixture and reproduce the compiler failure; target not tested."
                       if observation["status"]=="FIXTURE_FAIL" else

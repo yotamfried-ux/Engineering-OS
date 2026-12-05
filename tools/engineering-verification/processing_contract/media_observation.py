@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 
-from accounting import evaluate, _hash, _id, _ms, _LIMIT
+from .accounting import evaluate, _hash, _id, _ms, _LIMIT
 
 _DURATION = re.compile(r"[0-9]{1,6}(?:\.[0-9]{1,9})?")
 _FIELDS = {"sha256", "probe_stdout_sha256", "duration_ms"}
