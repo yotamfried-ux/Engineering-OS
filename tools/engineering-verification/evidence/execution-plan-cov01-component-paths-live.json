@@ -1,0 +1,1210 @@
+{
+  "schema_version": 1,
+  "scope": "COV-01 initial marker-based component inventory; this does not satisfy full COV-01.",
+  "base_commit": "a5f6607e987e65c44ffc8960b539971ed82eeb9b",
+  "governing_extension": "a572b78b2abe356a84bad080378f788b032d5921",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "887a1782-5292-4642-88ab-d6940c401ccc",
+  "active": false,
+  "tests": {
+    "local_node": 69,
+    "actual_public_draft": 3,
+    "native_git_path_crosscheck": 3,
+    "witness_altered_count_controls_rejected": 3
+  },
+  "runs": {
+    "or": {
+      "execution": {
+        "id": "69144",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:50:18.695Z",
+        "stoppedAt": "2026-12-05T12:50:22.795Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Or-system",
+          "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+          "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+        },
+        "source": {
+          "files": 691,
+          "verified_blobs": 2,
+          "manifest_paths": 2,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 150
+        },
+        "component_coverage": {
+          "schema_version": 1,
+          "status": "REVIEW_REQUIRED",
+          "inventory_basis": "verified SHA-1 Git tree paths",
+          "relationship_scope": "repository paths only; no dependency or runtime topology inferred",
+          "counts": {
+            "tracked": 691,
+            "assigned": 691,
+            "unclassified": 0,
+            "excluded": 0,
+            "components": 3,
+            "candidate_obligations": 13
+          },
+          "components": [
+            {
+              "root": ".",
+              "kinds": [
+                "node"
+              ],
+              "tracked_files": 651,
+              "markers": [
+                {
+                  "kind": "node",
+                  "path": "package.json"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": ".github/workflows",
+              "kinds": [
+                "ci"
+              ],
+              "tracked_files": 2,
+              "markers": [
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/backend.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/codeql.yml"
+                }
+              ],
+              "marker_count": 2,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "deployment",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "independent-environment-receipt"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "observability",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observable-outcome",
+                    "event-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "supabase",
+              "kinds": [
+                "supabase"
+              ],
+              "tracked_files": 38,
+              "markers": [
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000000_identity.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000100_membership.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000200_progress.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000300_training.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000400_engagement.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261130000500_group_sessions.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261201000000_owner.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261201000100_plans_payments.sql"
+                }
+              ],
+              "marker_count": 18,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "authorization",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-boundary-oracle"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "integration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-result-oracle"
+                  ]
+                },
+                {
+                  "id": "migration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "persisted-state-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "from": ".",
+              "to": ".github/workflows",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "supabase",
+              "kind": "PATH_CONTAINS"
+            }
+          ],
+          "unclassified_examples": [],
+          "excluded_by_marker": [],
+          "verified_obligations": 0,
+          "target_status": "NOT_TESTED",
+          "required_obligation_denominator": null,
+          "release_authorized": false,
+          "limitations": [
+            "Marker-based discovery only; manual domain and architecture scope not established.",
+            "Candidate obligations are not an approved or complete requirements denominator.",
+            "No runtime evidence is credited by path assignment."
+          ]
+        },
+        "decision": "NO_GO",
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        }
+      },
+      "independent_git_tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1",
+      "independent_path_counts": {
+        "assigned": 691,
+        "component_counts": {
+          ".": 651,
+          ".github/workflows": 2,
+          "supabase": 38
+        },
+        "excluded": 0,
+        "tracked": 691,
+        "unclassified": 0,
+        "verified_scope": "path assignment and sample marker existence, not component completeness"
+      }
+    },
+    "sport": {
+      "execution": {
+        "id": "69143",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:50:18.292Z",
+        "stoppedAt": "2026-12-05T12:50:23.639Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Video-editing-with-drone",
+          "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+          "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+        },
+        "source": {
+          "files": 1336,
+          "verified_blobs": 7,
+          "manifest_paths": 7,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 216
+        },
+        "component_coverage": {
+          "schema_version": 1,
+          "status": "REVIEW_REQUIRED",
+          "inventory_basis": "verified SHA-1 Git tree paths",
+          "relationship_scope": "repository paths only; no dependency or runtime topology inferred",
+          "counts": {
+            "tracked": 1336,
+            "assigned": 1304,
+            "unclassified": 0,
+            "excluded": 32,
+            "components": 7,
+            "candidate_obligations": 29
+          },
+          "components": [
+            {
+              "root": ".",
+              "kinds": [
+                "python"
+              ],
+              "tracked_files": 747,
+              "markers": [
+                {
+                  "kind": "python",
+                  "path": "requirements.txt"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for python",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for python",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for python",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": ".github/workflows",
+              "kinds": [
+                "ci"
+              ],
+              "tracked_files": 99,
+              "markers": [
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/ab-action-selection.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/action-validity-experiment.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/agent-tools-bootstrap-contract.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/agent-tools-flow-checks.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/android-apk-inspect.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/android-background-upload-qualification.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/android-gradle-check.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/android-phone-ready-build.yml"
+                }
+              ],
+              "marker_count": 99,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "deployment",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "independent-environment-receipt"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "observability",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observable-outcome",
+                    "event-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "annotation-studio",
+              "kinds": [
+                "node"
+              ],
+              "tracked_files": 110,
+              "markers": [
+                {
+                  "kind": "node",
+                  "path": "annotation-studio/package.json"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "mobile",
+              "kinds": [
+                "node"
+              ],
+              "tracked_files": 191,
+              "markers": [
+                {
+                  "kind": "node",
+                  "path": "mobile/package.json"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "mobile/modules/sportreel-source-reader/android",
+              "kinds": [
+                "gradle"
+              ],
+              "tracked_files": 19,
+              "markers": [
+                {
+                  "kind": "gradle",
+                  "path": "mobile/modules/sportreel-source-reader/android/build.gradle"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for gradle",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for gradle",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for gradle",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "supabase",
+              "kinds": [
+                "supabase"
+              ],
+              "tracked_files": 34,
+              "markers": [
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260611_add_drafts_and_reprocess_requests.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260612_add_pipeline_status.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260612_create_core_schema.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260624_add_delivery_runs.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260624_add_pipeline_runs.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260625_add_purchases.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260702_set_reel_expiry_default.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20260708_qa_reedit_tasks.sql"
+                }
+              ],
+              "marker_count": 29,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "authorization",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-boundary-oracle"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "integration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-result-oracle"
+                  ]
+                },
+                {
+                  "id": "migration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "persisted-state-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "web-api",
+              "kinds": [
+                "node"
+              ],
+              "tracked_files": 104,
+              "markers": [
+                {
+                  "kind": "node",
+                  "path": "web-api/package.json"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "from": ".",
+              "to": ".github/workflows",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "annotation-studio",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "mobile",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": "mobile",
+              "to": "mobile/modules/sportreel-source-reader/android",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "supabase",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "web-api",
+              "kind": "PATH_CONTAINS"
+            }
+          ],
+          "unclassified_examples": [],
+          "excluded_by_marker": [
+            {
+              "marker": "node_modules",
+              "files": 32
+            }
+          ],
+          "verified_obligations": 0,
+          "target_status": "NOT_TESTED",
+          "required_obligation_denominator": null,
+          "release_authorized": false,
+          "limitations": [
+            "Marker-based discovery only; manual domain and architecture scope not established.",
+            "Candidate obligations are not an approved or complete requirements denominator.",
+            "No runtime evidence is credited by path assignment."
+          ]
+        },
+        "decision": "NO_GO",
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        }
+      },
+      "independent_git_tree": "4d483be36420de3e63fee56acfafddfe87d05ab9",
+      "independent_path_counts": {
+        "assigned": 1304,
+        "component_counts": {
+          ".": 747,
+          ".github/workflows": 99,
+          "annotation-studio": 110,
+          "mobile": 191,
+          "mobile/modules/sportreel-source-reader/android": 19,
+          "supabase": 34,
+          "web-api": 104
+        },
+        "excluded": 32,
+        "tracked": 1336,
+        "unclassified": 0,
+        "verified_scope": "path assignment and sample marker existence, not component completeness"
+      }
+    },
+    "tori": {
+      "execution": {
+        "id": "69145",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T12:50:19.200Z",
+        "stoppedAt": "2026-12-05T12:50:24.054Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "report": {
+        "target": {
+          "repository": "yotamfried-ux/Appointment-scheduling-system",
+          "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+          "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+        },
+        "source": {
+          "files": 697,
+          "verified_blobs": 3,
+          "manifest_paths": 3,
+          "provider_tree_identity": "Native SHA-1 rehash of all trees from provider listing; no independent custody",
+          "tree_objects_rehashed": 202
+        },
+        "component_coverage": {
+          "schema_version": 1,
+          "status": "REVIEW_REQUIRED",
+          "inventory_basis": "verified SHA-1 Git tree paths",
+          "relationship_scope": "repository paths only; no dependency or runtime topology inferred",
+          "counts": {
+            "tracked": 697,
+            "assigned": 697,
+            "unclassified": 0,
+            "excluded": 0,
+            "components": 3,
+            "candidate_obligations": 13
+          },
+          "components": [
+            {
+              "root": ".",
+              "kinds": [
+                "node"
+              ],
+              "tracked_files": 600,
+              "markers": [
+                {
+                  "kind": "node",
+                  "path": "package.json"
+                }
+              ],
+              "marker_count": 1,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "build",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "pinned-toolchain"
+                  ]
+                },
+                {
+                  "id": "dependencies",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "lock-identity",
+                    "coverage-and-provenance"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for node",
+                  "required_evidence": [
+                    "native-exit",
+                    "test-counts"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": ".github/workflows",
+              "kinds": [
+                "ci"
+              ],
+              "tracked_files": 9,
+              "markers": [
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/ci.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/claude-review.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/cloud-simulation.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/db-push-test.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/drills.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/real-availability-modality.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/security.yml"
+                },
+                {
+                  "kind": "ci",
+                  "path": ".github/workflows/seed-demo-test.yml"
+                }
+              ],
+              "marker_count": 9,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "deployment",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "independent-environment-receipt"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "observability",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observable-outcome",
+                    "event-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for ci",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            },
+            {
+              "root": "supabase",
+              "kinds": [
+                "supabase"
+              ],
+              "tracked_files": 88,
+              "markers": [
+                {
+                  "kind": "supabase",
+                  "path": "supabase/config.toml"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261011000000_foundation.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261012000000_tenancy_core.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261013000000_catalog_availability.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261014000000_booking.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261015000000_owner_ops.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261016000000_notifications.sql"
+                },
+                {
+                  "kind": "supabase",
+                  "path": "supabase/migrations/20261017000000_waitlist.sql"
+                }
+              ],
+              "marker_count": 49,
+              "scope": "REVIEW_REQUIRED",
+              "obligations": [
+                {
+                  "id": "authorization",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-boundary-oracle"
+                  ]
+                },
+                {
+                  "id": "domain_review",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Independent domain and architecture scope not supplied.",
+                  "required_evidence": [
+                    "independently-approved-domain-scope"
+                  ]
+                },
+                {
+                  "id": "integration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "independent-result-oracle"
+                  ]
+                },
+                {
+                  "id": "migration",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "native-exit",
+                    "persisted-state-oracle"
+                  ]
+                },
+                {
+                  "id": "recovery",
+                  "status": "NOT_TESTED",
+                  "applicability": "CANDIDATE_REQUIRES_REVIEW",
+                  "reason": "Repository marker for supabase",
+                  "required_evidence": [
+                    "observed-recovery",
+                    "cleanup-proof"
+                  ]
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "from": ".",
+              "to": ".github/workflows",
+              "kind": "PATH_CONTAINS"
+            },
+            {
+              "from": ".",
+              "to": "supabase",
+              "kind": "PATH_CONTAINS"
+            }
+          ],
+          "unclassified_examples": [],
+          "excluded_by_marker": [],
+          "verified_obligations": 0,
+          "target_status": "NOT_TESTED",
+          "required_obligation_denominator": null,
+          "release_authorized": false,
+          "limitations": [
+            "Marker-based discovery only; manual domain and architecture scope not established.",
+            "Candidate obligations are not an approved or complete requirements denominator.",
+            "No runtime evidence is credited by path assignment."
+          ]
+        },
+        "decision": "NO_GO",
+        "native_execution": {
+          "status": "BLOCKED",
+          "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+          "submitted": false,
+          "independent_receipt": false,
+          "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+        }
+      },
+      "independent_git_tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328",
+      "independent_path_counts": {
+        "assigned": 697,
+        "component_counts": {
+          ".": 600,
+          ".github/workflows": 9,
+          "supabase": 88
+        },
+        "excluded": 0,
+        "tracked": 697,
+        "unclassified": 0,
+        "verified_scope": "path assignment and sample marker existence, not component completeness"
+      }
+    }
+  },
+  "limitations": [
+    "Candidate paths and obligations only, no approved applicability denominator, no independently verified target coverage.",
+    "Path relationships express filesystem containment, not runtime flow. A root marker owning a path does not classify its feature or technology. Excluded paths still counted in tracked denominator."
+  ]
+}

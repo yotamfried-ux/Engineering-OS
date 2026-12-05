@@ -103,7 +103,8 @@
     "EXECUTION-PLAN-T2-MIGRATION-FILENAMES-01": "evidence/execution-plan-task2-migration-filenames-live.json",
     "EXECUTION-PLAN-T3-MEDIA-COLLECTOR-01": "evidence/execution-plan-task3-media-collector.json",
     "EXECUTION-PLAN-T1-TREE-REHASH-01": "evidence/execution-plan-task1-native-tree-live.json",
-    "EXECUTION-PLAN-T2-SEED-SOURCE-01": "evidence/execution-plan-task2-seed-source-live.json"
+    "EXECUTION-PLAN-T2-SEED-SOURCE-01": "evidence/execution-plan-task2-seed-source-live.json",
+    "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01": "evidence/execution-plan-cov01-component-paths-live.json"
   },
   "evidence_sha256": {
     "evidence/v1.0-continuation-01.json": "97c0cceceb3f8e7623c31c9c028f992bacfc2d5c19577fcb0b04dcb836ef8172",
@@ -211,7 +212,8 @@
     "evidence/execution-plan-task3-media-collector.json": "2b3082b4ae5211f1e882ab3f069cc31c550822b3b9e7a1a6b11c69665217234f",
     "evidence/execution-plan-task3-media-collector-report.json": "e07f60c9cf1e85bcea693b1bd17992dc82ab5c9f666b5e78655de694c44e497d",
     "evidence/execution-plan-task1-native-tree-live.json": "47c370f63e67a9200e562edb7d5a013df441d816b520ef6c8a4625e9b137bad7",
-    "evidence/execution-plan-task2-seed-source-live.json": "c556e7441d147ee3910f48ada3583db41cd8f3b609f8c88726d2255424e4fbd0"
+    "evidence/execution-plan-task2-seed-source-live.json": "c556e7441d147ee3910f48ada3583db41cd8f3b609f8c88726d2255424e4fbd0",
+    "evidence/execution-plan-cov01-component-paths-live.json": "c70b7add58a3c9ad7f643cef89d86b4cd33adaaeba42d189ed9619aa184cf69b"
   },
   "test_definitions": {
     "BASELINE-LOCAL": "Run the eight unittest suites in their respective tool directories.",
@@ -300,7 +302,8 @@
     "EXECUTION-PLAN-T2-MIGRATION-FILENAMES-01": "52 Node controls, actual three-project n8n read-only scans and independent Git tree/Python grouping. SQL execution not tested.",
     "EXECUTION-PLAN-T3-MEDIA-COLLECTOR-01": "82 affected tests including 8 protected intake cases; native local fixture, actual local collector/report/replay, no n8n or target runtime.",
     "EXECUTION-PLAN-T1-TREE-REHASH-01": "58 Node tests; canonical bytes matched Git cat-file, 3 real n8n runs matched native Git tree counts, and two omissions/mutations returned BLOCKED before blob fetch.",
-    "EXECUTION-PLAN-T2-SEED-SOURCE-01": "64 local Node controls and real Tori/Or n8n source runs. Native Git and tomllib separately confirm Tori declaration and absent tracked seed. No runtime."
+    "EXECUTION-PLAN-T2-SEED-SOURCE-01": "64 local Node controls and real Tori/Or n8n source runs. Native Git and tomllib separately confirm Tori declaration and absent tracked seed. No runtime.",
+    "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01": "Initial COV-01 scope: 69 local controls, three actual manual read-only n8n runs, separate native Git allocation and altered-denominator negatives. No target credit."
   },
   "milestones": [
     {
@@ -360,7 +363,8 @@
         "TORI-PILOT-ACQUISITION-TRACE-01",
         "TORI-PILOT-RUNTIME-DB-01",
         "EXECUTION-PLAN-T1-SOURCE-ADMISSION-01",
-        "EXECUTION-PLAN-T1-TREE-REHASH-01"
+        "EXECUTION-PLAN-T1-TREE-REHASH-01",
+        "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
       ],
       "actual_result": "10 local Git and npm controls. Verified exact immutable metadata in EOS and the known Tori snapshot, where 697 paths match native Git and 40 root direct/development npm names match the historical count. Verified Git metadata connects to component-scoped planning. The pinned historical Tori calibration produced a deterministic six-check NO_GO draft, with every check NOT_TESTED. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
@@ -400,7 +404,8 @@
         "TORI-PILOT-ACQUISITION-TRACE-01",
         "TORI-EXACT-OBLIGATION-INTAKE-01",
         "TORI-UNASSIGNED-LAYER-REVIEW-01",
-        "TORI-CONTINUATION-RECONCILE-01"
+        "TORI-CONTINUATION-RECONCILE-01",
+        "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
       ],
       "actual_result": "20 compiler and 30 plan-bound n8n synthetic controls passed. A local deterministic compiler passed 10 contract cases locally and in CI with component-specific native/manual/external gates and version-bound policy digest. Seven local and CI fixture cases exercise real OpenSSL Ed25519 signatures, trusted repository-issuer allowlisting, validity and revocation. Drafts bind the exact approval envelope and discovery inventory. Local SQLite persists signed-scope drafts and rejects conflicting concurrent retries. A separate process reproduced the exact draft digest from the stored bytes. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 50 reconciliation: Exact Tori requirement mapping and mixed evidence intake; 196 NOT_TESTED, 94 P0 obligations; no target credit. Eight unresolved layers and 19 draft proposals; review queue only. Checkpoint 49 pgTAP synthetic gate CI 5/5 and exact blob readback; existing n8n run 67626 and 18 inactive drafts confirmed; dedicated runner absent. Reconciliation only, no new tests. Prior evidence registered, no new execution in this checkpoint. All target obligations NOT_TESTED.",
       "evidence": [
@@ -568,7 +573,8 @@
         "TORI-PILOT-RUNTIME-DB-01",
         "EXECUTION-PLAN-T2-PYTHON-PINS-01",
         "EXECUTION-PLAN-T2-MIGRATION-FILENAMES-01",
-        "EXECUTION-PLAN-T2-SEED-SOURCE-01"
+        "EXECUTION-PLAN-T2-SEED-SOURCE-01",
+        "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
       ],
       "actual_result": "Fresh native Gitleaks 4/4 on generated inputs; historical native CPython, OSV single-advisory, Semgrep three rules and Vitest qualification are fixture-only. Checkpoints 26–27: Native Syft npm lockfile baseline, changed and missing dependency controls; publisher checksum and fixed binary/ZIP digest verified on repeat. Fixture scope only; no target acceptance. Checkpoint 28: Native pinned Ruff/py_compile and pytest/coverage.py fixture; six controls, including green pytest with missed branch and detected seeded mutant; two successful runs. Native pinned image and binary Trivy offline Dockerfile AVD-DS-0002 rule PASS nonroot and FAIL root; other configuration findings not ignored as global pass. Fixture scope only; no target qualification. Checkpoint 33: Tori read-only pinned Git and dependency acquisition: 737 validated lock entries, 611 actual installed packages with scripts disabled, six package version matches, 167 test-source files with 378 lexical references; 91/143 required and 45/63 P0 scenarios referenced; 9/9 contract tests; no target execution or semantic coverage claim. Checkpoint 34: Locked Tori JS/Next toolchain eight native controls plus 13 contracts, pinned Supabase PostgreSQL/pgTAP two native tenant-isolation controls repeated with identical report bytes, two contracts, ten isolation observations; actual 48 migration and 32 SQL test blobs inventoried, missing declared seed flagged, three inventory contract tests. No target execution.",
       "evidence": [
@@ -766,7 +772,8 @@
         "EXECUTION-PLAN-T4-SOURCE-TERMINAL-01",
         "EXECUTION-PLAN-T2-MIGRATION-FILENAMES-01",
         "EXECUTION-PLAN-T1-TREE-REHASH-01",
-        "EXECUTION-PLAN-T2-SEED-SOURCE-01"
+        "EXECUTION-PLAN-T2-SEED-SOURCE-01",
+        "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
       ],
       "actual_result": "Current runtime graphs are separate inactive research drafts. No complete run. Authenticated draft submit/read through a local WSGI endpoint passed five HTTP cases and independent curl/SQLite verification. Local launcher and a clean source export verified protected configuration, loopback server restart and preserved signed drafts. The generated unpublished research draft on self-hosted n8n passed 13 offline planning contract cases using native SHA-256. A separate authenticated cancellation fixture exercised 18 HTTP controls. SQLite atomically allowed one caller to claim teardown, preserved an earlier completion, distinguished CANCELLING from CANCELLED, blocked an unverified cleanup and retained terminal states on reopening. The fixture invoked actual host-observed cleanup once. A fresh same-host coordinator recovered a durable pending claim both while the originally bound workload was still running and after a teardown witness had been recorded. It preserved a blocked outcome when cleanup had occurred but the witness was missing. Repeated recovery calls left every terminal result unchanged. Checkpoint 22: 10 report tests and 67 overlapping scoped regression tests passed in exact-revision CI; the signed research-plan and native compile fixture observation are atomically persisted with replay consumption. Authenticated tenant-scoped historical report persisted across two service restarts; independent archive/member verification confirmed one fixture PASS and two target NOT_TESTED checks with NO_GO. Checkpoint 23: hosted Ubuntu 24.04 VM transient systemd service used the existing Chrome AppArmor profile and Playwright 1.57.0 without disabling browser sandbox or changing host policy. Native 5/5 booking controls, 9/9 boundary observations, 4/4 Chrome sandbox observations. Independently downloaded and hashed report and diagnostics archives. Self-hosted n8n draft verified pinned CI metadata and report mirror bytes; 12/12 contract controls (one real original, three altered byte controls, eight semantic negatives), execution 65965. No target gate pass or dispatch authority. Checkpoint 25: 5 mixed-adapter, 6 admission/integration and 42 scoped regression tests passed. Common report includes CPython and archived native browser/axe/SQLite fixture observations, immutable preregistered context, signed receipt checks and tenant-authenticated HTTP retrieval after ledger reopen. Artifact independently downloaded and hashed; 2 fixture PASS, 3 target NOT_TESTED, NO_GO. Test-only receipt keys and historical import, not live target dispatch. Checkpoints 26–27: Six collector HTTP and standard launcher tests and 53 overlapping scoped regression checks, with separately configured reader and collector credentials and separate operator-owned admission and evidence stores. Inactive manual self-hosted n8n fixed historical evidence intake: 4 original reports, 4 tampered-byte and 4 semantic negative controls; no dispatch or release authority. Fixture scope only; no target acceptance. Checkpoint 28: Live self-hosted inactive n8n manual nine-source historical report intake, 27/27 controls: 9 original report matches, 9 changed-byte and 9 semantic negatives; no dynamic dispatch. Fixture scope only; no target qualification. Checkpoint 29: Inactive self-hosted n8n fourteen historical pinned sources: 42/42 original, byte mutation and semantic negative controls. Additional scanner intake blocked by GitHub HTTP 403 rate limit; restored verified configuration, not rerun. No fresh target or raw archive evidence from n8n. Checkpoint 30: Inactive self-hosted n8n historical intake of 17 pinned sources through one immutable bundle; 51/51 original, byte mutation and semantic negative controls. Three scanner sources are historical log summaries, original raw archives unverified. Checkpoint 31: 6/6 queue lifecycle and 21/21 regression; actual loopback HTTP enqueue and separate worker with two isolated compile controls, fresh receipt identity, separate signature/replay verification and reopened durable result; n8n synthetic lifecycle 18/18, not live transport. Checkpoint 32: Tori pinned source acquisition without target execution: 697 tracked entries and eight exact source blobs. 144 catalog scenarios, 143 provisionally required, 63 P0; 196 obligations including eight unresolved scope/layer obligations; four Python tests and nine n8n preflight controls. No target evidence or execution authorization. Checkpoint 36 confirmed all 15 research workflows remained inactive and no dedicated private runner route was established. Checkpoint 37 exercised native fixed dispatch through the supervised worker and independently verified two receipts and replay rejection. An actual supervised deadline recorded BLOCKED, retained it on retry and prevented the next queued claim after reopening. Checkpoint 50 reconciliation: Historical mixed static SQL and browser fixture evidence; 10/10 intake controls. Exact Tori requirement mapping and mixed evidence intake; 196 NOT_TESTED, 94 P0 obligations; no target credit. Eight unresolved layers and 19 draft proposals; review queue only. Historical native restore report intake, no target credit. Five labeled restore/preview synthetic native cases; failures and blocked evidence retained. Five fixture outcomes preserved, 58 controls, zero target coverage. Prior CI boundary audit ten unsafe graph mutations rejected; 24-node inactive workflow run 67626, 58 controls. Checkpoint 49 pgTAP synthetic gate CI 5/5 and exact blob readback; existing n8n run 67626 and 18 inactive drafts confirmed; dedicated runner absent. Reconciliation only, no new tests. Prior evidence registered, no new execution in this checkpoint. All target obligations NOT_TESTED.",
       "evidence": [
@@ -1319,7 +1326,7 @@
       "verification": "Run the exact scoped receipt and compiler tests in the coordinator and CI; read the study against the normative design and leave it draft."
     }
   ],
-  "next_action": "Advance Task 2 by completing supported non-npm static checks on exact-source content and measuring coverage, or Task 4 by reporting identified limits without conflating data integrity with test execution. Task 3 requires admitted media and qualified observer transport before real target tests. Preserve the current implementation priority; also apply the whole-project coverage and continuous improvement requirements COV-01, IMP-01/02/03, VAL-01 and execution-plan Task 5A. Capture evidence during current tasks; qualify the feedback cycle after integrated execution and before final product acceptance. No new status or authorization from this update. The latest scoped seed preflight is recorded; do not rerun it unchanged.",
+  "next_action": "Advance Task 2 by completing supported non-npm static checks on exact-source content and measuring coverage, or Task 4 by reporting identified limits without conflating data integrity with test execution. Task 3 requires admitted media and qualified observer transport before real target tests. Preserve the current implementation priority; also apply the whole-project coverage and continuous improvement requirements COV-01, IMP-01/02/03, VAL-01 and execution-plan Task 5A. Capture evidence during current tasks; qualify the feedback cycle after integrated execution and before final product acceptance. No new status or authorization from this update. The latest scoped seed preflight is recorded; do not rerun it unchanged. Extend COV-01 with independently scoped obligations and collect minimized observational feedback; no Task 5A promotion until qualified integrated evidence.",
   "source_catalog": "source-catalog.json",
   "execution_plan": {
     "revision": "246e28f71327a53be327b5f222dcff1b712d919f",
@@ -1351,9 +1358,10 @@
         "evidence": [
           "EXECUTION-PLAN-T1-SOURCE-ADMISSION-01",
           "EXECUTION-PLAN-T1-REQUEST-EVIDENCE-01",
-          "EXECUTION-PLAN-T1-TREE-REHASH-01"
+          "EXECUTION-PLAN-T1-TREE-REHASH-01",
+          "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
         ],
-        "limitations": "Exact source admission and complete SHA-1 Git tree rehash integrated. Native target submit, independent receipt custody, cancel and cleanup remain blocked."
+        "limitations": "Exact source admission and complete SHA-1 Git tree rehash integrated. Native target submit, independent receipt custody, cancel and cleanup remain blocked. Candidate component path and obligation map only; no approved applicability denominator."
       },
       "2": {
         "milestones": [
@@ -1366,9 +1374,10 @@
         "evidence": [
           "EXECUTION-PLAN-T2-PYTHON-PINS-01",
           "EXECUTION-PLAN-T2-MIGRATION-FILENAMES-01",
-          "EXECUTION-PLAN-T2-SEED-SOURCE-01"
+          "EXECUTION-PLAN-T2-SEED-SOURCE-01",
+          "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
         ],
-        "limitations": "Live source-only Python declarations, migration filename uniqueness and explicit enabled seed path presence. No broader dependency resolution or database runtime."
+        "limitations": "Live source-only Python declarations, migration filename uniqueness and explicit enabled seed path presence. No broader dependency resolution or database runtime. Candidate component path and obligation map only; no approved applicability denominator."
       },
       "3": {
         "milestones": [
@@ -1398,9 +1407,10 @@
         ],
         "evidence": [
           "EXECUTION-PLAN-T4-ADMISSION-REPORT-01",
-          "EXECUTION-PLAN-T4-SOURCE-TERMINAL-01"
+          "EXECUTION-PLAN-T4-SOURCE-TERMINAL-01",
+          "EXECUTION-PLAN-COV01-PATH-ACCOUNTING-01"
         ],
-        "limitations": "Admission and source acquisition failures verified; other post-acquisition failure classes, receipt integration, and runtime remain open."
+        "limitations": "Admission and source acquisition failures verified; other post-acquisition failure classes, receipt integration, and runtime remain open. Candidate component path and obligation map only; no approved applicability denominator."
       },
       "5": {
         "milestones": [
