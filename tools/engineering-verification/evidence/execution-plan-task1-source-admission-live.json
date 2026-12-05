@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "scope": "Public source reads and bounded public dependency advisory lookups only. No target runtime or independent runner evidence.",
+  "workflow_id": "jXk2RwDgbKcmPbDD",
+  "workflow_version": "88577932-21d7-43ad-a185-5416dac37214",
+  "baseline_workflow_version": "bb49f312-7ed3-43a8-8596-2f40f8da5c7b",
+  "active": false,
+  "runs": {
+    "sport": {
+      "execution": {
+        "id": "69050",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:36:40.363Z",
+        "stoppedAt": "2026-12-05T11:36:44.835Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Video-editing-with-drone",
+        "commit": "a4e513ef04bc90210ecd2aa4010c7241200fdd28",
+        "tree": "4d483be36420de3e63fee56acfafddfe87d05ab9"
+      },
+      "counts": {
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0
+      },
+      "verified_blobs": 6,
+      "planned_not_tested": 21,
+      "advisories": {
+        "status": "PARTIAL",
+        "queried": 900,
+        "completed": 900,
+        "matches": 45,
+        "distinct_ids": 43
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "ai_calls": 0,
+      "target_code_executed": false,
+      "release_authorized": false
+    },
+    "tori": {
+      "execution": {
+        "id": "69049",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:36:39.921Z",
+        "stoppedAt": "2026-12-05T11:36:44.379Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Appointment-scheduling-system",
+        "commit": "57f30cb64411bb5c473c5973d1d19871743cd49b",
+        "tree": "35a0f4b0bcb64f55f9618385c4787d18c68f2328"
+      },
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "blocked": 0
+      },
+      "verified_blobs": 2,
+      "planned_not_tested": 17,
+      "advisories": {
+        "status": "PARTIAL",
+        "queried": 713,
+        "completed": 713,
+        "matches": 11,
+        "distinct_ids": 11
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "ai_calls": 0,
+      "target_code_executed": false,
+      "release_authorized": false
+    },
+    "or": {
+      "execution": {
+        "id": "69047",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "success",
+        "startedAt": "2026-12-05T11:36:38.950Z",
+        "stoppedAt": "2026-12-05T11:36:44.656Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "target": {
+        "repository": "yotamfried-ux/Or-system",
+        "commit": "542c8231a3b1be2dbdc7f4e56e95b8cafa38848c",
+        "tree": "4b4f496d0bfd7ff59e21e2a56a780f176a5bdcd1"
+      },
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "blocked": 0
+      },
+      "verified_blobs": 2,
+      "planned_not_tested": 17,
+      "advisories": {
+        "status": "NO_KNOWN_ADVISORIES_RETURNED",
+        "queried": 198,
+        "completed": 198,
+        "matches": 0,
+        "distinct_ids": 0
+      },
+      "native_execution": {
+        "status": "BLOCKED",
+        "reason_code": "QUALIFIED_BACKEND_NOT_CONNECTED",
+        "submitted": false,
+        "independent_receipt": false,
+        "cleanup_status": "NOT_APPLICABLE_NO_JOB"
+      },
+      "decision": "NO_GO",
+      "ai_calls": 0,
+      "target_code_executed": false,
+      "release_authorized": false
+    },
+    "reject": {
+      "execution": {
+        "id": "69048",
+        "workflowId": "jXk2RwDgbKcmPbDD",
+        "mode": "manual",
+        "status": "error",
+        "startedAt": "2026-12-05T11:36:39.540Z",
+        "stoppedAt": "2026-12-05T11:36:39.592Z",
+        "retryOf": null,
+        "retrySuccessId": null,
+        "waitTill": null
+      },
+      "error": "REPOSITORY_NOT_ADMITTED_FOR_READ_ONLY_RESEARCH [line 9]",
+      "executed_nodes": [
+        "Repository request",
+        "Admit repository"
+      ]
+    }
+  },
+  "baseline_comparison": {
+    "id": "68936",
+    "target_same": true,
+    "checks_identical": true,
+    "scope_identical": true,
+    "advisory_findings_identical": true,
+    "baseline_elapsed_ms": 3670,
+    "current_elapsed_ms": 4472
+  },
+  "qualification": {
+    "status": "BLOCKED",
+    "service_registry_read": "op-b830ea49edc6",
+    "note": "No dedicated runner visible in existing maintenance registry. No provisioning or execution performed."
+  },
+  "checks": {
+    "local_node": 30,
+    "local_python": 41
+  }
+}
