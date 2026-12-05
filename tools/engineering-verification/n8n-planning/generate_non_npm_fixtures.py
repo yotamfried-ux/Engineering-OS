@@ -77,6 +77,7 @@ def fixture_objects(repo, label, files):
 
 def fixture_workflow(base, label, commit, tree, inventory, objects):
     graph = copy.deepcopy(base)
+    graph.pop("versionId", None)
     graph.update(id=label, name=f"Offline verification fixture {label}", pinData={})
     graph["settings"]["availableInMCP"] = False
     nodes = {node["name"]: node for node in graph["nodes"]}

@@ -72,6 +72,13 @@ const map=new Map(),excluded=[],locks=[];`);
   `if(p.request===null)result={status:'NOT_TESTED',reason:'no npm manifest or lock selected',queried:0,completed:0,findings:[]};
 else if(r.statusCode!==200||!Array.isArray(rows)`);
 
+ // Source verification now has separate inbound paths for selected and empty blob sets.
+ const nodeGroups = snapshot.nodeGroups
+  .filter(group => group.name !== 'Rehash source')
+  .map(group => group.name === 'Read-only advisory report'
+   ? {...group, nodeNames: [advisoryPlan, hasQuery, advisoryQuery, terminal]}
+   : group);
+
  return [
   update(acquisition, sourcePlan), update(verifySource, verifiedSource), update(verifyParity, parity),
   update(advisoryPlan, advisories), update(terminal, finalReport),
@@ -81,6 +88,7 @@ else if(r.statusCode!==200||!Array.isArray(rows)`);
   branch(hasQuery, 'bcde6535-a5a4-4fd4-a42b-79bee47a2db5', [3472, -180], '={{ $json.request !== null }}'),
   {type: 'removeConnection', source: advisoryPlan, target: advisoryQuery, sourceIndex: 0, targetIndex: 0, connectionType: 'main'},
   connect(advisoryPlan, hasQuery), connect(hasQuery, advisoryQuery), connect(hasQuery, terminal, 1),
+  {type: 'setNodeGroups', nodeGroups},
  ];
 }
 

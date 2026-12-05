@@ -841,6 +841,7 @@
       "name": "Read-only advisory report",
       "nodeNames": [
         "Plan public npm advisory queries",
+        "Any npm source for advisory lookup?",
         "Query live OSV advisories",
         "Verify advisory results and issue report"
       ]
@@ -863,14 +864,6 @@
       ]
     },
     {
-      "id": "317d965c-c33a-49af-af3b-c9e4105dd364",
-      "name": "Rehash source",
-      "nodeNames": [
-        "Native Git object SHA1",
-        "Verify source and extract metadata"
-      ]
-    },
-    {
       "id": "dad971ab-8650-4e21-84c0-7095c8d7becd",
       "name": "Tree preimage receipt",
       "nodeNames": [
@@ -886,5 +879,6 @@
         "Verify native tree hashes"
       ]
     }
-  ]
+  ],
+  "versionId": "d59b672b-1102-42b8-92d6-9848aaa16a94"
 }
